@@ -269,10 +269,12 @@ const AZURE_SSML = (voice, body) =>
   '<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="ko-KR">' +
   `<voice name="${voice}">${body}</voice></speak>`;
 
-// The fastest anything is read: 20% under the voice's own pace (2026-11-25;
-// it was 10% under from 2026-11-18, and the voice's own pace before that).
-// Each <voice> run is wrapped, since a <prosody> cannot span two voices.
-const MAX_RATE = '-20%';
+// The fastest anything is read: 15% under the voice's own pace. It was the
+// voice's own pace until 2026-11-18, then 10% under; on 2026-11-25 it went to
+// 20% under, and back to 15% the same day once the words that were hard to
+// catch had been slowed on their own. Each <voice> run is wrapped, since a
+// <prosody> cannot span two voices.
+const MAX_RATE = '-15%';
 const slowDown = (ssml) => ssml
   .replace(/<voice name="[^"]*">/g, (v) => `${v}<prosody rate="${MAX_RATE}">`)
   .replace(/<\/voice>/g, '</prosody></voice>');
@@ -286,11 +288,15 @@ const slowDown = (ssml) => ssml
 // 40%; 455 ms plain, 896 ms with the pause) and keeps its ㅂ. Over the 31
 // powers in the 30 problems the recognizer heard 14 with the pause, 28 at 25%
 // slower and 26 at 40%, where 세제곱 twice came back as "칠곱". So the power
-// word is said 25% slower, and a short pause right after it, SRE's or anyone's,
+// word is said slower, and a short pause right after it, SRE's or anyone's,
 // is taken out. A long one (between the rows of a system) stays. 제곱근 and
 // 제곱센티미터 are other words.
+// 15% slower, not 25%: this sits inside what everything is slowed by (MAX_RATE,
+// 20% then), so at 25% a power was said at 0.6 of the voice's pace, and a problem with
+// six of them, (-2x²y)³ ÷ 4x³y² × (-3xy²)², dragged (reported 2026-11-25). At
+// 15% the recognizer heard 27 of 31.
 const POWER = /(?<![가-힣])((?:세|네)?제곱)(?![가-힣])(?:\s*<break time="(?:[1-9]\d?|[12]\d\d|300)ms"\/>)*/g;
-const slowPowers = (span) => span.replace(POWER, '<prosody rate="-25%">$1</prosody>');
+const slowPowers = (span) => span.replace(POWER, '<prosody rate="-15%">$1</prosody>');
 
 // 의 is said [에], so a 2 right after it — "삼 분의 이", "x 의 이 제곱" — comes
 // out "…에이", which is the letter a: (-2/3) was heard as (-a/3), and the
@@ -326,7 +332,13 @@ const pauseBeforePoweredLetter = (span) => span.replace(POWERED_LETTER, '$1 <bre
 // 40% slower came back as "d", and a pause after it dropped it 5.7 dB. Only a
 // letter standing alone: in "9 a 분의" the number carries it.
 const LETTER_DENOMINATOR = new RegExp(`(?<!(?:\\d|</say-as>)\\s{1,3})(${LETTER})(?=\\s+분의(?![가-힣]))`, 'g');
-const slowLetterDenominator = (span) => span.replace(LETTER_DENOMINATOR, '<prosody rate="-25%">$1</prosody>');
+// And nothing pauses in front of it: after the pause that follows "괄호 열고"
+// the b started cold and was heard as "d" (reported 2026-11-25; the recognizer
+// agreed). Run on from the word before, it is heard as b.
+const PAUSE_BEFORE_SLOWED_LETTER = new RegExp(`(?:\\s*<break\\b[^>]*\\/>)+(\\s*<prosody rate="-25%">${LETTER}</prosody>\\s+분의)`, 'g');
+const slowLetterDenominator = (span) => span
+  .replace(LETTER_DENOMINATOR, '<prosody rate="-25%">$1</prosody>')
+  .replace(PAUSE_BEFORE_SLOWED_LETTER, '$1');
 
 // A letter that is the last word before a comma is said as the tail of the
 // phrase in front of it: "반지름의 길이가 r, …" ran 길이가 into 알 with 16 ms

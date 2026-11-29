@@ -328,7 +328,7 @@ test('--both writes the same files as separate plain and --ssml runs', () => {
 
   test('a power is said slower and nothing pauses right after it, so its ㅂ is not lost', () => {
     const { slowPowers } = require('./speak');
-    const P = (w) => `<prosody rate="-25%">${w}</prosody>`;
+    const P = (w) => `<prosody rate="-15%">${w}</prosody>`;
     assert.equal(slowPowers(' x 제곱 플러스 3 x '), ` x ${P('제곱')} 플러스 3 x `);
     assert.equal(slowPowers(' 2 x 세제곱 마이너스 x 네제곱 '), ` 2 x ${P('세제곱')} 마이너스 x ${P('네제곱')} `);
     assert.equal(slowPowers(' x 제곱 은 4 '), ` x ${P('제곱')} 은 4 `);
@@ -426,8 +426,9 @@ test('--both writes the same files as separate plain and --ssml runs', () => {
     const { slowLetterDenominator } = require('./speak');
     const L = (c) => `<say-as interpret-as="characters">${c}</say-as>`;
     const slow = (x) => `<prosody rate="-25%">${x}</prosody>`;
+    // and the pause in front of it goes: after one, b was heard as "d"
     assert.equal(slowLetterDenominator(`괄호 열고 <break time="250ms"/> ${L('b')} 분의 3 ${L('a')} 제곱`),
-      `괄호 열고 <break time="250ms"/> ${slow(L('b'))} 분의 3 ${L('a')} 제곱`);
+      `괄호 열고 ${slow(L('b'))} 분의 3 ${L('a')} 제곱`);
     assert.equal(slowLetterDenominator(` ${L('x')} 분의 1 `), ` ${slow(L('x'))} 분의 1 `);
     // a letter after a number or another letter is not alone
     assert.equal(slowLetterDenominator(` 9 ${L('a')} 분의 ${L('b')} 제곱 `), ` 9 ${L('a')} 분의 ${L('b')} 제곱 `);
@@ -475,11 +476,11 @@ test('--both writes the same files as separate plain and --ssml runs', () => {
     assert.equal(keepRootTwo(`루트 27 ${B}`), `루트 27 ${B}`);
   });
 
-  test('every voice run is read 20% under the voice\'s own pace', () => {
+  test('every voice run is read 15% under the voice\'s own pace', () => {
     const { slowDown } = require('./speak');
     const out = slowDown('<speak><voice name="a">x</voice><voice name="b">y</voice></speak>');
-    assert.equal(out, '<speak><voice name="a"><prosody rate="-20%">x</prosody></voice>' +
-      '<voice name="b"><prosody rate="-20%">y</prosody></voice></speak>');
+    assert.equal(out, '<speak><voice name="a"><prosody rate="-15%">x</prosody></voice>' +
+      '<voice name="b"><prosody rate="-15%">y</prosody></voice></speak>');
     assert.equal(checkWellFormed(out), null);
   });
 

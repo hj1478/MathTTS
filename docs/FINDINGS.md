@@ -1182,6 +1182,32 @@ verified: I have not heard any of it; the listening was done by the person who
 reported each item, one clip at a time, and nobody has listened to the final
 set end to end. None of this is deployed: the backend still reads the old way.
 
+> **Correction (2026-11-29).** "None of this is deployed" stopped being true two
+> minutes after it was committed. Production was deployed from that commit
+> (`d00dc58`) on 2026-11-25 at 12:03 UTC, and `scripts/smoke_test.py` passed
+> against it. So production reads by the rules in this entry: 20% under the
+> voice's pace, powers 25% slower.
+>
+> **Later the same day (recorded 2026-11-29).** Three more changes were made
+> after that deploy, on reports from the same listener. They were left
+> uncommitted until 2026-11-29 and are **not deployed**:
+>
+> - Powers are said 15% slower, not 25%. The power's slow-down sits inside the
+>   overall one, so at 25% a power was at 0.6 of the voice's pace, and
+>   (-2x²y)³ ÷ 4x³y² × (-3xy²)², with six of them, dragged. At 15% the
+>   recognizer heard 27 of 31 powers (28 at 25%).
+> - Everything is read 15% under the voice's own pace, not 20% (`MAX_RATE`).
+>   The 30 clips total 451 s, down from 495 s.
+> - Nothing pauses in front of a one-letter denominator. After the pause that
+>   follows "괄호 열고", the b of (3a²/b)³ was heard as "d", by the listener and
+>   by the recognizer; run on from the word before, it comes back as b. It is
+>   still said 25% slower.
+>
+> The figures in this note are the ones written down at the time, in the code
+> comments and the session; they were not measured again on 2026-11-29. The
+> `mathtts` clips in `survey_full/` and `30 problems/ours/` were made with these
+> three changes, so they are 5% faster than what production reads today.
+
 **Changed as a result.** `pipeline/speech/speak.js` and its tests (commits on
 `feat/speech-pacing`), `eval/cases.json`, `eval/problems.md` section H. The 30
 problems, both sets of audio, the choices and the answer key are in
