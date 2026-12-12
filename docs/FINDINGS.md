@@ -1227,3 +1227,311 @@ problems, both sets of audio, the choices and the answer key are in
   ones reported were dealt with.
 - The pause lengths and slow-down amounts (120, 250, 400 ms; 25%, 40%) were
   picked from a few variants each, not tuned.
+
+## 2026-11-26 — What a page costs on Modal: $0.048 warm, $0.073 cold; 82% of the warm cost is Azure, and 70% of what Azure bills is SSML markup
+
+**Question.** What does our pipeline cost per page and per problem, so that it
+can be set against sending the page image straight to a vision model?
+
+**What I did.** Metering is `pipeline/meter.py` (off unless `MATHTTS_METER=1`),
+driven by `scripts/meter_run.py` and `scripts/meter_modal.py`, priced by
+`scripts/meter_report.py` from the list prices in `scripts/meter_prices.json`
+(all checked 2026-11-26). The sample is every PDF and image in `work/inbox/` and
+`fixtures/`: 11 documents, 58 pages.
+
+Nothing heavy ran on the laptop. An earlier attempt (`base1`, the `local`
+route) loaded PaddleOCR-VL locally, took about 10 GB and crashed the machine
+after 4 pages. This run is `modal1`:
+
+```bash
+python scripts/meter_run.py render --run modal1          # PDF -> PNG only, no OCR
+MATHTTS_METER=1 modal deploy backend/modal_app.py        # a separate app, mathtts-meter
+python scripts/meter_modal.py run --run modal1 --pass warm --url <its URL>
+python scripts/meter_modal.py run --run modal1 --pass cold --limit 6 --url <its URL>
+python scripts/meter_modal.py fetch --run modal1
+modal billing report --for today -r h --show-resources --json > work/metering/modal1/billing.json
+python scripts/meter_report.py --run modal1 --billing work/metering/modal1/billing.json
+modal app stop mathtts-meter --yes
+```
+
+Warm = one unrecorded job to bring a worker up, then all 58 pages back to back.
+Cold = the driver waits for zero containers before every page, so each job
+starts its own worker; 6 pages only, because the web container takes 5 minutes
+to stop and 58 pages would have been about 7 hours of waiting.
+
+**What happened.**
+
+| pass | pages | problems | Modal compute | Azure TTS | per page | per problem |
+|---|---|---|---|---|---|---|
+| warm | 58 | 335 | $0.483 | $2.274 | $0.0475 | $0.0082 |
+| cold | 6 | 26 | $0.182 | $0.256 | $0.0730 | $0.0168 |
+
+- Warm, Azure is 82% of the cost. The T4 work is under a cent a page.
+- Azure billed 455 characters per problem to speak 133 (warm pass, 333 calls,
+  none retried, none failed). About 70% of the billed characters are SSML tags.
+- Cold, the worker's 90 s scale-down window is the cost: 667 s idle against
+  125 s of jobs and 102 s of model load over 6 jobs. Compute per page is $0.030
+  cold against $0.008 warm.
+- Seen by the client: a page is done in 32.8 s warm (p50 29.2, p95 62.3), of
+  which OCR is 21.5 s; 56.7 s cold.
+- Two warm pages have no whole-page audio because a span failed `--strict`:
+  `korean_math_tts_stress_test_p05` (problem 7 of 7; the other six have audio)
+  and `fixtures/page.png`.
+- `POST /jobs` hung on the first deploy. The metering app raised the per-IP
+  limit to 100,000, and `take_slot` asks the Dict about every slot at once, so
+  each request made 100,000 lookups and Modal answered 303 after 150 s. The
+  metering app now skips the limiter; without the flag nothing changes.
+
+**Result.** Measured: seconds, call counts, audio seconds. Computed: Azure
+billable characters, from the text sent, by Azure's published rule. Estimated:
+Modal compute, from worker-container seconds times list rates. Modal's own
+bill for `mathtts-meter` that day was $0.710 against the estimate's $0.665 for
+both passes; the bill also holds the web container and the three hung requests,
+and its last hour may not have been final when it was read. Azure's invoice was
+not checked, and neither was which tier the Speech resource is on; every
+character is priced at the pay-as-you-go rate.
+
+The comparison itself is **not done**. The direct route is written
+(`meter_run.py direct`: one vision-model call per page returning the Korean
+reading of each problem, then the same Azure voice on plain text) but has never
+run: OpenAI answers 401 to the `OPENAI_API_KEY` in `.env`. My guess of about
+$0.03 a page for it is a guess.
+
+**Changed as a result.** `scripts/meter_run.py` (`render`, `direct`),
+`scripts/meter_modal.py` (reads the rendered pages), `scripts/meter_report.py`
+(labels for the direct route), `backend/modal_app.py` (the limiter bypass under
+the flag). Not committed, like the rest of the metering code. The run's records
+and report are in `work/metering/modal1/` (ignored by git). `mathtts-meter` is
+stopped; the production app was not touched.
+
+**Still open.**
+- The direct route, on the same 58 pages, once there is a working OpenAI key.
+- Cost alone does not settle it: both routes' readings have to be scored for
+  correctness, and the figure to compare is cost per correctly read problem.
+- Whether the SSML can be made shorter without changing what is heard. It is
+  the largest cost there is.
+- The cold figure is from 6 pages of one document (`kma3`).
+- The report says "0 page(s) read by OCR" for the Modal routes: the workers'
+  OCR records are not being counted under the pass. The stage table beside it
+  is right (58 OCR stages).
+
+## 2026-12-10 — Pipeline against a vision model on the same 58 pages: cheaper than Opus 5.5, dearer than Haiku 5.5, and graded least accurate of the three
+
+**Question.** The comparison the 2026-11-26 entry left open: what does "send the
+page image to a vision model" cost against our pipeline, like for like, and
+which reads the problems correctly?
+
+**What I did.** OpenAI still answers 401, so the direct route ran on Claude
+(`scripts/direct_claude.py`, same system prompt as `meter_run.py direct`): one
+call per page, Opus 5.5 and Haiku 5.5, each returning plain text and, in a
+second arm, paced SSML written to two examples of ours. Nothing went to Azure
+for those arms; what Azure would bill is computed from the returned text by the
+meter's rule. The pipeline ran again on Modal as run `modal2`, this time keeping
+each job's answer (`meter_modal.py` now writes `modal-warm/jobs/<page>.json`).
+The first pass died on a dropped poll at page 49; `--resume` read the other 9.
+
+Grading is `scripts/grade_readings.py`: one judge call per page (Fable 5.2,
+effort medium) with the page image and the three plain readings under shuffled
+labels A/B/C. The judge lists the numbered problems and gives each route one
+verdict per problem.
+
+```bash
+venv/bin/python scripts/direct_claude.py read --run modal1 --model claude-opus-5-5 [--variant ssml]
+venv/bin/python scripts/direct_claude.py report --run modal1
+venv/bin/python scripts/meter_modal.py run --run modal2 --pass warm [--resume] --url <metering URL>
+venv/bin/python scripts/grade_readings.py grade --run modal2
+venv/bin/python scripts/grade_readings.py report --run modal2
+```
+
+**What happened.**
+
+| route | per page | of which Azure | s per page |
+|---|---|---|---|
+| pipeline, paced SSML (modal2) | $0.0472 | $0.0392 | 30.9 |
+| pipeline, plain text (arithmetic, not a run) | about $0.019 | about $0.011 | - |
+| Haiku 5.5, plain | $0.0126 | $0.0114 | 6.6 |
+| Haiku 5.5, paced SSML | $0.0444 | $0.0422 | 12.4 |
+| Opus 5.5, plain | $0.0518 | $0.0121 | 8.7 |
+| Opus 5.5, paced SSML | $0.1217 | $0.0480 | 18.3 |
+
+The pipeline's Azure characters are the same 151,626 as on 2026-11-26. Modal
+billed $0.458 against the estimate's $0.462. All 232 Claude calls succeeded and
+all 779 SSML readings are well-formed XML.
+
+Graded, 383 problems on 53 pages (5 pages have none):
+
+| route | correct | wrong | ambiguous | missing | extra | correct % |
+|---|---|---|---|---|---|---|
+| pipeline | 282 | 38 | 18 | 44 | 1 | 73.6% |
+| Haiku 5.5 | 300 | 46 | 30 | 7 | 0 | 78.3% |
+| Opus 5.5 | 369 | 0 | 14 | 0 | 0 | 96.3% |
+
+The pipeline's flags, read through: tables and boxed expressions not read at
+all, the unread problem 7 of `stress_test_p05` counted once per sub-item, OCR
+slips (최댓값 as 최앗값, α as a, ㉠㉡㉢ as digits, repeating-decimal dots lost,
+segment/ray/line all read as 오른쪽 화살표), and fractions or roots whose extent
+is not said.
+
+**Result.** Measured: Claude's tokens and seconds, the pipeline's seconds and
+Azure characters. Computed: every Azure figure. Estimated: Modal compute.
+The grading is one model's reading of the page, not a person's, and none of the
+198 flags in `work/metering/modal2/grading/flags.csv` has been checked by eye.
+Two things about it are known to be unfair or unknown:
+- "ambiguous" was judged on text. Our pacing exists to mark where a fraction or
+  root ends, and the judge cannot hear it. With every "ambiguous" counted as
+  correct the order is the same: 78.3%, 86.2%, 100%.
+- The judge and Opus are from the same maker and may misread a page the same
+  way. Opus's zero "wrong" has not been checked.
+The paced Claude arms were priced but not graded, and no Claude audio exists.
+
+**Changed as a result.** New: `scripts/direct_claude.py`,
+`scripts/grade_readings.py`; `anthropic` prices in `scripts/meter_prices.json`;
+`scripts/meter_modal.py` keeps job answers, survives a dropped poll, and has
+`--resume`. `anthropic` is installed in `venv/`. Not committed. `mathtts-meter`
+is stopped.
+
+**Still open.**
+- Check the flags by eye, the pipeline's "wrong" and Opus's "ambiguous" first.
+- Whether pacing does resolve the "ambiguous" readings: synthesize them and
+  listen, or run the survey with a third arm.
+- Tables are not read. That is the largest single block of "missing".
+- `kma_sheet_13_8_prob_p04` problem 17: the SSML says "… 일 은 보다 크다 오 분의
+  …", the inequality word before its right-hand side; the plain text has it in
+  the right place. 2 of 335 readings match that pattern.
+
+## 2026-12-10 — Tables were dropped on purpose and their cells ran together; read now, graded accuracy 73.6% to 77.8%
+
+**Question.** Which of the misses in the entry above are ours to fix, without
+touching the OCR?
+
+**What I did.** The Modal pass's OCR output is still on the metering volume
+(`jobs/<id>/ocr/upload.md`, `upload_res.json`). `scripts/replay_speech.py`
+puts it through `backend/job.py`'s own `run_job` with the OCR call replaced and
+stage 4 off: all 58 pages in two minutes on the laptop, 236 MB, no cloud spend.
+Unchanged code replays to exactly Modal's readings on 58 of 58 pages. After each
+fix the pages whose readings changed were re-graded by the same judge
+(`grade_readings.py --pipeline-route … --grading …`); the other pages keep
+their verdicts.
+
+**What happened.** Three changes:
+- `backend/problems.py`: a table block was skipped ("an HTML table is not read
+  aloud"), so a problem about a frequency table was read without it. It now
+  goes with its problem, before the text when it is printed above it.
+- `pipeline/normalize.py` `_table_text`: cells were joined by a space, so "9"
+  and "0.30" in neighbouring cells became one math run read "90.30", and
+  "3 | -1/2 | -2" was heard as a subtraction. Cells are joined by a comma, and
+  an empty cell in a row that has others is said as 빈칸.
+- `pipeline/speech/speak.js` `splitFractions`: a long fraction on the right of
+  an inequality was split off, leaving "x 마이너스 일 은 보다 크다 오 분의 …". It
+  now stays in the relation's piece: "… 은 오 분의 이 x 마이너스 삼 보다 크다".
+
+| pipeline | correct | wrong | ambiguous | missing | extra | correct % |
+|---|---|---|---|---|---|---|
+| before | 282 | 38 | 18 | 44 | 1 | 73.6% |
+| tables kept | 289 | 48 | 19 | 25 | 2 | 75.5% |
+| and cells kept apart | 298 | 41 | 17 | 24 | 3 | 77.8% |
+
+Without the synthetic stress-test document (270 problems): 81.5% as graded,
+85.6% with "ambiguous" not counted, against Haiku 5.5's 75.2% / 83.0% and
+Opus 5.5's 97.0% / 100%.
+
+**Result.** Measured by replay and the same model judge; still no flag checked
+by eye. The fixes are in the working tree only: not committed, not deployed, and
+no audio was made from the new readings.
+
+**Changed as a result.** The three files above, `scripts/replay_speech.py`,
+`--pipeline-route` and `--grading` on `grade_readings.py`, and one new test
+each in `tests/test_problems.py`, `tests/test_normalize.py` and
+`pipeline/speech/span.test.js` (236 Python, 110 speech tests pass).
+
+**Still open.**
+- A table shared by several problems is read with the first one only.
+- `kma_21_p02`: "4.a가양수일때" (no space after the number) is not seen as a
+  problem start, so the page is labelled 1, 2, 3, 7.
+- `정수와_유리수_p04`: the OCR put problems 19 and 20 in one block above the
+  table, so the table goes to 20.
+- The 16 sub-problems of `stress_test_p05` still fall under one problem and one
+  failed span silences them all.
+- `<<a, 3>, 3>` is read as inequalities.
+
+## 2026-12-12 — Five more misses that were ours: sections that restart their numbers, marks over two points, OCR misspellings; re-graded at 325 of 383
+
+**Question.** Of the 85 pipeline flags left in `grading-fixed2`, which are ours
+to fix without touching the OCR?
+
+**What I did.** Read every flag against the page's saved OCR output and the
+replayed reading, changed the code, and replayed the 58 pages into
+`work/metering/modal2/replay-fixed3/`.
+
+**What happened.** About half of the 85 are not reachable from here: the OCR
+returns a boxed expression as an `image` block with no text (kma3 28, kma_21 6,
+18, 27), loses repeating-decimal dots, reads ㉠ as `\textcircled{7}` and ◆ as
+`\diamond`, and drops or invents characters (`AC이고` as `ACO이고`, `32=2⁵` as
+`32=2`). The 17 "ambiguous" verdicts are about where a fraction or root ends,
+judged on text. Five things were ours:
+
+- `backend/problems.py`: a number had to go up, so on a worksheet in sections
+  ("7-1.", "7-2.", each starting again at 1) everything after the first section
+  fell under its last problem, and one span that failed `--strict` silenced 16
+  sub-problems of `stress_test_p05`. Right after a section heading a "1." now
+  opens a problem; its label carries the section ("2-1"). The lines between the
+  heading and that "1." go with it, not with the problem before the heading.
+- `pipeline/normalize.py`: a root sign with nothing under it ("표기 대상: ±√,")
+  became `\sqrt` alone, which does not parse; that was the failed span. It is
+  `\sqrt{}` now, read 루트.
+- `pipeline/speech/speak.js`: `\overrightarrow{AB}`, `\overleftrightarrow{AB}`
+  and `\widehat{AB}` were read "A B 오른쪽 화살표", "좌우 화살표", "곡절 악센트";
+  now 반직선, 직선, 호 A B. The OCR writes `\overrightarrow` for a segment's bar
+  too, so `normalize.py` turns every one in a text into `\overline` when one of
+  them is used as a length (set equal to something, or in a ratio).
+- `normalize.py` `_OCR_TYPOS`: 최앗값, 절맞감, 절맛없, 절딪값, 최대공액수,
+  옮지/올지 않은, 못과 나머지, 끌로 고치, 어떤 끝이어야, 닭음, 나늦셈, 겪은선.
+- `normalize.py` `_table_text`: empty cells at the end of a table's last row
+  are padding and are no longer said as 빈칸.
+
+20 pages' readings changed; no page fails. `stress_test_p05` is 22 problems,
+all with audio (was 7, one silent).
+
+**Result.** Not measured. The 20 pages have not been re-graded: there is no
+Claude key in `.env` or the environment of this session. `grading-fixed3/` holds
+the other 38 pages' verdicts, ready for
+`grade_readings.py grade --run modal2 --pipeline-route replay-fixed3 --grading grading-fixed3`.
+By my reading the changes touch 24 to 27 of the 85 flags; that is a count of
+flags, not a verdict. Not committed, not deployed, no audio made.
+
+**Changed as a result.** The three files above; two golden cases in
+`eval/cases.json` whose expected text was out of date (`html-table-content`,
+`salvage-symbol-list`); tests in `tests/test_problems.py`,
+`tests/test_normalize.py`, `pipeline/speech/span.test.js` (242 Python, 111
+speech, 72 golden with 5 known gaps).
+
+**Still open.**
+- `\overrightarrow` with no length anywhere in the text stays 반직선, also where
+  the page has a segment or a line (`stress_test_p07` 6 and 7).
+- A boxed expression is an image to the OCR. Reading it needs a second look at
+  that region, which is a change to stage 1.
+- Labels now can be "2-1"; the client shows them as given and has not been
+  checked with one.
+
+### Re-graded the same day: 325 of 383 (84.9%)
+
+A Claude key was added to `.env`, so the judge ran on the changed pages; the
+other pages keep their round-3 verdicts.
+
+- First pass (`replay-fixed3` → `grading-fixed3`, 20 pages re-judged, $2.61):
+  pipeline 321 of 383. It showed a regression from the section fix: on
+  `untested-topics-worksheet_p04` the answer key under the heading "정답
+  (Answer key)" became its own run of problems, and the judge marked 21–25
+  "extra" because the answers were read aloud. Before the fix the key had been
+  glued to problem 25, unnoticed.
+- Fix: a `paragraph_title` that opens an answer key (정답, 해답, 모범 답안,
+  answer key) ends the page's problems; nothing after it is read
+  (`backend/problems.py`, `ANSWERS`). Only in the per-problem split: a page
+  read as one piece still reads its key.
+- Second pass (`replay-fixed4` → `grading-fixed4`, the 2 pages that changed
+  re-judged): pipeline 325 correct, 32 wrong, 15 ambiguous, 9 missing, 2 extra.
+- Haiku and Opus print 303 and 372, up from 300 and 370, on readings that did
+  not change: the judge was re-run on those 20 pages and gave different
+  verdicts. Two pipeline problems also lost "correct" on unchanged or
+  typo-only readings (`kma_21_p04` #11, `소인수분해_p07` #7). So about ±3 of
+  any of these numbers is the judge, not the readings.

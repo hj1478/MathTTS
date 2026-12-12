@@ -255,7 +255,23 @@ _LEAD_CLOSE = re.compile(r"^[)\]}]+\s*")
 # worksheet, so whole-word replacement is safe. Longest first.
 _OCR_TYPOS = [("절맞았이", "절댓값이"), ("절맞았어", "절댓값이"),
               ("절맛값", "절댓값"), ("절맞은", "절댓값은"), ("절망은", "절댓값은"),
-              ("제물 사분면", "제몇 사분면")]
+              ("제물 사분면", "제몇 사분면"),
+              # 2026-12-12, from the 58-page comparison: each of these was heard
+              # as a different word or as no word. None is Korean a worksheet
+              # would print (옮지/올지 않은, 닭음), or the phrase pins the meaning
+              # (못과 나머지, 끌로 고치시오, 어떤 끝이어야).
+              ("절맞감", "절댓값"), ("절맛없", "절댓값"), ("절딪값", "절댓값"),
+              ("최앗값", "최댓값"), ("최대공액수", "최대공약수"),
+              ("옮지 않은", "옳지 않은"), ("올지 않은", "옳지 않은"),
+              ("못과 나머지", "몫과 나머지"), ("끌로 고치", "꼴로 고치"),
+              ("어떤 끝이어야", "어떤 꼴이어야"), ("닭음", "닮음"),
+              ("나늦셈", "나눗셈"), ("겪은선", "꺾은선")]
+# \overrightarrow{AB} is 반직선 AB, but the OCR writes it for a 선분 too (the bar
+# over AB). A ray has no length: when one is set equal to something or stands
+# in a ratio, anywhere in the text, every one in that text is a segment.
+_RAY = re.compile(r"\\overrightarrow\s*\{\s*([A-Z](?:\s*[A-Z]){1,3})\s*\}")
+_RAY_AS_LENGTH = re.compile(
+    r"\\overrightarrow\s*\{[^{}]*\}\s*[=:]|[=:]\s*\\overrightarrow(?![A-Za-z])")
 
 # Markdown the OCR adds around headings ("## 조건") and bold text. The marks are
 # not on the page; the voice reads each one aloud ("샵 샵 조건").
@@ -404,6 +420,9 @@ def _latexify(s, literal_braces=False):
     # digits group greedily: √10 means sqrt(10), so \sqrt 10 -> \sqrt{10};
     # letters stay single (√ab is ambiguous, don't guess)
     s = _SQRT_ARG.sub(r"\\sqrt{\1}", s)
+    # a root sign with nothing under it ("표기 대상: ±√, 중첩 근호"): "\sqrt"
+    # alone does not parse and the whole problem lost its audio; said as 루트
+    s = _SQRT_EMPTY.sub(r"\\sqrt{}", s)
     s = _SUP_UNBRACE.sub(r"^\1", s)   # x^{2} -> x^2 (single char only)
     s = _SUB_UNBRACE.sub(r"_\1", s)
     s = _QUAD_COND.sub(", ", s)
@@ -431,6 +450,9 @@ def _is_math(core):
     )
 
 
+_SQRT_EMPTY = re.compile(r"\\sqrt\s*(?=$|[,;)\]}])")
+
+
 def _table_text(m):
     """<table> -> its cell text, one line per row. The markup is scaffolding but
     the cells are real problem data (e.g. the number list a question asks about).
@@ -440,14 +462,25 @@ def _table_text(m):
     exists to rescue."""
     rows = _TROW.findall(m.group()) or [m.group()]
     lines = []
-    for row in rows:
-        cells = [_TAG.sub(" ", c).strip() for c in _TCELL.findall(row)]
-        cells = [c for c in cells if c]
+    for i, row in enumerate(rows):
+        cells = [_TAG.sub(" ", c).strip().rstrip(",").strip() for c in _TCELL.findall(row)]
+        # An empty cell between filled ones is information (a blank to fill in,
+        # the days before the 1st on a calendar): it is said, as 빈칸. A row
+        # with nothing in it at all is still dropped.
+        # Empty cells at the end of the LAST row are the padding of a list that
+        # did not fill its grid ("47, 59, [ ]"), not blanks to fill in.
+        if i and i == len(rows) - 1:
+            while cells and not cells[-1]:
+                cells.pop()
+        cells = [c or "빈칸" for c in cells] if any(cells) else []
         if not cells:                            # malformed row: no cell tags
             bare = _WS.sub(" ", _TAG.sub(" ", row)).strip()
             cells = [bare] if bare else []
         if cells:
-            lines.append(" ".join(cells))
+            # A comma between cells: with only a space, "9" and "0.30" in
+            # neighbouring cells became one math run and were read "90.30", and
+            # "3 | -1/2 | -2" was heard as a subtraction (2026-12-10).
+            lines.append(", ".join(cells))
     return ("\n\n" + "\n\n".join(lines) + "\n\n") if lines else " "
 
 
@@ -645,6 +678,8 @@ def normalize_math(text):
     text = _MD_HEADING.sub("", text)
     text = _MD_BOLD.sub(r"\1", text)
     text = _CLOCK_AT.sub(lambda m: f"{m.group(1)}시" + ("" if m.group(2) == "00" else f" {int(m.group(2))}분"), text)
+    if _RAY_AS_LENGTH.search(text):
+        text = _RAY.sub(lambda m: "\\overline{" + m.group(1) + "}", text)
     text = _VEC.sub(lambda m: "\\text{벡터}" + (m.group(1) or m.group(2)), text)
     text = text.replace("☐", "□").replace("▢", "□")   # box-char variants
     text = TABLE.sub(_table_text, text)

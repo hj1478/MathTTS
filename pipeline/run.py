@@ -41,7 +41,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from pipeline import normalize
+from pipeline import meter, normalize
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent  # the repo root
@@ -58,13 +58,18 @@ def collect_images(a):
     if src.suffix.lower() == ".pdf":
         from pipeline import pdf_to_images
         print(f"[stage 0] {src.name} -> {a.pages}/")
-        return pdf_to_images.render(src, a.pages, a.dpi)
+        with meter.span("compute", "pdf_to_images", item=src.name, dpi=a.dpi) as m:
+            pages = pdf_to_images.render(src, a.pages, a.dpi)
+            m["pages"] = len(pages)
+        return pages
     return [src]
 
 
 def run_stage(tag, cmd, cwd=None):
     print(f"[{tag}] {' '.join(str(c) for c in cmd)}")
-    proc = subprocess.run([str(c) for c in cmd], cwd=cwd)
+    with meter.span("subprocess", item=Path(str(cmd[1])).name, ssml="--ssml" in cmd) as m:
+        proc = subprocess.run([str(c) for c in cmd], cwd=cwd)
+        m["exit"], m["ok"] = proc.returncode, proc.returncode == 0
     if proc.returncode != 0:
         sys.exit(f"[{tag}] failed (exit {proc.returncode}) — stopping before the next stage.")
 
@@ -97,7 +102,9 @@ def main():
 
     out = Path(a.output)
 
+    # meter.stage lines: metering only (pipeline/meter.py), no-ops without MATHTTS_METER
     # --- stage 1: OCR ------------------------------------------------------
+    meter.stage(None if a.skip_ocr else "ocr")
     if a.skip_ocr:
         # ".dots.md" (dot_check.py --write) is a PATCHED COPY of a page, not
         # another page: globbing it in normalizes and stitches it alongside its
@@ -128,6 +135,7 @@ def main():
         sys.exit(f"no OCR markdown in {out} — nothing to do")
 
     # --- stage 1.5: 순환소수 dot restoration (opt-in; costs an LLM call) ----
+    meter.stage("dots" if a.dots else None, pages=len(mds))
     if a.dots:
         from pipeline import dot_check
         cfg = dot_check.openai_cfg(a.model)
@@ -152,6 +160,7 @@ def main():
               + (f", {failed} FAILED (those pages keep the OCR's own text)" if failed else ""))
 
     # --- stage 2: normalize ------------------------------------------------
+    meter.stage(None if a.skip_normalize else "normalize", pages=len(mds))
     if a.skip_normalize:
         norms = sorted(out.glob("*.norm.md"))
         print(f"[stage 2] skipped — reusing {len(norms)} .norm.md file(s)")
@@ -173,6 +182,7 @@ def main():
         sys.exit(f"no .norm.md files in {out} — nothing to stitch")
 
     # --- stage 3: Korean math speech (plain + SSML, for the A/B wavs) ------
+    meter.stage(None if a.skip_speak else "speech", pages=len(norms))
     if a.skip_speak:
         print(f"[stage 3] skipped — reusing {a.stitched}/*")
     else:
@@ -197,12 +207,14 @@ def main():
                      "— malformed SSML; stopping before stage 4.")
 
     # --- stage 4: Azure TTS ------------------------------------------------
+    meter.stage(None if a.skip_tts else "tts")
     if a.skip_tts:
         print("[stage 4] skipped — no Azure synthesis")
         return
     run_stage("stage 4", [sys.executable, HERE / "tts_full.py",
                           "--stitched", a.stitched, "--out", a.audio,
                           "--voice", a.voice])
+    meter.stage(None)
 
 
 if __name__ == "__main__":

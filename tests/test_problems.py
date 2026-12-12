@@ -289,3 +289,57 @@ def test_formal_audio_on_request(monkeypatch):
     assert job.formal_audio(None)[0] == "skipped"
     monkeypatch.setattr(job, "_synthesize", lambda ssml, path: ("quota_reached", "429"))
     assert job.formal_audio("<speak/>") == ("quota_reached", "429", None)
+
+
+def test_split_keeps_a_table_with_its_problem():
+    """A table has no reading order and used to be dropped as "HTML": the
+    problems about a frequency table were read without the table (2026-12-10)."""
+    table = "<table><tr><td>계급</td><td>도수</td></tr><tr><td>50 이상 ~ 60 미만</td><td>2</td></tr></table>"
+    res = page(
+        block("text", [100, 200, 900, 300], "1. 다음 표를 보고 답하시오.", 1),
+        block("table", [100, 320, 900, 500], table, None),
+        block("text", [100, 600, 900, 700], "2. 둘째 문제", 2),
+        block("image", [100, 720, 900, 900], "<div><img src='x.png'/></div>", None),
+    )
+    got = problems.split(res)
+    assert got[0]["text"] == "1. 다음 표를 보고 답하시오.\n\n" + table
+    assert "<" not in got[1]["text"]          # figure scaffolding still stays out
+    # a table printed above the first number is read before that problem, not after it
+    above = page(
+        block("table", [100, 50, 900, 180], table, None),
+        block("text", [100, 200, 900, 300], "1. 첫 문제", 1),
+        block("text", [100, 600, 900, 700], "2. 둘째 문제", 2),
+    )
+    assert problems.split(above)[0]["text"] == table + "\n\n1. 첫 문제"
+
+
+def test_numbers_start_again_under_a_section_heading():
+    res = page(
+        block("text", [0, 0, 400, 50], "1. 가", 1),
+        block("text", [0, 50, 400, 100], "2. 나", 2),
+        block("paragraph_title", [0, 100, 400, 150], "7-2. 일차함수", 3),
+        block("text", [0, 150, 400, 200], "표기 대상: 함수", 4),
+        block("text", [0, 200, 400, 250], "1. 다", 5),
+        block("text", [0, 250, 400, 300], "2. 라", 6))
+    got = problems.split(res)
+    assert [p["label"] for p in got] == ["1", "2", "2-1", "2-2"]
+    # the section's introduction is read with its first problem, not with "2. 나"
+    assert got[1]["text"] == "2. 나" and got[2]["text"] == "표기 대상: 함수\n\n1. 다"
+
+
+def test_a_one_without_a_heading_before_it_is_not_a_new_problem():
+    res = page(block("text", [0, 0, 400, 50], "3. 가", 1),
+               block("text", [0, 50, 400, 100], "4. 나", 2),
+               block("text", [0, 100, 400, 150], "1. 보기 하나", 3))
+    assert [p["label"] for p in problems.split(res)] == ["3", "4"]
+
+
+def test_the_answer_key_is_not_read():
+    res = page(block("text", [0, 0, 400, 50], "24. 가", 1),
+               block("text", [0, 50, 400, 100], "25. 나", 2),
+               block("paragraph_title", [0, 100, 400, 150], "정답 (Answer key)", 3),
+               block("text", [0, 150, 400, 200], "1. 85; 37", 4),
+               block("text", [0, 200, 400, 250], "25. 다", 5))
+    got = problems.split(res)
+    assert [p["label"] for p in got] == ["24", "25"]
+    assert got[1]["text"] == "25. 나"

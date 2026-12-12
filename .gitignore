@@ -24,3 +24,7 @@ work/
 
 # The Expo app: not part of this repo (backend and pipeline only)
 app/
+
+# Held-out test pages and the documents they were cut from (not ours to republish)
+heldout/pages/
+heldout/src/

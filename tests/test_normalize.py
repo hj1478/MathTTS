@@ -251,8 +251,34 @@ def test_clock_time_before_a_time_particle_is_written_out(src, want):
 def test_vector_is_named_before_its_letter():
     # SRE reads \vec{a} "a 오른쪽 화살표", the same words as for x \to …
     assert normalize_math(r"$\vec{a}+\vec b$") == r"$\text{벡터}a+\text{벡터}b$"
-    # 반직선 AB in middle school, and what the OCR writes for a 선분: left alone
-    assert normalize_math(r"$\overrightarrow{AB}=2$") == r"$\overrightarrow{AB}=2$"
+    # 반직선 AB in middle school: left alone when nothing says it is a length
+    assert normalize_math(r"$\overrightarrow{AB}$ 위의 점") == r"$\overrightarrow{AB}$ 위의 점"
+
+
+def test_ray_used_as_a_length_is_a_segment():
+    # the OCR writes \overrightarrow for the bar over a 선분; a ray has no
+    # length, so one "= 2" or ratio makes every one in the text a segment
+    assert normalize_math(r"$\overrightarrow{AB} \parallel \overrightarrow{DC}$ 이고 $\overrightarrow{AB}=2$") \
+        == r"$\overline{AB} \parallel \overline{DC}$ 이고 $\overline{AB}=2$"
+    assert "overrightarrow" not in normalize_math(r"$\overrightarrow{AB} : \overrightarrow{DE}$")
+
+
+def test_ocr_misspellings_found_on_the_58_pages():
+    out = normalize_math("최앗값과 절맞감이 옮지 않은 것, 못과 나머지, 꼴로 고치시오 대신 끌로 고치시오")
+    assert "최댓값과 절댓값이 옳지 않은 것, 몫과 나머지" in out and "끌로" not in out
+
+
+def test_root_sign_with_nothing_under_it_still_parses():
+    assert normalize_math("표기 대상: ±√, 중첩 근호") == r"표기 대상: $\pm \sqrt{}$, 중첩 근호"
+
+
+def test_table_padding_after_the_last_number_is_not_a_blank():
+    out = normalize_math("<table><tr><td>1,</td><td>2,</td><td>9,</td></tr>"
+                         "<tr><td>47,</td><td>59</td><td></td></tr></table>")
+    assert "1, 2, 9" in out and "47, 59" in out and "빈칸" not in out
+    # a blank between values, or in a row that is not the last, is still said
+    out = normalize_math("<table><tr><td>3</td><td></td><td>-2</td></tr></table>")
+    assert "빈칸" in out
 
 
 @pytest.mark.parametrize("src,expected", [
@@ -283,3 +309,15 @@ def test_coordinate_pairs_are_math(src, expected):
 ])
 def test_list_markers_and_orphan_brackets_still_prose(src, expected):
     assert normalize_math(src) == expected
+
+
+def test_table_cells_are_kept_apart_and_blanks_are_said():
+    """"9" and "0.30" in neighbouring cells were one math run, read "90.30"."""
+    src = ("<table><tr><td>80 이상</td><td>9</td><td>0.30</td></tr>"
+           "<tr><td>3</td><td></td><td>-2</td></tr><tr><td></td><td></td></tr>"
+           "<tr><td>a,</td><td>b</td></tr></table>")
+    rows = [r for r in normalize_math(src).split("\n\n") if r.strip()]
+    assert len(rows) == 3                       # the all-empty row is dropped
+    assert "9 0.30" not in rows[0] and rows[0].count(",") == 2
+    assert "빈칸" in rows[1]
+    assert ",," not in rows[2].replace(" ", "")  # a cell's own comma is not doubled

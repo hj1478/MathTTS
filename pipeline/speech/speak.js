@@ -479,10 +479,13 @@ function splitRepeating(latex) {
 // SRE because the fix is a REORDER — Korean puts 선분 FIRST — and in the SSML
 // path the letters sit inside <say-as> tags, so a regex moving the word would
 // have to cross markup.
-// \overrightarrow and \vec name the bar the same way and are deliberately left
-// alone: the same notation is 반직선 in 중1 and 벡터 in 고등, so it needs a
-// reading decision, not a rewrite.
-const SEGMENT = /\\overline\{([A-Z]{2,4})\}/g;
+// The other marks over two points are read the same way (2026-12-12; before,
+// "A B 오른쪽 화살표", "A B 좌우 화살표", "A B 곡절 악센트"): this reads school
+// worksheets, where \overrightarrow{AB} is 반직선 AB, \overleftrightarrow{AB}
+// 직선 AB and \widehat{AB} 호 AB. normalize.py has already turned an
+// \overrightarrow used as a length into \overline. \vec is 벡터 (normalize.py).
+const OVER_WORD = { overline: '선분', overrightarrow: '반직선', overleftrightarrow: '직선', widehat: '호' };
+const SEGMENT = /\\(overline|overrightarrow|overleftrightarrow|widehat)\s*\{\s*([A-Z](?:\s*[A-Z]){1,3})\s*\}/g;
 
 function splitSegments(latex) {
   const segs = [];
@@ -490,7 +493,7 @@ function splitSegments(latex) {
   for (const m of latex.matchAll(SEGMENT)) {
     const before = latex.slice(last, m.index);
     if (before.trim()) segs.push({ latex: before });
-    segs.push({ text: `선분 ${[...m[1]].join(' ')}` });
+    segs.push({ text: `${OVER_WORD[m[1]]} ${[...m[2].replace(/\s+/g, '')].join(' ')}` });
     last = m.index + m[0].length;
   }
   if (!segs.length) return [{ latex }];
@@ -674,6 +677,7 @@ const SIMPLE_OPERAND = /^\s*-?[A-Za-z0-9.]+\s*$/;
 // relation needs its object inside the same SRE fragment. The prefix reading
 // ("3 은 절댓값 x 빼기 1 보다 작다") is complete there, the verb closes it.
 const ENDS_REL = new RegExp(`(?:${RELS})\\s*$`);
+const HAS_REL = new RegExp(RELS);
 // "2|x-1|": a coefficient glued to the bars. With 절댓값 moved after the
 // operand, it would sound exactly like |2x-1| ("2 x 빼기 1 의 절댓값").
 const ENDS_OPERAND = /[A-Za-z0-9.)}]\s*$/;
@@ -909,7 +913,15 @@ function splitFractions(latex) {
     if (frac) {
       const num = braceGroup(latex, i + frac[0].length);
       const den = num && braceGroup(latex, num.end);
-      if (den && num.inner.trim() && den.inner.trim() && (isLong(den.inner) || isLong(num.inner))) {
+      // On the right of an inequality the split would strand its verb: SRE,
+      // given "x-1>" alone, says "x 마이너스 일 은 보다 크다" and the fraction
+      // comes after it (kma_sheet_13_8 problem 17, found 2026-12-10). Korean
+      // puts the verb last, so the fraction stays in the same piece as the
+      // relation and is read without its own pauses: "... 은 오 분의 이 x
+      // 마이너스 삼 보다 크다". A fraction on the left of the relation still splits.
+      const side = latex.slice(latex.lastIndexOf(',', i) + 1, i);
+      if (!HAS_REL.test(side)
+          && den && num.inner.trim() && den.inner.trim() && (isLong(den.inner) || isLong(num.inner))) {
         if (plain.trim()) segs.push({ latex: plain });
         plain = '';
         // the numerator may hold a root that takes the other voice

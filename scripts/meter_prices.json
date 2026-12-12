@@ -1,0 +1,49 @@
+{
+  "_about": "Every price scripts/meter_report.py uses. List prices in USD, each with the page it was read from and the date it was checked. Nothing here is measured; update a price here, never in code.",
+
+  "openai": {
+    "gpt-4o": {
+      "input_per_1m_tokens": 2.50,
+      "cached_input_per_1m_tokens": 1.25,
+      "output_per_1m_tokens": 10.00,
+      "tier": "Standard (not Batch, not Fast)",
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "checked": "2026-11-26",
+      "notes": "Reasoning tokens are billed as output tokens and are already inside the response's completion_tokens. The page does not say which snapshot the alias gpt-4o serves; each record keeps the model name the API returned (model_served)."
+    }
+  },
+
+  "anthropic": {
+    "claude-fable-5-2": {"input_per_1m_tokens": 8.00, "output_per_1m_tokens": 40.00},
+    "claude-opus-5-5": {"input_per_1m_tokens": 4.00, "output_per_1m_tokens": 20.00},
+    "claude-sonnet-5-5": {"input_per_1m_tokens": 2.00, "output_per_1m_tokens": 10.00},
+    "claude-haiku-5-5": {"input_per_1m_tokens": 0.10, "output_per_1m_tokens": 0.50},
+    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "checked": "2026-12-10",
+    "notes": "Standard tier, no batch discount, no caching. Thinking tokens are billed as output tokens and are inside usage.output_tokens. Haiku 5.5's price is for prompts up to 100K tokens. Used by scripts/direct_claude.py and scripts/grade_readings.py. The claude-fable-5-2 price was read from Claude Code's bundled model table (cached 2026-11-03), not from the pricing page."
+  },
+
+  "azure_tts": {
+    "neural_per_1m_billable_chars": 15.00,
+    "free_tier_f0_chars_per_month": 500000,
+    "region": "koreacentral and eastus (same price)",
+    "sku": "meter 'S1 Neural Text To Speech Characters', standard neural voices (not HD, not custom)",
+    "source": "https://prices.azure.com/api/retail/prices?$filter=contains(meterName,'Neural Text To Speech') and armRegionName eq 'koreacentral'",
+    "source_note": "Azure's Retail Prices API. The pricing page (https://azure.microsoft.com/en-us/pricing/details/cognitive-services/speech-services/) loads its paid prices by script and showed '$-' when fetched; it did state the free tier: 0.5 million characters free per month.",
+    "checked": "2026-11-26",
+    "billable_chars_rule": "Billed per character of each successfully processed request: all text, punctuation, spaces, tabs and other white space, and all SSML markup EXCEPT the <speak> and <voice> tags. Each Han ideograph (hanja) counts as two. Hangul is not named by the doubling rule and is counted as one. Implemented in pipeline/meter.py azure_billable_chars.",
+    "billable_chars_source": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/text-to-speech (Pricing note > Billable characters; page updated 2026-10-30)",
+    "billable_chars_checked": "2026-11-26",
+    "notes": "The real-time API returns no billable-character count per request, so the count is computed from the text sent. Which tier this project's Speech resource is on (F0 free or pay-as-you-go) was not verified; the report prices every character at the pay-as-you-go rate."
+  },
+
+  "modal": {
+    "gpu_per_second": {"T4": 0.000164},
+    "cpu_per_core_second": 0.0000131,
+    "memory_per_gib_second": 0.00000222,
+    "source": "https://modal.com/pricing",
+    "checked": "2026-11-26",
+    "cross_check": "`modal billing rates` on 2026-11-26: T4 $0.59/hour, CPU $0.0473/core/hour, memory $0.008/GiB/hour.",
+    "notes": "A core is a physical core (2 vCPU). Minimum 0.125 cores and 128 MiB per container. No region is pinned in backend/modal_app.py, so the 1.15-1.75x region multiplier is assumed not to apply. Free monthly credits ($30 Starter) are not subtracted. These rates are only for the wall-time ESTIMATE; the billed figure comes from `modal billing report`."
+  }
+}

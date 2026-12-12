@@ -49,7 +49,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from backend import limits, problems
-from pipeline import normalize
+from pipeline import meter, normalize
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -109,8 +109,11 @@ def _speak(norm_path, out_dir, ssml, casual=True):
         cmd.append("--ssml")
     cmd.append(str(norm_path))
     try:
-        proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8",
-                              timeout=SPEAK_TIMEOUT_S)
+        # metering only (pipeline/meter.py): one record per node process
+        with meter.span("subprocess", item=Path(norm_path).name, ssml=ssml, casual=casual) as m:
+            proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8",
+                                  timeout=SPEAK_TIMEOUT_S)
+            m["exit"], m["ok"] = proc.returncode, proc.returncode in (0, 2)
     except subprocess.TimeoutExpired as e:
         raise JobError("speech_stage_failed", f"speak.js timed out after {SPEAK_TIMEOUT_S}s") from e
     if proc.returncode not in (0, 2):
@@ -217,7 +220,7 @@ def formal_audio(ssml):
     import tempfile
     if not ssml:
         return "skipped", "no formal SSML", None
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory() as tmp, meter.span("stage", "tts_formal"):
         path = Path(tmp) / AUDIO_NAME
         status, detail = _synthesize(ssml, path)
         return status, detail, path.read_bytes() if status == "ready" else None
@@ -262,6 +265,7 @@ def _whole_page(problem_audio, workdir, audio_path):
                              if st != "ready")
 
 
+@meter.staged   # metering only: closes the stage open when this returns or raises
 def run_job(image, workdir, device, tts=True, on_stage=lambda stage: None, ocr=None,
             on_output=lambda key, value: None, photo=False):
     """image -> dict of every stage's output. Raises JobError if a text stage fails.
@@ -300,6 +304,7 @@ def run_job(image, workdir, device, tts=True, on_stage=lambda stage: None, ocr=N
 
     # --- stage 1: OCR ------------------------------------------------------
     on_stage("ocr")
+    meter.stage("ocr", gpu=device == "gpu")  # meter.stage lines: metering only
     t = time.monotonic()
     try:
         text, md_path = ocr(image, ocr_dir, device, photo=photo)
@@ -322,6 +327,7 @@ def run_job(image, workdir, device, tts=True, on_stage=lambda stage: None, ocr=N
 
     # --- stage 2: normalize ------------------------------------------------
     on_stage("normalize")
+    meter.stage("normalize")
     norm_text = normalize.normalize_math(ocr_text)
     norm_path = md.with_suffix(".norm.md")
     norm_path.write_text(norm_text, encoding="utf-8")
@@ -340,6 +346,7 @@ def run_job(image, workdir, device, tts=True, on_stage=lambda stage: None, ocr=N
     # client can play and highlight them one by one.
     parts = problems.split_dir(ocr_dir)
     on_stage("speech")
+    meter.stage("speech", problems=len(parts) or 1)
     t = time.monotonic()
     if parts:
         for i, part in enumerate(parts, 1):
@@ -402,6 +409,7 @@ def run_job(image, workdir, device, tts=True, on_stage=lambda stage: None, ocr=N
         audio_status, audio_detail = _whole_page(problem_audio, workdir, audio_path)
     elif parts:
         on_stage("tts")
+        meter.stage("tts")
         t = time.monotonic()
         problem_audio = _synthesize_problems(stages["problems"], workdir, crashed)
         audio_status, audio_detail = _whole_page(problem_audio, workdir, audio_path)
@@ -410,6 +418,7 @@ def run_job(image, workdir, device, tts=True, on_stage=lambda stage: None, ocr=N
         audio_status, audio_detail = "skipped", "speak.js --strict failed"
     else:
         on_stage("tts")
+        meter.stage("tts")
         t = time.monotonic()
         audio_status, audio_detail = _synthesize(stages["speech"]["ssml"], audio_path)
         timings["tts"] = round(time.monotonic() - t, 2)

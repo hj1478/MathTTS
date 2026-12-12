@@ -569,3 +569,20 @@ test('--both writes the same files as separate plain and --ssml runs', () => {
     assert.equal(speakProblemLabels('3.14 는'), '3.14 는');               // a decimal
   });
 }
+
+test('ssml: a fraction on the right of an inequality does not strand the verb', () => {
+  // was "x 마이너스 일 은 보다 크다 오 분의 이 x 마이너스 삼" (kma_sheet_13_8 problem 17)
+  const [a, b] = stitch(['A) $x-1>\\frac{2x-3}{5}$', 'B) $\\frac{2x-3}{5}<x-1$'], '--ssml');
+  assert.doesNotMatch(a, /은 보다 크다/);
+  assert.match(a, /^A\) x 빼기 일 은 .*삼.* 보다 크다$/);   // the verb closes the sentence
+  assert.match(b, /삼.* 은 x 빼기 일 보다 작다$/);          // on the left it still reads
+});
+
+test('a ray, a line and an arc are named, not described as marks', () => {
+  // were "A B 오른쪽 화살표", "A B 좌우 화살표", "A B 곡절 악센트" (58-page comparison)
+  assert.deepStrictEqual(splitSegments('\\overrightarrow{AB}'), [{ text: '반직선 A B' }]);
+  assert.deepStrictEqual(splitSegments('\\overleftrightarrow{AB}\\perp\\overleftrightarrow{CD}'),
+    [{ text: '직선 A B' }, { latex: '\\perp' }, { text: '직선 C D' }]);
+  assert.deepStrictEqual(splitSegments('\\widehat{AB}'), [{ text: '호 A B' }]);
+  assert.deepStrictEqual(splitSegments('\\widehat{x}'), [{ latex: '\\widehat{x}' }]);   // not two points
+});

@@ -63,7 +63,20 @@ DEV_ORIGINS = ["http://localhost:3000", "http://localhost:5173", "http://localho
                "http://127.0.0.1:3000", "http://127.0.0.1:5173"]
 CORS_ORIGINS = os.environ.get("MATHTTS_CORS_ORIGINS", "")
 
-RATE_LIMIT_PER_HOUR = 10       # jobs per client IP per clock hour
+# --- metering (pipeline/meter.py) ----------------------------------------------
+# Everything metering changes in this file hangs off this one flag, read at
+# deploy time and passed to the containers:
+#   MATHTTS_METER=1 modal deploy backend/modal_app.py
+# deploys a SEPARATE app, "mathtts-meter", with its own URL, volume and job
+# store, so its billed cost can be read on its own (`modal billing report`) and
+# the production app is never touched. Its workers append the meter's records
+# to /data/metering/<container>.jsonl. Its per-IP limits are not applied so one
+# driver can run a whole sample (scripts/meter_modal.py); stop the app after.
+# Without the flag none of this exists and the app deploys as before.
+METER = os.environ.get("MATHTTS_METER", "") not in ("", "0")
+METER_ENV = {"MATHTTS_METER": "1"} if METER else {}
+
+RATE_LIMIT_PER_HOUR = 10       # jobs per client IP per clock hour (not applied when METER)
 WARMUP_LIMIT_PER_HOUR = 30     # POST /warmup per client IP per clock hour (own budget)
 FORMAL_AUDIO_LIMIT_PER_HOUR = 30  # POST /jobs/{id}/formal-audio that reach Azure, the same way
 MAX_WORKERS = 2                # concurrent GPU containers
@@ -103,13 +116,13 @@ GPU = "T4"
 # a GPU build; keep it on one GPU type so changing GPU doesn't rebuild that layer.
 WEIGHTS_BUILD_GPU = "T4"
 
-APP_NAME = "mathtts"
+APP_NAME = "mathtts" if not METER else "mathtts-meter"
 DATA = Path("/data")
 JOBS_DIR = DATA / "jobs"
 
-app = modal.App(APP_NAME)
-volume = modal.Volume.from_name("mathtts-data", create_if_missing=True)
-store = modal.Dict.from_name("mathtts-jobs", create_if_missing=True)
+app = modal.App(APP_NAME, tags={"purpose": "metering"} if METER else None)
+volume = modal.Volume.from_name(f"{APP_NAME}-data", create_if_missing=True)
+store = modal.Dict.from_name(f"{APP_NAME}-jobs", create_if_missing=True)
 azure = modal.Secret.from_name("azure-speech")  # SPEECH_KEY, SPEECH_REGION
 
 # --- images ------------------------------------------------------------------
@@ -184,6 +197,7 @@ def _with_pipeline_source(image):
         .add_local_file(REPO / "pipeline" / "normalize.py", "/root/pipeline/normalize.py")
         .add_local_file(REPO / "pipeline" / "ocr_vl.py", "/root/pipeline/ocr_vl.py")
         .add_local_file(REPO / "pipeline" / "azure_tts.py", "/root/pipeline/azure_tts.py")
+        .add_local_file(REPO / "pipeline" / "meter.py", "/root/pipeline/meter.py")
         .add_local_file(REPO / "backend" / "job.py", "/root/backend/job.py")
         .add_local_file(REPO / "backend" / "limits.py", "/root/backend/limits.py")
         .add_local_file(REPO / "backend" / "ocr_proc.py", "/root/backend/ocr_proc.py")
@@ -210,6 +224,7 @@ tts_image = (
     .uv_pip_install("azure-cognitiveservices-speech==1.50.0")
     .add_local_file(REPO / "pipeline" / "normalize.py", "/root/pipeline/normalize.py")
     .add_local_file(REPO / "pipeline" / "azure_tts.py", "/root/pipeline/azure_tts.py")
+    .add_local_file(REPO / "pipeline" / "meter.py", "/root/pipeline/meter.py")
     .add_local_file(REPO / "backend" / "job.py", "/root/backend/job.py")
     .add_local_file(REPO / "backend" / "limits.py", "/root/backend/limits.py")
     .add_local_file(REPO / "backend" / "problems.py", "/root/backend/problems.py")
@@ -263,7 +278,7 @@ def _retire_container():
 
 
 # --- worker ------------------------------------------------------------------
-@app.cls(image=worker_image, gpu=GPU, secrets=[azure], volumes={DATA: volume},
+@app.cls(image=worker_image, gpu=GPU, secrets=[azure], volumes={DATA: volume}, env=METER_ENV,
          max_containers=MAX_WORKERS, scaledown_window=SCALEDOWN_S, timeout=JOB_TIMEOUT_S,
          startup_timeout=STARTUP_TIMEOUT_S, retries=0, memory=16384)
 class Worker:
@@ -275,6 +290,12 @@ class Worker:
         os.environ["AZURE_SPEECH_REGION"] = os.environ.get("SPEECH_REGION", "")
         os.environ.pop("AZURE_SPEECH_ENDPOINT", None)
         from backend.ocr_proc import OcrProcess
+        from pipeline import meter
+        t_load = time.monotonic()
+        if METER:  # one file per container (set before the OCR child inherits it)
+            self.task = os.environ.get("MODAL_TASK_ID", "unknown")
+            os.environ["MATHTTS_METER_FILE"] = str(DATA / "metering" / f"{self.task}.jsonl")
+            os.environ["MATHTTS_METER_ROUTE"] = "modal"
         # the model loads once per container, in the child; killed if loading hangs
         self.ocr = OcrProcess("gpu", env=OCR_ENV)
         # load + warm-up call stay inside Modal's startup_timeout, with 30 s for the
@@ -286,10 +307,18 @@ class Worker:
         self.ocr.run(REPO / WARMUP_IMAGE, Path("/tmp/warmup-ocr"), timeout=WARMUP_CALL_S)
         print(f"[worker] OCR process ready: {self.ocr.info}; warm-up OCR call "
               f"{time.monotonic() - t:.1f}s", flush=True)
+        if METER:
+            meter.record("container", "start", task=self.task, gpu=GPU, hw=meter.hardware(),
+                         load_s=round(time.monotonic() - t_load, 2),
+                         warmup_call_s=round(time.monotonic() - t, 2))
 
     @modal.exit()
     def unload(self):
         self.ocr.close()
+        if METER:
+            from pipeline import meter
+            meter.record("container", "stop", task=self.task)
+            volume.commit()  # the records written since the last background commit
 
     @modal.method()
     def warm(self):
@@ -300,9 +329,16 @@ class Worker:
     @modal.method()
     def run(self, job_id, image_bytes, ext, photo=False):
         done = False
+        if METER:
+            from pipeline import meter
+            meter.set_tags(problem=job_id)
+            t_job = time.monotonic()
         try:
             done = self._run(job_id, image_bytes, ext, photo)
         finally:
+            if METER:  # the whole job as the worker saw it, failed ones included
+                meter.record("job", "job", task=self.task, ok=done,
+                             wall_s=round(time.monotonic() - t_job, 3))
             # Nothing the web serves is on the volume; a job's files are kept for
             # debugging. Commit at once only when the job failed. A finished job's
             # files go in Modal's background commit (or at container exit), which
@@ -438,7 +474,7 @@ class Worker:
 
 # --- the formal reading's audio, on request ------------------------------------
 @app.function(image=tts_image, secrets=[azure], timeout=120, scaledown_window=120,
-              max_containers=2, retries=0)
+              max_containers=2, retries=0, env=METER_ENV)
 def formal_tts(ssml):
     """One formal reading through Azure -> (status, detail, MP3 bytes or None).
     Runs only when a listener presses the button (POST /jobs/{id}/formal-audio)."""
@@ -465,7 +501,7 @@ def _origins():
     return list(dict.fromkeys(extra + DEV_ORIGINS))
 
 
-@app.function(image=web_image, env={"MATHTTS_CORS_ORIGINS": CORS_ORIGINS},
+@app.function(image=web_image, env={"MATHTTS_CORS_ORIGINS": CORS_ORIGINS, **METER_ENV},
               scaledown_window=300)
 @modal.concurrent(max_inputs=50)
 @modal.asgi_app(label=APP_NAME)
@@ -530,6 +566,8 @@ def web():
         round trips, instead of one per slot already used this hour. A taken
         slot stays taken for the window, so only free ones are worth trying."""
         now = time.time()
+        if METER:  # no limit on the metering app: one driver runs a whole sample
+            return f"rl:meter:{who}:{now}", 0
         keys = [f"rl:{k}" for k in limits.slot_keys(who, now, limit)]
         taken = await asyncio.gather(*(store.contains.aio(k) for k in keys))
         for key, used in zip(keys, taken):
@@ -811,7 +849,8 @@ def web():
 
 
 # --- retention -----------------------------------------------------------------
-@app.function(image=web_image, volumes={DATA: volume}, schedule=modal.Period(hours=1))
+@app.function(image=web_image, volumes={DATA: volume}, schedule=modal.Period(hours=1),
+              env=METER_ENV)
 def cleanup():
     from backend import limits
 

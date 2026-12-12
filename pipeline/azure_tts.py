@@ -22,6 +22,8 @@ import sys
 from pathlib import Path
 from urllib.parse import urlparse
 
+from pipeline import meter
+
 
 def load_dotenv():
     """Tiny .env loader (no dependency): KEY=VALUE lines, # comments, real env wins."""
@@ -67,12 +69,22 @@ def make_config(voice):
 
 def synth(cfg, path, text=None, ssml=None):
     """Synthesize one utterance to path. Returns (ok, detail)."""
+    # metering only (pipeline/meter.py): one record per Azure call, failed ones included
+    with meter.span("tts", provider="azure_tts", voice=cfg.speech_synthesis_voice_name,
+                    item=Path(path).name) as m:
+        meter.tts_request(m, text, ssml)
+        m["ok"], m["detail"] = ok, detail = _synth(cfg, path, text, ssml, m)
+        return ok, detail
+
+
+def _synth(cfg, path, text, ssml, m):
     import azure.cognitiveservices.speech as speechsdk
     audio = speechsdk.audio.AudioOutputConfig(filename=str(path))
     synthesizer = speechsdk.SpeechSynthesizer(speech_config=cfg, audio_config=audio)
     result = (synthesizer.speak_ssml_async(ssml) if ssml
               else synthesizer.speak_text_async(text)).get()
     if result.reason == speechsdk.ResultReason.SynthesizingAudioCompleted:
+        m["audio_s"] = result.audio_duration.total_seconds()
         size = path.stat().st_size if path.exists() else 0
         if size <= 44:  # nothing beyond a bare WAV header = silent failure
             return False, f"reported success but file is empty ({size} B)"
