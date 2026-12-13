@@ -405,7 +405,8 @@ const DIGIT_KO = { 0: '영', 1: '일', 2: '이', 3: '삼', 4: '사',
 const wordsKo = (digits) => [...digits].map((d) => DIGIT_KO[d]).join('');
 
 /** Integer digits as a sino-Korean NUMBER, the way the integer part of a
- * decimal is read: "12" -> "십이", "105" -> "백오", "10000" -> "만". */
+ * decimal is read: "12" -> "십이", "105" -> "백오", "10000" -> "만",
+ * "100000000" -> "일억". */
 function numberKo(digits) {
   const n = digits.replace(/^0+(?=\d)/, '');
   if (n === '0') return '영';
@@ -422,7 +423,8 @@ function numberKo(digits) {
       out += (d === '1' && place ? '' : DIGIT_KO[d]) + place;  // 십, not 일십
     });
     if (!out) return '';
-    return (out === '일' && unit ? '' : out) + unit;           // 만, not 일만
+    // 만, not 일만, when the number starts with it; but 일억, 일조, 일억 일만
+    return (out === '일' && unit === '만' && gi === 0 ? '' : out) + unit;
   }).join('');
 }
 
@@ -500,6 +502,33 @@ function splitSegments(latex) {
   const after = latex.slice(last);
   if (after.trim()) segs.push({ latex: after });
   return segs;
+}
+
+/* --------- the same two readings inside a fraction, a root, a power ------- */
+
+// Cutting the span works only outside every brace: inside one the pieces are
+// "\frac{" and "}{2}", which are not formulas, and the span fell back to SRE's
+// own reading: "C D 윗줄 분의 A B 윗줄" for \frac{\overline{AB}}{\overline{CD}},
+// "2 분의 0 마침표 3 위의 점" for \frac{0.\dot{3}}{2}. Inside braces the words
+// are written into the LaTeX instead, as \text, and SRE reads them in place
+// ("분모가 선분 C D 이고 분자가 선분 A B 인 분수"). Outside braces nothing changes.
+const insideBraces = (latex, at) => {
+  let depth = 0;
+  for (let i = 0; i < at; i++) {
+    if (latex[i] === '\\') i++;               // \{ and \} are characters
+    else if (latex[i] === '{') depth++;
+    else if (latex[i] === '}') depth--;
+  }
+  return depth > 0;
+};
+
+function nestedSpecials(latex) {
+  const dec = latex.replace(REPDEC, (m, int, frac, at) => {
+    const text = insideBraces(latex, at) ? readRepeating(int, frac) : null;
+    return text === null ? m : `\\text{${text}}`;
+  });
+  return dec.replace(SEGMENT, (m, mark, points, at) =>
+    (insideBraces(dec, at) ? `\\text{${OVER_WORD[mark]}}${points}` : m));
 }
 
 /* ------------- 순서쌍/구간 fences, and ⊥ word order (#20, ⚠ list) --------- */
@@ -765,9 +794,90 @@ function endsOnOperand(prev) {
     .test(prev.latex);
 }
 
+// A relation the cuts above leave on its own, between two pieces, has nothing
+// for SRE to hang its particles on: "=" alone is "같다" and ">" alone "크다", so
+// \overline{AB}=\overline{AC} was "선분 A B 같다 선분 A C" and |a-b|=|b-a|
+// "a 빼기 b 의 절댓값 같다 b 빼기 a 의 절댓값" (found in the 2026-12 review; the
+// first is in the held-out readings). And a fragment that ENDS in an inequality
+// strands its verb ("x 는 보다 크다" for "x>" before a 선분). Such a relation is
+// said here the way SRE says it between two terms: 은/는 where the sign is,
+// and for an inequality or ≠ the verb after the right-hand side ("선분 A B 는
+// 선분 C D 보다 크다"). The particle is chosen when the span is put together,
+// from the 받침 of what was said before it (josa: [after a 받침, after none]).
+// "x=" and "=2", ">2" at the START of a fragment are left to SRE, which reads
+// them right ("x 는", "는 2 보다 크다").
+const VERB_AFTER = {
+  '<': '보다 작다', '\\lt': '보다 작다', '>': '보다 크다', '\\gt': '보다 크다',
+  '\\leq': '보다 작거나 같다', '\\le': '보다 작거나 같다',
+  '\\geq': '보다 크거나 같다', '\\ge': '보다 크거나 같다',
+};
+const NOT_EQUAL = { text: '같지 않다', josa: ['과', '와'] };
+const ENDS_IN_RELATION = new RegExp(`^(.*?)\\s*(=|\\\\neq?(?![A-Za-z])|${RELS})\\s*$`, 's');
+// "\leq 2" before a 선분: SRE closes it at once, "는 2 보다 작거나 같다 선분 C D"
+const STARTS_WITH_INEQUALITY = new RegExp(`^\\s*(\\\\neq?(?![A-Za-z])|${RELS})\\s*(.*\\S.*)$`, 's');
+const ANOTHER_STATEMENT = new RegExp(`[,;=]|\\\\neq?(?![A-Za-z])|${RELS}`);
+const isComma = (seg) => seg.text === ',' || (seg.latex !== undefined && /^\s*,/.test(seg.latex));
+
+function relationsBetweenPieces(segs) {
+  // where the side that starts after segs[i] ends: at the end of the span or at
+  // the comma before the next statement. -1 when another relation comes first
+  // (a chain, "A > B > C"): that side is left as it was.
+  const sideEnd = (i) => {
+    let end = i + 1;
+    while (end < segs.length && !isComma(segs[end])) {
+      if (segs[end].latex !== undefined && ANOTHER_STATEMENT.test(segs[end].latex)) return -1;
+      end++;
+    }
+    return end;
+  };
+  const topic = { text: '', josa: ['은', '는'], sign: true };   // sign: a "-" after it is 마이너스
+  const out = [];
+  let verb = null;                        // waiting for the end of its right-hand side
+  let verbAt = -1;
+  let chain = false;                      // this side has a relation that was left alone
+  segs.forEach((seg, i) => {
+    if (i === verbAt) { out.push(verb); verb = null; }
+    if (isComma(seg)) chain = false;
+    const prev = out[out.length - 1];
+    const after = prev && !prev.sign && prev.text !== ',';   // something stands before it
+    const last = i + 1 === segs.length;
+    const end = seg.latex !== undefined && !last && seg.latex.match(ENDS_IN_RELATION);
+    const start = seg.latex !== undefined && !last && after && seg.latex.match(STARTS_WITH_INEQUALITY);
+    let left; let rel; let right;
+    if (end && !end[1].trim()) {
+      if (after) [, , rel] = end;                              // the relation alone
+    } else if (end && end[2] !== '=' && !ANOTHER_STATEMENT.test(end[1])) {
+      [, left, rel] = end;                                     // "x >" before a piece
+    } else if (start && !ANOTHER_STATEMENT.test(start[2])) {
+      [, rel, right] = start;                                  // "> 2" between two pieces
+    }
+    if (rel === undefined || (rel !== '=' && (chain || verb))) { out.push(seg); return; }
+    if (rel !== '=') {
+      const at = sideEnd(i);
+      if (at === -1) chain = true;
+      if (at === -1 || (right !== undefined && at === i + 1)) { out.push(seg); return; }
+      verb = VERB_AFTER[rel] ? { text: VERB_AFTER[rel] } : NOT_EQUAL;
+      verbAt = at;
+    }
+    if (left !== undefined) out.push({ latex: left });
+    out.push(topic);
+    if (right !== undefined) out.push({ latex: right });
+  });
+  if (verb) out.push(verb);
+  return out;
+}
+
 /** Repeating-decimal + 선분 + fence/⊥ splits (both modes); radicals SSML only. */
+// Asked for twice per span and mode (once to know what SRE has to read, once
+// to put the span together) and again for every repeat of a span: the answer
+// is kept. Nobody changes the segments they are given.
+const SPECIALS = new Map();
 function splitSpecials(latex, withRadicals) {
-  return splitSignTails(splitSpecialsRaw(latex, withRadicals));
+  const key = `${withRadicals ? 1 : 0}${latex}`;
+  if (!SPECIALS.has(key)) {
+    SPECIALS.set(key, relationsBetweenPieces(splitSignTails(splitSpecialsRaw(latex, withRadicals))));
+  }
+  return SPECIALS.get(key);
 }
 
 function splitSpecialsRaw(latex, withRadicals) {
@@ -945,10 +1055,11 @@ function splitFractions(latex) {
 // a pause before each operator inside the denominator, unless one is there
 // already or the word is a sign ("곱하기 마이너스 삼")
 const OPERATOR_KO = '곱하기|나누기|더하기|빼기|플러스|마이너스';
-const pauseDenominator = (den) => den.replace(
-  new RegExp(`(\\S)(\\s+)(?=(?:${OPERATOR_KO})(?![가-힣]))`, 'g'),
+const BEFORE_OPERATOR = new RegExp(`(\\S)(\\s+)(?=(?:${OPERATOR_KO})(?![가-힣]))`, 'g');
+const ENDS_IN_OPERATOR = new RegExp(`(?:^|\\s)(?:${OPERATOR_KO})$`);
+const pauseDenominator = (den) => den.replace(BEFORE_OPERATOR,
   (m, last, gap, at) => (last === '>' && /<break\b[^>]*>$/.test(den.slice(0, at + 1))
-    || new RegExp(`(?:^|\\s)(?:${OPERATOR_KO})$`).test(den.slice(0, at + 1))
+    || ENDS_IN_OPERATOR.test(den.slice(0, at + 1))
     ? m : `${last} ${DEN_TERM_PAUSE}${gap}`));
 
 /**
@@ -1020,6 +1131,12 @@ function checkWellFormed(xml) {
 // so its reading cannot be confused with the \tilde accent.
 const similarLatex = (latex) => latex.replace(/\\sim(?![A-Za-z])/g, '\\backsim ');
 
+// \leqslant and \geqslant are \leq and \geq drawn with a slanted bar. SRE
+// reads the slanted ones with no particles even between two terms ("x 작거나
+// 같다 3"), and the chain rules above know only the short names, so they are
+// given the short name before anything else looks at the span.
+const plainRelations = (latex) => latex.replace(/\\(leq|geq)slant(?![A-Za-z])/g, '\\$1 ');
+
 const UNIT_POWER = /(센티미터|밀리미터|킬로미터|미터) (세제곱|제곱)/g;
 
 /** SRE speaks a Korean word inside \text one syllable at a time: "시 간 분의
@@ -1045,7 +1162,9 @@ function keepFractionBrackets(latex, speech) {
   let from = 0;
   for (const [, num, den] of latex.matchAll(BRACKETED_FRACTION)) {
     const GAP = '(?:\\s|<[^>]*>)+';
-    const said = new RegExp(`(?<![\\d.])${den}${GAP}분의${GAP}${num}(?=${GAP}(?:의${GAP})?\\S)`, 'g');
+    // only the fraction a power follows ("… 제곱", "… 의 4 제곱"): the first
+    // one in the speech may be another, "2/3 + (2/3)²" has the same words twice
+    const said = new RegExp(`(?<![\\d.])${den}${GAP}분의${GAP}${num}(?=${GAP}(?:(?:세|네)?제곱(?![가-힣])|의${GAP}\\S))`, 'g');
     said.lastIndex = from;
     const m = said.exec(out);
     if (!m || /괄호 열고(?:\s|<[^>]*>)*$/.test(out.slice(0, m.index))) continue;
@@ -1081,12 +1200,24 @@ function relationLast(speech) {
 // two capital letters that 의 is never a power's ("A 의 n 제곱" has the 제곱).
 // And \square before vertices is a quadrilateral, not the blank 네모.
 const CAP = '(?:<say-as interpret-as="characters">)?[A-Z](?:</say-as>)?';
-const UI_BETWEEN_CAPITALS = new RegExp(`(${CAP})\\s+의\\s+(?=${CAP}(?!\\s+(?:세|네)?제곱))`, 'g');
-const BLANK_BEFORE_VERTICES = new RegExp(`네모(?=\\s+${CAP}\\s+(?:의\\s+)?${CAP}\\s+(?:의\\s+)?${CAP})`, 'g');
-const figureNames = (speech) => speech.replace(BLANK_BEFORE_VERTICES, '사각형').replace(UI_BETWEEN_CAPITALS, '$1 ');
+// In SSML SRE pauses after that 의 ("F 의 <break/> G H"), so the gaps let a
+// pause through: without that the audio still said "삼각형 F 의 G H" and "네모 F
+// 의 G 의 H I" while the text was right (found in the 2026-12 review). The pause
+// goes with the 의: a name is said in one run.
+const UI_BETWEEN_CAPITALS = new RegExp(`(${CAP})${GAP}의${GAP}(?=(${CAP})(?!\\s+(?:세|네)?제곱))`, 'g');
+const BLANK_BEFORE_VERTICES = new RegExp(`네모(?=${GAP}${CAP}${GAP}(?:의${GAP})?${CAP}${GAP}(?:의${GAP})?${CAP})`, 'g');
+// A function written with its brackets, P(A) or F(X), is not a figure: there
+// the 의 is SRE's "f 의 x" and stays ("P 의 A" in the formal reading; it was "P
+// A" until the 2026-12 review). The speech is the same for FG and F(G), so the
+// brackets are looked for in the span's LaTeX.
+const letterOf = (cap) => cap.replace(/<[^>]*>/g, '');
+const figureNames = (speech, latex = '') => speech.replace(BLANK_BEFORE_VERTICES, '사각형')
+  .replace(UI_BETWEEN_CAPITALS, (m, a, b) =>
+    (new RegExp(`${letterOf(a)}\\s*(?:\\\\left\\s*)?\\(\\s*${letterOf(b)}`).test(latex) ? m : `${a} `));
 
-/** One span's finished speech (plain, or SSML without its envelope). */
-const figures = (speech) => relationLast(figureNames(speech));
+/** One span's finished speech (plain, or SSML without its envelope), and the
+ * span's LaTeX when the caller has it. */
+const figures = (speech, latex) => relationLast(figureNames(speech, latex));
 
 const ROW_ORDINAL = ['첫째', '둘째', '셋째', '넷째', '다섯째'];
 
@@ -1130,6 +1261,12 @@ function salvage(latex) {
     .replace(/\s+/g, ' ')
     .trim();
 }
+
+/** True when SRE said nothing. In SSML mode its answer is never an empty
+ * string, the <speak><prosody> envelope is always there: so the words are
+ * looked for, not the string. Without this "$\quad$" was a placeholder and
+ * a --strict failure in the plain pass and silently nothing in the SSML one. */
+const saysNothing = (speech) => !speech.replace(/<[^>]*>/g, '').trim();
 
 /** Split text into alternating prose / math-span parts, keeping order.
  * \text{..} bodies are masked first so a genuine math span whose only Hangul
@@ -1180,7 +1317,7 @@ async function main() {
     const parts = splitSpans(text);
     for (const part of parts) {
       if (part.latex === undefined) continue;
-      part.latex = similarLatex(part.latex);
+      part.latex = nestedSpecials(plainRelations(similarLatex(part.latex)));
       if (casual) part.latex = casualLatex(part.latex);
     }
     return { file, parts };
@@ -1220,7 +1357,7 @@ async function main() {
   // placeholder used to be one console line scrolling past while the run
   // still finished "successfully". Count per doc, summarize, and let
   // --strict turn any failure into a non-zero exit for wrapper scripts.
-  const totals = { spans: 0, ok: 0, salvaged: 0, unsupported: 0, badXml: 0 };
+  const totals = { salvaged: 0, unsupported: 0, badXml: 0 };
 
   for (const ssml of modes) {
     // speech.get(latex).get('domain/style') -> string | {error}
@@ -1237,7 +1374,10 @@ async function main() {
           continue;
         }
         try {
-          speech.get(latex).set(key, keepFractionBrackets(latex, joinTextWords(latex, fixMisreads(sre.toSpeech(conv.mathml)))));
+          // the \text words are put back together first: the 은/는 fix in
+          // fixMisreads takes a 는 standing alone for a particle, and "남 는"
+          // (남는, said a syllable at a time) came out "남 은"
+          speech.get(latex).set(key, keepFractionBrackets(latex, fixMisreads(joinTextWords(latex, sre.toSpeech(conv.mathml)))));
         } catch (err) {
           speech.get(latex).set(key, { error: String(err) });
         }
@@ -1261,7 +1401,7 @@ async function main() {
         for (const [key, out] of speech.get(part.latex)) {
           const tag = key.padEnd(22);
           if (typeof out === 'string') {
-            const flag = out.trim() ? '' : '  << EMPTY OUTPUT';
+            const flag = saysNothing(out) ? '  << EMPTY OUTPUT' : '';
             console.log(`    ${tag} ${out}${flag}`);
           } else {
             console.log(`    ${tag} !! ${out.error}`);
@@ -1283,11 +1423,14 @@ async function main() {
           const rendered = [];
           for (const [si, seg] of segs.entries()) {
             if (seg.text !== undefined) {
-              rendered.push(seg.frac ? ` ${seg.text} ${NUM_PAUSE} ` : ` ${escape(seg.text)} `);
+              // a particle put in by relationsBetweenPieces follows the 받침 of
+              // what has been said so far
+              const josa = seg.josa ? `${seg.josa[endsWithJong(rendered.join('')) ? 0 : 1]} ` : '';
+              rendered.push(seg.frac ? ` ${seg.text} ${NUM_PAUSE} ` : ` ${josa}${escape(seg.text)} `);
               continue;
             }
             let segOut = speech.get(seg.root ?? seg.den ?? seg.latex)?.get(stitchKey);
-            if (typeof segOut !== 'string' || !segOut.trim()) {
+            if (typeof segOut !== 'string' || saysNothing(segOut)) {
               rendered.length = 0;
               break;
             }
@@ -1320,7 +1463,7 @@ async function main() {
               : seg.den !== undefined ? (seg.long
                 ? ` ${rendered.length ? DEN_START_PAUSE : ''} ${pauseDenominator(inner)} ${DEN_END_PAUSE} ` : ` ${inner} `)
               : seg.inNum ? ` ${inner} ${numEnd}`
-              : ssml ? ` ${ssmlInner(segOut)} ` : ` ${segOut.trim()} `);
+              : ssml ? ` ${inner} ` : ` ${segOut.trim()} `);
           }
           if (rendered.length) {
             stats.ok++;
@@ -1330,7 +1473,7 @@ async function main() {
           }
         }
         const out = speech.get(latex).get(stitchKey);
-        if (typeof out === 'string' && out.trim()) {
+        if (typeof out === 'string' && !saysNothing(out)) {
           stats.ok++;
           return spoken(ssml ? ` ${ssmlInner(out)} ` : ` ${out.trim()} `,
                         { keepTimes: /\\(?:times|cdot)/.test(latex) });
@@ -1350,7 +1493,7 @@ async function main() {
         console.log(hr);
         const pieces = doc.parts.map((part) => ({
           math: part.latex !== undefined,
-          text: part.latex === undefined ? escapeXml(part.prose) : spellNumbers(keepRootTwo(slowTwo(slowRepeat(slowLetterDenominator(degreeWithNumber(copulaWithItsWord(closeBracketsTight(slowPowers(pauseBeforePoweredLetter(figures(renderSpan(part.latex, escapeXml)))))))))))),
+          text: part.latex === undefined ? escapeXml(part.prose) : spellNumbers(keepRootTwo(slowTwo(slowRepeat(slowLetterDenominator(degreeWithNumber(copulaWithItsWord(closeBracketsTight(slowPowers(pauseBeforePoweredLetter(figures(renderSpan(part.latex, escapeXml), part.latex))))))))))),
         }));
         const joined = pieces
           .map((piece, at) => (piece.math && at && !pieces[at - 1].math ? pauseBeforeY(pieces[at - 1].text, piece.text) : piece.text))
@@ -1364,8 +1507,11 @@ async function main() {
           // by Azure: "[voice] should not contain [voice]")
           .replaceAll('\x01', `</voice><voice name="${altVoice}">`)
           .replaceAll('\x02', `</voice><voice name="${voice}">`);
-        const doc_ssml = slowDown(AZURE_SSML(voice, body)
-          .replace(/<voice name="[^"]*">\s*<\/voice>/g, '')); // drop empty runs
+        // drop empty runs, but not the only one: an empty file is still a
+        // <speak> with a <voice> in it, which is what Azure accepts
+        const enveloped = AZURE_SSML(voice, body);
+        const runs = enveloped.replace(/<voice name="[^"]*">\s*<\/voice>/g, '');
+        const doc_ssml = slowDown(runs.includes('<voice') ? runs : enveloped);
         console.log(doc_ssml);
         const xmlErr = checkWellFormed(doc_ssml);
         if (xmlErr) {
@@ -1379,7 +1525,7 @@ async function main() {
         console.log(hr);
         const stitched = doc.parts
           .map((part) =>
-            part.latex === undefined ? part.prose : figures(renderSpan(part.latex, (s) => s))
+            part.latex === undefined ? part.prose : figures(renderSpan(part.latex, (s) => s), part.latex)
           )
           .join('')
           .replace(/ +/g, ' ')
@@ -1411,11 +1557,16 @@ async function main() {
 
 module.exports = { SPAN, checkWellFormed, splitRadicals, splitRepeating, splitSegments,
                    splitFences, splitChains, splitAbs, splitSpecials, endsWithJong,
-                   fixMisreads, joinTextWords, speakProblemLabels, capRate, slowDown, VOICE_CHANGE, figures, copulaWithItsWord, pauseBeforeY, degreeWithNumber, pauseBeforeLastLetter, slowPowers, pauseBeforePoweredLetter, closeBracketsTight, slowLetterDenominator, slowRepeat, slowTwo, keepRootTwo, keepFractionBrackets, splitFractions, pauseDenominator, speakMarks, sinoKorean, spellNumbers };
+                   fixMisreads, joinTextWords, plainRelations, saysNothing, nestedSpecials, speakProblemLabels, capRate, slowDown, VOICE_CHANGE, figures, copulaWithItsWord, pauseBeforeY, degreeWithNumber, pauseBeforeLastLetter, slowPowers, pauseBeforePoweredLetter, closeBracketsTight, slowLetterDenominator, slowRepeat, slowTwo, keepRootTwo, keepFractionBrackets, splitFractions, pauseDenominator, speakMarks, sinoKorean, spellNumbers };
 
 if (require.main === module) {
   main().catch((err) => {
+    // The whole error first, for a person reading the log; then one line that
+    // says what went wrong. It has to be the LAST line: backend/job.py reports
+    // the last line of stderr as the reason, and that used to be the "}" that
+    // closes Node's dump of the error object.
     console.error('FATAL:', err);
+    console.error(`speak.js failed: ${String(err?.message ?? err).split('\n')[0]}`);
     process.exit(1);
   });
 }

@@ -586,3 +586,153 @@ test('a ray, a line and an arc are named, not described as marks', () => {
   assert.deepStrictEqual(splitSegments('\\widehat{AB}'), [{ text: '호 A B' }]);
   assert.deepStrictEqual(splitSegments('\\widehat{x}'), [{ latex: '\\widehat{x}' }]);   // not two points
 });
+
+/* ------------------------- 2026-12 review fixes ------------------------- */
+
+const { spawnSync } = require('child_process');
+const R = require('./speak.js');
+
+/** One run of speak.js on `md` -> { raw, text, status, stderr }: the stitched
+ * .txt, or with --ssml the .ssml (`raw`) and its words without the tags. */
+function speakOnce(md, ...flags) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'speak-review-'));
+  try {
+    fs.writeFileSync(path.join(dir, 't.norm.md'), md);
+    const run = spawnSync(process.execPath, [path.join(__dirname, 'speak.js'), '--combos',
+      'clearspeak/default', ...flags, '--write', dir, path.join(dir, 't.norm.md')], { encoding: 'utf8' });
+    const file = path.join(dir, `t.stitched.${flags.includes('--ssml') ? 'ssml' : 'txt'}`);
+    const raw = fs.existsSync(file) ? fs.readFileSync(file, 'utf8').trim() : null;
+    const text = raw && raw.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    return { raw, text, status: run.status, stderr: run.stderr };
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+const said = (latex, ...flags) => speakOnce(`$${latex}$`, ...flags).text;
+
+test('a relation between two intercepted pieces gets its particles, and its verb last', () => {
+  // was "선분 A B 같다 선분 A C 인 이등변삼각형" (in the held-out readings), "… 크다 …"
+  assert.deepStrictEqual(splitSpecials('\\overline{AB}=\\overline{AC}', false),
+    [{ text: '선분 A B' }, { text: '', josa: ['은', '는'], sign: true }, { text: '선분 A C' }]);
+  assert.equal(speakOnce('$\\overline{AB}=\\overline{AC}$ 인 이등변삼각형').text, '선분 A B 는 선분 A C 인 이등변삼각형');
+  assert.equal(said('\\overline{AL}=\\overline{CM}'), '선분 A L 은 선분 C M');           // 엘: 받침
+  assert.equal(said('\\widehat{AB}=\\widehat{CD}'), '호 A B 는 호 C D');
+  assert.equal(said('\\overline{AB}>\\overline{CD}'), '선분 A B 는 선분 C D 보다 크다');
+  assert.equal(said('\\overline{AB}+\\overline{BC}>\\overline{AC}'), '선분 A B 더하기 선분 B C 는 선분 A C 보다 크다');
+  assert.equal(said('\\overline{AB}\\neq\\overline{CD}'), '선분 A B 는 선분 C D 와 같지 않다');
+  assert.equal(said('\\overline{AB}\\leq 2\\overline{CD}'), '선분 A B 는 2 선분 C D 보다 작거나 같다');
+  assert.equal(said('x>\\overline{AB}'), 'x 는 선분 A B 보다 크다');                      // was "x 는 보다 크다 선분 A B"
+  assert.equal(said('|a-b|=|b-a|'), 'a 빼기 b 의 절댓값 은 b 빼기 a 의 절댓값');
+  assert.equal(said('0.\\dot{3}+0.\\dot{6}=0.\\dot{9}'), '영 점 삼 삼 반복 더하기 영 점 육 육 반복 은 영 점 구 구 반복');
+  assert.equal(said('\\overline{AB}<-0.\\dot{3}'), '선분 A B 는 마이너스 영 점 삼 삼 반복 보다 작다');
+  // each statement of a list closes before its comma
+  assert.equal(said('\\overline{AB}>\\overline{CD}, \\overline{EF}<\\overline{GH}'),
+    '선분 A B 는 선분 C D 보다 크다 콤마 선분 E F 는 선분 G H 보다 작다');
+  // what SRE already read right is still SRE's
+  assert.equal(said('\\overline{AB}=5'), '선분 A B 는 5');
+  assert.equal(said('\\overline{AB}>3'), '선분 A B 는 3 보다 크다');
+  assert.equal(said('|x-1|>|y+2|'), 'x 빼기 1 의 절댓값 은 절댓값 y 더하기 2 보다 크다');
+  // a chain between pieces is left as it was: no half-fixed sentence
+  assert.equal(said('\\overline{AB}>\\overline{CD}>\\overline{EF}'), '선분 A B 크다 선분 C D 크다 선분 E F');
+  // casual shortens the same verbs; the audio says the same words
+  assert.equal(said('\\overline{AB}\\neq\\overline{CD}', '--casual'), '선분 A B 는 선분 C D 가 아니다');
+  assert.equal(said('\\overline{AB}=\\overline{AC}', '--ssml'), '선분 A B 는 선분 A C');
+  assert.match(said('\\frac{a+b}{2}=\\frac{c+d}{3}', '--ssml'), /a 더하기 b 는 삼 분의 c 더하기 d$/);
+});
+
+test('a 는 inside a \\text word is not taken for a particle', () => {
+  // was "남 은 사탕의 수 는 3": the word split, and its tense changed
+  assert.equal(said('\\text{남는 사탕의 수}=3'), '남는 사탕의 수 는 3');
+  assert.equal(said('\\text{걷는 속력}=x'), '걷는 속력 은 x');
+  assert.equal(speakOnce('$\\text{있는 수}$ $\\text{없는 것}$', '--ssml').text, '있는 수 없는 것');
+  // the particle after a \text word is still re-picked from its 받침
+  assert.equal(said('\\text{거리}=\\text{속력}\\times\\text{시간}'), '거리 는 속력 곱하기 시간');
+});
+
+test('선분 and a repeating decimal are read the same inside a fraction, a root, a power', () => {
+  // were "분모가 C D 윗줄 이고 …", "루트 A B 윗줄", "2 분의 0 마침표 3 위의 점"
+  assert.equal(R.nestedSpecials('\\frac{\\overline{AB}}{\\overline{CD}}'), '\\frac{\\text{선분}AB}{\\text{선분}CD}');
+  assert.equal(R.nestedSpecials('\\frac{0.\\dot{3}}{2}'), '\\frac{\\text{영 점 삼 삼 반복}}{2}');
+  // outside every brace the span is cut as before, and \{ \} are not braces
+  for (const same of ['\\overline{AB}=0.\\dot{3}', '\\{\\overline{AB}\\}', '\\overline{AB}^{2}', '\\frac{1}{2}\\overline{AB}']) {
+    assert.equal(R.nestedSpecials(same), same);
+  }
+  assert.equal(said('\\frac{\\overline{AB}}{\\overline{CD}}=2'), '분모가 선분 C D 이고 분자가 선분 A B 인 분수 는 2');
+  assert.equal(said('\\frac{\\overline{AB}}{\\overline{CD}}=2', '--casual'), '선분 C D 분의 선분 A B 는 2');
+  assert.equal(said('\\sqrt{\\overline{AB}}'), '루트 선분 A B');
+  assert.equal(said('\\frac{0.\\dot{3}}{2}'), '2 분의 영 점 삼 삼 반복');
+  assert.equal(said('2^{12.1\\dot{2}\\dot{3}}'), '2 의 십이 점 일 이삼 이삼 반복 제곱');
+  assert.equal(said('\\frac{\\overline{AB}}{\\overline{CD}}=\\overline{EF}', '--ssml', '--casual'),
+    '선분 C D 분의 선분 A B 는 선분 E F');
+  assert.equal(said('\\frac{0.\\dot{3}}{2}', '--ssml'), '이 분의 영 점 삼 삼 반복');
+});
+
+test('the brackets go on the fraction under the power, not on the first one said', () => {
+  // was "괄호 열고 3 분의 2 괄호 닫고 더하기 3 분의 2 제곱"
+  assert.equal(R.keepFractionBrackets('\\frac{2}{3}+\\left(\\frac{2}{3}\\right)^2', '3 분의 2 더하기 3 분의 2 제곱'),
+    '3 분의 2 더하기 괄호 열고 3 분의 2 괄호 닫고 제곱');
+  assert.equal(R.keepFractionBrackets('\\frac{2}{3}x-(\\frac{2}{3})^{2}', '3 분의 2 x 빼기 3 분의 2 제곱'),
+    '3 분의 2 x 빼기 괄호 열고 3 분의 2 괄호 닫고 제곱');
+  assert.equal(R.keepFractionBrackets('(\\frac{1}{2})^3\\times(\\frac{1}{2})^n', '2 분의 1 세제곱 곱하기 2 분의 1 의 n 제곱'),
+    '괄호 열고 2 분의 1 괄호 닫고 세제곱 곱하기 괄호 열고 2 분의 1 괄호 닫고 의 n 제곱');
+  assert.equal(said('\\frac{2}{3}+\\left(\\frac{2}{3}\\right)^2'), '3 분의 2 더하기 괄호 열고 3 분의 2 괄호 닫고 제곱');
+});
+
+test('\\leqslant and \\geqslant are read as \\leq and \\geq', () => {
+  assert.equal(R.plainRelations('1 \\leqslant x \\geqslant3'), '1 \\leq  x \\geq 3');
+  // was "1 작거나 같다 x 작거나 같다 3"
+  assert.equal(said('1 \\leqslant x \\leqslant 3'), '1 은 x 보다 작거나 같다 , x 는 3 보다 작거나 같다');
+  assert.equal(said('x \\geqslant 2', '--casual'), 'x 는 2 이상');
+});
+
+test('a span SRE says nothing for fails the same way in the plain and the SSML pass', () => {
+  assert.equal(R.saysNothing('<?xml version="1.0"?><speak version="1.1"><prosody rate="100%"> </prosody></speak>'), true);
+  assert.equal(R.saysNothing('  '), true);
+  assert.equal(R.saysNothing('<speak><prosody rate="100%"> 같다 </prosody></speak>'), false);
+  for (const md of ['빈 $\\quad$ 수식', '${}$']) {
+    const plain = speakOnce(md, '--strict');
+    const ssml = speakOnce(md, '--strict', '--ssml');   // was "빈 수식", ok: 1, exit 0
+    assert.equal(plain.status, 2);
+    assert.equal(ssml.status, 2);
+    assert.equal(ssml.text, plain.text);
+    assert.match(ssml.raw, /<voice name=/);              // "${}$" alone was a <speak> with no <voice>
+  }
+  // nothing to read at all: still an envelope Azure accepts, and not a failure
+  const empty = speakOnce('', '--strict', '--ssml');
+  assert.equal(empty.status, 0);
+  assert.match(empty.raw, /<voice name="[^"]*"><prosody[^>]*><\/prosody><\/voice>/);
+});
+
+test('일억 and 일조 keep their 일; 만 at the start does not', () => {
+  for (const [n, want] of [['10000', '만'], ['20000', '이만'], ['110000', '십일만'], ['100000000', '일억'],
+    ['120000000', '일억이천만'], ['100010000', '일억일만'], ['1000000000000', '일조'], ['10000000', '천만']]) {
+    assert.equal(R.sinoKorean(n), want);
+  }
+  assert.equal(speakOnce('① 100000000 ② 2', '--ssml').text, '① 일억 ② 이');   // was "억"
+});
+
+test('a crash ends stderr with one line that says why', () => {
+  const run = spawnSync(process.execPath, [path.join(__dirname, 'speak.js'), '--strict',
+    path.join(os.tmpdir(), 'no-such-file.norm.md')], { encoding: 'utf8' });
+  assert.equal(run.status, 1);
+  // backend/job.py reports the last line of stderr; it used to be "}"
+  assert.match(run.stderr.trim().split('\n').pop(), /^speak\.js failed: ENOENT: no such file or directory/);
+});
+
+test('a function written with brackets keeps its 의; vertex names lose it, in the audio too', () => {
+  assert.equal(speakOnce('$P(A)=\\frac{1}{2}$ $F\\left(X\\right)$ $f(x)$').text, 'P 의 A 는 2 분의 1 F 의 X f 의 x');   // was "P A", "F X"
+  assert.equal(said('P(A)', '--casual'), 'P A');                                           // casual drops every such 의
+  assert.equal(speakOnce('$\\triangle FGH$ $\\angle FGH$ $FG=GH$ $\\square FGHI$').text,
+    '삼각형 F G H 각 F G H F G 는 G H 사각형 F G H I');
+  // SRE pauses after that 의 in SSML: the audio said "삼각형 F 의 G H", "네모 F 의 G 의 H I"
+  assert.equal(speakOnce('$\\triangle FGH$ $\\square FGHI$ $P(A)$', '--ssml').text, '삼각형 F G H 사각형 F G H I P 의 A');
+  assert.equal(R.figures('삼각형 F 의 G H'), '삼각형 F G H');                                // no LaTeX given: as before
+  assert.equal(R.figures('F 의 G', 'F(G)'), 'F 의 G');
+  assert.equal(R.figures('F 의 G', 'FG'), 'F G');
+});
+
+test('splitSpecials gives the same answer when asked again', () => {
+  const first = splitSpecials('\\overline{AB}=2|x-1|', true);
+  assert.deepStrictEqual(splitSpecials('\\overline{AB}=2|x-1|', true), first);
+  assert.notDeepStrictEqual(splitSpecials('\\frac{a+b}{2}', false), splitSpecials('\\frac{a+b}{2}', true));
+});
