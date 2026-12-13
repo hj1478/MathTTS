@@ -50,12 +50,17 @@ BARE = re.compile(r"^\s*(\d{1,3})[ \t]+(?=[가-힣A-Za-z$(\[\\])"
                   r"km|cm|mm|m|kg|g|L|mL)(?![가-힣A-Za-z]))")
 
 
+# "3", "4 ☀☀☀": a number on a line of its own, with at most a row of marks
+# after it (a textbook's difficulty stars); the problem's text starts on the next line
+ALONE = re.compile(r"^\s*(\d{1,2})[ \t]*[^\w\s$\\(\[]{0,6}[ \t]*(?=\n|$)")
+
+
 def _label(text, bare=False):
     """(number, style) of the problem label a text starts with, or (None, None).
     The style is how it is written: "[]", ".", ")", "번" or "문제"; with `bare`,
     only a number with no mark counts (style "")."""
     if bare:
-        m = BARE.match(text or "")
+        m = (ALONE if bare == "alone" else BARE).match(text or "")
         return (int(m.group(1)), "") if m else (None, None)
     m = NUMBER.match(text or "")
     if not m:
@@ -140,14 +145,52 @@ def _owner(problems, bbox):
     if above:
         return problems[max(above)[1]]
     start = [p["boxes"][0] for p in problems]
+    # At the top of a column, above the first problem that starts there: it is
+    # the rest of the problem before that one, which began in the column before
+    # (its own text up here may be a figure, or nothing the OCR kept).
+    below = [(o[1], i) for i, o in enumerate(start)
+             if bbox[0] < o[2] and o[0] < bbox[2] and o[1] > bbox[1]]
+    if below and min(below)[1] > 0:
+        return problems[min(below)[1] - 1]
     return problems[min(range(len(problems)),
                         key=lambda i: abs(start[i][1] - bbox[1]) + abs(start[i][0] - bbox[0]))]
 
 
+def _rows(blocks):
+    """Blocks top to bottom, and left to right within a row: boxes whose middles
+    are within half a box height of the row's first one are one row."""
+    out, row = [], []
+    for b in sorted(blocks, key=lambda b: b["block_bbox"][1] + b["block_bbox"][3]):
+        x0, y0, x1, y1 = b["block_bbox"]
+        if row:
+            r = row[0]["block_bbox"]
+            if abs((y0 + y1) - (r[1] + r[3])) / 2 > 0.5 * min(y1 - y0, r[3] - r[1]):
+                out += sorted(row, key=lambda b: b["block_bbox"][0])
+                row = []
+        row.append(b)
+    return out + sorted(row, key=lambda b: b["block_bbox"][0])
+
+
+def _slot(at, bbox):
+    """Where a block outside the reading order goes among a problem's parts,
+    whose boxes are `at`: after the last part above it in its column (or to its
+    left on the same row), else before the first part below it in its column,
+    else at the end (the problem has nothing in this column)."""
+    mid = (bbox[1] + bbox[3]) / 2
+    col = [i for i, o in enumerate(at) if bbox[0] < o[2] and o[0] < bbox[2]]
+    row = [i for i, o in enumerate(at) if o[1] <= mid <= o[3] and o[0] < bbox[0]
+           and min(o[3], bbox[3]) - max(o[1], bbox[1]) > 0.5 * (bbox[3] - bbox[1])]
+    before = [i for i in col if (at[i][1] + at[i][3]) / 2 <= mid and at[i][1] <= bbox[1]] + row
+    if before:
+        return max(before) + 1
+    return min(col) if col else len(at)
+
+
 def split(res):
     """OCR result dict -> the page's problems; see _split. Marked numbers
-    ("1.", "2)") first, and bare ones ("34 삼차방정식") only if there are none."""
-    return _split(res) or _split(res, bare=True)
+    ("1.", "2)") first, bare ones ("34 삼차방정식") only if there are none, and
+    last a number alone on its line (a textbook's exercise page)."""
+    return _split(res) or _split(res, bare=True) or _split(res, bare="alone")
 
 
 # a heading that opens the answer key ("정답", "정답 및 해설", "Answer key")
@@ -190,12 +233,14 @@ def _split(res, bare=False):
                 last, style = opened
                 restart = False
                 if bare:  # "34 삼차방정식" -> "34. 삼차방정식": heard as a number, then a pause
-                    text = BARE.sub(lambda m: f"{m.group(1)}. ", text, count=1)
+                    text = (ALONE if bare == "alone" else BARE).sub(
+                        lambda m: f"{m.group(1)}. ", text, count=1)
                 problems.append({"label": str(last) if section == 1 else f"{section}-{last}",
                                  "boxes": [b_ for b_, _ in pending] + [bbox],
-                                 "parts": [t for _, t in pending if t] + [text]})
+                                 "parts": [t for _, t in pending if t] + [text],
+                                 "at": [b_ for b_, t in pending if t] + [bbox]})
                 pending = []
-            elif b.get("block_label") == "paragraph_title":
+            elif b.get("block_label") == "paragraph_title" and bare != "alone":
                 # a section heading ("서술형", "7-2. 일차함수"), not problem text;
                 # the numbers may start again under it
                 restart = bool(problems)
@@ -208,6 +253,7 @@ def _split(res, bare=False):
                 problems[-1]["boxes"].append(bbox)
                 if text:
                     problems[-1]["parts"].append(text)
+                    problems[-1]["at"].append(bbox)
             else:
                 lead.append((bbox, text))
     if len(problems) < 2:
@@ -216,8 +262,12 @@ def _split(res, bare=False):
         problems[-1]["boxes"].append(bbox)
         if text:
             problems[-1]["parts"].append(text)
-    for b in loose:
-        p = _owner(problems, b["block_bbox"])
+            problems[-1]["at"].append(bbox)
+    # top to bottom, and left to right along a row, so that several of them
+    # that land in one problem ("① 4", "② 5", … under a figure) keep their order
+    loose = _rows(loose)
+    owners = [_owner(problems, b["block_bbox"]) for b in loose]  # before any of them is placed
+    for b, p in zip(loose, owners):
         p["boxes"].append(b["block_bbox"])
         text = (b.get("block_content") or "").strip()
         # A table's cells are problem data (a frequency table, a number list): its
@@ -225,10 +275,9 @@ def _split(res, bare=False):
         # row, as it does for a page read whole. Other markup ("<div><img>") is
         # figure scaffolding and stays out.
         if text and (not text.startswith("<") or b.get("block_label") == "table"):
-            if b["block_bbox"][1] < p["boxes"][0][1]:  # sits above the problem's first line
-                p["parts"].insert(0, text)
-            else:
-                p["parts"].append(text)
+            i = _slot(p["at"], b["block_bbox"])
+            p["parts"].insert(i, text)
+            p["at"].insert(i, b["block_bbox"])
     # Text before the first number ("[1~3] 다음을 읽고 …") is read with problem 1.
     if lead:
         problems[0]["boxes"][:0] = [b for b, _ in lead]

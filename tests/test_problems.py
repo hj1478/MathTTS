@@ -343,3 +343,38 @@ def test_the_answer_key_is_not_read():
     got = problems.split(res)
     assert [p["label"] for p in got] == ["24", "25"]
     assert got[1]["text"] == "25. 나"
+
+
+def test_choices_outside_the_reading_order_go_to_their_own_problem_in_order():
+    # two columns; problem 2 starts at the foot of the left one and its choices,
+    # which the OCR returned as unordered captions, sit at the top of the right one
+    res = page(block("text", [0, 0, 400, 50], "1. 가", 1),
+               block("text", [0, 900, 400, 950], "2. 그림과 같을 때 값은?", 2),
+               block("text", [500, 300, 900, 350], "3. 다", 3),
+               block("text", [500, 500, 900, 550], "① 18 ② 20 ③ 22", 4),
+               block("figure_title", [620, 101, 700, 140], "②5", None),
+               block("figure_title", [520, 100, 600, 142], "①4", None),
+               block("figure_title", [820, 500, 900, 548], "④ 24", None),
+               w=1000, h=1000)
+    got = problems.split(res)
+    assert got[1]["text"] == "2. 그림과 같을 때 값은?\n\n①4\n\n②5"
+    assert got[2]["text"] == "3. 다\n\n① 18 ② 20 ③ 22\n\n④ 24"
+
+
+def test_an_unordered_block_between_two_lines_is_read_between_them():
+    res = page(block("text", [0, 0, 400, 50], "1. 옳은 것은?", 1),
+               block("text", [0, 200, 400, 250], "③ 축으로 한다.", 2),
+               block("text", [0, 400, 400, 450], "2. 나", 3),
+               block("vision_footnote", [0, 100, 400, 150], "① 원점을 지난다.", None))
+    assert problems.split(res)[0]["text"] == "1. 옳은 것은?\n\n① 원점을 지난다.\n\n③ 축으로 한다."
+
+
+def test_a_number_alone_on_its_line_opens_a_problem_when_nothing_else_does():
+    res = page(block("paragraph_title", [0, 0, 100, 40], "1", 1),
+               block("paragraph_title", [0, 50, 400, 90], "다음 수의 제곱근을 구하시오.", 2),
+               block("text", [0, 100, 100, 140], "(1) 25", 3),
+               block("text", [0, 300, 100, 340], "2 ☀☀☀\n다음을 계산하시오.", 4),
+               block("text", [0, 350, 100, 390], "(1) 3", 5))
+    got = problems.split(res)
+    assert [p["label"] for p in got] == ["1", "2"]
+    assert got[0]["text"].startswith("1. ") and "제곱근" in got[0]["text"]

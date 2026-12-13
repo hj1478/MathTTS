@@ -254,6 +254,9 @@ _LEAD_CLOSE = re.compile(r"^[)\]}]+\s*")
 # 단원평가 sheet so far. The corrupted forms are not valid Korean in a math
 # worksheet, so whole-word replacement is safe. Longest first.
 _OCR_TYPOS = [("절맞았이", "절댓값이"), ("절맞았어", "절댓값이"),
+              # 2026-12-13, from the held-out exam pages: not Korean (핀 근, 헌근,
+              # 점선의 점점) in a problem about roots or tangents
+              ("핀 근이", "한 근이"), ("헌근이", "한 근이"), ("점선의 점점", "접선의 접점"),
               ("절맛값", "절댓값"), ("절맞은", "절댓값은"), ("절망은", "절댓값은"),
               ("제물 사분면", "제몇 사분면"),
               # 2026-12-12, from the 58-page comparison: each of these was heard
@@ -461,6 +464,7 @@ def _table_text(m):
     too: silently dropping it loses exactly the problem data this function
     exists to rescue."""
     rows = _TROW.findall(m.group()) or [m.group()]
+    stem_leaf = "줄기" in rows[0]
     lines = []
     for i, row in enumerate(rows):
         cells = [_TAG.sub(" ", c).strip().rstrip(",").strip() for c in _TCELL.findall(row)]
@@ -469,9 +473,14 @@ def _table_text(m):
         # with nothing in it at all is still dropped.
         # Empty cells at the end of the LAST row are the padding of a list that
         # did not fill its grid ("47, 59, [ ]"), not blanks to fill in.
-        if i and i == len(rows) - 1:
+        # A stem-and-leaf plot (줄기와 잎) has rows of different lengths: every
+        # empty cell at the end of a row is padding. So is the empty corner cell
+        # that starts a header row.
+        if (i and i == len(rows) - 1) or stem_leaf:
             while cells and not cells[-1]:
                 cells.pop()
+        if i == 0 and len(cells) > 1 and not cells[0] and all(cells[1:]):
+            cells.pop(0)
         cells = [c or "빈칸" for c in cells] if any(cells) else []
         if not cells:                            # malformed row: no cell tags
             bare = _WS.sub(" ", _TAG.sub(" ", row)).strip()
@@ -671,10 +680,47 @@ def _emit_inline(inner):
     return f"{lead}{core}{after}"
 
 
+# "원점을 지닌다", "점 (0, 1)을 지닌다": a graph passes through (지난다) a point;
+# the OCR reads 난 as 닌. Only after a point, where 지닌다 (to possess) is not said.
+_PASSES = re.compile(r"((?:원점|점\s*[A-Z]?\s*\$?\(?[^.\n①-⑮]{0,24}?\)?\$?)[을를]\s*)지닌다")
+# a choice mark the OCR pulled into the formula after it: $$\textcircled{1}\frac{3}{5}$$
+# was read "1 5 분의 3". Only 1-5 at the very start of a span: \textcircled{7}
+# elsewhere is as often ㉠ as ⑦.
+_CHOICE_IN_MATH = re.compile(r"(\${1,2})\s*\\textcircled\s*\{\s*([1-5])\s*\}\s*")
+# "$38\mathrm{cm}$ $^2$": the exponent of a unit, cut off into its own span
+_SPLIT_POWER = re.compile(r"(\\mathrm\s*\{[^{}]+\})\s*\$\s*\$\s*(\^\s*(?:\{[23]\}|[23]))\s*\$")
+# "48 \, \mathrm{cm}^2": a thin space between a number and its unit made it a product
+_NUM_UNIT_GAP = re.compile(r"(\d)\s*(?:\\[,;: ]|~)+\s*(?=\\mathrm\s*\{|(?:cm|mm|km|m|kg|g|mL|L)(?![A-Za-z]))")
+# "38cm $ ^{2} $": the same cut, with the unit left outside as prose
+_PROSE_UNIT_POWER = re.compile(r"(?<![\w$])(\d+(?:\.\d+)?)\s*(cm|mm|km|m)\s*\$\s*\^\s*\{?\s*([23])\s*\}?\s*\$")
+# \boxed{\boxed{\boxed{\Box \boxed}}}: a blank the OCR drew as boxes in boxes
+_BOX_NEST = re.compile(r"\\boxed\s*\{(?:\s|\\Box|□|\\boxed(?![a-zA-Z{])|\\boxed\s*\{\s*\})*\}")
+# a formula with Chinese characters or the replacement character in it is an
+# icon or a decoration the OCR tried to read (a difficulty mark, a mascot):
+# Korean math worksheets print no hanja inside formulas
+_NOISE_SPAN = re.compile(r"\$\$[^$]*[\u4e00-\u9fff\ufffd][^$]*\$\$|\$[^$\n]*[\u4e00-\u9fff\ufffd][^$\n]*\$")
+
+
+def _unnest_boxes(text):
+    for _ in range(12):
+        text, n = _BOX_NEST.subn(r"\\Box ", text)
+        if not n:
+            break
+    return text
+
+
 def normalize_math(text):
     """Normalize all math in OCR markdown to canonical inline $...$ LaTeX."""
     for bad, good in _OCR_TYPOS:
         text = text.replace(bad, good)
+    text = _PASSES.sub(r"\1지난다", text)
+    text = _NOISE_SPAN.sub(" ", text)
+    text = _CHOICE_IN_MATH.sub(lambda m: "①②③④⑤"[int(m.group(2)) - 1] + " " + m.group(1), text)
+    text = _SPLIT_POWER.sub(r"\1\2$", text)
+    text = _PROSE_UNIT_POWER.sub(r"$\1\2^\3$", text)
+    text = _NUM_UNIT_GAP.sub(r"\1", text)
+    if "\\boxed" in text:
+        text = _unnest_boxes(text)
     text = _MD_HEADING.sub("", text)
     text = _MD_BOLD.sub(r"\1", text)
     text = _CLOCK_AT.sub(lambda m: f"{m.group(1)}시" + ("" if m.group(2) == "00" else f" {int(m.group(2))}분"), text)

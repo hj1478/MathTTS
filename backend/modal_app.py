@@ -164,7 +164,7 @@ def pipeline_image(paddle="gpu"):
         image = image.pip_install("paddlepaddle-gpu==3.3.1", extra_index_url=PADDLE_GPU_INDEX)
     else:
         image = image.pip_install("paddlepaddle==3.3.1")
-    image = image.uv_pip_install("paddleocr==3.7.0", "paddlex[ocr]==3.7.2",
+    image = image.uv_pip_install("paddleocr==3.8.0", "paddlex[ocr]==3.8.0",
                                  "azure-cognitiveservices-speech==1.50.0")
     if paddle == "gpu":
         image = image.run_function(_download_weights, gpu=WEIGHTS_BUILD_GPU)
