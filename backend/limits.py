@@ -111,15 +111,7 @@ def retry_after(now, window_s=3600):
     return int((now // window_s + 1) * window_s - now) + 1
 
 
-def take_slot(put_if_absent, ip, now, limit, window_s=3600):
-    """Synchronous form of the slot claim -> (allowed, retry_after_seconds)."""
-    for key in slot_keys(ip, now, limit, window_s):
-        if put_if_absent(key):
-            return True, 0
-    return False, retry_after(now, window_s)
-
-
 def slot_bucket(key):
-    """Window number of a take_slot key (for cleanup), or None if not one."""
+    """Window number of a slot_keys key (for cleanup), or None if not one."""
     parts = key.split("|")  # an IPv6 /64 key holds "/" and ":" but never "|"
     return int(parts[-2]) if len(parts) >= 3 and parts[-2].isdigit() else None

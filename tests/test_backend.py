@@ -51,22 +51,15 @@ def test_quota_detection(detail, quota):
     assert limits.is_quota_error(detail) is quota
 
 
-def test_slots_cap_per_window():
-    taken = set()
-
-    def put_if_absent(key):
-        if key in taken:
-            return False
-        taken.add(key)
-        return True
-
+def test_slots_are_per_client_and_per_window():
     now = 7200.5
-    results = [limits.take_slot(put_if_absent, "1.2.3.4", now, limit=3) for _ in range(4)]
-    assert [ok for ok, _ in results] == [True, True, True, False]
-    assert 0 < results[-1][1] <= 3600
+    keys = limits.slot_keys("1.2.3.4", now, 3)
+    assert len(set(keys)) == 3
+    assert keys == limits.slot_keys("1.2.3.4", now + 100, 3)          # the same clock hour
     # another IP and the next window are independent
-    assert limits.take_slot(put_if_absent, "5.6.7.8", now, limit=3)[0]
-    assert limits.take_slot(put_if_absent, "1.2.3.4", now + 3600, limit=3)[0]
+    assert not set(keys) & set(limits.slot_keys("5.6.7.8", now, 3))
+    assert not set(keys) & set(limits.slot_keys("1.2.3.4", now + 3600, 3))
+    assert 0 < limits.retry_after(now) <= 3600
 
 
 def test_slot_bucket_roundtrip():
@@ -110,21 +103,21 @@ def test_stage_status(status, stages, audio, expected):
     assert " ".join(got.values()) == expected
 
 
-# --- job.run_job stage 3: plain and SSML speak.js passes run at the same time ---
-def _fake_speak(plain_code, ssml_raises=False):
-    """Stands in for job._speak: writes the file speak.js would, returns its exit code."""
-    from backend import job
+# --- job.run_job stage 3: the plain and SSML passes of one speak.js --both run ---
+PLAIN_OK, SSML_OK = "SUMMARY: 1 span(s), ok: 1", "(ssml) SUMMARY: 1 span(s), ok: 1"
+PLAIN_BAD = "SUMMARY: 1 span(s), ok: 0   UNSUPPORTED (placeholder in output): 1"
+SSML_BAD = "(ssml) SUMMARY: 1 span(s), ok: 1   SSML MALFORMED"
 
-    def speak(norm_path, out_dir, ssml):
+
+def _fake_speak(code=0, summary=(PLAIN_OK, SSML_OK)):
+    """Stands in for job._speak: writes the two files speak.js --both would,
+    returns its exit code and SUMMARY lines."""
+    def speak(norm_path, out_dir, casual=True):
         out_dir.mkdir(parents=True, exist_ok=True)
         base = norm_path.name.removesuffix(".norm.md")
-        if ssml:
-            if ssml_raises:
-                raise job.JobError("speech_stage_failed", "boom")
-            (out_dir / f"{base}.stitched.ssml").write_text("<speak/>", encoding="utf-8")
-            return 0, ["SUMMARY: ssml"]
         (out_dir / f"{base}.stitched.txt").write_text("엑스 더하기 일", encoding="utf-8")
-        return plain_code, ["SUMMARY: plain"]
+        (out_dir / f"{base}.stitched.ssml").write_text("<speak/>", encoding="utf-8")
+        return code, list(summary)
     return speak
 
 
@@ -149,17 +142,28 @@ def test_photo_reaches_the_ocr_call(tmp_path, monkeypatch):
 def test_speech_both_passes_ok(tmp_path, monkeypatch):
     sp = _run(tmp_path, monkeypatch, _fake_speak(0))["stages"]["speech"]
     assert sp["strict_ok"] and sp["ssml"] == "<speak/>"
-    assert sp["summary"] == ["SUMMARY: plain", "(ssml) SUMMARY: ssml"]
+    assert sp["summary"] == [PLAIN_OK, SSML_OK]
 
 
-@pytest.mark.parametrize("ssml_raises", [False, True])
-def test_speech_strict_failure_discards_ssml_pass(tmp_path, monkeypatch, ssml_raises):
+@pytest.mark.parametrize("summary", [
+    (PLAIN_BAD, SSML_OK), (PLAIN_BAD, SSML_BAD),
+    (PLAIN_OK, SSML_OK),   # exit 2 with no line saying why: taken as the plain pass
+    (PLAIN_BAD,),
+])
+def test_speech_strict_failure_discards_ssml_pass(tmp_path, monkeypatch, summary):
     # as in run.py, where the SSML pass never runs after a --strict failure
-    r = _run(tmp_path, monkeypatch, _fake_speak(2, ssml_raises))
+    r = _run(tmp_path, monkeypatch, _fake_speak(2, summary))
     sp = r["stages"]["speech"]
     assert not sp["strict_ok"] and sp["ssml"] is None
-    assert sp["summary"] == ["SUMMARY: plain"]
+    assert sp["summary"] == [summary[0]]
     assert not list((tmp_path / "work" / "stitched").glob("*.ssml"))
+
+
+def test_strict_failure_of_the_ssml_pass_alone_keeps_its_output(tmp_path, monkeypatch):
+    # the plain text is good; the SSML is returned for inspection but never sent to Azure
+    sp = _run(tmp_path, monkeypatch, _fake_speak(2, (PLAIN_OK, SSML_BAD)))["stages"]["speech"]
+    assert not sp["strict_ok"] and sp["ssml"] == "<speak/>"
+    assert sp["summary"] == [PLAIN_OK, SSML_BAD]
 
 
 # --- rate-limit identity ------------------------------------------------------
@@ -313,6 +317,7 @@ def _call_outcome(monkeypatch, modal_app, exc):
 def test_transient_modal_error_does_not_fail_a_live_job(api, monkeypatch):
     from grpclib import GRPCError, Status
     client, store, modal_app = api
+    monkeypatch.setattr(modal_app, "LOST_CHECK_EVERY_S", 0)        # ask Modal on both polls
     _job(store, "a1", "running", 30)
     _call_outcome(monkeypatch, modal_app, GRPCError(Status.UNAVAILABLE, "blip"))
     assert client.get("/jobs/a1").json()["status"] == "running"
@@ -343,6 +348,29 @@ def test_running_past_the_job_timeout_is_lost_without_asking_modal(api, monkeypa
     _job(store, "a5", "running", modal_app.RUNNING_LOST_AFTER_S + 5)
     _call_outcome(monkeypatch, modal_app, GRPCError(Status.UNAVAILABLE, "unreachable"))
     assert client.get("/jobs/a5").json()["error"]["code"] == "worker_lost"
+
+
+def test_polls_ask_modal_now_and_then_and_read_the_call_id_once(api, monkeypatch):
+    client, store, modal_app = api
+    _job(store, "a6", "running", 30)
+    asked, read = [], []
+
+    def get(timeout=None):
+        asked.append(timeout)
+        raise TimeoutError()                                       # still running
+    fc = type("FC", (), {"get": _Aio(get)})()
+    monkeypatch.setattr(modal_app.modal.FunctionCall, "from_id", staticmethod(lambda _id: fc))
+    store_get = store.get
+    monkeypatch.setattr(store, "get", _Aio(lambda k, default=None: (read.append(k), store_get(k, default))[1]))
+    for _ in range(4):
+        assert client.get("/jobs/a6").json()["status"] == "running"
+    assert len(asked) == 1                                         # not on every poll
+    monkeypatch.setattr(modal_app, "LOST_CHECK_EVERY_S", 0)        # the wait between two checks is over
+    assert client.get("/jobs/a6").json()["status"] == "running"
+    assert len(asked) == 2 and read.count("call:a6") == 1          # the id was kept
+    # and a call that has ended is still found
+    _call_outcome(monkeypatch, modal_app, None)
+    assert client.get("/jobs/a6").json()["error"]["code"] == "worker_lost"
 
 
 def _done_page(store, formal_ok=True):
@@ -389,6 +417,35 @@ def test_formal_audio_is_made_when_asked_and_only_once(api, monkeypatch):
     assert len(calls) == 1                                   # the stored MP3, no second Azure call
 
 
+def test_formal_audio_already_stored_is_not_made_again(api, monkeypatch):
+    # two requests at once for two problems: the later record write can drop the
+    # other's "formal" entry while its MP3 stays stored
+    client, store, modal_app = api
+    _done_page(store)
+    store.d["audio:abc123:1:formal"] = {"data": b"formal", "created": 0}
+    calls = _fake_tts(monkeypatch, modal_app, ("ready", "", b"again"))
+    assert "formal" not in client.get("/jobs/abc123").json()["audio"]["problems"][0]
+    r = client.post("/jobs/abc123/formal-audio?problem=1")
+    assert r.json()["status"] == "ready" and not calls            # no Azure call
+    assert not [k for k in store.d if k.startswith("rl:tts:")]     # and none of its hourly budget
+    assert client.get("/audio/abc123/1?style=formal").content == b"formal"
+    assert client.get("/jobs/abc123").json()["audio"]["problems"][0]["formal"]["url"] == r.json()["url"]
+
+
+def test_a_problem_number_too_long_for_int_is_404(api, monkeypatch):
+    # int() raises on a digit string longer than 4300: that was a 500
+    client, store, modal_app = api
+    _done_page(store)
+    calls = _fake_tts(monkeypatch, modal_app, ("ready", "", b"x"))
+    long = "9" * 5000
+    r = client.get(f"/audio/abc123/{long}")
+    assert r.status_code == 404 and r.json()["error"]["code"] == "not_found"
+    assert client.post(f"/jobs/abc123/formal-audio?problem={long}").status_code == 404
+    assert client.get("/audio/abc123/²").status_code == 404
+    assert client.get("/audio/abc123/0001").content == b"one"     # leading zeros still count
+    assert not calls
+
+
 def test_formal_audio_that_fails_is_not_recorded(api, monkeypatch):
     client, store, modal_app = api
     _done_page(store)
@@ -427,6 +484,18 @@ def test_formal_audio_has_its_own_hourly_budget(api, monkeypatch):
     assert _post_image(client).status_code == 202            # job slots are separate
 
 
+def test_job_slots_cap_per_hour(api, monkeypatch):
+    # the claim itself (web()'s take_slot): every slot once, then 429 until the hour ends
+    client, store, modal_app = api
+    monkeypatch.setattr(modal_app, "RATE_LIMIT_PER_HOUR", 3)
+    from fastapi.testclient import TestClient
+    client = TestClient(modal_app.web.local())  # the limit is read when the app is built
+    codes = [_post_image(client) for _ in range(4)]
+    assert [r.status_code for r in codes] == [202, 202, 202, 429]
+    assert 0 < int(codes[-1].headers["Retry-After"]) <= 3600
+    assert len([k for k in store.d if k.startswith("rl:")]) == 3
+
+
 def test_ipv6_clients_share_a_budget_per_64(api, monkeypatch):
     client, store, modal_app = api
     monkeypatch.setattr(modal_app, "RATE_LIMIT_PER_HOUR", 1)
@@ -463,3 +532,32 @@ def test_cleanup_dates_audio_by_its_job_without_downloading_it(monkeypatch, tmp_
     modal_app.cleanup.local()
     assert set(store.d) == {"job:new", "audio:new"}
     assert not [k for k in read if k.startswith("audio:")]
+
+
+def test_cleanup_reads_each_job_record_once_and_dates_folders_by_it(monkeypatch, tmp_path):
+    import os
+
+    from backend import modal_app
+    store = _FakeDict()
+    monkeypatch.setattr(modal_app, "store", store)
+    monkeypatch.setattr(modal_app, "JOBS_DIR", tmp_path)
+    monkeypatch.setattr(modal_app, "volume", type("V", (), {"commit": lambda self: None})())
+    old = time.time() - modal_app.RETENTION_S - 60
+    new = time.time()
+    store.d.update({"job:old": {"created": old}, "job:new": {"created": new}})
+    for name in ("old", "new", "gone", "fresh"):       # the last two have no record
+        (tmp_path / name).mkdir()
+        (tmp_path / name / "upload.png").write_bytes(b"x")
+    for p in (tmp_path / "gone" / "upload.png", tmp_path / "gone"):
+        os.utime(p, (old, old))
+    read = []
+    get = store.get
+
+    def tracking_get(k, default=None):
+        read.append(k)
+        return get(k, default)
+    monkeypatch.setattr(store, "get", tracking_get)
+    modal_app.cleanup.local()
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["fresh", "new"]
+    assert set(store.d) == {"job:new"}
+    assert read.count("job:old") == 1 and read.count("job:new") == 1

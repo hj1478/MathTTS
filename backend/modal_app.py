@@ -99,6 +99,9 @@ RETENTION_S = 24 * 3600        # uploads, audio and job records
 # only when its record has gone this long without an update: the check adds
 # ~0.24 s to a poll (docs/FINDINGS.md, 2026-10-19), and a live worker writes at each stage.
 LOST_CHECK_AFTER_S = 10
+# ...and then not on every poll (one every 0.5 s) but this often, per web
+# container: a lost job is reported at most this much later.
+LOST_CHECK_EVERY_S = 5
 # A running job's record is written at every stage and Modal stops the call at
 # JOB_TIMEOUT_S, so a running record this old has no worker behind it, whatever
 # Modal answers (or fails to answer) about the call.
@@ -677,17 +680,30 @@ def web():
     from modal.exception import ClientClosed, ConnectionError as ModalConnectionError
     unreachable = (GRPCError, ModalConnectionError, ClientClosed, OSError)
 
+    # job id -> [its call's id once read (it never changes), when this container
+    # last asked about it]
+    asked = {}
+
     async def call_ended(job_id, rec):
         """True once the spawned call has certainly finished, by return or by crash
         (out-of-memory, timeout, lost container). False while it may still run,
-        and when Modal can't be asked right now: failed is final, so a live job
-        must not be marked failed over a network blip."""
-        call = await store.get.aio(_call_key(job_id))
-        if not call:
-            # spawn in flight, or lost with the web container that made it
-            return time.time() - rec["created"] > SPAWN_LOST_AFTER_S
+        when Modal can't be asked right now, and when it was asked less than
+        LOST_CHECK_EVERY_S ago: failed is final, so a live job must not be
+        marked failed over a network blip."""
+        if len(asked) > 1000:  # jobs long finished; a job still polled is read again
+            asked.clear()
+        seen = asked.setdefault(job_id, [None, 0.0])
+        if time.time() - seen[1] < LOST_CHECK_EVERY_S:
+            return False
+        seen[1] = time.time()
+        if seen[0] is None:
+            call = await store.get.aio(_call_key(job_id))
+            if not call:
+                # spawn in flight, or lost with the web container that made it
+                return time.time() - rec["created"] > SPAWN_LOST_AFTER_S
+            seen[0] = call["id"]
         try:
-            await modal.FunctionCall.from_id(call["id"]).get.aio(timeout=0)
+            await modal.FunctionCall.from_id(seen[0]).get.aio(timeout=0)
         except TimeoutError:
             return False  # builtin TimeoutError: no output yet, still queued or running
         except unreachable as e:
@@ -698,6 +714,12 @@ def web():
             # RemoteError, OutputExpiredError, or run()'s own exception
             return True
         return True
+
+    def problem_number(s):
+        """A problem's 1-based number from the URL, or None. isascii: "²".isdigit()
+        is True, but int("²") raises; the length: int() also raises on a digit
+        string longer than 4300 (a 500, not a 404), and no page has 10,000 problems."""
+        return int(s) if s.isascii() and s.isdigit() and len(s) <= 4 else None
 
     def audio_url(request, name, **params):
         proto = request.headers.get("x-forwarded-proto")
@@ -713,9 +735,9 @@ def web():
             return error(404, "not_found", "작업을 찾을 수 없습니다. 24시간이 지나 삭제되었을 수 있습니다.")
         if rec.get("status") != "done":
             return error(409, "not_done", "아직 처리가 끝나지 않았습니다.")
-        if problem and not (problem.isascii() and problem.isdigit()):
+        n = problem_number(problem) if problem else None
+        if problem and n is None:
             return error(404, "not_found", "문제를 찾을 수 없습니다.")
-        n = int(problem) if problem else None
 
         def pick(result):
             """-> (speech, audio entry) of the page or of problem n, or None."""
@@ -743,22 +765,28 @@ def web():
             return answer("ready")  # made before: no second Azure call
         if not formal["strict_ok"] or not formal["ssml"]:
             return answer("skipped")
-        slot, wait = await take_slot(f"tts:{client_ip(request)}", FORMAL_AUDIO_LIMIT_PER_HOUR)
-        if slot is None:
-            return error(429, "rate_limited",
-                         f"요청이 너무 많습니다. 한 시간에 {FORMAL_AUDIO_LIMIT_PER_HOUR}번까지 요청할 수 있습니다.",
-                         headers={"Retry-After": str(wait)})
-        try:
-            status, detail, data = await formal_tts.remote.aio(formal["ssml"])
-        except Exception as e:
-            status, detail, data = "failed", f"{type(e).__name__}: {e}", None
-        if status != "ready" or not data:
-            print(f"[job {job_id}] formal audio {problem or 'page'} {status}: {detail}", flush=True)
-            return answer(status if status != "ready" else "failed")  # not recorded: may be asked again
-        await store.put.aio(_audio_key(job_id, n, formal=True),
-                            {"data": data, "created": rec["created"]})
-        # the job is done, so the worker no longer writes its record; re-read it,
-        # another problem's formal audio may have been recorded meanwhile
+        # The MP3 can be stored without the record saying so: the record is read
+        # and then written (below), so of two requests at once for two problems
+        # the later write drops the other's entry. Then only the record is
+        # mended here; Azure is not asked again.
+        if not await store.contains.aio(_audio_key(job_id, n, formal=True)):
+            slot, wait = await take_slot(f"tts:{client_ip(request)}", FORMAL_AUDIO_LIMIT_PER_HOUR)
+            if slot is None:
+                return error(429, "rate_limited",
+                             f"요청이 너무 많습니다. 한 시간에 {FORMAL_AUDIO_LIMIT_PER_HOUR}번까지 요청할 수 있습니다.",
+                             headers={"Retry-After": str(wait)})
+            try:
+                status, detail, data = await formal_tts.remote.aio(formal["ssml"])
+            except Exception as e:
+                status, detail, data = "failed", f"{type(e).__name__}: {e}", None
+            if status != "ready" or not data:
+                print(f"[job {job_id}] formal audio {problem or 'page'} {status}: {detail}", flush=True)
+                return answer(status if status != "ready" else "failed")  # not recorded: may be asked again
+            await store.put.aio(_audio_key(job_id, n, formal=True),
+                                {"data": data, "created": rec["created"]})
+        # the job is done, so the worker no longer writes its record; re-read it
+        # right before the write, another problem's formal audio may have been
+        # recorded meanwhile
         rec = await store.get.aio(_key(job_id)) or rec
         pick(rec["result"])[1]["formal"] = {"status": "ready",
                                              "message": FORMAL_AUDIO_MESSAGES["ready"]}
@@ -836,10 +864,10 @@ def web():
 
     @api.get("/audio/{job_id}/{n}", name="get_problem_audio")
     async def get_problem_audio(job_id: str, n: str, style: str = ""):
-        # isascii: "²".isdigit() is True, but int("²") raises (a 500, not a 404)
-        if not job_id.isalnum() or not (n.isascii() and n.isdigit()):
+        number = problem_number(n)
+        if not job_id.isalnum() or number is None:
             return error(404, "not_found", "음성 파일이 없습니다.")
-        audio = await store.get.aio(_audio_key(job_id, int(n), formal=style == "formal"))
+        audio = await store.get.aio(_audio_key(job_id, number, formal=style == "formal"))
         if audio is None:
             return error(404, "not_found", "음성 파일이 없습니다. 24시간이 지나 삭제되었을 수 있습니다.")
         return Response(audio["data"], media_type="audio/mpeg", headers={
@@ -856,16 +884,6 @@ def cleanup():
 
     now = time.time()
     cutoff = now - RETENTION_S
-    removed = 0
-    if JOBS_DIR.exists():
-        for d in JOBS_DIR.iterdir():
-            rec = store.get(_key(d.name))
-            created = rec["created"] if rec else max(
-                (p.stat().st_mtime for p in d.rglob("*")), default=d.stat().st_mtime)
-            if created < cutoff:
-                shutil.rmtree(d, ignore_errors=True)
-                removed += 1
-        volume.commit()
     current = int(now // 3600)
     stale, audio, created = [], [], {}
     for key in store.keys():
@@ -885,14 +903,25 @@ def cleanup():
     # the MP3 bytes aren't downloaded just to read a timestamp. Audio whose job
     # record is already gone is past retention too.
     # audio:<id> and audio:<id>:<problem>, each also with ":formal". A job created while keys() was being
-    # listed can have its audio listed but not its record: look that record up
-    # again rather than delete fresh audio.
+    # listed can have its audio (or its folder) listed but not its record: look
+    # that record up again rather than delete fresh audio.
     def job_created(job_id):
         if job_id not in created:
             rec = store.get(_key(job_id))
             created[job_id] = rec.get("created", 0) if rec else 0
         return created[job_id]
     stale += [key for key in audio if job_created(key.split(":")[1]) < cutoff]
+    # A job's folder is dated by its record too, read once above; a folder whose
+    # record is gone, by its newest file.
+    removed = 0
+    if JOBS_DIR.exists():
+        for d in JOBS_DIR.iterdir():
+            made = job_created(d.name) or max(
+                (p.stat().st_mtime for p in d.rglob("*")), default=d.stat().st_mtime)
+            if made < cutoff:
+                shutil.rmtree(d, ignore_errors=True)
+                removed += 1
+        volume.commit()
     for key in stale:
         store.pop(key, None)
     print(f"[cleanup] removed {removed} job folder(s), {len(stale)} record(s)")
