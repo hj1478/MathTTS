@@ -13,6 +13,7 @@ Note: the voice INSIDE a .ssml file's <voice> tag was fixed when speak.js wrote
 it (its --voice flag); --voice here only affects the plain versions.
 
 Usage:  python pipeline/tts_full.py [--stitched ./stitched] [--out ./audio]
+                                    [--only NAME ...]
 """
 import argparse
 import sys
@@ -21,14 +22,26 @@ from pathlib import Path
 from pipeline.azure_tts import make_config, synth
 
 
+def stitched_files(folder, only=None):
+    """The *.stitched.* files to speak; with `only`, just those page names
+    (<name>.stitched.txt / .ssml)."""
+    files = sorted(Path(folder).glob("*.stitched.*"))
+    if only is not None:
+        names = set(only)
+        files = [f for f in files if f.name.split(".stitched.")[0] in names]
+    return files
+
+
 def main():
     ap = argparse.ArgumentParser(description="Speak whole stitched problems (plain vs SSML A/B).")
     ap.add_argument("--stitched", default="./work/stitched", help="folder with *.stitched.txt/.ssml (default ./work/stitched)")
     ap.add_argument("--out", default="./work/audio", help="output folder (default ./work/audio)")
     ap.add_argument("--voice", default="ko-KR-SunHiNeural", help="voice for the PLAIN versions")
+    ap.add_argument("--only", nargs="+", metavar="NAME",
+                    help="speak only these pages (<NAME>.stitched.*), not the whole folder")
     a = ap.parse_args()
 
-    files = sorted(Path(a.stitched).glob("*.stitched.*"))
+    files = stitched_files(a.stitched, a.only)
     if not files:
         sys.exit(f"No *.stitched.txt / *.stitched.ssml in {a.stitched} — "
                  "generate them with: node pipeline/speech/speak.js --write ./stitched ...")

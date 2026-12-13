@@ -173,7 +173,8 @@ def stage34(a):
 
     lines = [l.strip() for l in PROBLEMS_30.read_text(encoding="utf-8").splitlines() if l.strip()]
     base = run_dir(a.run) / (a.route or "stage34-30problems")
-    (base / "norm").mkdir(parents=True, exist_ok=True)
+    for sub in ("norm", "audio"):   # Azure does not create the folder it writes into
+        (base / sub).mkdir(parents=True, exist_ok=True)
     print(f"[meter] run {a.run}  {len(lines)} problem(s)  phase {a.phase}")
     for i, line in enumerate(lines, 1):
         pid = f"p{i:02d}"
@@ -186,7 +187,7 @@ def stage34(a):
             norm.write_text(normalize.normalize_math(line), encoding="utf-8")
             meter.stage("speech", problems=1)
             try:
-                (_, _, strict_ok, _), formal = job._both_readings(
+                (_, _, strict_ok, _), _ = job._both_readings(
                     norm, base / "stitched", base / "stitched_formal")
                 note = "" if strict_ok else "strict failed"
             except job.JobError as e:
@@ -196,14 +197,14 @@ def stage34(a):
             # what job.run_job does for one problem: its casual SSML, one Azure call
             if ssml_path.exists():
                 meter.stage("tts", problem=pid)
-                status, detail = job._synthesize(ssml_path.read_text(encoding="utf-8").strip(),
-                                                 base / "audio" / f"{pid}.mp3")
+                status, _ = job._synthesize(ssml_path.read_text(encoding="utf-8").strip(),
+                                            base / "audio" / f"{pid}.mp3")
                 meter.stage(None)
                 note += f" casual {status}"
             # POST /jobs/{id}/formal-audio: the formal reading, only when asked for
             if formal_path.exists():
                 meter.set_tags(problem=pid)
-                status, detail, _ = job.formal_audio(formal_path.read_text(encoding="utf-8").strip())
+                status, _, _ = job.formal_audio(formal_path.read_text(encoding="utf-8").strip())
                 note += f" formal {status}"
         print(f"  {pid} {note}", flush=True)
 

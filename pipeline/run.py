@@ -13,7 +13,8 @@ stage can still be re-run in isolation with its own CLI:
 
 speak.js is resolved relative to THIS file, not the caller's cwd, and runs
 with --strict: a span that would stitch as a placeholder stops the pipeline
-before stage 4 pays Azure to read the placeholder aloud.
+before stage 4 pays Azure to read the placeholder aloud. Stage 4 speaks only
+the pages of this run, not whatever else is in the stage 3 folder.
 
 Usage:
   python pipeline/run.py fixtures/question_1.png
@@ -67,7 +68,8 @@ def collect_images(a):
 
 def run_stage(tag, cmd, cwd=None):
     print(f"[{tag}] {' '.join(str(c) for c in cmd)}")
-    with meter.span("subprocess", item=Path(str(cmd[1])).name, ssml="--ssml" in cmd) as m:
+    with meter.span("subprocess", item=Path(str(cmd[1])).name,
+                    ssml="--ssml" in cmd or "--both" in cmd) as m:
         proc = subprocess.run([str(c) for c in cmd], cwd=cwd)
         m["exit"], m["ok"] = proc.returncode, proc.returncode == 0
     if proc.returncode != 0:
@@ -127,6 +129,9 @@ def main():
             _, md_path = ocr_vl.run_image(img, out, device)
             print(f"  {Path(img).name} -> {md_path}")
             mds.append(Path(md_path))
+            # a .dots.md from an earlier --dots run patched the OLD text of this
+            # page; left here, stage 2 would prefer it to what the OCR just read
+            Path(md_path).with_suffix(".dots.md").unlink(missing_ok=True)
         # drop the multi-GB VL model before spawning node — it starves speak.js
         # (same lesson as inbox_eval.py)
         ocr_vl._pipeline = None
@@ -182,12 +187,15 @@ def main():
         sys.exit(f"no .norm.md files in {out} — nothing to stitch")
 
     # --- stage 3: Korean math speech (plain + SSML, for the A/B wavs) ------
+    # One node process writes both (--both), with the one combo that reaches
+    # the stitched files: the default second combo only fills a console table.
     meter.stage(None if a.skip_speak else "speech", pages=len(norms))
     if a.skip_speak:
         print(f"[stage 3] skipped — reusing {a.stitched}/*")
     else:
         stitch_dir = Path(a.stitched).resolve()
-        base = ["node", SPEAK_JS, "--voice", a.voice, "--write", stitch_dir]
+        base = ["node", SPEAK_JS, "--both", "--combos", "clearspeak/default",
+                "--voice", a.voice, "--write", stitch_dir]
         if not a.lenient:
             base.insert(2, "--strict")
         norm_abs = [p.resolve() for p in norms]
@@ -200,7 +208,6 @@ def main():
         for t in targets:
             t.unlink(missing_ok=True)
         run_stage("stage 3", base + norm_abs)
-        run_stage("stage 3", base + ["--ssml"] + norm_abs)
         missing = [t.name for t in targets if not t.exists()]
         if missing:
             sys.exit(f"[stage 3] speak.js wrote no output for {', '.join(missing)} "
@@ -211,9 +218,12 @@ def main():
     if a.skip_tts:
         print("[stage 4] skipped — no Azure synthesis")
         return
+    # only this run's pages: the folder also holds what earlier runs stitched,
+    # and each file in it is a paid Azure call
     run_stage("stage 4", [sys.executable, HERE / "tts_full.py",
                           "--stitched", a.stitched, "--out", a.audio,
-                          "--voice", a.voice])
+                          "--voice", a.voice,
+                          "--only", *[p.name.removesuffix(".norm.md") for p in norms]])
     meter.stage(None)
 
 

@@ -312,7 +312,7 @@ def main():
                     else "problem as the model split the page (plain text, no SSML)"
                     if route.startswith("direct") else "problem")
             out += [f"### Azure TTS, per {unit}", "", tts, ""]
-        ftts, ft = section_tts(recs, route, "tts_formal")
+        ftts, _ = section_tts(recs, route, "tts_formal")
         if ftts:
             out += ["### Azure TTS, formal reading: a separate cost per listener request, "
                     "not part of a job", "", ftts, ""]

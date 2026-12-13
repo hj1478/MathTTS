@@ -29,7 +29,9 @@ def openai_cfg(model_flag=None):
 
 def chat_json(cfg, system, user, tag, temperature=None):
     """One JSON-object chat completion. Returns (parsed dict, "") on success,
-    (None, error_string) after 3 failed attempts (5xx/429/malformed JSON)."""
+    (None, error_string) after 3 failed attempts (5xx/429/malformed JSON), or
+    at once on any other status: a wrong key or a bad request fails the same
+    way every time, and waiting 25 s per page does not change it."""
     body = {"model": cfg["model"],
             "response_format": {"type": "json_object"},
             "messages": [{"role": "system", "content": system},
@@ -50,6 +52,8 @@ def chat_json(cfg, system, user, tag, temperature=None):
                 meter.llm_usage(m, r)
                 if r.status_code != 200:
                     last = f"HTTP {r.status_code}: {r.text[:300]}"
+                    if r.status_code != 429 and r.status_code < 500:
+                        return None, f"LLM call failed for {tag} — {last}"
                     continue
                 data = json.loads(r.json()["choices"][0]["message"]["content"])
                 if not isinstance(data, dict):

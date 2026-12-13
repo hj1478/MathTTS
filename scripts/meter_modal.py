@@ -71,7 +71,7 @@ def containers():
     return json.loads(out or "[]")
 
 
-def wait_for_zero(what="worker"):
+def wait_for_zero():
     """Block until the app has no running container. Returns seconds waited."""
     t = time.monotonic()
     while True:
