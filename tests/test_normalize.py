@@ -321,3 +321,136 @@ def test_table_cells_are_kept_apart_and_blanks_are_said():
     assert "9 0.30" not in rows[0] and rows[0].count(",") == 2
     assert "빈칸" in rows[1]
     assert ",," not in rows[2].replace(" ", "")  # a cell's own comma is not doubled
+
+
+# --- the rules from the held-out pages, and what they must leave alone
+
+@pytest.mark.parametrize("src,expected", [
+    # an icon the OCR read as a formula is dropped...
+    ("$$ \\sqrt{(-4)^{2}}= 囗  이旦로 $$ 다음", "  다음"),
+    (r"$\text{難}$ $x+1$", "  $x+1$"),
+    # ...but a hanja in the PROSE between two formulas takes nothing with it
+    ("$x$는 漢字 $y$", "$x$는 漢字 $y$"),
+    ("$$y=x^2$$\n\n다음 중 옳은 것은? 圖\n\n$$y=2x$$", "$$y=x^2$$\n\n다음 중 옳은 것은? 圖\n\n$$y=2x$$"),
+])
+def test_noise_span_is_dropped_but_not_the_prose_between_formulas(src, expected):
+    assert normalize_math(src) == expected
+
+
+@pytest.mark.parametrize("src,expected", [
+    (r"$$ \textcircled{1}\frac{3}{5} $$", r"① $$\frac{3}{5}$$"),
+    (r"$\textcircled{2} x+1$ $\textcircled{3} x+2$", "② $x+1$ ③ $x+2$"),
+    (r"$\textcircled{1}$", "① "),                       # no empty $$ left behind
+    (r"$\textcircled{7}$", r"$\textcircled{7}$"),       # as often ㉠ as ⑦
+])
+def test_choice_mark_leaves_the_formula(src, expected):
+    assert normalize_math(src) == expected
+
+
+def test_choice_mark_after_a_formula_does_not_join_it():
+    """The "$" before a bare mark closes the formula before it."""
+    out = normalize_math(r"① $x+1$ \textcircled{2} $x+2$")
+    assert "$x+1$" in out and "$x+2$" in out and "②$" not in out
+
+
+@pytest.mark.parametrize("src,expected", [
+    ("① 원점을 지닌다", "① 원점을 지난다"),
+    ("② 점 (0,1)을 지닌다", "② 점 $(0,1)$을 지난다"),
+    ("두 점 A, B를 지닌다", "두 점 A, B를 지난다"),
+    ("장점을 지닌다", "장점을 지닌다"),                  # 지닌다: to have
+    ("두 그래프는 공통점을 지닌다.", "두 그래프는 공통점을 지닌다."),
+    ("점수가 가장 높은 학생을 지닌다", "점수가 가장 높은 학생을 지닌다"),
+])
+def test_passes_through_only_after_a_point(src, expected):
+    assert normalize_math(src) == expected
+
+
+def test_stem_and_leaf_needs_a_cell_that_says_only_stem():
+    plot = ("<table><tr><td>줄기</td><td>잎</td><td></td></tr><tr><td>1</td><td>2</td><td></td></tr>"
+            "<tr><td>2</td><td>5</td><td>6</td></tr></table>")
+    assert "빈칸" not in normalize_math(plot)
+    other = ("<table><tr><td>줄기의 길이</td><td>10</td><td></td></tr>"
+             "<tr><td>도수</td><td></td><td></td></tr><tr><td>합</td><td>1</td><td>2</td></tr></table>")
+    assert normalize_math(other).count("빈칸") == 3      # blanks to fill in are still said
+
+
+# --- bare LaTeX in prose
+
+@pytest.mark.parametrize("src,expected", [
+    # a script with no unicode form keeps its braces as grouping, not as 중괄호
+    ("a_{n+1} = a_{n} + 2", "$a_{n+1} = a_n + 2$"),
+    ("S_{n}=n^{2}", "$S_n=n^2$"),
+    ("x^{2n+10}", "$x^{2n+10}$"),
+    ("a_{n}의 값", "$a_n$의 값"),
+    ("2^{N}", "$2^N$"),
+    ("÷{(-2)⁴×(-2)}", r"$\div \{(-2)^4\times (-2)\}$"),   # a printed brace still is one
+    # a kept command is part of the expression around it
+    (r"\log_{2} 8", r"$\log_2 8$"),
+    (r"\lim_{x \to 0} f(x)", r"$\lim_{x \to 0} f(x)$"),
+    (r"\overline{AB} \perp \overline{CD}", r"$\overline{AB} \perp \overline{CD}$"),
+    (r"\overline{AB} = 3", r"$\overline{AB} = 3$"),
+    (r"③ +\frac{5}{4}", r"③ $+\frac{5}{4}$"),
+    (r"선분 \overline{AB} 의 길이", r"선분 $\overline{AB}$ 의 길이"),
+    # ...but the items of a list stay apart (one span is read "1 콤마 2 콤마"),
+    # and so does a number a space away from a fraction
+    (r"1, 2, \frac{1}{2}, 3", r"1, 2, $\frac{1}{2}$, 3"),
+    (r"(\frac{1}{2}, 3)", r"$(\frac{1}{2}, 3)$"),
+    (r"10 \frac{1}{2}", r"10 $\frac{1}{2}$"),
+    (r"figure \frac{1}{2}", r"figure $\frac{1}{2}$"),
+])
+def test_bare_latex_in_prose(src, expected):
+    assert normalize_math(src) == expected
+
+
+def test_prose_is_told_from_a_span_by_position():
+    """An environment that never closes is prose: it must not take the rest of
+    the page into one formula."""
+    out = normalize_math("\\begin{cases} x+y=1 \\\\ 다음 물음에 답하시오.\n\n2. 다음 중 옳은 것은?")
+    assert "$$" not in out and "cases" not in out
+    assert "$x+y=1$" in out and "\n\n2. 다음 중 옳은 것은?" in out
+    assert normalize_math("$$") == "$$"                   # not "$$$$"
+    assert "cases" not in normalize_math("1. 다음을 풀어라. \\begin{cases} x+y=1 \\\\ x-y=3 \\end{cases")
+
+
+@pytest.mark.parametrize("src,expected", [
+    ("13÷4=3⋯1", r"$13\div 4=$몫 3 나머지 1"),
+    # inside a span the words go in \text, or the span would stop being math
+    (r"$13 \div 4 = 3 ⋯ 1$", r"$13 \div 4 = \text{몫 }3\text{ 나머지 }1$"),
+    (r"$29 \div 6 = 4 \cdots 5$", r"$29 \div 6 = \text{몫 }4\text{ 나머지 }5$"),
+    # no division before it: a sequence, or an equation's label
+    ("1 2 3 ⋯ 10", "1 2 3 … 10"),
+    ("$1+2+3 ⋯ 10$", "$1+2+3 … 10$"),
+    (r"$3x+y=21\cdots 1$", r"$3x+y=21\cdots 1$"),
+])
+def test_remainder_only_after_a_division(src, expected):
+    assert normalize_math(src) == expected
+
+
+@pytest.mark.parametrize("src,expected", [
+    (r"$(3) \times (4) = 12$", r"$(3) \times (4) = 12$"),   # an operand, not a marker
+    (r"$(2) + 3 = 5$", "$(2) + 3 = 5$"),
+    ("$(1) x+1$", "(1) $x+1$"),                              # a marker still leaves
+    ("$(1) -5$", "(1) $-5$"),
+])
+def test_list_marker_in_a_span_is_not_an_operand(src, expected):
+    assert normalize_math(src) == expected
+
+
+@pytest.mark.parametrize("src,expected", [
+    ("sin^2 x + cos^2 x = 1", "사인 제곱 x + 코사인 제곱 $x = 1$"),
+    (r"\sin^{2} x", "사인 제곱 x"),
+    ("tan^3 x", "탄젠트 세제곱 x"),
+    ("sin 30°", "사인 $30°$"),
+])
+def test_trig_word_takes_its_power_along(src, expected):
+    assert normalize_math(src) == expected
+
+
+@pytest.mark.parametrize("src,expected", [
+    ("축척이 1:50에 해당", "축척이 $1:50$에 해당"),
+    ("속력의 비가 3:30에 가까울 때", "속력의 비가 $3:30$에 가까울 때"),
+    ("a:b=2:30에 맞게", "$a:b=2:30$에 맞게"),
+    ("준비 3:30에 출발", "준비 3시 30분에 출발"),          # 준비 is not 비
+])
+def test_ratio_before_a_time_particle_stays_a_ratio(src, expected):
+    assert normalize_math(src) == expected
