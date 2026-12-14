@@ -1205,13 +1205,13 @@ set end to end. None of this is deployed: the backend still reads the old way.
 >
 > The figures in this note are the ones written down at the time, in the code
 > comments and the session; they were not measured again on 2026-11-29. The
-> `mathtts` clips in `survey_full/` and `30 problems/ours/` were made with these
+> `mathtts` clips in `experiments/survey_full/` and `experiments/30 problems/ours/` were made with these
 > three changes, so they are 5% faster than what production reads today.
 
 **Changed as a result.** `pipeline/speech/speak.js` and its tests (commits on
 `feat/speech-pacing`), `eval/cases.json`, `eval/problems.md` section H. The 30
 problems, both sets of audio, the choices and the answer key are in
-`survey_full/` (untracked).
+`experiments/survey_full/`.
 
 **Still open.**
 - With the second voice off, a root's end is not marked: √(2+1) and √2+1, and

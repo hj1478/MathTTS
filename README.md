@@ -216,6 +216,9 @@ exists to test.
 | `eval/` | Golden cases and the record of problems found |
 | `tests/` | pytest suite |
 | `docs/` | API reference, the findings log (`docs/FINDINGS.md`), worksheets |
+| `experiments/` | The listening experiments: `30 problems/` (problems, both sets of audio, the script that made them), `survey/` and `survey_full/` (what listeners heard, choices, answer key), and the two survey zip files as sent out |
+| `heldout/` | The held-out accuracy test: sources, readings and judge verdicts (`results/`), hand-grading sheets, logs. The page images are not in git |
+| `demo/` | Screenshots of the website and the phone app |
 
 Everything the pipeline and the eval scripts write goes under `work/`, which is
 not in git: `work/pages/`, `work/output/`, `work/stitched/` and `work/audio/`

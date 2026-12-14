@@ -9,7 +9,7 @@ document its own work folder so runs cannot read each other's files.
             (light; use it when the OCR is to run on Modal, not on this machine).
   local     pipeline/run.py, one process per document (a PDF or an image), as
             it is used by hand. Per-stage timing; OCR on this machine.
-  stage34   "30 problems/problems_latex.txt", one problem per line, through
+  stage34   "experiments/30 problems/problems_latex.txt", one problem per line, through
             the service's stage 3 and 4 code (backend/job.py): normalize ->
             speak.js (casual + formal) -> one Azure call for the casual
             reading, and one more for the formal reading (the on-demand
@@ -57,7 +57,7 @@ sys.path.insert(0, str(ROOT))
 
 SAMPLE_DIRS = [ROOT / "work" / "inbox", ROOT / "fixtures"]
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff", ".webp"}
-PROBLEMS_30 = ROOT / "30 problems" / "problems_latex.txt"
+PROBLEMS_30 = ROOT / "experiments" / "30 problems" / "problems_latex.txt"
 
 
 def safe(name):
