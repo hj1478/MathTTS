@@ -22,8 +22,8 @@ dependencies = []
 # 3.7.0 / paddlex 3.7.2). This is the CPU paddle build; the Modal worker image
 # installs the CUDA build of the same version (backend/modal_app.py).
 ocr = [
-    "paddleocr==3.7.0",
-    "paddlex[ocr]==3.7.2",
+    "paddleocr==3.8.0",
+    "paddlex[ocr]==3.8.0",
     "paddlepaddle==3.3.1",
     "pypdfium2==5.11.0",
 ]

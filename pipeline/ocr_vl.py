@@ -34,7 +34,7 @@ WHY engine="transformers" MUST NOT BE ADDED
 
 INSTALL GOTCHA
   `pip install paddleocr` alone raises DependencyError at pipeline creation;
-  `pip install "paddlex[ocr]==3.7.2"` is also required (see pyproject.toml).
+  `pip install "paddlex[ocr]==3.8.0"` is also required (see pyproject.toml).
   Model weights (PP-DocLayoutV3 + PaddleOCR-VL) auto-download from HuggingFace
   to ~/.paddlex/official_models/ on first run — hundreds of MB.
 """

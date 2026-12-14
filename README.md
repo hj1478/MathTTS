@@ -427,7 +427,7 @@ via the best-effort salvage path (visible in the `SUMMARY:` line).
 
 | Component | Version | Date checked |
 |---|---|---|
-| paddleocr / paddlex / paddlepaddle | 3.7.0 / 3.7.2 / 3.3.1 | 2026-07 |
+| paddleocr / paddlex / paddlepaddle | 3.8.0 / 3.8.0 / 3.3.1 | 2026-12 |
 | speech-rule-engine | 5.0.0-rc.4 | 2026-07 |
 | temml | ^0.13.3 | 2026-07 |
 | azure-cognitiveservices-speech | 1.50.0 | 2026-07 |

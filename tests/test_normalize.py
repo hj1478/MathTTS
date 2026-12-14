@@ -454,3 +454,16 @@ def test_trig_word_takes_its_power_along(src, expected):
 ])
 def test_ratio_before_a_time_particle_stays_a_ratio(src, expected):
     assert normalize_math(src) == expected
+
+
+def test_ocr_misspellings_from_the_paddleocr_3_8_runs():
+    n = normalize_math
+    assert n("절망없이 가장 작은 수는 0이다") == "절댓값이 가장 작은 수는 0이다"
+    assert n("가장 가까운 정수의 절맞이 같을 때") == "가장 가까운 정수의 절댓값이 같을 때"
+    assert n("a단계의 바둑둑의 개수") == "a단계의 바둑돌의 개수"
+    assert n("바둑을 사용하여 모양을 만들") == "바둑돌을 사용하여 모양을 만들"
+    assert n("최대 몇 개의 모듈을 만들 수 있는지") == "최대 몇 개의 모둠을 만들 수 있는지"
+    assert n("어느 것을 곱해도 향상 자연수가 되는") == "어느 것을 곱해도 항상 자연수가 되는"
+    assert n("명세인 것을 <보기>에서 꼬는 것은?") == "명제인 것을 <보기>에서 고른 것은?"
+    # the real words stay where the phrase is not the misread one
+    assert n("성적이 향상되었다") == "성적이 향상되었다" and n("바둑을 두었다") == "바둑을 두었다"

@@ -269,7 +269,16 @@ _OCR_TYPOS = [("절맞았이", "절댓값이"), ("절맞았어", "절댓값이")
               ("옮지 않은", "옳지 않은"), ("올지 않은", "옳지 않은"),
               ("못과 나머지", "몫과 나머지"), ("끌로 고치", "꼴로 고치"),
               ("어떤 끝이어야", "어떤 꼴이어야"), ("닭음", "닮음"),
-              ("나늦셈", "나눗셈"), ("겪은선", "꺾은선")]
+              ("나늦셈", "나눗셈"), ("겪은선", "꺾은선"),
+              # 2026-12-14, from the PaddleOCR 3.8.0 runs. 절망없이 and 절맞이 are
+              # two more shapes of 절댓값이; 바둑둑 is no word. The rest are real
+              # words, so each is tied to the phrase it was misread in: 모둠 (a
+              # group of students) read as 모듈, 항상 as 향상, 고른 as 꼬는.
+              ("절망없이", "절댓값이"), ("절맞이", "절댓값이"),
+              ("바둑둑", "바둑돌"), ("바둑을 사용하여", "바둑돌을 사용하여"),
+              ("모듈을 만들", "모둠을 만들"), ("각 모듈에", "각 모둠에"), ("개의 모듈을", "개의 모둠을"),
+              ("향상 자연수", "항상 자연수"), ("명세인 것을", "명제인 것을"),
+              ("에서 꼬는 것은", "에서 고른 것은")]
 # \overrightarrow{AB} is 반직선 AB, but the OCR writes it for a 선분 too (the bar
 # over AB). A ray has no length: when one is set equal to something or stands
 # in a ratio, anywhere in the text, every one in that text is a segment.
