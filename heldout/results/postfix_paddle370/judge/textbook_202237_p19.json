@@ -1,0 +1,37 @@
+{
+ "page": "textbook_202237_p19",
+ "labels": {
+  "A": "haiku",
+  "B": "opus",
+  "C": "pipeline"
+ },
+ "judge": "claude-fable-5-2",
+ "returned": {
+  "pipeline": true,
+  "haiku": true,
+  "opus": true
+ },
+ "problems": [
+  {
+   "number": "9",
+   "has_figure": false,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "wrong",
+     "note": "The page has (3) −2, −√5, but it was heard as '3 마이너스 2, 마이너스 루트 5', which sounds like 3−2; the sub-items were also read out of order with the (1) label dropped."
+    }
+   ]
+  }
+ ]
+}

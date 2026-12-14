@@ -1,0 +1,591 @@
+{
+ "id": "84cda3cee618640c0358c2e4",
+ "status": "done",
+ "stage": null,
+ "stage_status": {
+  "ocr": "done",
+  "normalize": "done",
+  "speech": "done",
+  "tts": "done"
+ },
+ "created_at": 1797174219,
+ "expires_at": 1797260619,
+ "stages": {
+  "ocr": {
+   "text": "11. 그림은 연립방정식  $ \\left\\{\\begin{array}{l}x+y=3\\\\x-y=1\\end{array}\\right. $의 해를 구하기 위하여 두 일차방정식의 그래프를 좌표평면 위에 나타낸 것이다. 이 연립방정식의 해는?\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_203_434_642_747.jpg\" alt=\"Image\" width=\"21%\" /></div>\n\n\n①  $ x=1 $,  $ y=1 $\n\n②  $ x=1 $,  $ y=2 $\n\n③  $ x=2 $,  $ y=1 $\n\n④  $ x=2 $,  $ y=2 $\n\n12. 그림과 같이  $ \\overline{AB} = \\overline{AC} $ 인 이등변삼각형 ABC에서  $ \\angle ACB $의 외각의 크기가  $ 110^{\\circ} $일 때,  $ \\angle ABC $의 크기는?\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_244_981_602_1276.jpg\" alt=\"Image\" width=\"17%\" /></div>\n\n\n<div style=\"text-align: center;\">C</div>\n\n\n①  $ 65^{\\circ} $\n\n②  $ 70^{\\circ} $\n\n③  $ 75^{\\circ} $\n\n④  $ 80^{\\circ} $\n\n13. 그림에서 □ABCD∼□EFGH 일 때, GH의 길이는?\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_255_1482_643_1727.jpg\" alt=\"Image\" width=\"19%\" /></div>\n\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_713_1573_912_1727.jpg\" alt=\"Image\" width=\"9%\" /></div>\n\n\n① 1cm ② 2cm ③ 3cm ④ 4cm\n\n14. 그림은 어느 카페에서 판매하는 빵 3종류와 음료 2종류를 나타낸 것이다. 빵과 음료를 각각 한 가지씩 주문하는 경우의 수는?\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_293_2076_559_2255.jpg\" alt=\"Image\" width=\"13%\" /></div>\n\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_605_2076_876_2259.jpg\" alt=\"Image\" width=\"13%\" /></div>\n\n\n① 5 ② 6 ③ 7 ④ 8\n\n15.  $ \\sqrt{3} \\times \\sqrt{6} = \\sqrt{3 \\times 6} = \\sqrt{3^2 \\times 2} = a\\sqrt{2} $ 일 때, 수  $ a $의 값은?\n\n① 1 ② 2 ③ 3 ④ 4\n\n16. 이차방정식  $ (x-2)(x-6)=0 $의 한 근이 2이다.\n\n다른 한 근은?\n\n① 6 ② 7 ③ 8 ④ 9\n\n\n\n17. 이차함수  $ y = -(x - 1)^2 + 2 $의 그래프에 대한 설명으로 옳은 것은?\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_1077_619_1411_933.jpg\" alt=\"Image\" width=\"16%\" /></div>\n\n\n① 원점을 지난다.\n\n② 아래로 볼록하다.\n\n③ 직선  $ x=2 $ 를 축으로 한다.\n\n④ 꼭짓점의 좌표는 (1, 2)이다\n\n18. 그림과 같이 $\\overline{AB} = 5\\mathrm{cm}$ 인 직각삼각형 ABC 에서 $\\cos B = \\frac{4}{5}$ 일 때, $\\overline{BC}$ 의 길이는?\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_1151_1229_1468_1472.jpg\" alt=\"Image\" width=\"15%\" /></div>\n\n\n①  $ 1 \\, cm $\n\n②  $ 2 \\, cm $\n\n③  $ 3 \\, cm $\n\n④  $ 4 \\, cm $\n\n19. 그림과 같이 원 O 위에 서로 다른 네 점 A, B, C, D가 있다. 호 AB에 대한 원주각 ∠ADB=35°일 때, ∠ACB의 크기는?\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_1175_1782_1440_2076.jpg\" alt=\"Image\" width=\"13%\" /></div>\n\n\n<div style=\"text-align: center;\">B</div>\n\n\n①  $ 25^{\\circ} $\n\n②  $ 30^{\\circ} $\n\n③  $ 35^{\\circ} $\n\n④  $ 40^{\\circ} $\n\n20. 자료는 학생 10명의 턱걸이 횟수를 조사하여 나타낸 것이다. 이 자료의 최빈값은?\n\n(단위: 회)\n\n\n\n\n<table border=1 style='margin: auto; word-wrap: break-word;'><tr><td style='text-align: center; word-wrap: break-word;'>6</td><td style='text-align: center; word-wrap: break-word;'>5</td><td style='text-align: center; word-wrap: break-word;'>5</td><td style='text-align: center; word-wrap: break-word;'>6</td><td style='text-align: center; word-wrap: break-word;'>5</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>7</td><td style='text-align: center; word-wrap: break-word;'>7</td><td style='text-align: center; word-wrap: break-word;'>5</td><td style='text-align: center; word-wrap: break-word;'>8</td><td style='text-align: center; word-wrap: break-word;'>5</td></tr></table>\n\n① 5 회 ② 6 회 ③ 7 회 ④ 8 회"
+  },
+  "normalized": {
+   "text": "11. 그림은 연립방정식  $\\left\\{\\begin{array}{l}x+y=3\\\\x-y=1\\end{array}\\right.$의 해를 구하기 위하여 두 일차방정식의 그래프를 좌표평면 위에 나타낸 것이다. 이 연립방정식의 해는?\n\n   \n\n\n①  $x=1$,  $y=1$\n\n②  $x=1$,  $y=2$\n\n③  $x=2$,  $y=1$\n\n④  $x=2$,  $y=2$\n\n12. 그림과 같이  $\\overline{AB} = \\overline{AC}$ 인 이등변삼각형 ABC에서  $\\angle ACB$의 외각의 크기가  $110°$일 때,  $\\angle ABC$의 크기는?\n\n   \n\n\n C \n\n\n①  $65°$\n\n②  $70°$\n\n③  $75°$\n\n④  $80°$\n\n13. 그림에서 사각형 ABCD∼사각형 EFGH 일 때, GH의 길이는?\n\n   \n\n\n   \n\n\n① $1\\mathrm{cm}$ ② $2\\mathrm{cm}$ ③ $3\\mathrm{cm}$ ④ $4\\mathrm{cm}$\n\n14. 그림은 어느 카페에서 판매하는 빵 3종류와 음료 2종류를 나타낸 것이다. 빵과 음료를 각각 한 가지씩 주문하는 경우의 수는?\n\n   \n\n\n   \n\n\n① 5 ② 6 ③ 7 ④ 8\n\n15.  $\\sqrt{3} \\times \\sqrt{6} = \\sqrt{3 \\times 6} = \\sqrt{3^2 \\times 2} = a\\sqrt{2}$ 일 때, 수  $a$의 값은?\n\n① 1 ② 2 ③ 3 ④ 4\n\n16. 이차방정식  $(x-2)(x-6)=0$의 한 근이 2이다.\n\n다른 한 근은?\n\n① 6 ② 7 ③ 8 ④ 9\n\n\n\n17. 이차함수  $y = -(x - 1)^2 + 2$의 그래프에 대한 설명으로 옳은 것은?\n\n   \n\n\n① 원점을 지난다.\n\n② 아래로 볼록하다.\n\n③ 직선  $x=2$ 를 축으로 한다.\n\n④ 꼭짓점의 좌표는 $(1, 2)$이다\n\n18. 그림과 같이 $\\overline{AB} = 5\\mathrm{cm}$ 인 직각삼각형 ABC 에서 $\\cos B = \\frac{4}{5}$ 일 때, $\\overline{BC}$ 의 길이는?\n\n   \n\n\n①  $1\\mathrm{cm}$\n\n②  $2\\mathrm{cm}$\n\n③  $3\\mathrm{cm}$\n\n④  $4\\mathrm{cm}$\n\n19. 그림과 같이 원 O 위에 서로 다른 네 점 A, B, C, D가 있다. 호 AB에 대한 원주각 $\\angle ADB=35°$일 때, $\\angle ACB$의 크기는?\n\n   \n\n\n B \n\n\n①  $25°$\n\n②  $30°$\n\n③  $35°$\n\n④  $40°$\n\n20. 자료는 학생 10명의 턱걸이 횟수를 조사하여 나타낸 것이다. 이 자료의 최빈값은?\n\n(단위: 회)\n\n\n\n\n\n\n6, 5, 5, 6, 5\n\n7, 7, 5, 8, 5\n\n\n\n① 5 회 ② 6 회 ③ 7 회 ④ 8 회"
+  },
+  "math_spans": [
+   {
+    "source": "$\\left\\{\\begin{array}{l}x+y=3\\\\x-y=1\\end{array}\\right.$",
+    "latex": "\\left\\{\\begin{array}{l}x+y=3\\\\x-y=1\\end{array}\\right.",
+    "display": false
+   },
+   {
+    "source": "$x=1$",
+    "latex": "x=1",
+    "display": false
+   },
+   {
+    "source": "$y=1$",
+    "latex": "y=1",
+    "display": false
+   },
+   {
+    "source": "$y=2$",
+    "latex": "y=2",
+    "display": false
+   },
+   {
+    "source": "$x=2$",
+    "latex": "x=2",
+    "display": false
+   },
+   {
+    "source": "$\\overline{AB} = \\overline{AC}$",
+    "latex": "\\overline{AB} = \\overline{AC}",
+    "display": false
+   },
+   {
+    "source": "$\\angle ACB$",
+    "latex": "\\angle ACB",
+    "display": false
+   },
+   {
+    "source": "$110°$",
+    "latex": "110°",
+    "display": false
+   },
+   {
+    "source": "$\\angle ABC$",
+    "latex": "\\angle ABC",
+    "display": false
+   },
+   {
+    "source": "$65°$",
+    "latex": "65°",
+    "display": false
+   },
+   {
+    "source": "$70°$",
+    "latex": "70°",
+    "display": false
+   },
+   {
+    "source": "$75°$",
+    "latex": "75°",
+    "display": false
+   },
+   {
+    "source": "$80°$",
+    "latex": "80°",
+    "display": false
+   },
+   {
+    "source": "$1\\mathrm{cm}$",
+    "latex": "1\\mathrm{cm}",
+    "display": false
+   },
+   {
+    "source": "$2\\mathrm{cm}$",
+    "latex": "2\\mathrm{cm}",
+    "display": false
+   },
+   {
+    "source": "$3\\mathrm{cm}$",
+    "latex": "3\\mathrm{cm}",
+    "display": false
+   },
+   {
+    "source": "$4\\mathrm{cm}$",
+    "latex": "4\\mathrm{cm}",
+    "display": false
+   },
+   {
+    "source": "$\\sqrt{3} \\times \\sqrt{6} = \\sqrt{3 \\times 6} = \\sqrt{3^2 \\times 2} = a\\sqrt{2}$",
+    "latex": "\\sqrt{3} \\times \\sqrt{6} = \\sqrt{3 \\times 6} = \\sqrt{3^2 \\times 2} = a\\sqrt{2}",
+    "display": false
+   },
+   {
+    "source": "$a$",
+    "latex": "a",
+    "display": false
+   },
+   {
+    "source": "$(x-2)(x-6)=0$",
+    "latex": "(x-2)(x-6)=0",
+    "display": false
+   },
+   {
+    "source": "$y = -(x - 1)^2 + 2$",
+    "latex": "y = -(x - 1)^2 + 2",
+    "display": false
+   },
+   {
+    "source": "$(1, 2)$",
+    "latex": "(1, 2)",
+    "display": false
+   },
+   {
+    "source": "$\\overline{AB} = 5\\mathrm{cm}$",
+    "latex": "\\overline{AB} = 5\\mathrm{cm}",
+    "display": false
+   },
+   {
+    "source": "$\\cos B = \\frac{4}{5}$",
+    "latex": "\\cos B = \\frac{4}{5}",
+    "display": false
+   },
+   {
+    "source": "$\\overline{BC}$",
+    "latex": "\\overline{BC}",
+    "display": false
+   },
+   {
+    "source": "$\\angle ADB=35°$",
+    "latex": "\\angle ADB=35°",
+    "display": false
+   },
+   {
+    "source": "$25°$",
+    "latex": "25°",
+    "display": false
+   },
+   {
+    "source": "$30°$",
+    "latex": "30°",
+    "display": false
+   },
+   {
+    "source": "$35°$",
+    "latex": "35°",
+    "display": false
+   },
+   {
+    "source": "$40°$",
+    "latex": "40°",
+    "display": false
+   }
+  ],
+  "problems": [
+   {
+    "label": "11",
+    "boxes": [
+     [
+      0.0741,
+      0.0739,
+      0.4662,
+      0.2606
+     ]
+    ],
+    "normalized": {
+     "text": "11. 그림은 연립방정식  $\\left\\{\\begin{array}{l}x+y=3\\\\x-y=1\\end{array}\\right.$의 해를 구하기 위하여 두 일차방정식의 그래프를 좌표평면 위에 나타낸 것이다. 이 연립방정식의 해는?\n\n①  $x=1$,  $y=1$\n②  $x=1$,  $y=2$\n③  $x=2$,  $y=1$\n④  $x=2$,  $y=2$"
+    },
+    "speech": {
+     "text": "11. 그림은 연립방정식 첫째, x 플러스 y 는 3 둘째, x 마이너스 y 는 1 의 해를 구하기 위하여 두 일차방정식의 그래프를 좌표평면 위에 나타낸 것이다. 이 연립방정식의 해는?\n\n① x 는 1 , y 는 1 \n② x 는 1 , y 는 2 \n③ x 는 2 , y 는 1 \n④ x 는 2 , y 는 2",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십일번\">11.</sub><break time=\"400ms\"/> 그림은 연립방정식 첫째, x 플러스 <say-as interpret-as=\"characters\">y</say-as> 는 삼 <break time=\"750ms\"/> 둘째, x 마이너스 <say-as interpret-as=\"characters\">y</say-as> 는 일 의 해를 구하기 위하여 두 일차방정식의 그래프를 좌표평면 위에 나타낸 것이다. 이 연립방정식의 해는?\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 는 일 , <say-as interpret-as=\"characters\">y</say-as> 는 일 \n<break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 는 일 , <say-as interpret-as=\"characters\">y</say-as> 는 <prosody rate=\"-25%\">이</prosody> \n<break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 는 <prosody rate=\"-25%\">이</prosody> , <say-as interpret-as=\"characters\">y</say-as> 는 일 \n<break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 는 <prosody rate=\"-25%\">이</prosody> , <say-as interpret-as=\"characters\">y</say-as> 는 <prosody rate=\"-25%\">이</prosody></prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 9 span(s), ok: 9",
+      "(ssml) SUMMARY: 9 span(s), ok: 9"
+     ],
+     "formal": {
+      "text": "11. 그림은 연립방정식 첫째, x 더하기 y 는 3 둘째, x 빼기 y 는 1 의 해를 구하기 위하여 두 일차방정식의 그래프를 좌표평면 위에 나타낸 것이다. 이 연립방정식의 해는?\n\n① x 는 1 , y 는 1 \n② x 는 1 , y 는 2 \n③ x 는 2 , y 는 1 \n④ x 는 2 , y 는 2",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십일번\">11.</sub><break time=\"400ms\"/> 그림은 연립방정식 첫째, x 더하기 <say-as interpret-as=\"characters\">y</say-as> 는 삼 <break time=\"750ms\"/> 둘째, x 빼기 <say-as interpret-as=\"characters\">y</say-as> 는 일 의 해를 구하기 위하여 두 일차방정식의 그래프를 좌표평면 위에 나타낸 것이다. 이 연립방정식의 해는?\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 는 일 , <say-as interpret-as=\"characters\">y</say-as> 는 일 \n<break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 는 일 , <say-as interpret-as=\"characters\">y</say-as> 는 <prosody rate=\"-25%\">이</prosody> \n<break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 는 <prosody rate=\"-25%\">이</prosody> , <say-as interpret-as=\"characters\">y</say-as> 는 일 \n<break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 는 <prosody rate=\"-25%\">이</prosody> , <say-as interpret-as=\"characters\">y</say-as> 는 <prosody rate=\"-25%\">이</prosody></prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 9 span(s), ok: 9",
+       "(ssml) SUMMARY: 9 span(s), ok: 9"
+      ]
+     }
+    }
+   },
+   {
+    "label": "12",
+    "boxes": [
+     [
+      0.0731,
+      0.2989,
+      0.4612,
+      0.4506
+     ]
+    ],
+    "normalized": {
+     "text": "12. 그림과 같이  $\\overline{AB} = \\overline{AC}$ 인 이등변삼각형 ABC에서  $\\angle ACB$의 외각의 크기가  $110°$일 때,  $\\angle ABC$의 크기는?\n\nC\n\n①  $65°$\n②  $70°$\n③  $75°$\n④  $80°$"
+    },
+    "speech": {
+     "text": "12. 그림과 같이 선분 A B 는 선분 A C 인 이등변삼각형 ABC에서 각 A C B 의 외각의 크기가 110 도 일 때, 각 A B C 의 크기는?\n\nC\n\n① 65 도 \n② 70 도 \n③ 75 도 \n④ 80 도",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십이번\">12.</sub><break time=\"400ms\"/> 그림과 같이 선분 A B 는 선분 A C 인 이등변삼각형 ABC에서 각 <say-as interpret-as=\"characters\">A</say-as> <say-as interpret-as=\"characters\">C</say-as> <say-as interpret-as=\"characters\">B</say-as> 의 외각의 크기가 백십 도 일 때, 각 <say-as interpret-as=\"characters\">A</say-as> <say-as interpret-as=\"characters\">B</say-as> <say-as interpret-as=\"characters\">C</say-as> 의 크기는?\n\nC\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 육십오 도 \n<break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 칠십 도 \n<break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 칠십오 도 \n<break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 팔십 도</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 8 span(s), ok: 8",
+      "(ssml) SUMMARY: 8 span(s), ok: 8"
+     ],
+     "formal": {
+      "text": "12. 그림과 같이 선분 A B 는 선분 A C 인 이등변삼각형 ABC에서 각 A C B 의 외각의 크기가 110 도 일 때, 각 A B C 의 크기는?\n\nC\n\n① 65 도 \n② 70 도 \n③ 75 도 \n④ 80 도",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십이번\">12.</sub><break time=\"400ms\"/> 그림과 같이 선분 A B 는 선분 A C 인 이등변삼각형 ABC에서 각 <say-as interpret-as=\"characters\">A</say-as> <say-as interpret-as=\"characters\">C</say-as> <say-as interpret-as=\"characters\">B</say-as> 의 외각의 크기가 백십 도 일 때, 각 <say-as interpret-as=\"characters\">A</say-as> <say-as interpret-as=\"characters\">B</say-as> <say-as interpret-as=\"characters\">C</say-as> 의 크기는?\n\nC\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 육십오 도 \n<break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 칠십 도 \n<break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 칠십오 도 \n<break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 팔십 도</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 8 span(s), ok: 8",
+       "(ssml) SUMMARY: 8 span(s), ok: 8"
+      ]
+     }
+    }
+   },
+   {
+    "label": "13",
+    "boxes": [
+     [
+      0.076,
+      0.4915,
+      0.4509,
+      0.6289
+     ]
+    ],
+    "normalized": {
+     "text": "13. 그림에서 사각형 ABCD∼사각형 EFGH 일 때, GH의 길이는?\n\n① $1\\mathrm{cm}$ ② $2\\mathrm{cm}$ ③ $3\\mathrm{cm}$ ④ $4\\mathrm{cm}$"
+    },
+    "speech": {
+     "text": "13. 그림에서 사각형 ABCD∼사각형 EFGH 일 때, GH의 길이는?\n\n① 1 센티미터 ② 2 센티미터 ③ 3 센티미터 ④ 4 센티미터",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십삼번\">13.</sub><break time=\"400ms\"/> 그림에서 사각형 ABCD∼사각형 EFGH 일 때, GH의 길이는?\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 일 센티미터 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 이 센티미터 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 삼 센티미터 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 사 센티미터</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 4 span(s), ok: 4",
+      "(ssml) SUMMARY: 4 span(s), ok: 4"
+     ],
+     "formal": {
+      "text": "13. 그림에서 사각형 ABCD∼사각형 EFGH 일 때, GH의 길이는?\n\n① 1 센티미터 ② 2 센티미터 ③ 3 센티미터 ④ 4 센티미터",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십삼번\">13.</sub><break time=\"400ms\"/> 그림에서 사각형 ABCD∼사각형 EFGH 일 때, GH의 길이는?\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 일 센티미터 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 이 센티미터 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 삼 센티미터 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 사 센티미터</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 4 span(s), ok: 4",
+       "(ssml) SUMMARY: 4 span(s), ok: 4"
+      ]
+     }
+    }
+   },
+   {
+    "label": "14",
+    "boxes": [
+     [
+      0.0741,
+      0.6645,
+      0.4874,
+      0.8137
+     ]
+    ],
+    "normalized": {
+     "text": "14. 그림은 어느 카페에서 판매하는 빵 3종류와 음료 2종류를 나타낸 것이다. 빵과 음료를 각각 한 가지씩 주문하는 경우의 수는?\n\n① 5 ② 6 ③ 7 ④ 8"
+    },
+    "speech": {
+     "text": "14. 그림은 어느 카페에서 판매하는 빵 3종류와 음료 2종류를 나타낸 것이다. 빵과 음료를 각각 한 가지씩 주문하는 경우의 수는?\n\n① 5 ② 6 ③ 7 ④ 8",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십사번\">14.</sub><break time=\"400ms\"/> 그림은 어느 카페에서 판매하는 빵 3종류와 음료 2종류를 나타낸 것이다. 빵과 음료를 각각 한 가지씩 주문하는 경우의 수는?\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 오 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 육 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 칠 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 팔</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 0 span(s), ok: 0",
+      "(ssml) SUMMARY: 0 span(s), ok: 0"
+     ],
+     "formal": {
+      "text": "14. 그림은 어느 카페에서 판매하는 빵 3종류와 음료 2종류를 나타낸 것이다. 빵과 음료를 각각 한 가지씩 주문하는 경우의 수는?\n\n① 5 ② 6 ③ 7 ④ 8",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십사번\">14.</sub><break time=\"400ms\"/> 그림은 어느 카페에서 판매하는 빵 3종류와 음료 2종류를 나타낸 것이다. 빵과 음료를 각각 한 가지씩 주문하는 경우의 수는?\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 오 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 육 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 칠 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 팔</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 0 span(s), ok: 0",
+       "(ssml) SUMMARY: 0 span(s), ok: 0"
+      ]
+     }
+    }
+   },
+   {
+    "label": "15",
+    "boxes": [
+     [
+      0.0756,
+      0.8507,
+      0.4879,
+      0.8661
+     ]
+    ],
+    "normalized": {
+     "text": "15.  $\\sqrt{3} \\times \\sqrt{6} = \\sqrt{3 \\times 6} = \\sqrt{3^2 \\times 2} = a\\sqrt{2}$ 일 때, 수  $a$의 값은?\n① 1 ② 2 ③ 3 ④ 4"
+    },
+    "speech": {
+     "text": "15. 루트 3 곱하기 루트 6 같다 루트 3 곱하기 6 같다 루트 3 제곱 곱하기 2 같다 a 루트 2 일 때, 수 a 의 값은?\n① 1 ② 2 ③ 3 ④ 4",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십오번\">15.</sub><break time=\"400ms\"/> 루트 삼 <break time=\"250ms\"/> 곱하기 루트 육 <break time=\"250ms\"/> 같다 루트 삼 곱하기 육 <break time=\"250ms\"/> 같다 루트 삼 <prosody rate=\"-15%\">제곱</prosody> 곱하기 이 <break time=\"250ms\"/> 같다 <say-as interpret-as=\"characters\">a</say-as> 루트 이 일 때, 수 <say-as interpret-as=\"characters\">a</say-as> 의 값은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 일 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 이 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 삼 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 사</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 2 span(s), ok: 2",
+      "(ssml) SUMMARY: 2 span(s), ok: 2"
+     ],
+     "formal": {
+      "text": "15. 루트 3 곱하기 루트 6 같다 루트 3 곱하기 6 같다 루트 3 제곱 곱하기 2 같다 a 루트 2 일 때, 수 a 의 값은?\n① 1 ② 2 ③ 3 ④ 4",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십오번\">15.</sub><break time=\"400ms\"/> 루트 삼 <break time=\"250ms\"/> 곱하기 루트 육 <break time=\"250ms\"/> 같다 루트 삼 곱하기 육 <break time=\"250ms\"/> 같다 루트 삼 <prosody rate=\"-15%\">제곱</prosody> 곱하기 이 <break time=\"250ms\"/> 같다 <say-as interpret-as=\"characters\">a</say-as> 루트 이 일 때, 수 <say-as interpret-as=\"characters\">a</say-as> 의 값은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 일 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 이 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 삼 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 사</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 2 span(s), ok: 2",
+       "(ssml) SUMMARY: 2 span(s), ok: 2"
+      ]
+     }
+    }
+   },
+   {
+    "label": "16",
+    "boxes": [
+     [
+      0.0756,
+      0.8661,
+      0.4879,
+      0.8891
+     ]
+    ],
+    "normalized": {
+     "text": "16. 이차방정식  $(x-2)(x-6)=0$의 한 근이 2이다.\n다른 한 근은?\n① 6 ② 7 ③ 8 ④ 9"
+    },
+    "speech": {
+     "text": "16. 이차방정식 괄호 열고 x 마이너스 2 괄호 닫고 곱하기 괄호 열고 x 마이너스 6 괄호 닫고 는 0 의 한 근이 2이다.\n다른 한 근은?\n① 6 ② 7 ③ 8 ④ 9",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십육번\">16.</sub><break time=\"400ms\"/> 이차방정식 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 마이너스 이 괄호 닫고 <break time=\"250ms\"/> 곱하기 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 마이너스 육 괄호 닫고 는 영 의 한 근이 2이다.\n다른 한 근은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 육 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 칠 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 팔 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 구</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 1 span(s), ok: 1",
+      "(ssml) SUMMARY: 1 span(s), ok: 1"
+     ],
+     "formal": {
+      "text": "16. 이차방정식 괄호 열고 x 빼기 2 괄호 닫고 곱하기 괄호 열고 x 빼기 6 괄호 닫고 는 0 의 한 근이 2이다.\n다른 한 근은?\n① 6 ② 7 ③ 8 ④ 9",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십육번\">16.</sub><break time=\"400ms\"/> 이차방정식 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 빼기 이 괄호 닫고 <break time=\"250ms\"/> 곱하기 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 빼기 육 괄호 닫고 는 영 의 한 근이 2이다.\n다른 한 근은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 육 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 칠 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 팔 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 구</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 1 span(s), ok: 1",
+       "(ssml) SUMMARY: 1 span(s), ok: 1"
+      ]
+     }
+    }
+   },
+   {
+    "label": "17",
+    "boxes": [
+     [
+      0.5096,
+      0.1709,
+      0.9121,
+      0.3254
+     ]
+    ],
+    "normalized": {
+     "text": "17. 이차함수  $y = -(x - 1)^2 + 2$의 그래프에 대한 설명으로 옳은 것은?\n\n① 원점을 지난다.\n② 아래로 볼록하다.\n③ 직선  $x=2$ 를 축으로 한다.\n④ 꼭짓점의 좌표는 $(1, 2)$이다"
+    },
+    "speech": {
+     "text": "17. 이차함수 y 는 마이너스 괄호 열고 x 마이너스 1 괄호 닫고 제곱 플러스 2 의 그래프에 대한 설명으로 옳은 것은?\n\n① 원점을 지난다.\n② 아래로 볼록하다.\n③ 직선 x 는 2 를 축으로 한다.\n④ 꼭짓점의 좌표는 괄호 열고 1, 2 괄호 닫고 이다",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십칠번\">17.</sub><break time=\"400ms\"/> 이차함수 <break time=\"120ms\"/> <say-as interpret-as=\"characters\">y</say-as> 는 마이너스 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 마이너스 일 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 플러스 이 의 그래프에 대한 설명으로 옳은 것은?\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 원점을 지난다.\n<break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 아래로 볼록하다.\n<break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 직선 <say-as interpret-as=\"characters\">x</say-as> 는 <prosody rate=\"-25%\">이</prosody> 를 축으로 한다.\n<break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 꼭짓점의 좌표는 괄호 열고 일, 이 괄호 닫고 이다</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 3 span(s), ok: 3",
+      "(ssml) SUMMARY: 3 span(s), ok: 3"
+     ],
+     "formal": {
+      "text": "17. 이차함수 y 는 마이너스 괄호 열고 x 빼기 1 괄호 닫고 제곱 더하기 2 의 그래프에 대한 설명으로 옳은 것은?\n\n① 원점을 지난다.\n② 아래로 볼록하다.\n③ 직선 x 는 2 를 축으로 한다.\n④ 꼭짓점의 좌표는 괄호 열고 1 콤마 2 괄호 닫고 이다",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십칠번\">17.</sub><break time=\"400ms\"/> 이차함수 <break time=\"120ms\"/> <say-as interpret-as=\"characters\">y</say-as> 는 마이너스 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 빼기 일 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 더하기 이 의 그래프에 대한 설명으로 옳은 것은?\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 원점을 지난다.\n<break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 아래로 볼록하다.\n<break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 직선 <say-as interpret-as=\"characters\">x</say-as> 는 <prosody rate=\"-25%\">이</prosody> 를 축으로 한다.\n<break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 꼭짓점의 좌표는 괄호 열고 일 콤마 이 괄호 닫고 이다</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 3 span(s), ok: 3",
+       "(ssml) SUMMARY: 3 span(s), ok: 3"
+      ]
+     }
+    }
+   },
+   {
+    "label": "18",
+    "boxes": [
+     [
+      0.5116,
+      0.3725,
+      0.8657,
+      0.5134
+     ]
+    ],
+    "normalized": {
+     "text": "18. 그림과 같이 $\\overline{AB} = 5\\mathrm{cm}$ 인 직각삼각형 ABC 에서 $\\cos B = \\frac{4}{5}$ 일 때, $\\overline{BC}$ 의 길이는?\n\n①  $1\\mathrm{cm}$\n②  $2\\mathrm{cm}$\n③  $3\\mathrm{cm}$\n④  $4\\mathrm{cm}$"
+    },
+    "speech": {
+     "text": "18. 그림과 같이 선분 A B 는 5 센티미터 인 직각삼각형 ABC 에서 코사인 B 는 5 분의 4 일 때, 선분 B C 의 길이는?\n\n① 1 센티미터 \n② 2 센티미터 \n③ 3 센티미터 \n④ 4 센티미터",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십팔번\">18.</sub><break time=\"400ms\"/> 그림과 같이 선분 A B 는 오 센티미터 인 직각삼각형 ABC 에서 코사인 <say-as interpret-as=\"characters\">B</say-as> 는 오 분의 사 일 때, 선분 B C 의 길이는?\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 일 센티미터 \n<break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 이 센티미터 \n<break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 삼 센티미터 \n<break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 사 센티미터</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 7 span(s), ok: 7",
+      "(ssml) SUMMARY: 7 span(s), ok: 7"
+     ],
+     "formal": {
+      "text": "18. 그림과 같이 선분 A B 는 5 센티미터 인 직각삼각형 ABC 에서 코사인 B 는 5 분의 4 일 때, 선분 B C 의 길이는?\n\n① 1 센티미터 \n② 2 센티미터 \n③ 3 센티미터 \n④ 4 센티미터",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십팔번\">18.</sub><break time=\"400ms\"/> 그림과 같이 선분 A B 는 오 센티미터 인 직각삼각형 ABC 에서 코사인 <say-as interpret-as=\"characters\">B</say-as> 는 오 분의 사 일 때, 선분 B C 의 길이는?\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 일 센티미터 \n<break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 이 센티미터 \n<break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 삼 센티미터 \n<break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 사 센티미터</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 7 span(s), ok: 7",
+       "(ssml) SUMMARY: 7 span(s), ok: 7"
+      ]
+     }
+    }
+   },
+   {
+    "label": "19",
+    "boxes": [
+     [
+      0.5101,
+      0.5616,
+      0.9244,
+      0.7241
+     ]
+    ],
+    "normalized": {
+     "text": "19. 그림과 같이 원 O 위에 서로 다른 네 점 A, B, C, D가 있다. 호 AB에 대한 원주각 $\\angle ADB=35°$일 때, $\\angle ACB$의 크기는?\n\nB\n\n①  $25°$\n②  $30°$\n③  $35°$\n④  $40°$"
+    },
+    "speech": {
+     "text": "19. 그림과 같이 원 O 위에 서로 다른 네 점 A, B, C, D가 있다. 호 AB에 대한 원주각 각 A D B 는 35 도 일 때, 각 A C B 의 크기는?\n\nB\n\n① 25 도 \n② 30 도 \n③ 35 도 \n④ 40 도",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십구번\">19.</sub><break time=\"400ms\"/> 그림과 같이 원 O 위에 서로 다른 네 점 A, B, C, D가 있다. 호 AB에 대한 원주각 각 <say-as interpret-as=\"characters\">A</say-as> <say-as interpret-as=\"characters\">D</say-as> <say-as interpret-as=\"characters\">B</say-as> 는 삼십오 도 일 때, 각 <say-as interpret-as=\"characters\">A</say-as> <say-as interpret-as=\"characters\">C</say-as> <say-as interpret-as=\"characters\">B</say-as> 의 크기는?\n\nB\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 이십오 도 \n<break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 삼십 도 \n<break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 삼십오 도 \n<break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 사십 도</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 6 span(s), ok: 6",
+      "(ssml) SUMMARY: 6 span(s), ok: 6"
+     ],
+     "formal": {
+      "text": "19. 그림과 같이 원 O 위에 서로 다른 네 점 A, B, C, D가 있다. 호 AB에 대한 원주각 각 A D B 는 35 도 일 때, 각 A C B 의 크기는?\n\nB\n\n① 25 도 \n② 30 도 \n③ 35 도 \n④ 40 도",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십구번\">19.</sub><break time=\"400ms\"/> 그림과 같이 원 O 위에 서로 다른 네 점 A, B, C, D가 있다. 호 AB에 대한 원주각 각 <say-as interpret-as=\"characters\">A</say-as> <say-as interpret-as=\"characters\">D</say-as> <say-as interpret-as=\"characters\">B</say-as> 는 삼십오 도 일 때, 각 <say-as interpret-as=\"characters\">A</say-as> <say-as interpret-as=\"characters\">C</say-as> <say-as interpret-as=\"characters\">B</say-as> 의 크기는?\n\nB\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 이십오 도 \n<break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 삼십 도 \n<break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 삼십오 도 \n<break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 사십 도</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 6 span(s), ok: 6",
+       "(ssml) SUMMARY: 6 span(s), ok: 6"
+      ]
+     }
+    }
+   },
+   {
+    "label": "20",
+    "boxes": [
+     [
+      0.5086,
+      0.7712,
+      0.924,
+      0.8898
+     ]
+    ],
+    "normalized": {
+     "text": "20. 자료는 학생 10명의 턱걸이 횟수를 조사하여 나타낸 것이다. 이 자료의 최빈값은?\n(단위: 회)\n\n\n\n6, 5, 5, 6, 5\n\n7, 7, 5, 8, 5\n\n\n\n① 5 회 ② 6 회 ③ 7 회 ④ 8 회"
+    },
+    "speech": {
+     "text": "20. 자료는 학생 10명의 턱걸이 횟수를 조사하여 나타낸 것이다. 이 자료의 최빈값은?\n(단위: 회)\n\n\n\n6, 5, 5, 6, 5\n\n7, 7, 5, 8, 5\n\n\n\n① 5 회 ② 6 회 ③ 7 회 ④ 8 회",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"이십번\">20.</sub><break time=\"400ms\"/> 자료는 학생 10명의 턱걸이 횟수를 조사하여 나타낸 것이다. 이 자료의 최빈값은?\n(단위: 회)\n\n\n\n6, 5, 5, 6, 5\n\n7, 7, 5, 8, 5\n\n\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 5 회 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 6 회 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 7 회 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 8 회</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 0 span(s), ok: 0",
+      "(ssml) SUMMARY: 0 span(s), ok: 0"
+     ],
+     "formal": {
+      "text": "20. 자료는 학생 10명의 턱걸이 횟수를 조사하여 나타낸 것이다. 이 자료의 최빈값은?\n(단위: 회)\n\n\n\n6, 5, 5, 6, 5\n\n7, 7, 5, 8, 5\n\n\n\n① 5 회 ② 6 회 ③ 7 회 ④ 8 회",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"이십번\">20.</sub><break time=\"400ms\"/> 자료는 학생 10명의 턱걸이 횟수를 조사하여 나타낸 것이다. 이 자료의 최빈값은?\n(단위: 회)\n\n\n\n6, 5, 5, 6, 5\n\n7, 7, 5, 8, 5\n\n\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 5 회 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 6 회 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 7 회 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 8 회</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 0 span(s), ok: 0",
+       "(ssml) SUMMARY: 0 span(s), ok: 0"
+      ]
+     }
+    }
+   }
+  ],
+  "speech": {
+   "text": "11. 그림은 연립방정식 첫째, x 플러스 y 는 3 둘째, x 마이너스 y 는 1 의 해를 구하기 위하여 두 일차방정식의 그래프를 좌표평면 위에 나타낸 것이다. 이 연립방정식의 해는?\n\n① x 는 1 , y 는 1 \n② x 는 1 , y 는 2 \n③ x 는 2 , y 는 1 \n④ x 는 2 , y 는 2\n\n12. 그림과 같이 선분 A B 는 선분 A C 인 이등변삼각형 ABC에서 각 A C B 의 외각의 크기가 110 도 일 때, 각 A B C 의 크기는?\n\nC\n\n① 65 도 \n② 70 도 \n③ 75 도 \n④ 80 도\n\n13. 그림에서 사각형 ABCD∼사각형 EFGH 일 때, GH의 길이는?\n\n① 1 센티미터 ② 2 센티미터 ③ 3 센티미터 ④ 4 센티미터\n\n14. 그림은 어느 카페에서 판매하는 빵 3종류와 음료 2종류를 나타낸 것이다. 빵과 음료를 각각 한 가지씩 주문하는 경우의 수는?\n\n① 5 ② 6 ③ 7 ④ 8\n\n15. 루트 3 곱하기 루트 6 같다 루트 3 곱하기 6 같다 루트 3 제곱 곱하기 2 같다 a 루트 2 일 때, 수 a 의 값은?\n① 1 ② 2 ③ 3 ④ 4\n\n16. 이차방정식 괄호 열고 x 마이너스 2 괄호 닫고 곱하기 괄호 열고 x 마이너스 6 괄호 닫고 는 0 의 한 근이 2이다.\n다른 한 근은?\n① 6 ② 7 ③ 8 ④ 9\n\n17. 이차함수 y 는 마이너스 괄호 열고 x 마이너스 1 괄호 닫고 제곱 플러스 2 의 그래프에 대한 설명으로 옳은 것은?\n\n① 원점을 지난다.\n② 아래로 볼록하다.\n③ 직선 x 는 2 를 축으로 한다.\n④ 꼭짓점의 좌표는 괄호 열고 1, 2 괄호 닫고 이다\n\n18. 그림과 같이 선분 A B 는 5 센티미터 인 직각삼각형 ABC 에서 코사인 B 는 5 분의 4 일 때, 선분 B C 의 길이는?\n\n① 1 센티미터 \n② 2 센티미터 \n③ 3 센티미터 \n④ 4 센티미터\n\n19. 그림과 같이 원 O 위에 서로 다른 네 점 A, B, C, D가 있다. 호 AB에 대한 원주각 각 A D B 는 35 도 일 때, 각 A C B 의 크기는?\n\nB\n\n① 25 도 \n② 30 도 \n③ 35 도 \n④ 40 도\n\n20. 자료는 학생 10명의 턱걸이 횟수를 조사하여 나타낸 것이다. 이 자료의 최빈값은?\n(단위: 회)\n\n\n\n6, 5, 5, 6, 5\n\n7, 7, 5, 8, 5\n\n\n\n① 5 회 ② 6 회 ③ 7 회 ④ 8 회",
+   "ssml": null,
+   "strict_ok": true,
+   "summary": [
+    "[11] SUMMARY: 9 span(s), ok: 9",
+    "[11] (ssml) SUMMARY: 9 span(s), ok: 9",
+    "[12] SUMMARY: 8 span(s), ok: 8",
+    "[12] (ssml) SUMMARY: 8 span(s), ok: 8",
+    "[13] SUMMARY: 4 span(s), ok: 4",
+    "[13] (ssml) SUMMARY: 4 span(s), ok: 4",
+    "[14] SUMMARY: 0 span(s), ok: 0",
+    "[14] (ssml) SUMMARY: 0 span(s), ok: 0",
+    "[15] SUMMARY: 2 span(s), ok: 2",
+    "[15] (ssml) SUMMARY: 2 span(s), ok: 2",
+    "[16] SUMMARY: 1 span(s), ok: 1",
+    "[16] (ssml) SUMMARY: 1 span(s), ok: 1",
+    "[17] SUMMARY: 3 span(s), ok: 3",
+    "[17] (ssml) SUMMARY: 3 span(s), ok: 3",
+    "[18] SUMMARY: 7 span(s), ok: 7",
+    "[18] (ssml) SUMMARY: 7 span(s), ok: 7",
+    "[19] SUMMARY: 6 span(s), ok: 6",
+    "[19] (ssml) SUMMARY: 6 span(s), ok: 6",
+    "[20] SUMMARY: 0 span(s), ok: 0",
+    "[20] (ssml) SUMMARY: 0 span(s), ok: 0"
+   ],
+   "korean_present": true,
+   "formal": {
+    "text": "11. 그림은 연립방정식 첫째, x 더하기 y 는 3 둘째, x 빼기 y 는 1 의 해를 구하기 위하여 두 일차방정식의 그래프를 좌표평면 위에 나타낸 것이다. 이 연립방정식의 해는?\n\n① x 는 1 , y 는 1 \n② x 는 1 , y 는 2 \n③ x 는 2 , y 는 1 \n④ x 는 2 , y 는 2\n\n12. 그림과 같이 선분 A B 는 선분 A C 인 이등변삼각형 ABC에서 각 A C B 의 외각의 크기가 110 도 일 때, 각 A B C 의 크기는?\n\nC\n\n① 65 도 \n② 70 도 \n③ 75 도 \n④ 80 도\n\n13. 그림에서 사각형 ABCD∼사각형 EFGH 일 때, GH의 길이는?\n\n① 1 센티미터 ② 2 센티미터 ③ 3 센티미터 ④ 4 센티미터\n\n14. 그림은 어느 카페에서 판매하는 빵 3종류와 음료 2종류를 나타낸 것이다. 빵과 음료를 각각 한 가지씩 주문하는 경우의 수는?\n\n① 5 ② 6 ③ 7 ④ 8\n\n15. 루트 3 곱하기 루트 6 같다 루트 3 곱하기 6 같다 루트 3 제곱 곱하기 2 같다 a 루트 2 일 때, 수 a 의 값은?\n① 1 ② 2 ③ 3 ④ 4\n\n16. 이차방정식 괄호 열고 x 빼기 2 괄호 닫고 곱하기 괄호 열고 x 빼기 6 괄호 닫고 는 0 의 한 근이 2이다.\n다른 한 근은?\n① 6 ② 7 ③ 8 ④ 9\n\n17. 이차함수 y 는 마이너스 괄호 열고 x 빼기 1 괄호 닫고 제곱 더하기 2 의 그래프에 대한 설명으로 옳은 것은?\n\n① 원점을 지난다.\n② 아래로 볼록하다.\n③ 직선 x 는 2 를 축으로 한다.\n④ 꼭짓점의 좌표는 괄호 열고 1 콤마 2 괄호 닫고 이다\n\n18. 그림과 같이 선분 A B 는 5 센티미터 인 직각삼각형 ABC 에서 코사인 B 는 5 분의 4 일 때, 선분 B C 의 길이는?\n\n① 1 센티미터 \n② 2 센티미터 \n③ 3 센티미터 \n④ 4 센티미터\n\n19. 그림과 같이 원 O 위에 서로 다른 네 점 A, B, C, D가 있다. 호 AB에 대한 원주각 각 A D B 는 35 도 일 때, 각 A C B 의 크기는?\n\nB\n\n① 25 도 \n② 30 도 \n③ 35 도 \n④ 40 도\n\n20. 자료는 학생 10명의 턱걸이 횟수를 조사하여 나타낸 것이다. 이 자료의 최빈값은?\n(단위: 회)\n\n\n\n6, 5, 5, 6, 5\n\n7, 7, 5, 8, 5\n\n\n\n① 5 회 ② 6 회 ③ 7 회 ④ 8 회",
+    "ssml": null,
+    "strict_ok": true,
+    "summary": []
+   }
+  }
+ },
+ "audio": {
+  "status": "ready",
+  "message": "음성이 준비되었습니다.",
+  "problems": [
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/84cda3cee618640c0358c2e4/1"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/84cda3cee618640c0358c2e4/2"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/84cda3cee618640c0358c2e4/3"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/84cda3cee618640c0358c2e4/4"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/84cda3cee618640c0358c2e4/5"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/84cda3cee618640c0358c2e4/6"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/84cda3cee618640c0358c2e4/7"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/84cda3cee618640c0358c2e4/8"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/84cda3cee618640c0358c2e4/9"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/84cda3cee618640c0358c2e4/10"
+   }
+  ],
+  "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/84cda3cee618640c0358c2e4"
+ },
+ "timings_s": {
+  "ocr": 31.85,
+  "speech": 1.63,
+  "tts": 4.16
+ }
+}

@@ -1,0 +1,6 @@
+# 2026-12-12 20:04:48 cap 4.0 GB  cmd: venv/bin/python -c 
+import time
+print('a'); x=bytearray(300*2**20); time.sleep(2.5); print('b')
+20:04:48 peak_rss_mb=4 | a
+20:04:51 peak_rss_mb=314 | b
+# exit 0  run_peak_rss_mb=314

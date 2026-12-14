@@ -1,0 +1,27 @@
+✓ Created objects.
+├── ✓ Uploaded /Users/joshuahan/Desktop/proj/mathtts/backend/modal_app.py
+├── ✓ Uploaded /Users/joshuahan/Desktop/proj/mathtts/fixtures/question_1.png
+├── ✓ Uploaded /Users/joshuahan/Desktop/proj/mathtts/backend/problems.py
+├── ✓ Uploaded /Users/joshuahan/Desktop/proj/mathtts/backend/progress.py
+├── ✓ Uploaded /Users/joshuahan/Desktop/proj/mathtts/backend/limits.py
+├── ✓ Uploaded /Users/joshuahan/Desktop/proj/mathtts/backend/job.py
+├── ✓ Uploaded /Users/joshuahan/Desktop/proj/mathtts/backend/ocr_proc.py
+├── ✓ Uploaded /Users/joshuahan/Desktop/proj/mathtts/pipeline/meter.py
+├── ✓ Uploaded /Users/joshuahan/Desktop/proj/mathtts/pipeline/azure_tts.py
+├── ✓ Uploaded /Users/joshuahan/Desktop/proj/mathtts/pipeline/ocr_vl.py
+├── ✓ Uploaded /Users/joshuahan/Desktop/proj/mathtts/pipeline/normalize.py
+├── ✓ Uploaded /Users/joshuahan/Desktop/proj/mathtts/pipeline/speech/casual.js
+├── ✓ Uploaded /Users/joshuahan/Desktop/proj/mathtts/pipeline/speech/speak.js
+├── ✓ Created Function web
+│   └── https://joshuayoomin--mathtts-meter.us-east.modal.run (unauthenticated)
+├── ✓ Created Function cleanup.
+├── ✓ Created Function formal_tts.
+├── ✓ Created Function _download_weights.
+├── ✓ Uploaded 
+│   /Users/joshuahan/Desktop/proj/mathtts/pipeline/speech/package.json
+├── ✓ Uploaded 
+│   /Users/joshuahan/Desktop/proj/mathtts/pipeline/speech/package-lock.json
+└── ✓ Created Function Worker.*.
+✓ App deployed in 6.751s! 🎉
+
+View Deployment: https://modal.com/apps/joshuayoomin/main/deployed/mathtts-meter

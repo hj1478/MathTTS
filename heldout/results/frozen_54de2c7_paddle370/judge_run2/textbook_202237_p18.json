@@ -1,0 +1,37 @@
+{
+ "page": "textbook_202237_p18",
+ "labels": {
+  "A": "pipeline",
+  "B": "haiku",
+  "C": "opus"
+ },
+ "judge": "claude-fable-5-2",
+ "returned": {
+  "pipeline": true,
+  "haiku": true,
+  "opus": true
+ },
+ "problems": [
+  {
+   "number": "8",
+   "has_figure": false,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "ambiguous",
+     "note": "Page has √(3/7), √(5/7); '루트 7 분의 3' could also be heard as 3/√7, since the extent of the root is not said."
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "ambiguous",
+     "note": "Page has √(3/7), √(5/7); '루트 칠 분의 삼' could also be heard as 3/√7, since the extent of the root is not said."
+    }
+   ]
+  }
+ ]
+}

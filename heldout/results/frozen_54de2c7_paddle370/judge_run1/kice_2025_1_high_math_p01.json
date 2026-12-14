@@ -1,0 +1,226 @@
+{
+ "page": "kice_2025_1_high_math_p01",
+ "labels": {
+  "A": "pipeline",
+  "B": "opus",
+  "C": "haiku"
+ },
+ "judge": "claude-fable-5-2",
+ "returned": {
+  "pipeline": true,
+  "haiku": true,
+  "opus": true
+ },
+ "problems": [
+  {
+   "number": "1",
+   "has_figure": false,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "ambiguous",
+     "note": "The page has polynomials A, B and constants a, b, but both pairs are read alike as 에이 and 비, so 'B=ax²+x' and 'A+B=bx' cannot be told apart from other readings."
+    }
+   ]
+  },
+  {
+   "number": "2",
+   "has_figure": false,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "number": "3",
+   "has_figure": false,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "number": "4",
+   "has_figure": false,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "number": "5",
+   "has_figure": false,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "number": "6",
+   "has_figure": false,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "number": "7",
+   "has_figure": true,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "missing",
+     "note": "The page has answer choices ① -1 ② 0 ③ 1 ④ 2, but the reading stops after the question and gives none of them."
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "number": "8",
+   "has_figure": false,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "number": "9",
+   "has_figure": false,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "number": "10",
+   "has_figure": true,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  }
+ ]
+}

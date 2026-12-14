@@ -1,0 +1,205 @@
+{
+ "page": "kice_2026_2_middle_math_p02",
+ "labels": {
+  "A": "haiku",
+  "B": "pipeline",
+  "C": "opus"
+ },
+ "judge": "claude-fable-5-2",
+ "returned": {
+  "pipeline": true,
+  "haiku": true,
+  "opus": true
+ },
+ "problems": [
+  {
+   "number": "12",
+   "has_figure": true,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "missing",
+     "note": "The page has answer choices ① 6 ② 7 ③ 8 ④ 9, but none were read."
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "number": "13",
+   "has_figure": true,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "number": "14",
+   "has_figure": true,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "number": "15",
+   "has_figure": false,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "wrong",
+     "note": "The page has √18 = √(3²×2) = a√2, but the reading says √(3²×2) is multiplied by √2, which is not on the page."
+    },
+    {
+     "system": "B",
+     "verdict": "ambiguous",
+     "note": "The page has √(3²×2), but '루트 3 제곱 곱하기 2' does not say where the root ends, and '일 때' came out garbled."
+    },
+    {
+     "system": "C",
+     "verdict": "ambiguous",
+     "note": "The page has √(3²×2), but '루트 삼의 제곱 곱하기 이' does not say whether the root covers the 2."
+    }
+   ]
+  },
+  {
+   "number": "16",
+   "has_figure": false,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "ambiguous",
+     "note": "The page has (x+3)²=0, but '엑스 더하기 삼의 제곱' without brackets could be heard as x+3²."
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "number": "17",
+   "has_figure": true,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "number": "18",
+   "has_figure": true,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "number": "19",
+   "has_figure": true,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "wrong",
+     "note": "The page has '두 접선의 접점' (points of tangency of two tangents), but the reading says '두 점선의 점점'."
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "number": "20",
+   "has_figure": false,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  }
+ ]
+}

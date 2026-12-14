@@ -1,0 +1,247 @@
+{
+ "page": "kice_2024_2_middle_math_p01",
+ "labels": {
+  "A": "pipeline",
+  "B": "opus",
+  "C": "haiku"
+ },
+ "judge": "claude-fable-5-2",
+ "returned": {
+  "pipeline": true,
+  "haiku": true,
+  "opus": true
+ },
+ "problems": [
+  {
+   "number": "1",
+   "has_figure": true,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "number": "2",
+   "has_figure": false,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "ambiguous",
+     "note": "Choice ③ is (-3)² on the page, but the brackets are only written, not spoken, so '음의 3의 제곱' could also be heard as -(3²)."
+    }
+   ]
+  },
+  {
+   "number": "3",
+   "has_figure": true,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "ambiguous",
+     "note": "Choices ① and ② are (6+a)/2 and (6×a)/2, but the brackets are not spoken, so '2분의 6 더하기 a' could be heard as 6/2 + a."
+    }
+   ]
+  },
+  {
+   "number": "4",
+   "has_figure": false,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "number": "5",
+   "has_figure": true,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "missing",
+     "note": "The answer choices ① 1km ② 2km ③ 3km ④ 4km are not read."
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "number": "6",
+   "has_figure": true,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "number": "7",
+   "has_figure": true,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "number": "8",
+   "has_figure": false,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "number": "9",
+   "has_figure": false,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "ambiguous",
+     "note": "The page has (2x³)², but the brackets are not spoken, so '2x 세제곱의 제곱' could be heard as 2(x³)²."
+    }
+   ]
+  },
+  {
+   "number": "10",
+   "has_figure": false,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "number": "11",
+   "has_figure": true,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "wrong",
+     "note": "The choices are four number-line figures, but A reads garbled text ('총 줄 수 3 1행: 2 ...') for ① and ④ and nothing for ② and ③."
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  }
+ ]
+}

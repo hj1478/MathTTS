@@ -1,0 +1,270 @@
+{
+ "stages": {
+  "ocr": {
+   "text": "## 제곱근과 실수\n\n01. 제곱근과 그 성질 | 02. 무리수와 실수 | 03. 근호를 포함한 식의 계산\n\n6\n\n## 이것만은 알고 가자\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_1141_370_1379_496.jpg\" alt=\"Image\" width=\"14%\" /></div>\n\n\n## 중1 거듭제곱\n\n1. 다음을 계산하시오.\n\n(1) $ 3^{2} $\n\n(2) $ (-4)^{2} $\n\n(3) $ (0.7)^{2} $\n\n(4) $ \\left(\\frac{5}{4}\\right)^{2} $\n\n알고 있나요?\n\n거듭제곱을 이해하고 있는가?\n\n잘함 보통 모름\n\n## 중1 정수와 유리수\n\n2. 다음 수를 작은 수부터 차례대로 나열하시오.\n\n $ -1 \\quad 0 \\quad \\frac{8}{3} \\quad -\\frac{4}{3} \\quad 2.5 $\n\n알고 있나요?\n\n정수와 유리수의 대소 관계를 판단할 수 있는가?\n\n잘함 보통 모름\n\n## 중2 유리수와 순환소수\n\n3. 다음 유리수와 순환소수에 대한 설명 중 옳은 것은 표, 틀린 것은 표를 하시오.\n\n(1) 순환소수는 유리수이다. ( )\n\n(2) 유한소수는 분수로 나타낼 수 있다. ( )\n\n(3) 정수가 아닌 유리수는 유한소수로 나타낼 수 있다.\n\n## 알고 있나요?\n\n유리수와 순환소수의 관계를 이해하고 있는가?\n\n잘함 보통 모름\n\n## 중2 피타고라스 정리\n\n4. 다음 그림과 같은 직각삼각형에서  $ x^{2} $의 값을 구하시오.\n\n(1)\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_255_1734_494_1895.jpg\" alt=\"Image\" width=\"14%\" /></div>\n\n\n(2)\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_679_1729_918_1886.jpg\" alt=\"Image\" width=\"14%\" /></div>\n\n\n## 알고 있나요?\n\n피타고라스 정리를 이해하고 있는가?\n\n잘함 보통 모름\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_1268_1774_1309_1816.jpg\" alt=\"Image\" width=\"2%\" /></div>\n"
+  },
+  "normalized": {
+   "text": "제곱근과 실수\n\n01. 제곱근과 그 성질 | 02. 무리수와 실수 | 03. 근호를 포함한 식의 계산\n\n6\n\n이것만은 알고 가자\n\n   \n\n\n중1 거듭제곱\n\n1. 다음을 계산하시오.\n\n(1) $3^2$\n\n(2) $(-4)^2$\n\n(3) $(0.7)^2$\n\n(4) $\\left(\\frac{5}{4}\\right)^2$\n\n알고 있나요?\n\n거듭제곱을 이해하고 있는가?\n\n잘함 보통 모름\n\n중1 정수와 유리수\n\n2. 다음 수를 작은 수부터 차례대로 나열하시오.\n\n $-1 \\quad 0 \\quad \\frac{8}{3} \\quad -\\frac{4}{3} \\quad 2.5$\n\n알고 있나요?\n\n정수와 유리수의 대소 관계를 판단할 수 있는가?\n\n잘함 보통 모름\n\n중2 유리수와 순환소수\n\n3. 다음 유리수와 순환소수에 대한 설명 중 옳은 것은 표, 틀린 것은 표를 하시오.\n\n(1) 순환소수는 유리수이다. ( )\n\n(2) 유한소수는 분수로 나타낼 수 있다. ( )\n\n(3) 정수가 아닌 유리수는 유한소수로 나타낼 수 있다.\n\n알고 있나요?\n\n유리수와 순환소수의 관계를 이해하고 있는가?\n\n잘함 보통 모름\n\n중2 피타고라스 정리\n\n4. 다음 그림과 같은 직각삼각형에서  $x^2$의 값을 구하시오.\n\n(1)\n\n   \n\n\n(2)\n\n   \n\n\n알고 있나요?\n\n피타고라스 정리를 이해하고 있는가?\n\n잘함 보통 모름\n\n   \n"
+  },
+  "math_spans": [
+   {
+    "source": "$3^2$",
+    "latex": "3^2",
+    "display": false
+   },
+   {
+    "source": "$(-4)^2$",
+    "latex": "(-4)^2",
+    "display": false
+   },
+   {
+    "source": "$(0.7)^2$",
+    "latex": "(0.7)^2",
+    "display": false
+   },
+   {
+    "source": "$\\left(\\frac{5}{4}\\right)^2$",
+    "latex": "\\left(\\frac{5}{4}\\right)^2",
+    "display": false
+   },
+   {
+    "source": "$-1 \\quad 0 \\quad \\frac{8}{3} \\quad -\\frac{4}{3} \\quad 2.5$",
+    "latex": "-1 \\quad 0 \\quad \\frac{8}{3} \\quad -\\frac{4}{3} \\quad 2.5",
+    "display": false
+   },
+   {
+    "source": "$x^2$",
+    "latex": "x^2",
+    "display": false
+   }
+  ],
+  "problems": [
+   {
+    "label": "1",
+    "boxes": [
+     [
+      0.263,
+      0.127,
+      0.6735,
+      0.144
+     ],
+     [
+      0.0955,
+      0.1791,
+      0.1161,
+      0.1948
+     ],
+     [
+      0.6898,
+      0.1708,
+      0.8337,
+      0.229
+     ]
+    ],
+    "normalized": {
+     "text": "01. 제곱근과 그 성질 | 02. 무리수와 실수 | 03. 근호를 포함한 식의 계산\n\n6"
+    },
+    "speech": {
+     "text": "01. 제곱근과 그 성질 | 02. 무리수와 실수 | 03. 근호를 포함한 식의 계산\n\n6",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"영 일번\">01.</sub><break time=\"400ms\"/> 제곱근과 그 성질 | 02. 무리수와 실수 | 03. 근호를 포함한 식의 계산\n\n6</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 0 span(s), ok: 0",
+      "(ssml) SUMMARY: 0 span(s), ok: 0"
+     ],
+     "formal": {
+      "text": "01. 제곱근과 그 성질 | 02. 무리수와 실수 | 03. 근호를 포함한 식의 계산\n\n6",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"영 일번\">01.</sub><break time=\"400ms\"/> 제곱근과 그 성질 | 02. 무리수와 실수 | 03. 근호를 포함한 식의 계산\n\n6</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 0 span(s), ok: 0",
+       "(ssml) SUMMARY: 0 span(s), ok: 0"
+      ]
+     }
+    }
+   },
+   {
+    "label": "2-1",
+    "boxes": [
+     [
+      0.0907,
+      0.2664,
+      0.2515,
+      0.344
+     ],
+     [
+      0.3851,
+      0.2927,
+      0.4692,
+      0.3504
+     ],
+     [
+      0.7013,
+      0.2488,
+      0.8827,
+      0.3144
+     ]
+    ],
+    "normalized": {
+     "text": "1. 다음을 계산하시오.\n\n(1) $3^2$\n\n(2) $(-4)^2$\n\n(3) $(0.7)^2$\n\n(4) $\\left(\\frac{5}{4}\\right)^2$\n\n알고 있나요?\n\n거듭제곱을 이해하고 있는가?\n\n잘함 보통 모름"
+    },
+    "speech": {
+     "text": "1. 다음을 계산하시오.\n\n(1) 3 제곱 \n\n(2) 괄호 열고 마이너스 4 괄호 닫고 제곱 \n\n(3) 0.7 제곱 \n\n(4) 괄호 열고 4 분의 5 괄호 닫고 제곱 \n\n알고 있나요?\n\n거듭제곱을 이해하고 있는가?\n\n잘함 보통 모름",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"일번\">1.</sub><break time=\"400ms\"/> 다음을 계산하시오.\n\n(1) 삼 <prosody rate=\"-15%\">제곱</prosody> \n\n(2) 괄호 열고 <break time=\"250ms\"/> 마이너스 사 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> \n\n(3) 영 점 칠 <prosody rate=\"-15%\">제곱</prosody> \n\n(4) 괄호 열고 사 분의 오 괄호 닫고 <prosody rate=\"-15%\">제곱</prosody> \n\n알고 있나요?\n\n거듭제곱을 이해하고 있는가?\n\n잘함 보통 모름</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 4 span(s), ok: 4",
+      "(ssml) SUMMARY: 4 span(s), ok: 4"
+     ],
+     "formal": {
+      "text": "1. 다음을 계산하시오.\n\n(1) 3 제곱 \n\n(2) 괄호 열고 마이너스 4 괄호 닫고 제곱 \n\n(3) 0.7 제곱 \n\n(4) 괄호 열고 4 분의 5 괄호 닫고 제곱 \n\n알고 있나요?\n\n거듭제곱을 이해하고 있는가?\n\n잘함 보통 모름",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"일번\">1.</sub><break time=\"400ms\"/> 다음을 계산하시오.\n\n(1) 삼 <prosody rate=\"-15%\">제곱</prosody> \n\n(2) 괄호 열고 <break time=\"250ms\"/> 마이너스 사 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> \n\n(3) 영 점 칠 <prosody rate=\"-15%\">제곱</prosody> \n\n(4) 괄호 열고 사 분의 오 괄호 닫고 <prosody rate=\"-15%\">제곱</prosody> \n\n알고 있나요?\n\n거듭제곱을 이해하고 있는가?\n\n잘함 보통 모름</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 4 span(s), ok: 4",
+       "(ssml) SUMMARY: 4 span(s), ok: 4"
+      ]
+     }
+    }
+   },
+   {
+    "label": "2-2",
+    "boxes": [
+     [
+      0.0883,
+      0.434,
+      0.5151,
+      0.4958
+     ],
+     [
+      0.7013,
+      0.4174,
+      0.8827,
+      0.5005
+     ]
+    ],
+    "normalized": {
+     "text": "2. 다음 수를 작은 수부터 차례대로 나열하시오.\n\n$-1 \\quad 0 \\quad \\frac{8}{3} \\quad -\\frac{4}{3} \\quad 2.5$\n\n알고 있나요?\n\n정수와 유리수의 대소 관계를 판단할 수 있는가?\n\n잘함 보통 모름"
+    },
+    "speech": {
+     "text": "2. 다음 수를 작은 수부터 차례대로 나열하시오.\n\n 마이너스 1 0 3 분의 8 마이너스 3 분의 4 2.5 \n\n알고 있나요?\n\n정수와 유리수의 대소 관계를 판단할 수 있는가?\n\n잘함 보통 모름",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"이번\">2.</sub><break time=\"400ms\"/> 다음 수를 작은 수부터 차례대로 나열하시오.\n\n 마이너스 일 영 삼 분의 팔 <break time=\"250ms\"/> 마이너스 삼 분의 사 이 점 오 \n\n알고 있나요?\n\n정수와 유리수의 대소 관계를 판단할 수 있는가?\n\n잘함 보통 모름</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 1 span(s), ok: 1",
+      "(ssml) SUMMARY: 1 span(s), ok: 1"
+     ],
+     "formal": {
+      "text": "2. 다음 수를 작은 수부터 차례대로 나열하시오.\n\n 마이너스 1 0 3 분의 8 빼기 3 분의 4 2.5 \n\n알고 있나요?\n\n정수와 유리수의 대소 관계를 판단할 수 있는가?\n\n잘함 보통 모름",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"이번\">2.</sub><break time=\"400ms\"/> 다음 수를 작은 수부터 차례대로 나열하시오.\n\n 마이너스 일 영 삼 분의 팔 <break time=\"250ms\"/> 빼기 삼 분의 사 이 점 오 \n\n알고 있나요?\n\n정수와 유리수의 대소 관계를 판단할 수 있는가?\n\n잘함 보통 모름</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 1 span(s), ok: 1",
+       "(ssml) SUMMARY: 1 span(s), ok: 1"
+      ]
+     }
+    }
+   },
+   {
+    "label": "2-3",
+    "boxes": [
+     [
+      0.0877,
+      0.5905,
+      0.6511,
+      0.6898
+     ],
+     [
+      0.7013,
+      0.5942,
+      0.8833,
+      0.657
+     ]
+    ],
+    "normalized": {
+     "text": "3. 다음 유리수와 순환소수에 대한 설명 중 옳은 것은 표, 틀린 것은 표를 하시오.\n\n(1) 순환소수는 유리수이다. ( )\n\n(2) 유한소수는 분수로 나타낼 수 있다. ( )\n\n(3) 정수가 아닌 유리수는 유한소수로 나타낼 수 있다.\n\n유리수와 순환소수의 관계를 이해하고 있는가?\n\n잘함 보통 모름"
+    },
+    "speech": {
+     "text": "3. 다음 유리수와 순환소수에 대한 설명 중 옳은 것은 표, 틀린 것은 표를 하시오.\n\n(1) 순환소수는 유리수이다. ( )\n\n(2) 유한소수는 분수로 나타낼 수 있다. ( )\n\n(3) 정수가 아닌 유리수는 유한소수로 나타낼 수 있다.\n\n유리수와 순환소수의 관계를 이해하고 있는가?\n\n잘함 보통 모름",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"삼번\">3.</sub><break time=\"400ms\"/> 다음 유리수와 순환소수에 대한 설명 중 옳은 것은 표, 틀린 것은 표를 하시오.\n\n(1) 순환소수는 유리수이다. <sub alias=\"빈칸\">( )</sub>\n\n(2) 유한소수는 분수로 나타낼 수 있다. <sub alias=\"빈칸\">( )</sub>\n\n(3) 정수가 아닌 유리수는 유한소수로 나타낼 수 있다.\n\n유리수와 순환소수의 관계를 이해하고 있는가?\n\n잘함 보통 모름</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 0 span(s), ok: 0",
+      "(ssml) SUMMARY: 0 span(s), ok: 0"
+     ],
+     "formal": {
+      "text": "3. 다음 유리수와 순환소수에 대한 설명 중 옳은 것은 표, 틀린 것은 표를 하시오.\n\n(1) 순환소수는 유리수이다. ( )\n\n(2) 유한소수는 분수로 나타낼 수 있다. ( )\n\n(3) 정수가 아닌 유리수는 유한소수로 나타낼 수 있다.\n\n유리수와 순환소수의 관계를 이해하고 있는가?\n\n잘함 보통 모름",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"삼번\">3.</sub><break time=\"400ms\"/> 다음 유리수와 순환소수에 대한 설명 중 옳은 것은 표, 틀린 것은 표를 하시오.\n\n(1) 순환소수는 유리수이다. <sub alias=\"빈칸\">( )</sub>\n\n(2) 유한소수는 분수로 나타낼 수 있다. <sub alias=\"빈칸\">( )</sub>\n\n(3) 정수가 아닌 유리수는 유한소수로 나타낼 수 있다.\n\n유리수와 순환소수의 관계를 이해하고 있는가?\n\n잘함 보통 모름</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 0 span(s), ok: 0",
+       "(ssml) SUMMARY: 0 span(s), ok: 0"
+      ]
+     }
+    }
+   },
+   {
+    "label": "2-4",
+    "boxes": [
+     [
+      0.0889,
+      0.7724,
+      0.555,
+      0.8749
+     ],
+     [
+      0.7013,
+      0.7765,
+      0.8833,
+      0.8403
+     ]
+    ],
+    "normalized": {
+     "text": "4. 다음 그림과 같은 직각삼각형에서  $x^2$의 값을 구하시오.\n\n(1)\n\n(2)\n\n피타고라스 정리를 이해하고 있는가?\n\n잘함 보통 모름"
+    },
+    "speech": {
+     "text": "4. 다음 그림과 같은 직각삼각형에서 x 제곱 의 값을 구하시오.\n\n(1)\n\n(2)\n\n피타고라스 정리를 이해하고 있는가?\n\n잘함 보통 모름",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"사번\">4.</sub><break time=\"400ms\"/> 다음 그림과 같은 직각삼각형에서 <say-as interpret-as=\"characters\">x</say-as> <prosody rate=\"-15%\">제곱</prosody> 의 값을 구하시오.\n\n(1)\n\n(2)\n\n피타고라스 정리를 이해하고 있는가?\n\n잘함 보통 모름</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 1 span(s), ok: 1",
+      "(ssml) SUMMARY: 1 span(s), ok: 1"
+     ],
+     "formal": {
+      "text": "4. 다음 그림과 같은 직각삼각형에서 x 제곱 의 값을 구하시오.\n\n(1)\n\n(2)\n\n피타고라스 정리를 이해하고 있는가?\n\n잘함 보통 모름",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"사번\">4.</sub><break time=\"400ms\"/> 다음 그림과 같은 직각삼각형에서 <say-as interpret-as=\"characters\">x</say-as> <prosody rate=\"-15%\">제곱</prosody> 의 값을 구하시오.\n\n(1)\n\n(2)\n\n피타고라스 정리를 이해하고 있는가?\n\n잘함 보통 모름</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 1 span(s), ok: 1",
+       "(ssml) SUMMARY: 1 span(s), ok: 1"
+      ]
+     }
+    }
+   }
+  ],
+  "speech": {
+   "text": "01. 제곱근과 그 성질 | 02. 무리수와 실수 | 03. 근호를 포함한 식의 계산\n\n6\n\n1. 다음을 계산하시오.\n\n(1) 3 제곱 \n\n(2) 괄호 열고 마이너스 4 괄호 닫고 제곱 \n\n(3) 0.7 제곱 \n\n(4) 괄호 열고 4 분의 5 괄호 닫고 제곱 \n\n알고 있나요?\n\n거듭제곱을 이해하고 있는가?\n\n잘함 보통 모름\n\n2. 다음 수를 작은 수부터 차례대로 나열하시오.\n\n 마이너스 1 0 3 분의 8 마이너스 3 분의 4 2.5 \n\n알고 있나요?\n\n정수와 유리수의 대소 관계를 판단할 수 있는가?\n\n잘함 보통 모름\n\n3. 다음 유리수와 순환소수에 대한 설명 중 옳은 것은 표, 틀린 것은 표를 하시오.\n\n(1) 순환소수는 유리수이다. ( )\n\n(2) 유한소수는 분수로 나타낼 수 있다. ( )\n\n(3) 정수가 아닌 유리수는 유한소수로 나타낼 수 있다.\n\n유리수와 순환소수의 관계를 이해하고 있는가?\n\n잘함 보통 모름\n\n4. 다음 그림과 같은 직각삼각형에서 x 제곱 의 값을 구하시오.\n\n(1)\n\n(2)\n\n피타고라스 정리를 이해하고 있는가?\n\n잘함 보통 모름",
+   "ssml": null,
+   "strict_ok": true,
+   "summary": [
+    "[1] SUMMARY: 0 span(s), ok: 0",
+    "[1] (ssml) SUMMARY: 0 span(s), ok: 0",
+    "[2-1] SUMMARY: 4 span(s), ok: 4",
+    "[2-1] (ssml) SUMMARY: 4 span(s), ok: 4",
+    "[2-2] SUMMARY: 1 span(s), ok: 1",
+    "[2-2] (ssml) SUMMARY: 1 span(s), ok: 1",
+    "[2-3] SUMMARY: 0 span(s), ok: 0",
+    "[2-3] (ssml) SUMMARY: 0 span(s), ok: 0",
+    "[2-4] SUMMARY: 1 span(s), ok: 1",
+    "[2-4] (ssml) SUMMARY: 1 span(s), ok: 1"
+   ],
+   "korean_present": true,
+   "formal": {
+    "text": "01. 제곱근과 그 성질 | 02. 무리수와 실수 | 03. 근호를 포함한 식의 계산\n\n6\n\n1. 다음을 계산하시오.\n\n(1) 3 제곱 \n\n(2) 괄호 열고 마이너스 4 괄호 닫고 제곱 \n\n(3) 0.7 제곱 \n\n(4) 괄호 열고 4 분의 5 괄호 닫고 제곱 \n\n알고 있나요?\n\n거듭제곱을 이해하고 있는가?\n\n잘함 보통 모름\n\n2. 다음 수를 작은 수부터 차례대로 나열하시오.\n\n 마이너스 1 0 3 분의 8 빼기 3 분의 4 2.5 \n\n알고 있나요?\n\n정수와 유리수의 대소 관계를 판단할 수 있는가?\n\n잘함 보통 모름\n\n3. 다음 유리수와 순환소수에 대한 설명 중 옳은 것은 표, 틀린 것은 표를 하시오.\n\n(1) 순환소수는 유리수이다. ( )\n\n(2) 유한소수는 분수로 나타낼 수 있다. ( )\n\n(3) 정수가 아닌 유리수는 유한소수로 나타낼 수 있다.\n\n유리수와 순환소수의 관계를 이해하고 있는가?\n\n잘함 보통 모름\n\n4. 다음 그림과 같은 직각삼각형에서 x 제곱 의 값을 구하시오.\n\n(1)\n\n(2)\n\n피타고라스 정리를 이해하고 있는가?\n\n잘함 보통 모름",
+    "ssml": null,
+    "strict_ok": true,
+    "summary": []
+   }
+  }
+ }
+}

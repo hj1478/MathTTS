@@ -1,0 +1,159 @@
+{
+ "id": "875d93cc52fe37bc4e231d29",
+ "status": "done",
+ "stage": null,
+ "stage_status": {
+  "ocr": "done",
+  "normalize": "done",
+  "speech": "done",
+  "tts": "skipped"
+ },
+ "created_at": 1797091113,
+ "expires_at": 1797177513,
+ "stages": {
+  "ocr": {
+   "text": "# 스스로 점검하기\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_1228_142_1463_275.jpg\" alt=\"Image\" width=\"14%\" /></div>\n\n\n## 개념 점검하기\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_1235_322_1404_392.jpg\" alt=\"Image\" width=\"10%\" /></div>\n\n\n(1) 음이 아닌 수 a에 대하여 어떤 수 x를 제곱하여 a가 될 때, x를 a의 ☐이라고 한다.\n\n(2) 양수 a의 제곱근 중 양수인 것을  $ \\sqrt{a} $, 음수인 것을 □로 나타낸다.\n\n(3) $a>0$ 일 때,\n\n①  $ (\\sqrt{a})^2 = a $,  $ (-\\sqrt{a})^2 = \\boxed{\\quad} $\n\n②  $ \\sqrt{a^{2}}=\\boxed{\\boxed{\\boxed{\\boxed{\\boxed{\\boxed{\\boxed{\\boxed}}}}}}},\\sqrt{(-a)^{2}}=a $\n\n(4) $a>0, b>0$ 일 때,\n\n① $a < b \\text{이면 } \\sqrt{a} < \\sqrt{b}$\n\n②  $ \\sqrt{a}<\\sqrt{b} $이면  $ a\\bigcirc b $\n\n## 1 \n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_544_891_775_934.jpg\" alt=\"Image\" width=\"13%\" /></div>\n\n\n## 다음 수의 제곱근을 구하시오\n\n(1) 25\n\n(2) 0.81\n\n(3) 34\n\n(4) $ \\frac{2}{11} $\n\n## 2 \n\n $ x \\times 15 $ 癸\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_544_1306_775_1348.jpg\" alt=\"Image\" width=\"13%\" /></div>\n\n\n다음을 계산하시오.\n\n(1)  $ \\left(\\sqrt{5}\\right)^{2} $\n\n(2) $ \\sqrt{(-11)^{2}} $\n\n(3)  $ (\\sqrt{2})^{2} + \\sqrt{3^{2}} $\n\n(4)  $ (-\\sqrt{1.4})^2 \\times \\sqrt{25} $\n\n3\n\n $$ \\underbrace{ \\mathfrak { s } }_{\\qquad  \\� } \\underbrace { \\circ \\quad \\otimes \\quad \\times  \\times } _ { \\neg  \\sim }  \\underbrace { \\rightarrow _ { 1 5 }  \\mathfrak { 箩 } } _ { \\leftarrow } $$ \n\n0<a<3일 때, 다음을 간단히 하시오.\n\n $$ \\sqrt{a^{2}}+\\sqrt{(3-a)^{2}} $$ \n\n4 ☀☀☀\n\n다음 그림과 같은 직각삼각형에서 x의 값을 구하시오.\n\n\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_1229_891_1459_934.jpg\" alt=\"Image\" width=\"13%\" /></div>\n\n\n(1)\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_874_1007_1097_1160.jpg\" alt=\"Image\" width=\"13%\" /></div>\n\n\n(2)\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_1186_1006_1426_1138.jpg\" alt=\"Image\" width=\"14%\" /></div>\n\n\n## 5 \n\n다음 두 수의 대소를 비교하시오.\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_1229_1404_1460_1448.jpg\" alt=\"Image\" width=\"13%\" /></div>\n\n\n(1) $ \\sqrt{6},\\sqrt{7} $\n\n(2) $ \\sqrt{0.15},\\sqrt{0.2} $\n\n(3) $ -\\sqrt{8},-3 $\n\n(4) $ -\\sqrt{\\frac{5}{2}},-\\frac{3}{2} $"
+  },
+  "normalized": {
+   "text": "스스로 점검하기\n\n   \n\n\n개념 점검하기\n\n   \n\n\n(1) 음이 아닌 수 a에 대하여 어떤 수 x를 제곱하여 a가 될 때, x를 a의 $\\Box$이라고 한다.\n\n(2) 양수 a의 제곱근 중 양수인 것을  $\\sqrt{a}$, 음수인 것을 $\\Box$로 나타낸다.\n\n(3) $a>0$ 일 때,\n\n①  $(\\sqrt{a})^2 = a$,  $(-\\sqrt{a})^2 = \\Box \\quad$\n\n②  $\\sqrt{a^2}=\\boxed{\\boxed{\\boxed{\\boxed{\\boxed{\\boxed{\\Box \\boxed}}}}}},\\sqrt{(-a)^2}=a$\n\n(4) $a>0, b>0$ 일 때,\n\n① $a < b \\text{이면 } \\sqrt{a} < \\sqrt{b}$\n\n②  $\\sqrt{a}<\\sqrt{b}$이면  $a\\bigcirc b$\n\n1 \n\n   \n\n\n다음 수의 제곱근을 구하시오\n\n(1) 25\n\n(2) 0.81\n\n(3) 34\n\n(4) $\\frac{2}{11}$\n\n2 \n\n $x \\times 15$ 癸\n\n   \n\n\n다음을 계산하시오.\n\n(1)  $\\left(\\sqrt{5}\\right)^2$\n\n(2) $\\sqrt{(-11)^2}$\n\n(3)  $(\\sqrt{2})^2 + \\sqrt{3^2}$\n\n(4)  $(-\\sqrt{1.4})^2 \\times \\sqrt{25}$\n\n3\n\n $$\\underbrace{ \\mathfrak { s } }_{\\qquad \\� } \\underbrace { \\circ \\quad \\otimes \\quad \\times \\times } _ { \\neg \\sim } \\underbrace { \\rightarrow _ { 1 5 } \\mathfrak { 箩 } } _ { \\leftarrow }$$ \n\n$0<a<3$일 때, 다음을 간단히 하시오.\n\n $$\\sqrt{a^2}+\\sqrt{(3-a)^2}$$ \n\n4 ☀☀☀\n\n다음 그림과 같은 직각삼각형에서 x의 값을 구하시오.\n\n\n\n   \n\n\n(1)\n\n   \n\n\n(2)\n\n   \n\n\n5 \n\n다음 두 수의 대소를 비교하시오.\n\n   \n\n\n(1) $\\sqrt{6},\\sqrt{7}$\n\n(2) $\\sqrt{0.15},\\sqrt{0.2}$\n\n(3) $-\\sqrt{8},-3$\n\n(4) $-\\sqrt{\\frac{5}{2}},-\\frac{3}{2}$"
+  },
+  "math_spans": [
+   {
+    "source": "$\\Box$",
+    "latex": "\\Box",
+    "display": false
+   },
+   {
+    "source": "$\\sqrt{a}$",
+    "latex": "\\sqrt{a}",
+    "display": false
+   },
+   {
+    "source": "$a>0$",
+    "latex": "a>0",
+    "display": false
+   },
+   {
+    "source": "$(\\sqrt{a})^2 = a$",
+    "latex": "(\\sqrt{a})^2 = a",
+    "display": false
+   },
+   {
+    "source": "$(-\\sqrt{a})^2 = \\Box \\quad$",
+    "latex": "(-\\sqrt{a})^2 = \\Box \\quad",
+    "display": false
+   },
+   {
+    "source": "$\\sqrt{a^2}=\\boxed{\\boxed{\\boxed{\\boxed{\\boxed{\\boxed{\\Box \\boxed}}}}}},\\sqrt{(-a)^2}=a$",
+    "latex": "\\sqrt{a^2}=\\boxed{\\boxed{\\boxed{\\boxed{\\boxed{\\boxed{\\Box \\boxed}}}}}},\\sqrt{(-a)^2}=a",
+    "display": false
+   },
+   {
+    "source": "$a>0, b>0$",
+    "latex": "a>0, b>0",
+    "display": false
+   },
+   {
+    "source": "$\\sqrt{a}<\\sqrt{b}$",
+    "latex": "\\sqrt{a}<\\sqrt{b}",
+    "display": false
+   },
+   {
+    "source": "$a\\bigcirc b$",
+    "latex": "a\\bigcirc b",
+    "display": false
+   },
+   {
+    "source": "$\\frac{2}{11}$",
+    "latex": "\\frac{2}{11}",
+    "display": false
+   },
+   {
+    "source": "$x \\times 15$",
+    "latex": "x \\times 15",
+    "display": false
+   },
+   {
+    "source": "$\\left(\\sqrt{5}\\right)^2$",
+    "latex": "\\left(\\sqrt{5}\\right)^2",
+    "display": false
+   },
+   {
+    "source": "$\\sqrt{(-11)^2}$",
+    "latex": "\\sqrt{(-11)^2}",
+    "display": false
+   },
+   {
+    "source": "$(\\sqrt{2})^2 + \\sqrt{3^2}$",
+    "latex": "(\\sqrt{2})^2 + \\sqrt{3^2}",
+    "display": false
+   },
+   {
+    "source": "$(-\\sqrt{1.4})^2 \\times \\sqrt{25}$",
+    "latex": "(-\\sqrt{1.4})^2 \\times \\sqrt{25}",
+    "display": false
+   },
+   {
+    "source": "$$\\underbrace{ \\mathfrak { s } }_{\\qquad \\� } \\underbrace { \\circ \\quad \\otimes \\quad \\times \\times } _ { \\neg \\sim } \\underbrace { \\rightarrow _ { 1 5 } \\mathfrak { 箩 } } _ { \\leftarrow }$$",
+    "latex": "\\underbrace{ \\mathfrak { s } }_{\\qquad \\� } \\underbrace { \\circ \\quad \\otimes \\quad \\times \\times } _ { \\neg \\sim } \\underbrace { \\rightarrow _ { 1 5 } \\mathfrak { 箩 } } _ { \\leftarrow }",
+    "display": true
+   },
+   {
+    "source": "$0<a<3$",
+    "latex": "0<a<3",
+    "display": false
+   },
+   {
+    "source": "$$\\sqrt{a^2}+\\sqrt{(3-a)^2}$$",
+    "latex": "\\sqrt{a^2}+\\sqrt{(3-a)^2}",
+    "display": true
+   },
+   {
+    "source": "$\\sqrt{6},\\sqrt{7}$",
+    "latex": "\\sqrt{6},\\sqrt{7}",
+    "display": false
+   },
+   {
+    "source": "$\\sqrt{0.15},\\sqrt{0.2}$",
+    "latex": "\\sqrt{0.15},\\sqrt{0.2}",
+    "display": false
+   },
+   {
+    "source": "$-\\sqrt{8},-3$",
+    "latex": "-\\sqrt{8},-3",
+    "display": false
+   },
+   {
+    "source": "$-\\sqrt{\\frac{5}{2}},-\\frac{3}{2}$",
+    "latex": "-\\sqrt{\\frac{5}{2}},-\\frac{3}{2}",
+    "display": false
+   }
+  ],
+  "speech": {
+   "text": "스스로 점검하기\n\n \n\n\n개념 점검하기\n\n \n\n\n(1) 음이 아닌 수 a에 대하여 어떤 수 x를 제곱하여 a가 될 때, x를 a의 네모 이라고 한다.\n\n(2) 양수 a의 제곱근 중 양수인 것을 루트 a , 음수인 것을 네모 로 나타낸다.\n\n(3) a 는 0 보다 크다 일 때,\n\n① 괄호 열고 루트 a 괄호 닫고 제곱 은 a , 괄호 열고 마이너스 루트 a 괄호 닫고 제곱 같다 네모 \n\n② 루트 a 2 = , 루트 (-a) 2 =a \n\n(4) a 는 0 보다 크다, b 는 0 보다 크다 일 때,\n\n① a 는 b 보다 작다 이면 루트 a 는 루트 b 보다 작다 \n\n② 루트 a 는 루트 b 보다 작다 이면 a 큰 원 b \n\n1 \n\n \n\n\n다음 수의 제곱근을 구하시오\n\n(1) 25\n\n(2) 0.81\n\n(3) 34\n\n(4) 11 분의 2 \n\n2 \n\n x 곱하기 15 癸\n\n \n\n\n다음을 계산하시오.\n\n(1) 괄호 열고 루트 5 괄호 닫고 제곱 \n\n(2) 루트 괄호 열고 마이너스 11 괄호 닫고 제곱 \n\n(3) 괄호 열고 루트 2 괄호 닫고 제곱 플러스 루트 3 제곱 \n\n(4) 괄호 열고 마이너스 루트 1.4 괄호 닫고 제곱 곱하기 루트 25 \n\n3\n\n s � 곱하기 곱하기 1 5 箩 \n\n 0 은 a 보다 작다 , a 는 3 보다 작다 일 때, 다음을 간단히 하시오.\n\n 루트 a 제곱 플러스 루트 괄호 열고 3 마이너스 a 괄호 닫고 제곱 \n\n4 ☀☀☀\n\n다음 그림과 같은 직각삼각형에서 x의 값을 구하시오.\n\n\n\n \n\n\n(1)\n\n \n\n\n(2)\n\n \n\n\n5 \n\n다음 두 수의 대소를 비교하시오.\n\n \n\n\n(1) 루트 6, 루트 7 \n\n(2) 루트 0.15, 루트 0.2 \n\n(3) 마이너스 루트 8, 마이너스 3 \n\n(4) 마이너스 루트 2 분의 5, 마이너스 2 분의 3",
+   "ssml": null,
+   "strict_ok": false,
+   "summary": [
+    "SUMMARY: 24 span(s), ok: 22   salvaged: 2"
+   ],
+   "formal": {
+    "text": "스스로 점검하기\n\n \n\n\n개념 점검하기\n\n \n\n\n(1) 음이 아닌 수 a에 대하여 어떤 수 x를 제곱하여 a가 될 때, x를 a의 네모 이라고 한다.\n\n(2) 양수 a의 제곱근 중 양수인 것을 루트 a , 음수인 것을 네모 로 나타낸다.\n\n(3) a 는 0 보다 크다 일 때,\n\n① 괄호 열고 루트 a 괄호 닫고 제곱 은 a , 괄호 열고 마이너스 루트 a 괄호 닫고 제곱 같다 네모 \n\n② 루트 a 2 = , 루트 (-a) 2 =a \n\n(4) a 는 0 보다 크다 콤마 b 는 0 보다 크다 일 때,\n\n① a 는 b 보다 작다 이면 루트 a 는 루트 b 보다 작다 \n\n② 루트 a 는 루트 b 보다 작다 이면 a 큰 원 b \n\n1 \n\n \n\n\n다음 수의 제곱근을 구하시오\n\n(1) 25\n\n(2) 0.81\n\n(3) 34\n\n(4) 11 분의 2 \n\n2 \n\n x 곱하기 15 癸\n\n \n\n\n다음을 계산하시오.\n\n(1) 괄호 열고 루트 5 괄호 닫고 제곱 \n\n(2) 루트 괄호 열고 마이너스 11 괄호 닫고 제곱 \n\n(3) 괄호 열고 루트 2 괄호 닫고 제곱 더하기 루트 3 제곱 \n\n(4) 괄호 열고 마이너스 루트 1.4 괄호 닫고 제곱 곱하기 루트 25 \n\n3\n\n s � 곱하기 곱하기 1 5 箩 \n\n 0 은 a 보다 작다 , a 는 3 보다 작다 일 때, 다음을 간단히 하시오.\n\n 루트 a 제곱 더하기 루트 괄호 열고 3 빼기 a 괄호 닫고 제곱 \n\n4 ☀☀☀\n\n다음 그림과 같은 직각삼각형에서 x의 값을 구하시오.\n\n\n\n \n\n\n(1)\n\n \n\n\n(2)\n\n \n\n\n5 \n\n다음 두 수의 대소를 비교하시오.\n\n \n\n\n(1) 루트 6 콤마 루트 7 \n\n(2) 루트 0.15 콤마 루트 0.2 \n\n(3) 마이너스 루트 8 콤마 마이너스 3 \n\n(4) 마이너스 루트 2 분의 5 콤마 마이너스 2 분의 3",
+    "ssml": null,
+    "strict_ok": false,
+    "summary": [
+     "SUMMARY: 24 span(s), ok: 22   salvaged: 2"
+    ]
+   },
+   "korean_present": true
+  }
+ },
+ "audio": {
+  "status": "skipped",
+  "message": "인식할 수 없는 수식이 있어 음성을 만들지 않았습니다. 텍스트 결과를 확인해 주세요.",
+  "url": null
+ },
+ "timings_s": {
+  "ocr": 27.45,
+  "speech": 0.62
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "pages": 21,
+ "problems": 140,
+ "counts": {
+  "pipeline": {
+   "correct": 108,
+   "wrong": 9,
+   "missing": 16,
+   "extra": 2,
+   "ambiguous": 5
+  },
+  "haiku": {
+   "correct": 117,
+   "ambiguous": 19,
+   "wrong": 4
+  },
+  "opus": {
+   "correct": 134,
+   "ambiguous": 5,
+   "extra": 1
+  }
+ }
+}

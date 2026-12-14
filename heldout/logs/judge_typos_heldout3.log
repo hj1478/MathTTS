@@ -1,0 +1,24 @@
+# 2026-12-14 20:22:36 cap 4.0 GB  cmd: venv/bin/python scripts/grade_readings.py grade --run heldout3 --limit 21 --pipeline-route replay-typos --grading judge-typos
+20:22:38 peak_rss_mb=60 | [grade] run heldout3  judge claude-fable-5-2  21 page(s)
+20:22:38 peak_rss_mb=0 |    1/21 kice_2024_2_middle_math_p01.png  already graded
+20:22:38 peak_rss_mb=0 |    2/21 kice_2024_2_middle_math_p02.png  already graded
+20:22:38 peak_rss_mb=0 |    3/21 kice_2025_1_high_math_p01.png  already graded
+20:22:38 peak_rss_mb=0 |    4/21 kice_2025_1_high_math_p02.png  already graded
+20:22:38 peak_rss_mb=0 |    5/21 kice_2025_2_middle_math_p01.png  already graded
+20:22:38 peak_rss_mb=0 |    6/21 kice_2025_2_middle_math_p02.png  already graded
+20:22:38 peak_rss_mb=0 |    7/21 kice_2026_1_middle_math_p01.png  already graded
+20:22:38 peak_rss_mb=0 |    8/21 kice_2026_1_middle_math_p02.png  already graded
+20:22:38 peak_rss_mb=0 |    9/21 kice_2026_2_high_math_p01.png  already graded
+20:22:58 peak_rss_mb=113 |   10/21 kice_2026_2_high_math_p02.png  9 problem(s)  in 9,729 / out 2,158 tok  20 s
+20:22:58 peak_rss_mb=0 |   11/21 kice_2026_2_middle_math_p01.png  already graded
+20:22:58 peak_rss_mb=0 |   12/21 kice_2026_2_middle_math_p02.png  already graded
+20:22:58 peak_rss_mb=0 |   13/21 textbook_202237_p12.png  already graded
+20:22:58 peak_rss_mb=0 |   14/21 textbook_202237_p13.png  already graded
+20:22:58 peak_rss_mb=0 |   15/21 textbook_202237_p14.png  already graded
+20:22:58 peak_rss_mb=0 |   16/21 textbook_202237_p15.png  already graded
+20:22:58 peak_rss_mb=0 |   17/21 textbook_202237_p16.png  already graded
+20:22:58 peak_rss_mb=0 |   18/21 textbook_202237_p17.png  already graded
+20:22:58 peak_rss_mb=0 |   19/21 textbook_202237_p18.png  already graded
+20:22:58 peak_rss_mb=0 |   20/21 textbook_202237_p19.png  already graded
+20:22:58 peak_rss_mb=0 |   21/21 textbook_202237_p20.png  already graded
+# exit 0  run_peak_rss_mb=113

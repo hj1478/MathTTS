@@ -1,0 +1,294 @@
+Building image im-rILjljhC4SQHeTBuLJ6bTC
+
+=> Step 0: FROM base
+
+=> Step 1: COPY --from=ghcr.io/astral-sh/uv:latest /uv /.uv/uv
+Getting image source signatures
+Copying blob sha256:33ab20af99ed06bd049ce6d72625c441fa3af8db9f10c3dc42af8c1ab5be33aa
+Copying blob sha256:e08e30d24a93bbc82eb6daf00e1c495654d7ce7e0c3a3ee119592d1fef218941
+Copying config sha256:806caaca2b75af9a9a42f84585bb892fb3ba791b4433383b17c38a280d4a89e3
+Writing manifest to image destination
+Unpacking OCI image
+   • unpacking rootfs ...     
+   • ... done                 
+   • unpacked image rootfs: /tmp/task-data/ta-01M9QQ8C31XMQKMZ2EWB5BSPDB/registry-unpackaM43JN
+
+=> Step 2: RUN /.uv/uv pip install --python $(command -v python) --compile-bytecode azure-cognitiveservices-speech==1.50.0 paddleocr==3.8.0 'paddlex[ocr]==3.8.0'
+Using Python 3.11.12 environment at: /usr/local
+Resolved 94 packages in 896ms
+Downloading numpy (16.1MiB)
+Downloading scipy (33.7MiB)
+Downloading pypdfium2 (3.8MiB)
+Downloading cryptography (4.7MiB)
+Downloading pandas (11.8MiB)
+Downloading lxml (5.0MiB)
+Downloading chardet (1.6MiB)
+Downloading hf-xet (4.2MiB)
+Downloading tokenizers (3.2MiB)
+Downloading pydantic-core (2.2MiB)
+Downloading aiohttp (1.8MiB)
+Downloading tiktoken (1.2MiB)
+Downloading sentencepiece (1.3MiB)
+Downloading scikit-learn (8.9MiB)
+Downloading azure-cognitiveservices-speech (2.6MiB)
+Downloading shapely (2.2MiB)
+Downloading paddlex (2.5MiB)
+Downloading opencv-contrib-python (65.5MiB)
+Downloading pycryptodome (3.5MiB)
+Downloading modelscope (5.8MiB)
+ Downloaded tiktoken
+ Downloaded sentencepiece
+ Downloaded chardet
+ Downloaded pydantic-core
+ Downloaded aiohttp
+ Downloaded hf-xet
+ Downloaded tokenizers
+ Downloaded pypdfium2
+ Downloaded azure-cognitiveservices-speech
+ Downloaded shapely
+ Downloaded cryptography
+ Downloaded lxml
+ Downloaded pycryptodome
+ Downloaded scikit-learn
+ Downloaded numpy
+ Downloaded paddlex
+ Downloaded pandas
+ Downloaded scipy
+ Downloaded opencv-contrib-python
+ Downloaded modelscope
+Prepared 86 packages in 1.50s
+Uninstalled 1 package in 249ms
+Installed 86 packages in 1.06s
+Bytecode compiled 10413 files in 3.19s
+ + aiohappyeyeballs==2.7.1
+ + aiohttp==3.14.5
+ + aiosignal==1.4.0
+ + aistudio-sdk==0.3.9
+ + annotated-types==0.8.0
+ + attrs==26.1.0
+ + azure-cognitiveservices-speech==1.50.0
+ + azure-core==1.41.0
+ + bce-python-sdk==0.9.84
+ + beautifulsoup4==4.15.0
+ + cachetools==8.0.5
+ + cffi==2.1.1
+ + chardet==7.7.0
+ + charset-normalizer==3.5.3
+ + click==8.5.1
+ + cloudpickle==3.1.3
+ + colorlog==6.12.0
+ + crc32c==2.9.post0
+ + cryptography==51.0.1
+ + cssselect==1.6.0
+ + cssutils==2.15.0
+ + einops==0.8.2
+ + encutils==1.0.0
+ + et-xmlfile==2.0.0
+ + filelock==4.5.3
+ + frozenlist==1.8.0
+ + fsspec==2026.9.0
+ + ftfy==6.3.1
+ + future==1.0.0
+ + hf-xet==1.8.2
+ + httpcore2==2.18.1
+ + httpx2==2.18.1
+ + huggingface-hub==2.7.0
+ + imagesize==2.0.1
+ + jinja2==3.1.6
+ + joblib==1.6.0
+ + latex2mathml==3.81.1
+ + lxml==6.2.1
+ + markupsafe==3.0.4
+ + modelscope==1.40.3
+ + modelscope-hub==0.7.3
+ + more-itertools==11.2.1
+ + multidict==7.2.1
+ + narwhals==2.31.0
+ - numpy==2.4.6
+ + numpy==2.3.5
+ + opencv-contrib-python==4.10.0.84
+ + openpyxl==3.1.5
+ + packaging==26.4
+ + paddleocr==3.8.0
+ + paddlex==3.8.0
+ + pandas==3.1.2
+ + premailer==3.10.0
+ + prettytable==3.19.0
+ + propcache==0.5.4
+ + psutil==7.2.2
+ + py-cpuinfo==9.0.0
+ + pyclipper==1.4.0
+ + pycparser==3.12
+ + pycryptodome==4.8.0
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pypdfium2==5.15.2
+ + python-bidi==0.6.12
+ + python-dateutil==4.0.0
+ + python-docx==1.2.0
+ + pyyaml==6.0.2
+ + regex==2026.12.10
+ + requests==2.34.2
+ + ruamel-yaml==0.19.1
+ + scikit-learn==1.9.1
+ + scipy==1.17.1
+ + sentencepiece==0.2.2
+ + shapely==2.2.0
+ + six==1.17.0
+ + soupsieve==4.1.5
+ + threadpoolctl==3.8.0
+ + tiktoken==0.14.0
+ + tokenizers==0.23.3
+ + tqdm==4.70.1
+ + truststore==0.10.5
+ + typing-inspection==0.4.5
+ + tzdata==2026.6
+ + ujson==6.1.0
+ + urllib3==2.8.0
+ + wcwidth==0.9.6
+ + yarl==1.25.1
+Saving image...
+Image saved, took 3.75s
+
+Built image im-rILjljhC4SQHeTBuLJ6bTC in 14.86s
+
+
+Building image im-6z6U7z0GNhRdlL6VF8NqbC
+
+=> Step 0: running function '_download_weights'
+[32mCreating model: ('PP-LCNet_x1_0_doc_ori', None, None)[0m
+[33mChecking connectivity to the model hosters, this may take a while. To bypass this check, set `PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK` to `True`.[0m
+[32mUsing official model (PP-LCNet_x1_0_doc_ori), the model files will be automatically downloaded and saved in `/root/.paddlex/official_models/PP-LCNet_x1_0_doc_ori`.[0m
+
+[1AFetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]
+[1AFetching 6 files:  33%|███▎      | 2/6 [00:00<00:00, 16.17it/s]
+[1AFetching 6 files: 100%|██████████| 6/6 [00:00<00:00,  5.63it/s]
+[1AFetching 6 files: 100%|██████████| 6/6 [00:00<00:00,  6.02it/s]
+/usr/local/lib/python3.11/site-packages/paddle/utils/cpp_extension/extension_utils.py:712: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You can download and install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
+  warnings.warn(warning_message)
+[32mCreating model: ('UVDoc', None, None)[0m
+[32mUsing official model (UVDoc), the model files will be automatically downloaded and saved in `/root/.paddlex/official_models/UVDoc`.[0m
+
+[1AFetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]
+[1AFetching 6 files:  17%|█▋        | 1/6 [00:00<00:00,  8.59it/s]
+[1AFetching 6 files: 100%|██████████| 6/6 [00:01<00:00,  4.81it/s]
+[1AFetching 6 files: 100%|██████████| 6/6 [00:01<00:00,  4.92it/s]
+[32mCreating model: ('PP-DocLayoutV4', None, None)[0m
+[32mUsing official model (PP-DocLayoutV4), the model files will be automatically downloaded and saved in `/root/.paddlex/official_models/PP-DocLayoutV4`.[0m
+
+[1AFetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]
+[1AFetching 5 files:  20%|██        | 1/5 [00:00<00:00,  9.87it/s]
+[1AFetching 5 files: 100%|██████████| 5/5 [00:01<00:00,  2.65it/s]
+[1AFetching 5 files: 100%|██████████| 5/5 [00:01<00:00,  2.77it/s]
+[32mCreating model: ('PaddleOCR-VL-1.8-0.9B', None, None)[0m
+[32mUsing official model (PaddleOCR-VL-1.8), the model files will be automatically downloaded and saved in `/root/.paddlex/official_models/PaddleOCR-VL-1.8`.[0m
+
+[1AFetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]
+[1AFetching 20 files:   5%|▌         | 1/20 [00:00<00:02,  8.57it/s]
+[1AFetching 20 files:  50%|█████     | 10/20 [00:00<00:00, 53.12it/s]
+[1AFetching 20 files:  85%|████████▌ | 17/20 [00:00<00:00, 57.65it/s]
+[1AFetching 20 files: 100%|██████████| 20/20 [00:09<00:00,  2.17it/s]
+[33mBucketed engine_config has no entry for resolved engine 'paddle_dynamic'; using an empty config for that engine.[0m
+[32mLoading configuration file /root/.paddlex/official_models/PaddleOCR-VL-1.8/config.json[0m
+[32mLoading weights file /root/.paddlex/official_models/PaddleOCR-VL-1.8/model.safetensors[0m
+[32muse GQA - num_heads: 16- num_key_value_heads: 2[0m
+[32muse GQA - num_heads: 16- num_key_value_heads: 2[0m
+[32muse GQA - num_heads: 16- num_key_value_heads: 2[0m
+[32muse GQA - num_heads: 16- num_key_value_heads: 2[0m
+[32muse GQA - num_heads: 16- num_key_value_heads: 2[0m
+[32muse GQA - num_heads: 16- num_key_value_heads: 2[0m
+[32muse GQA - num_heads: 16- num_key_value_heads: 2[0m
+[32muse GQA - num_heads: 16- num_key_value_heads: 2[0m
+[32muse GQA - num_heads: 16- num_key_value_heads: 2[0m
+[32muse GQA - num_heads: 16- num_key_value_heads: 2[0m
+[32muse GQA - num_heads: 16- num_key_value_heads: 2[0m
+[32muse GQA - num_heads: 16- num_key_value_heads: 2[0m
+[32muse GQA - num_heads: 16- num_key_value_heads: 2[0m
+[32muse GQA - num_heads: 16- num_key_value_heads: 2[0m
+[32muse GQA - num_heads: 16- num_key_value_heads: 2[0m
+[32muse GQA - num_heads: 16- num_key_value_heads: 2[0m
+[32muse GQA - num_heads: 16- num_key_value_heads: 2[0m
+[32muse GQA - num_heads: 16- num_key_value_heads: 2[0m
+[32mLoaded weights file from disk, setting weights to model.[0m
+[32mAll model checkpoint weights were used when initializing PaddleOCRVLForConditionalGeneration.
+[0m
+[32mAll the weights of PaddleOCRVLForConditionalGeneration were initialized from the model checkpoint at /root/.paddlex/official_models/PaddleOCR-VL-1.8.
+If your task is similar to the task the model of the checkpoint was trained on, you can already use PaddleOCRVLForConditionalGeneration for predictions without further training.[0m
+[32mLoading configuration file /root/.paddlex/official_models/PaddleOCR-VL-1.8/generation_config.json[0m
+Saving image...
+Image saved, took 19.38s
+Finished image build for im-6z6U7z0GNhRdlL6VF8NqbC
+Building image im-4YZS2y09A1XGz4wWtFtMkK
+
+=> Step 0: FROM base
+
+=> Step 1: COPY . /
+Saving image...
+Image saved, took 783.51ms
+
+Built image im-4YZS2y09A1XGz4wWtFtMkK in 2.34s
+
+
+Building image im-1PAK0sPquhR4oYUyZbFFBk
+
+=> Step 0: FROM base
+
+=> Step 1: COPY . /
+Saving image...
+Image saved, took 998.82ms
+
+Built image im-1PAK0sPquhR4oYUyZbFFBk in 2.70s
+
+
+Building image im-AqRqv1kgmNy0I6WzhWWLHl
+
+=> Step 0: FROM base
+
+=> Step 1: RUN cd /root/pipeline/speech && npm ci --omit=dev
+
+added 5 packages, and audited 6 packages in 1s
+
+1 high severity vulnerability
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+npm notice
+npm notice New major version of npm available! 10.9.9 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+Saving image...
+Image saved, took 1.97s
+
+Built image im-AqRqv1kgmNy0I6WzhWWLHl in 5.56s
+
+
+✓ Created objects.
+├── ✓ Uploaded /Users/joshuahan/Desktop/proj/mathtts/backend/modal_app.py
+├── ✓ Uploaded /Users/joshuahan/Desktop/proj/mathtts/fixtures/question_1.png
+├── ✓ Uploaded /Users/joshuahan/Desktop/proj/mathtts/backend/problems.py
+├── ✓ Uploaded /Users/joshuahan/Desktop/proj/mathtts/backend/progress.py
+├── ✓ Uploaded /Users/joshuahan/Desktop/proj/mathtts/backend/limits.py
+├── ✓ Uploaded /Users/joshuahan/Desktop/proj/mathtts/backend/ocr_proc.py
+├── ✓ Uploaded /Users/joshuahan/Desktop/proj/mathtts/backend/job.py
+├── ✓ Uploaded /Users/joshuahan/Desktop/proj/mathtts/pipeline/meter.py
+├── ✓ Uploaded /Users/joshuahan/Desktop/proj/mathtts/pipeline/azure_tts.py
+├── ✓ Uploaded /Users/joshuahan/Desktop/proj/mathtts/pipeline/normalize.py
+├── ✓ Uploaded /Users/joshuahan/Desktop/proj/mathtts/pipeline/ocr_vl.py
+├── ✓ Uploaded /Users/joshuahan/Desktop/proj/mathtts/pipeline/speech/casual.js
+├── ✓ Uploaded /Users/joshuahan/Desktop/proj/mathtts/pipeline/speech/speak.js
+├── ✓ Created Function web
+│   └── https://joshuayoomin--mathtts-meter.us-east.modal.run (unauthenticated)
+├── ✓ Created Function cleanup.
+├── ✓ Created Function formal_tts.
+├── ✓ Created Function _download_weights.
+├── ✓ Uploaded 
+│   /Users/joshuahan/Desktop/proj/mathtts/pipeline/speech/package.json
+├── ✓ Uploaded 
+│   /Users/joshuahan/Desktop/proj/mathtts/pipeline/speech/package-lock.json
+└── ✓ Created Function Worker.*.
+✓ App deployed in 107.911s! 🎉
+
+View Deployment: https://modal.com/apps/joshuayoomin/main/deployed/mathtts-meter

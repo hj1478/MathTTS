@@ -1,0 +1,58 @@
+{
+ "page": "textbook_202237_p17",
+ "labels": {
+  "A": "opus",
+  "B": "haiku",
+  "C": "pipeline"
+ },
+ "judge": "claude-fable-5-2",
+ "returned": {
+  "pipeline": true,
+  "haiku": true,
+  "opus": true
+ },
+ "problems": [
+  {
+   "number": "6",
+   "has_figure": false,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "ambiguous",
+     "note": "In (2) the page has minus root of the fraction 2/3, but '루트 삼 분의 이' could also be heard as 2 over root 3."
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "ambiguous",
+     "note": "In (2) the page has minus root of the fraction 2/3, but '루트 3 분의 2' could also be heard as 2 over root 3."
+    }
+   ]
+  },
+  {
+   "number": "7",
+   "has_figure": false,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  }
+ ]
+}
