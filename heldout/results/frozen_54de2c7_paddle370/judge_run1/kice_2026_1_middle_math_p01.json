@@ -1,0 +1,226 @@
+{
+ "page": "kice_2026_1_middle_math_p01",
+ "labels": {
+  "A": "opus",
+  "B": "pipeline",
+  "C": "haiku"
+ },
+ "judge": "claude-fable-5-2",
+ "returned": {
+  "pipeline": true,
+  "haiku": true,
+  "opus": true
+ },
+ "problems": [
+  {
+   "number": "1",
+   "has_figure": true,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "number": "2",
+   "has_figure": false,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "number": "3",
+   "has_figure": false,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "wrong",
+     "note": "The choices on the page end in the counter 개, as in (12+x)개, but each was read as '는 0이 아니다'."
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "number": "4",
+   "has_figure": false,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "number": "5",
+   "has_figure": true,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "number": "6",
+   "has_figure": true,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "wrong",
+     "note": "Choice ② on the page is 48 cm², but it was read as '48 곱하기 제곱센티미터'."
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "number": "7",
+   "has_figure": false,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "missing",
+     "note": "Choices ② and ③ are not read, and the last leaf is dropped from stem 5 (1 2 2 3) and stem 6 (2 3 4 5)."
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "number": "8",
+   "has_figure": false,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "ambiguous",
+     "note": "The page has dots over both 1 and 3 in 0.13, but it was read as plain '0.13', so the repeating digits cannot be told."
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "number": "9",
+   "has_figure": false,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "ambiguous",
+     "note": "The page has (a³)³, but 'a 세제곱 세제곱' with no bracket could also be heard as a to the power 3³."
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "number": "10",
+   "has_figure": false,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  }
+ ]
+}

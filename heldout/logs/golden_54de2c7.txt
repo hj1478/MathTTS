@@ -1,0 +1,84 @@
+== golden cases (eval/cases.json) ==
+  [PASS ] abs-value
+  [PASS ] abs-variable
+  [PASS ] angle-degree
+  [PASS ] perp-parallel
+  [PASS ] congruence
+  [PASS ] lean-inequality
+  [PASS ] ratio
+  [PASS ] label-colon-stays-prose
+  [PASS ] unit-power
+  [PASS ] bare-braces
+  [PASS ] problem-number-ejected
+  [PASS ] system-of-equations
+  [PASS ] empty-env-rows
+  [PASS ] html-figure
+  [PASS ] html-table
+  [PASS ] sqrt
+  [PASS ] inline-latex-span
+  [PASS ] unmatched-paren-ejected
+  [PASS ] percent-prose
+  [PASS ] repeating-decimal-dots
+  [PASS ] repeating-decimal-overline
+  [PASS ] similarity
+  [PASS ] degree-circ-latex
+  [KNOWN] function-application
+          (SRE-ko clearspeak says 'f 의 3', ambiguous with multiplication/possessive)
+  [PASS ] garbled-ocr-latex
+  [PASS ] html-table-content
+  [PASS ] list-marker-not-math
+  [PASS ] adjacent-list-markers
+  [PASS ] bracket-list-marker
+  [PASS ] bare-latex-prose
+  [PASS ] bare-latex-exponent-times
+  [PASS ] hangul-text-in-math
+  [KNOWN] custom-angle-notation
+          (problem-defined <x,y>=z notation (KMA sheet p4): OCR splits it across prose and math and '<'/'>' read as 부등호 — pipeline cannot know problem-local notation semantics)
+  [PASS ] box-blank-math
+  [PASS ] box-blank-prose
+  [PASS ] dollar-wrapped-array
+  [PASS ] bare-frac-choice-list
+  [PASS ] boxed-blank
+  [PASS ] answer-key-inline-markers
+  [PASS ] paren-only-marker-schedule
+  [PASS ] degree-circ-in-span
+  [PASS ] ocr-typo-jeoldaetgab
+  [PASS ] quadrilateral-not-blank
+  [PASS ] mixed-number-in-span
+  [PASS ] mixed-number-digit-outside-span
+  [PASS ] mixed-number-bare
+  [PASS ] trig-bare-words
+  [PASS ] trig-bare-latex-circ
+  [PASS ] sqrt-hangul-arg
+  [PASS ] division-remainder-dots
+  [PASS ] middot-header-not-math
+  [PASS ] salvage-symbol-list
+  [KNOWN] nested-radical-grouping
+          (plain path: SRE-ko reads nested radicals without grouping — '루트 3 더하기 2 루트 2' is ambiguous (√3+2√2 vs √(3+2√2)). The SSML path now marks the radicand by switching to the opposite-gender voice (speak.js splitRadicals) instead of speaking parens; this plain-text suite still exercises the unchanged ambiguous path)
+  [KNOWN] nested-fraction-collision
+          (번분수: (1/2)/3 and 1/(2/3) both speak as '3 분의 2 분의 1' — SRE-ko has the verbose 분모가/분자가 form but doesn't use it for nested fractions)
+  [KNOWN] subscript-expression-ambiguity
+          (x_{n+1} speaks as 'x 아래첨자 n 더하기 1' — indistinguishable from x_n + 1; recurrence relations (수열) need grouping cues)
+  [PASS ] piecewise-basic
+  [PASS ] piecewise-double-align
+  [PASS ] piecewise-hangul-condition
+  [PASS ] english-prose-not-math
+  [PASS ] ballot-box-variant
+  [PASS ] english-prose-with-symbols
+  [PASS ] grade-band-label
+  [PASS ] english-prose-superscript
+  [PASS ] box-adjacent-unit
+  [PASS ] quad-spaced-condition
+  [PASS ] ocr-typo-quadrant
+  [PASS ] segment-overline
+  [PASS ] congruence-cong-spelling
+  [PASS ] approx-stays-approx
+  [PASS ] coordinate-pair-fence
+  [PASS ] interval-bracket-fence
+  [PASS ] perpendicular-particles
+  [PASS ] equals-reads-as-particle
+  [PASS ] chained-relation-particles
+  [PASS ] absolute-value-scope
+  [PASS ] absolute-value-simple-unchanged
+  [PASS ] radical-tail-is-binary
+  -> 72 pass, 5 known struggles, 0 unexpected failures

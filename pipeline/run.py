@@ -8,12 +8,13 @@ stage can still be re-run in isolation with its own CLI:
   1. OCR         ocr_vl.py            *.png        -> work/output/*.md
   1.5 Dots       dot_check.py         *.md         -> *.dots.md   (--dots only)
   2. Normalize   normalize.py         *.md         -> *.norm.md
-  3. Speech      sre-probe/speak.js   *.norm.md    -> work/stitched/*.stitched.txt + .ssml
+  3. Speech      pipeline/speech/speak.js   *.norm.md    -> work/stitched/*.stitched.txt + .ssml
   4. TTS         tts_full.py          work/stitched/* -> work/audio/*.wav  (needs Azure creds)
 
 speak.js is resolved relative to THIS file, not the caller's cwd, and runs
 with --strict: a span that would stitch as a placeholder stops the pipeline
-before stage 4 pays Azure to read the placeholder aloud.
+before stage 4 pays Azure to read the placeholder aloud. Stage 4 speaks only
+the pages of this run, not whatever else is in the stage 3 folder.
 
 Usage:
   python pipeline/run.py fixtures/question_1.png
@@ -41,11 +42,11 @@ import subprocess
 import sys
 from pathlib import Path
 
-from pipeline import normalize
+from pipeline import meter, normalize
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent  # the repo root
-SPEAK_JS = ROOT / "sre-probe" / "speak.js"
+SPEAK_JS = ROOT / "pipeline" / "speech" / "speak.js"
 
 
 def collect_images(a):
@@ -58,13 +59,19 @@ def collect_images(a):
     if src.suffix.lower() == ".pdf":
         from pipeline import pdf_to_images
         print(f"[stage 0] {src.name} -> {a.pages}/")
-        return pdf_to_images.render(src, a.pages, a.dpi)
+        with meter.span("compute", "pdf_to_images", item=src.name, dpi=a.dpi) as m:
+            pages = pdf_to_images.render(src, a.pages, a.dpi)
+            m["pages"] = len(pages)
+        return pages
     return [src]
 
 
 def run_stage(tag, cmd, cwd=None):
     print(f"[{tag}] {' '.join(str(c) for c in cmd)}")
-    proc = subprocess.run([str(c) for c in cmd], cwd=cwd)
+    with meter.span("subprocess", item=Path(str(cmd[1])).name,
+                    ssml="--ssml" in cmd or "--both" in cmd) as m:
+        proc = subprocess.run([str(c) for c in cmd], cwd=cwd)
+        m["exit"], m["ok"] = proc.returncode, proc.returncode == 0
     if proc.returncode != 0:
         sys.exit(f"[{tag}] failed (exit {proc.returncode}) — stopping before the next stage.")
 
@@ -97,7 +104,9 @@ def main():
 
     out = Path(a.output)
 
+    # meter.stage lines: metering only (pipeline/meter.py), no-ops without MATHTTS_METER
     # --- stage 1: OCR ------------------------------------------------------
+    meter.stage(None if a.skip_ocr else "ocr")
     if a.skip_ocr:
         # ".dots.md" (dot_check.py --write) is a PATCHED COPY of a page, not
         # another page: globbing it in normalizes and stitches it alongside its
@@ -120,6 +129,9 @@ def main():
             _, md_path = ocr_vl.run_image(img, out, device)
             print(f"  {Path(img).name} -> {md_path}")
             mds.append(Path(md_path))
+            # a .dots.md from an earlier --dots run patched the OLD text of this
+            # page; left here, stage 2 would prefer it to what the OCR just read
+            Path(md_path).with_suffix(".dots.md").unlink(missing_ok=True)
         # drop the multi-GB VL model before spawning node — it starves speak.js
         # (same lesson as inbox_eval.py)
         ocr_vl._pipeline = None
@@ -128,6 +140,7 @@ def main():
         sys.exit(f"no OCR markdown in {out} — nothing to do")
 
     # --- stage 1.5: 순환소수 dot restoration (opt-in; costs an LLM call) ----
+    meter.stage("dots" if a.dots else None, pages=len(mds))
     if a.dots:
         from pipeline import dot_check
         cfg = dot_check.openai_cfg(a.model)
@@ -152,6 +165,7 @@ def main():
               + (f", {failed} FAILED (those pages keep the OCR's own text)" if failed else ""))
 
     # --- stage 2: normalize ------------------------------------------------
+    meter.stage(None if a.skip_normalize else "normalize", pages=len(mds))
     if a.skip_normalize:
         norms = sorted(out.glob("*.norm.md"))
         print(f"[stage 2] skipped — reusing {len(norms)} .norm.md file(s)")
@@ -173,11 +187,15 @@ def main():
         sys.exit(f"no .norm.md files in {out} — nothing to stitch")
 
     # --- stage 3: Korean math speech (plain + SSML, for the A/B wavs) ------
+    # One node process writes both (--both), with the one combo that reaches
+    # the stitched files: the default second combo only fills a console table.
+    meter.stage(None if a.skip_speak else "speech", pages=len(norms))
     if a.skip_speak:
         print(f"[stage 3] skipped — reusing {a.stitched}/*")
     else:
         stitch_dir = Path(a.stitched).resolve()
-        base = ["node", SPEAK_JS, "--voice", a.voice, "--write", stitch_dir]
+        base = ["node", SPEAK_JS, "--both", "--combos", "clearspeak/default",
+                "--voice", a.voice, "--write", stitch_dir]
         if not a.lenient:
             base.insert(2, "--strict")
         norm_abs = [p.resolve() for p in norms]
@@ -190,19 +208,23 @@ def main():
         for t in targets:
             t.unlink(missing_ok=True)
         run_stage("stage 3", base + norm_abs)
-        run_stage("stage 3", base + ["--ssml"] + norm_abs)
         missing = [t.name for t in targets if not t.exists()]
         if missing:
             sys.exit(f"[stage 3] speak.js wrote no output for {', '.join(missing)} "
                      "— malformed SSML; stopping before stage 4.")
 
     # --- stage 4: Azure TTS ------------------------------------------------
+    meter.stage(None if a.skip_tts else "tts")
     if a.skip_tts:
         print("[stage 4] skipped — no Azure synthesis")
         return
+    # only this run's pages: the folder also holds what earlier runs stitched,
+    # and each file in it is a paid Azure call
     run_stage("stage 4", [sys.executable, HERE / "tts_full.py",
                           "--stitched", a.stitched, "--out", a.audio,
-                          "--voice", a.voice])
+                          "--voice", a.voice,
+                          "--only", *[p.name.removesuffix(".norm.md") for p in norms]])
+    meter.stage(None)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,205 @@
+{
+ "page": "kice_2024_2_middle_math_p02",
+ "labels": {
+  "A": "haiku",
+  "B": "pipeline",
+  "C": "opus"
+ },
+ "judge": "claude-fable-5-2",
+ "returned": {
+  "pipeline": true,
+  "haiku": true,
+  "opus": true
+ },
+ "problems": [
+  {
+   "number": "12",
+   "has_figure": true,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "number": "13",
+   "has_figure": true,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "missing",
+     "note": "The answer choices ① 6 ② 7 ③ 8 ④ 9 are not read."
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "number": "14",
+   "has_figure": true,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "wrong",
+     "note": "Page has '적힌 공' but '적합 공' was heard, a wrong word."
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "number": "15",
+   "has_figure": false,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "number": "16",
+   "has_figure": false,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "ambiguous",
+     "note": "Page has (x-2)(x+5)=0, but the reading only says 'close bracket' twice with no opening, so the grouping of the factors is unclear."
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "number": "17",
+   "has_figure": true,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "ambiguous",
+     "note": "Page has y=(x-2)^2, but 'x minus 2의 제곱' could be heard as x-2^2."
+    },
+    {
+     "system": "B",
+     "verdict": "wrong",
+     "note": "Choice ② on the page says '지난다' (passes through) but '지닌다' was heard."
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "number": "18",
+   "has_figure": true,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "ambiguous",
+     "note": "Choices ① and ② are read as '1 5 분의 3' and '2 4 분의 3', so the label merges with the fraction and could be heard as 15분의 3 and 24분의 3."
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "number": "19",
+   "has_figure": true,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "number": "20",
+   "has_figure": false,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "wrong",
+     "note": "The table holds only 4, 5, 7, 8 but the reading says '빈칸, 4, 5, 7, 8', adding a blank entry that is not on the page."
+    },
+    {
+     "system": "C",
+     "verdict": "correct",
+     "note": ""
+    }
+   ]
+  }
+ ]
+}

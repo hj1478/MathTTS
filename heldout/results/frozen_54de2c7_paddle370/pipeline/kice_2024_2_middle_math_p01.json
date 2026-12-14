@@ -1,0 +1,656 @@
+{
+ "id": "c8980c13caab9730c9f9acf6",
+ "status": "done",
+ "stage": null,
+ "stage_status": {
+  "ocr": "done",
+  "normalize": "done",
+  "speech": "done",
+  "tts": "done"
+ },
+ "created_at": 1797073555,
+ "expires_at": 1797159955,
+ "stages": {
+  "ocr": {
+   "text": "# 2024년도 제2회 중학교 졸업학력 검정고시\n\n## 제②교시 수학\n\n1. 다음은 84를 소인수분해하는 과정을 나타낸 것이다.\n\n84를 소인수분해한 것은?\n\n① 3×7\n\n② 2×3×7\n\n③ 2²×3×7\n\n④ 2³×3×7\n\n\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_299_589_589_755.jpg\" alt=\"Image\" width=\"14%\" /></div>\n\n\n2. 다음 중 수의 대소 관계가 옳은 것은?\n\n① -4 > -3 ②  $ -\\frac{1}{2} < \\frac{5}{2} $\n\n③  $ 0 > (-3)^{2} $ ④ 5 < 4\n\n3. 그림은 밑면의 길이가 6cm, 높이가 acm인 직각삼각형이다.\n\n이 직각삼각형의 넓이를 문자를 사용하여 나타낸 식으로 옳은 것은?\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_257_1390_627_1651.jpg\" alt=\"Image\" width=\"18%\" /></div>\n\n\n①  $ \\frac{(6+a)}{2} $ cm $ ^{2} $\n\n②  $ \\frac{(6\\times a)}{2} $ cm $ ^{2} $\n\n③  $ (6+a) $ cm $ ^{2} $\n\n④  $ (6\\times a) $ cm $ ^{2} $\n\n4. 일차방정식 $3x-5=3+x$의 해는?\n\n① 1 ② 2 ③ 3 ④ 4\n\n5. 다음은 어느 학생이 집에서부터 5km 떨어진 도서관까지 자전거를 타고 가는 동안 시간에 따른 이동 거리를 나타낸 그래프이다. 이 학생이 집을 출발한 후 10분 동안 이동한 거리는?\n\n6. 그림과 같이 평행한 두 직선 l, m이 다른 한 직선 n과 만날 때, ∠x의 크기는?\n\n\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_chart_box_313_2178_656_2520.jpg\" alt=\"Image\" width=\"16%\" /></div>\n\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_1220_568_1431_868.jpg\" alt=\"Image\" width=\"10%\" /></div>\n\n\n① 135°\n\n②  $ 140^{\\circ} $\n\n③  $ 145^{\\circ} $\n\n④ 150°\n\n7. 다음은 어느 번 학생 25명의 통학 시간을 조사하여 나타낸\n\n허스토그램이다. 통학 시간이 30분 미만인 학생 수는?\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_chart_box_1143_1087_1519_1444.jpg\" alt=\"Image\" width=\"18%\" /></div>\n\n\n① 18명\n\n② 19명\n\n③ 20명\n\n④ 21명\n\n8. 분수  $ \\frac{x}{2^2 \\times 7} $ 를 유한소수로 나타낼 수 있을 때, x의 값이 될 수 있는 가장 작은 자연수는?\n\n① 1 ② 3 ③ 5 ④ 7\n\n9.  $ (2x^{3})^{2} $ 을 간단히 한 것은?\n\n①  $ 2x^{5} $ ②  $ 2x^{6} $ ③  $ 4x^{5} $ ④  $ 4x^{6} $\n\n10. (5a-2b)+(2a+3b)를 간단히 한 것은?\n\n① 7a-b ② 7a+b ③ 8a-b ④ 8a+b\n\n11. 일차부등식 $5x-20 \\geq 0$의 해를 수직선 위에 나타낸 것은?\n\n① $\\begin{array}{c}2\\\\3\\\\4\\end{array}$ ④ $\\begin{array}{c}2\\\\3\\\\4\\end{array}$"
+  },
+  "normalized": {
+   "text": "2024년도 제2회 중학교 졸업학력 검정고시\n\n제②교시 수학\n\n1. 다음은 84를 소인수분해하는 과정을 나타낸 것이다.\n\n84를 소인수분해한 것은?\n\n① $3\\times 7$\n\n② $2\\times 3\\times 7$\n\n③ $2^2\\times 3\\times 7$\n\n④ $2^3\\times 3\\times 7$\n\n\n\n   \n\n\n2. 다음 중 수의 대소 관계가 옳은 것은?\n\n① $-4 > -3$ ②  $-\\frac{1}{2} < \\frac{5}{2}$\n\n③  $0 > (-3)^2$ ④ $5 < 4$\n\n3. 그림은 밑면의 길이가 $6\\mathrm{cm}$, 높이가 acm인 직각삼각형이다.\n\n이 직각삼각형의 넓이를 문자를 사용하여 나타낸 식으로 옳은 것은?\n\n   \n\n\n①  $\\frac{(6+a)}{2}$ cm $^2$\n\n②  $\\frac{(6\\times a)}{2}$ cm $^2$\n\n③  $(6+a)$ cm $^2$\n\n④  $(6\\times a)$ cm $^2$\n\n4. 일차방정식 $3x-5=3+x$의 해는?\n\n① 1 ② 2 ③ 3 ④ 4\n\n5. 다음은 어느 학생이 집에서부터 $5\\mathrm{km}$ 떨어진 도서관까지 자전거를 타고 가는 동안 시간에 따른 이동 거리를 나타낸 그래프이다. 이 학생이 집을 출발한 후 10분 동안 이동한 거리는?\n\n6. 그림과 같이 평행한 두 직선 l, m이 다른 한 직선 n과 만날 때, $\\angle x$의 크기는?\n\n\n\n   \n\n\n   \n\n\n① $135°$\n\n②  $140°$\n\n③  $145°$\n\n④ $150°$\n\n7. 다음은 어느 번 학생 25명의 통학 시간을 조사하여 나타낸\n\n허스토그램이다. 통학 시간이 30분 미만인 학생 수는?\n\n   \n\n\n① 18명\n\n② 19명\n\n③ 20명\n\n④ 21명\n\n8. 분수  $\\frac{x}{2^2 \\times 7}$ 를 유한소수로 나타낼 수 있을 때, x의 값이 될 수 있는 가장 작은 자연수는?\n\n① 1 ② 3 ③ 5 ④ 7\n\n9.  $(2x^3)^2$ 을 간단히 한 것은?\n\n①  $2x^5$ ②  $2x^6$ ③  $4x^5$ ④  $4x^6$\n\n10. $(5a-2b)+(2a+3b)$를 간단히 한 것은?\n\n① $7a-b$ ② $7a+b$ ③ $8a-b$ ④ $8a+b$\n\n11. 일차부등식 $5x-20 \\geq 0$의 해를 수직선 위에 나타낸 것은?\n\n① $$\\begin{array}{c}2\\\\3\\\\4\\end{array}$$ ④ $$\\begin{array}{c}2\\\\3\\\\4\\end{array}$$"
+  },
+  "math_spans": [
+   {
+    "source": "$3\\times 7$",
+    "latex": "3\\times 7",
+    "display": false
+   },
+   {
+    "source": "$2\\times 3\\times 7$",
+    "latex": "2\\times 3\\times 7",
+    "display": false
+   },
+   {
+    "source": "$2^2\\times 3\\times 7$",
+    "latex": "2^2\\times 3\\times 7",
+    "display": false
+   },
+   {
+    "source": "$2^3\\times 3\\times 7$",
+    "latex": "2^3\\times 3\\times 7",
+    "display": false
+   },
+   {
+    "source": "$-4 > -3$",
+    "latex": "-4 > -3",
+    "display": false
+   },
+   {
+    "source": "$-\\frac{1}{2} < \\frac{5}{2}$",
+    "latex": "-\\frac{1}{2} < \\frac{5}{2}",
+    "display": false
+   },
+   {
+    "source": "$0 > (-3)^2$",
+    "latex": "0 > (-3)^2",
+    "display": false
+   },
+   {
+    "source": "$5 < 4$",
+    "latex": "5 < 4",
+    "display": false
+   },
+   {
+    "source": "$6\\mathrm{cm}$",
+    "latex": "6\\mathrm{cm}",
+    "display": false
+   },
+   {
+    "source": "$\\frac{(6+a)}{2}$",
+    "latex": "\\frac{(6+a)}{2}",
+    "display": false
+   },
+   {
+    "source": "$^2$",
+    "latex": "^2",
+    "display": false
+   },
+   {
+    "source": "$\\frac{(6\\times a)}{2}$",
+    "latex": "\\frac{(6\\times a)}{2}",
+    "display": false
+   },
+   {
+    "source": "$(6+a)$",
+    "latex": "(6+a)",
+    "display": false
+   },
+   {
+    "source": "$(6\\times a)$",
+    "latex": "(6\\times a)",
+    "display": false
+   },
+   {
+    "source": "$3x-5=3+x$",
+    "latex": "3x-5=3+x",
+    "display": false
+   },
+   {
+    "source": "$5\\mathrm{km}$",
+    "latex": "5\\mathrm{km}",
+    "display": false
+   },
+   {
+    "source": "$\\angle x$",
+    "latex": "\\angle x",
+    "display": false
+   },
+   {
+    "source": "$135°$",
+    "latex": "135°",
+    "display": false
+   },
+   {
+    "source": "$140°$",
+    "latex": "140°",
+    "display": false
+   },
+   {
+    "source": "$145°$",
+    "latex": "145°",
+    "display": false
+   },
+   {
+    "source": "$150°$",
+    "latex": "150°",
+    "display": false
+   },
+   {
+    "source": "$\\frac{x}{2^2 \\times 7}$",
+    "latex": "\\frac{x}{2^2 \\times 7}",
+    "display": false
+   },
+   {
+    "source": "$(2x^3)^2$",
+    "latex": "(2x^3)^2",
+    "display": false
+   },
+   {
+    "source": "$2x^5$",
+    "latex": "2x^5",
+    "display": false
+   },
+   {
+    "source": "$2x^6$",
+    "latex": "2x^6",
+    "display": false
+   },
+   {
+    "source": "$4x^5$",
+    "latex": "4x^5",
+    "display": false
+   },
+   {
+    "source": "$4x^6$",
+    "latex": "4x^6",
+    "display": false
+   },
+   {
+    "source": "$(5a-2b)+(2a+3b)$",
+    "latex": "(5a-2b)+(2a+3b)",
+    "display": false
+   },
+   {
+    "source": "$7a-b$",
+    "latex": "7a-b",
+    "display": false
+   },
+   {
+    "source": "$7a+b$",
+    "latex": "7a+b",
+    "display": false
+   },
+   {
+    "source": "$8a-b$",
+    "latex": "8a-b",
+    "display": false
+   },
+   {
+    "source": "$8a+b$",
+    "latex": "8a+b",
+    "display": false
+   },
+   {
+    "source": "$5x-20 \\geq 0$",
+    "latex": "5x-20 \\geq 0",
+    "display": false
+   },
+   {
+    "source": "$$\\begin{array}{c}2\\\\3\\\\4\\end{array}$$",
+    "latex": "\\begin{array}{c}2\\\\3\\\\4\\end{array}",
+    "display": true
+   }
+  ],
+  "problems": [
+   {
+    "label": "1",
+    "boxes": [
+     [
+      0.0741,
+      0.1556,
+      0.4449,
+      0.2633
+     ]
+    ],
+    "normalized": {
+     "text": "1. 다음은 84를 소인수분해하는 과정을 나타낸 것이다.\n84를 소인수분해한 것은?\n① $3\\times 7$\n② $2\\times 3\\times 7$\n③ $2^2\\times 3\\times 7$\n④ $2^3\\times 3\\times 7$"
+    },
+    "speech": {
+     "text": "1. 다음은 84를 소인수분해하는 과정을 나타낸 것이다.\n84를 소인수분해한 것은?\n① 3 곱하기 7 \n② 2 곱하기 3 곱하기 7 \n③ 2 제곱 곱하기 3 곱하기 7 \n④ 2 세제곱 곱하기 3 곱하기 7",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"일번\">1.</sub><break time=\"400ms\"/> 다음은 84를 소인수분해하는 과정을 나타낸 것이다.\n84를 소인수분해한 것은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 삼 곱하기 칠 \n<break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 이 곱하기 삼 곱하기 칠 \n<break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 이 <prosody rate=\"-15%\">제곱</prosody> 곱하기 삼 곱하기 칠 \n<break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 이 <prosody rate=\"-15%\">세제곱</prosody> 곱하기 삼 곱하기 칠</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 4 span(s), ok: 4",
+      "(ssml) SUMMARY: 4 span(s), ok: 4"
+     ],
+     "formal": {
+      "text": "1. 다음은 84를 소인수분해하는 과정을 나타낸 것이다.\n84를 소인수분해한 것은?\n① 3 곱하기 7 \n② 2 곱하기 3 곱하기 7 \n③ 2 제곱 곱하기 3 곱하기 7 \n④ 2 세제곱 곱하기 3 곱하기 7",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"일번\">1.</sub><break time=\"400ms\"/> 다음은 84를 소인수분해하는 과정을 나타낸 것이다.\n84를 소인수분해한 것은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 삼 곱하기 칠 \n<break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 이 곱하기 삼 곱하기 칠 \n<break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 이 <prosody rate=\"-15%\">제곱</prosody> 곱하기 삼 곱하기 칠 \n<break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 이 <prosody rate=\"-15%\">세제곱</prosody> 곱하기 삼 곱하기 칠</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 4 span(s), ok: 4",
+       "(ssml) SUMMARY: 4 span(s), ok: 4"
+      ]
+     }
+    }
+   },
+   {
+    "label": "2",
+    "boxes": [
+     [
+      0.0726,
+      0.3129,
+      0.3817,
+      0.3847
+     ]
+    ],
+    "normalized": {
+     "text": "2. 다음 중 수의 대소 관계가 옳은 것은?\n① $-4 > -3$ ②  $-\\frac{1}{2} < \\frac{5}{2}$\n③  $0 > (-3)^2$ ④ $5 < 4$"
+    },
+    "speech": {
+     "text": "2. 다음 중 수의 대소 관계가 옳은 것은?\n① 마이너스 4 는 마이너스 3 보다 크다 ② 마이너스 2 분의 1 은 2 분의 5 보다 작다 \n③ 0 은 괄호 열고 마이너스 3 괄호 닫고 제곱 보다 크다 ④ 5 는 4 보다 작다",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"이번\">2.</sub><break time=\"400ms\"/> 다음 중 수의 대소 관계가 옳은 것은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 마이너스 사 는 마이너스 삼 보다 크다 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 마이너스 이 분의 일 은 <prosody rate=\"-25%\">이</prosody> 분의 오 보다 작다 \n<break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 영 은 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 마이너스 삼 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 보다 크다 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 오 는 사 보다 작다</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 4 span(s), ok: 4",
+      "(ssml) SUMMARY: 4 span(s), ok: 4"
+     ],
+     "formal": {
+      "text": "2. 다음 중 수의 대소 관계가 옳은 것은?\n① 마이너스 4 는 마이너스 3 보다 크다 ② 마이너스 2 분의 1 은 2 분의 5 보다 작다 \n③ 0 은 괄호 열고 마이너스 3 괄호 닫고 제곱 보다 크다 ④ 5 는 4 보다 작다",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"이번\">2.</sub><break time=\"400ms\"/> 다음 중 수의 대소 관계가 옳은 것은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 마이너스 사 는 마이너스 삼 보다 크다 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 마이너스 이 분의 일 은 <prosody rate=\"-25%\">이</prosody> 분의 오 보다 작다 \n<break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 영 은 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 마이너스 삼 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 보다 크다 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 오 는 사 보다 작다</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 4 span(s), ok: 4",
+       "(ssml) SUMMARY: 4 span(s), ok: 4"
+      ]
+     }
+    }
+   },
+   {
+    "label": "3",
+    "boxes": [
+     [
+      0.0731,
+      0.4217,
+      0.4894,
+      0.586
+     ]
+    ],
+    "normalized": {
+     "text": "3. 그림은 밑면의 길이가 $6\\mathrm{cm}$, 높이가 acm인 직각삼각형이다.\n이 직각삼각형의 넓이를 문자를 사용하여 나타낸 식으로 옳은 것은?\n\n①  $\\frac{(6+a)}{2}$ cm $^2$\n\n②  $\\frac{(6\\times a)}{2}$ cm $^2$\n\n③  $(6+a)$ cm $^2$\n\n④  $(6\\times a)$ cm $^2$"
+    },
+    "speech": {
+     "text": "3. 그림은 밑면의 길이가 6 센티미터 , 높이가 acm인 직각삼각형이다.\n이 직각삼각형의 넓이를 문자를 사용하여 나타낸 식으로 옳은 것은?\n\n① 2 분의 괄호 열고 6 플러스 a 괄호 닫고 cm 제곱 \n\n② 2 분의 괄호 열고 6 곱하기 a 괄호 닫고 cm 제곱 \n\n③ 괄호 열고 6 플러스 a 괄호 닫고 cm 제곱 \n\n④ 괄호 열고 6 곱하기 a 괄호 닫고 cm 제곱",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"삼번\">3.</sub><break time=\"400ms\"/> 그림은 밑면의 길이가 육 센티미터 , 높이가 acm인 직각삼각형이다.\n이 직각삼각형의 넓이를 문자를 사용하여 나타낸 식으로 옳은 것은?\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 이 분의 <break time=\"300ms\"/> 괄호 열고 육 플러스 <say-as interpret-as=\"characters\">a</say-as> 괄호 닫고 cm <prosody rate=\"-15%\">제곱</prosody> \n\n<break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 이 분의 <break time=\"300ms\"/> 괄호 열고 육 곱하기 <say-as interpret-as=\"characters\">a</say-as> 괄호 닫고 cm <prosody rate=\"-15%\">제곱</prosody> \n\n<break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 육 플러스 <say-as interpret-as=\"characters\">a</say-as> 괄호 닫고 cm <prosody rate=\"-15%\">제곱</prosody> \n\n<break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 육 곱하기 <say-as interpret-as=\"characters\">a</say-as> 괄호 닫고 cm <prosody rate=\"-15%\">제곱</prosody></prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 9 span(s), ok: 9",
+      "(ssml) SUMMARY: 9 span(s), ok: 9"
+     ],
+     "formal": {
+      "text": "3. 그림은 밑면의 길이가 6 센티미터 , 높이가 acm인 직각삼각형이다.\n이 직각삼각형의 넓이를 문자를 사용하여 나타낸 식으로 옳은 것은?\n\n① 분모가 2 이고 분자가 괄호 열고 6 더하기 a 괄호 닫고 인 분수 cm 제곱 \n\n② 분모가 2 이고 분자가 괄호 열고 6 곱하기 a 괄호 닫고 인 분수 cm 제곱 \n\n③ 괄호 열고 6 더하기 a 괄호 닫고 cm 제곱 \n\n④ 괄호 열고 6 곱하기 a 괄호 닫고 cm 제곱",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"삼번\">3.</sub><break time=\"400ms\"/> 그림은 밑면의 길이가 육 센티미터 , 높이가 acm인 직각삼각형이다.\n이 직각삼각형의 넓이를 문자를 사용하여 나타낸 식으로 옳은 것은?\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 이 분의 <break time=\"300ms\"/> 괄호 열고 육 더하기 <say-as interpret-as=\"characters\">a</say-as> 괄호 닫고 cm <prosody rate=\"-15%\">제곱</prosody> \n\n<break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 이 분의 <break time=\"300ms\"/> 괄호 열고 육 곱하기 <say-as interpret-as=\"characters\">a</say-as> 괄호 닫고 cm <prosody rate=\"-15%\">제곱</prosody> \n\n<break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 육 더하기 <say-as interpret-as=\"characters\">a</say-as> 괄호 닫고 cm <prosody rate=\"-15%\">제곱</prosody> \n\n<break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 육 곱하기 <say-as interpret-as=\"characters\">a</say-as> 괄호 닫고 cm <prosody rate=\"-15%\">제곱</prosody></prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 9 span(s), ok: 9",
+       "(ssml) SUMMARY: 9 span(s), ok: 9"
+      ]
+     }
+    }
+   },
+   {
+    "label": "4",
+    "boxes": [
+     [
+      0.0731,
+      0.6243,
+      0.4252,
+      0.6624
+     ]
+    ],
+    "normalized": {
+     "text": "4. 일차방정식 $3x-5=3+x$의 해는?\n① 1 ② 2 ③ 3 ④ 4"
+    },
+    "speech": {
+     "text": "4. 일차방정식 3 x 마이너스 5 는 3 플러스 x 의 해는?\n① 1 ② 2 ③ 3 ④ 4",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"사번\">4.</sub><break time=\"400ms\"/> 일차방정식 삼 <say-as interpret-as=\"characters\">x</say-as> <break time=\"250ms\"/> 마이너스 오 는 삼 플러스 <say-as interpret-as=\"characters\">x</say-as> 의 해는?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 일 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 이 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 삼 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 사</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 1 span(s), ok: 1",
+      "(ssml) SUMMARY: 1 span(s), ok: 1"
+     ],
+     "formal": {
+      "text": "4. 일차방정식 3 x 빼기 5 는 3 더하기 x 의 해는?\n① 1 ② 2 ③ 3 ④ 4",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"사번\">4.</sub><break time=\"400ms\"/> 일차방정식 삼 <say-as interpret-as=\"characters\">x</say-as> <break time=\"250ms\"/> 빼기 오 는 삼 더하기 <say-as interpret-as=\"characters\">x</say-as> 의 해는?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 일 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 이 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 삼 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 사</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 1 span(s), ok: 1",
+       "(ssml) SUMMARY: 1 span(s), ok: 1"
+      ]
+     }
+    }
+   },
+   {
+    "label": "5",
+    "boxes": [
+     [
+      0.0736,
+      0.6997,
+      0.4884,
+      0.7255
+     ]
+    ],
+    "normalized": {
+     "text": "5. 다음은 어느 학생이 집에서부터 $5\\mathrm{km}$ 떨어진 도서관까지 자전거를 타고 가는 동안 시간에 따른 이동 거리를 나타낸 그래프이다. 이 학생이 집을 출발한 후 10분 동안 이동한 거리는?"
+    },
+    "speech": {
+     "text": "5. 다음은 어느 학생이 집에서부터 5 킬로미터 떨어진 도서관까지 자전거를 타고 가는 동안 시간에 따른 이동 거리를 나타낸 그래프이다. 이 학생이 집을 출발한 후 10분 동안 이동한 거리는?",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"오번\">5.</sub><break time=\"400ms\"/> 다음은 어느 학생이 집에서부터 오 킬로미터 떨어진 도서관까지 자전거를 타고 가는 동안 시간에 따른 이동 거리를 나타낸 그래프이다. 이 학생이 집을 출발한 후 10분 동안 이동한 거리는?</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 1 span(s), ok: 1",
+      "(ssml) SUMMARY: 1 span(s), ok: 1"
+     ],
+     "formal": {
+      "text": "5. 다음은 어느 학생이 집에서부터 5 킬로미터 떨어진 도서관까지 자전거를 타고 가는 동안 시간에 따른 이동 거리를 나타낸 그래프이다. 이 학생이 집을 출발한 후 10분 동안 이동한 거리는?",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"오번\">5.</sub><break time=\"400ms\"/> 다음은 어느 학생이 집에서부터 오 킬로미터 떨어진 도서관까지 자전거를 타고 가는 동안 시간에 따른 이동 거리를 나타낸 그래프이다. 이 학생이 집을 출발한 후 10분 동안 이동한 거리는?</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 1 span(s), ok: 1",
+       "(ssml) SUMMARY: 1 span(s), ok: 1"
+      ]
+     }
+    }
+   },
+   {
+    "label": "6",
+    "boxes": [
+     [
+      0.7916,
+      0.2149,
+      0.8514,
+      0.2846
+     ],
+     [
+      0.0736,
+      0.7255,
+      0.4884,
+      0.879
+     ]
+    ],
+    "normalized": {
+     "text": "6. 그림과 같이 평행한 두 직선 l, m이 다른 한 직선 n과 만날 때, $\\angle x$의 크기는?\n\n① $135°$\n\n②  $140°$\n\n③  $145°$\n\n④ $150°$"
+    },
+    "speech": {
+     "text": "6. 그림과 같이 평행한 두 직선 l, m이 다른 한 직선 n과 만날 때, 각 x 의 크기는?\n\n① 135 도 \n\n② 140 도 \n\n③ 145 도 \n\n④ 150 도",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"육번\">6.</sub><break time=\"400ms\"/> 그림과 같이 평행한 두 직선 l, m이 다른 한 직선 n과 만날 때, 각 <say-as interpret-as=\"characters\">x</say-as> 의 크기는?\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 백삼십오 도 \n\n<break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 백사십 도 \n\n<break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 백사십오 도 \n\n<break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 백오십 도</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 5 span(s), ok: 5",
+      "(ssml) SUMMARY: 5 span(s), ok: 5"
+     ],
+     "formal": {
+      "text": "6. 그림과 같이 평행한 두 직선 l, m이 다른 한 직선 n과 만날 때, 각 x 의 크기는?\n\n① 135 도 \n\n② 140 도 \n\n③ 145 도 \n\n④ 150 도",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"육번\">6.</sub><break time=\"400ms\"/> 그림과 같이 평행한 두 직선 l, m이 다른 한 직선 n과 만날 때, 각 <say-as interpret-as=\"characters\">x</say-as> 의 크기는?\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 백삼십오 도 \n\n<break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 백사십 도 \n\n<break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 백사십오 도 \n\n<break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 백오십 도</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 5 span(s), ok: 5",
+       "(ssml) SUMMARY: 5 span(s), ok: 5"
+      ]
+     }
+    }
+   },
+   {
+    "label": "7",
+    "boxes": [
+     [
+      0.5096,
+      0.1981,
+      0.924,
+      0.5037
+     ]
+    ],
+    "normalized": {
+     "text": "7. 다음은 어느 번 학생 25명의 통학 시간을 조사하여 나타낸\n허스토그램이다. 통학 시간이 30분 미만인 학생 수는?\n\n① 18명\n\n② 19명\n\n③ 20명\n\n④ 21명"
+    },
+    "speech": {
+     "text": "7. 다음은 어느 번 학생 25명의 통학 시간을 조사하여 나타낸\n허스토그램이다. 통학 시간이 30분 미만인 학생 수는?\n\n① 18명\n\n② 19명\n\n③ 20명\n\n④ 21명",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"칠번\">7.</sub><break time=\"400ms\"/> 다음은 어느 번 학생 25명의 통학 시간을 조사하여 나타낸\n허스토그램이다. 통학 시간이 30분 미만인 학생 수는?\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 18명\n\n<break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 19명\n\n<break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 20명\n\n<break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 21명</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 0 span(s), ok: 0",
+      "(ssml) SUMMARY: 0 span(s), ok: 0"
+     ],
+     "formal": {
+      "text": "7. 다음은 어느 번 학생 25명의 통학 시간을 조사하여 나타낸\n허스토그램이다. 통학 시간이 30분 미만인 학생 수는?\n\n① 18명\n\n② 19명\n\n③ 20명\n\n④ 21명",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"칠번\">7.</sub><break time=\"400ms\"/> 다음은 어느 번 학생 25명의 통학 시간을 조사하여 나타낸\n허스토그램이다. 통학 시간이 30분 미만인 학생 수는?\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 18명\n\n<break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 19명\n\n<break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 20명\n\n<break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 21명</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 0 span(s), ok: 0",
+       "(ssml) SUMMARY: 0 span(s), ok: 0"
+      ]
+     }
+    }
+   },
+   {
+    "label": "8",
+    "boxes": [
+     [
+      0.5091,
+      0.5445,
+      0.924,
+      0.6121
+     ]
+    ],
+    "normalized": {
+     "text": "8. 분수  $\\frac{x}{2^2 \\times 7}$ 를 유한소수로 나타낼 수 있을 때, x의 값이 될 수 있는 가장 작은 자연수는?\n① 1 ② 3 ③ 5 ④ 7"
+    },
+    "speech": {
+     "text": "8. 분수 2 제곱 곱하기 7 분의 x 를 유한소수로 나타낼 수 있을 때, x의 값이 될 수 있는 가장 작은 자연수는?\n① 1 ② 3 ③ 5 ④ 7",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"팔번\">8.</sub><break time=\"400ms\"/> 분수 이 <prosody rate=\"-15%\">제곱</prosody> 곱하기 칠 <break time=\"400ms\"/> 분의 <break time=\"300ms\"/> <say-as interpret-as=\"characters\">x</say-as> 를 유한소수로 나타낼 수 있을 때, x의 값이 될 수 있는 가장 작은 자연수는?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 일 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 삼 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 오 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 칠</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 1 span(s), ok: 1",
+      "(ssml) SUMMARY: 1 span(s), ok: 1"
+     ],
+     "formal": {
+      "text": "8. 분수 분모가 2 제곱 곱하기 7 이고 분자가 x 인 분수 를 유한소수로 나타낼 수 있을 때, x의 값이 될 수 있는 가장 작은 자연수는?\n① 1 ② 3 ③ 5 ④ 7",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"팔번\">8.</sub><break time=\"400ms\"/> 분수 이 <prosody rate=\"-15%\">제곱</prosody> 곱하기 칠 <break time=\"400ms\"/> 분의 <break time=\"300ms\"/> <say-as interpret-as=\"characters\">x</say-as> 를 유한소수로 나타낼 수 있을 때, x의 값이 될 수 있는 가장 작은 자연수는?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 일 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 삼 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 오 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 칠</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 1 span(s), ok: 1",
+       "(ssml) SUMMARY: 1 span(s), ok: 1"
+      ]
+     }
+    }
+   },
+   {
+    "label": "9",
+    "boxes": [
+     [
+      0.5096,
+      0.6449,
+      0.8751,
+      0.6857
+     ]
+    ],
+    "normalized": {
+     "text": "9.  $(2x^3)^2$ 을 간단히 한 것은?\n①  $2x^5$ ②  $2x^6$ ③  $4x^5$ ④  $4x^6$"
+    },
+    "speech": {
+     "text": "9. 괄호 열고 2 x 세제곱 괄호 닫고 제곱 을 간단히 한 것은?\n① 2 x 의 5 제곱 ② 2 x 의 6 제곱 ③ 4 x 의 5 제곱 ④ 4 x 의 6 제곱",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"구번\">9.</sub><break time=\"400ms\"/> 괄호 열고 <break time=\"250ms\"/> 이 <say-as interpret-as=\"characters\">x</say-as> <prosody rate=\"-15%\">세제곱</prosody> 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 을 간단히 한 것은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 이 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 의 오 <prosody rate=\"-15%\">제곱</prosody> <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 이 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 의 육 <prosody rate=\"-15%\">제곱</prosody> <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 사 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 의 오 <prosody rate=\"-15%\">제곱</prosody> <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 사 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 의 육 <prosody rate=\"-15%\">제곱</prosody></prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 5 span(s), ok: 5",
+      "(ssml) SUMMARY: 5 span(s), ok: 5"
+     ],
+     "formal": {
+      "text": "9. 괄호 열고 2 x 세제곱 괄호 닫고 제곱 을 간단히 한 것은?\n① 2 x 의 5 제곱 ② 2 x 의 6 제곱 ③ 4 x 의 5 제곱 ④ 4 x 의 6 제곱",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"구번\">9.</sub><break time=\"400ms\"/> 괄호 열고 <break time=\"250ms\"/> 이 <say-as interpret-as=\"characters\">x</say-as> <prosody rate=\"-15%\">세제곱</prosody> 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 을 간단히 한 것은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 이 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 의 오 <prosody rate=\"-15%\">제곱</prosody> <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 이 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 의 육 <prosody rate=\"-15%\">제곱</prosody> <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 사 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 의 오 <prosody rate=\"-15%\">제곱</prosody> <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 사 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 의 육 <prosody rate=\"-15%\">제곱</prosody></prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 5 span(s), ok: 5",
+       "(ssml) SUMMARY: 5 span(s), ok: 5"
+      ]
+     }
+    }
+   },
+   {
+    "label": "10",
+    "boxes": [
+     [
+      0.5106,
+      0.7185,
+      0.8889,
+      0.7569
+     ]
+    ],
+    "normalized": {
+     "text": "10. $(5a-2b)+(2a+3b)$를 간단히 한 것은?\n① $7a-b$ ② $7a+b$ ③ $8a-b$ ④ $8a+b$"
+    },
+    "speech": {
+     "text": "10. 괄호 열고 5 a 마이너스 2 b 괄호 닫고 플러스 괄호 열고 2 a 플러스 3 b 괄호 닫고 를 간단히 한 것은?\n① 7 a 마이너스 b ② 7 a 플러스 b ③ 8 a 마이너스 b ④ 8 a 플러스 b",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십번\">10.</sub><break time=\"400ms\"/> 괄호 열고 <break time=\"250ms\"/> 오 <say-as interpret-as=\"characters\">a</say-as> <break time=\"250ms\"/> 마이너스 이 <say-as interpret-as=\"characters\">b</say-as> 괄호 닫고 <break time=\"250ms\"/> 플러스 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 이 <say-as interpret-as=\"characters\">a</say-as> <break time=\"250ms\"/> 플러스 삼 <say-as interpret-as=\"characters\">b</say-as> 괄호 닫고 를 간단히 한 것은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 칠 <say-as interpret-as=\"characters\">a</say-as> <break time=\"250ms\"/> 마이너스 <say-as interpret-as=\"characters\">b</say-as> <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 칠 <say-as interpret-as=\"characters\">a</say-as> <break time=\"250ms\"/> 플러스 <say-as interpret-as=\"characters\">b</say-as> <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 팔 <say-as interpret-as=\"characters\">a</say-as> <break time=\"250ms\"/> 마이너스 <say-as interpret-as=\"characters\">b</say-as> <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 팔 <say-as interpret-as=\"characters\">a</say-as> <break time=\"250ms\"/> 플러스 <say-as interpret-as=\"characters\">b</say-as></prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 5 span(s), ok: 5",
+      "(ssml) SUMMARY: 5 span(s), ok: 5"
+     ],
+     "formal": {
+      "text": "10. 괄호 열고 5 a 빼기 2 b 괄호 닫고 더하기 괄호 열고 2 a 더하기 3 b 괄호 닫고 를 간단히 한 것은?\n① 7 a 빼기 b ② 7 a 더하기 b ③ 8 a 빼기 b ④ 8 a 더하기 b",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십번\">10.</sub><break time=\"400ms\"/> 괄호 열고 <break time=\"250ms\"/> 오 <say-as interpret-as=\"characters\">a</say-as> <break time=\"250ms\"/> 빼기 이 <say-as interpret-as=\"characters\">b</say-as> 괄호 닫고 <break time=\"250ms\"/> 더하기 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 이 <say-as interpret-as=\"characters\">a</say-as> <break time=\"250ms\"/> 더하기 삼 <say-as interpret-as=\"characters\">b</say-as> 괄호 닫고 를 간단히 한 것은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 칠 <say-as interpret-as=\"characters\">a</say-as> <break time=\"250ms\"/> 빼기 <say-as interpret-as=\"characters\">b</say-as> <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 칠 <say-as interpret-as=\"characters\">a</say-as> <break time=\"250ms\"/> 더하기 <say-as interpret-as=\"characters\">b</say-as> <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 팔 <say-as interpret-as=\"characters\">a</say-as> <break time=\"250ms\"/> 빼기 <say-as interpret-as=\"characters\">b</say-as> <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 팔 <say-as interpret-as=\"characters\">a</say-as> <break time=\"250ms\"/> 더하기 <say-as interpret-as=\"characters\">b</say-as></prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 5 span(s), ok: 5",
+       "(ssml) SUMMARY: 5 span(s), ok: 5"
+      ]
+     }
+    }
+   },
+   {
+    "label": "11",
+    "boxes": [
+     [
+      0.5101,
+      0.79,
+      0.924,
+      0.8859
+     ]
+    ],
+    "normalized": {
+     "text": "11. 일차부등식 $5x-20 \\geq 0$의 해를 수직선 위에 나타낸 것은?\n① $$\\begin{array}{c}2\\\\3\\\\4\\end{array}$$ ④ $$\\begin{array}{c}2\\\\3\\\\4\\end{array}$$"
+    },
+    "speech": {
+     "text": "11. 일차부등식 5 x 마이너스 20 은 0 이상 의 해를 수직선 위에 나타낸 것은?\n① 총 줄 수 3 1행: 2 2행: 3 3행: 4 ④ 총 줄 수 3 1행: 2 2행: 3 3행: 4",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십일번\">11.</sub><break time=\"400ms\"/> 일차부등식 오 <say-as interpret-as=\"characters\">x</say-as> <break time=\"250ms\"/> 마이너스 이십 은 영 이상 의 해를 수직선 위에 나타낸 것은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 총 줄 수 삼 <break time=\"250ms\"/> 1행: 이 <break time=\"750ms\"/> 2행: 삼 <break time=\"750ms\"/> 3행: 사 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 총 줄 수 삼 <break time=\"250ms\"/> 1행: 이 <break time=\"750ms\"/> 2행: 삼 <break time=\"750ms\"/> 3행: 사</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 3 span(s), ok: 3",
+      "(ssml) SUMMARY: 3 span(s), ok: 3"
+     ],
+     "formal": {
+      "text": "11. 일차부등식 5 x 빼기 20 은 0 보다 크거나 같다 의 해를 수직선 위에 나타낸 것은?\n① 총 줄 수 3 1행: 2 2행: 3 3행: 4 ④ 총 줄 수 3 1행: 2 2행: 3 3행: 4",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십일번\">11.</sub><break time=\"400ms\"/> 일차부등식 오 <say-as interpret-as=\"characters\">x</say-as> <break time=\"250ms\"/> 빼기 이십 은 영 보다 크거나 같다 의 해를 수직선 위에 나타낸 것은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 총 줄 수 삼 <break time=\"250ms\"/> 1행: 이 <break time=\"750ms\"/> 2행: 삼 <break time=\"750ms\"/> 3행: 사 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 총 줄 수 삼 <break time=\"250ms\"/> 1행: 이 <break time=\"750ms\"/> 2행: 삼 <break time=\"750ms\"/> 3행: 사</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 3 span(s), ok: 3",
+       "(ssml) SUMMARY: 3 span(s), ok: 3"
+      ]
+     }
+    }
+   }
+  ],
+  "speech": {
+   "text": "1. 다음은 84를 소인수분해하는 과정을 나타낸 것이다.\n84를 소인수분해한 것은?\n① 3 곱하기 7 \n② 2 곱하기 3 곱하기 7 \n③ 2 제곱 곱하기 3 곱하기 7 \n④ 2 세제곱 곱하기 3 곱하기 7\n\n2. 다음 중 수의 대소 관계가 옳은 것은?\n① 마이너스 4 는 마이너스 3 보다 크다 ② 마이너스 2 분의 1 은 2 분의 5 보다 작다 \n③ 0 은 괄호 열고 마이너스 3 괄호 닫고 제곱 보다 크다 ④ 5 는 4 보다 작다\n\n3. 그림은 밑면의 길이가 6 센티미터 , 높이가 acm인 직각삼각형이다.\n이 직각삼각형의 넓이를 문자를 사용하여 나타낸 식으로 옳은 것은?\n\n① 2 분의 괄호 열고 6 플러스 a 괄호 닫고 cm 제곱 \n\n② 2 분의 괄호 열고 6 곱하기 a 괄호 닫고 cm 제곱 \n\n③ 괄호 열고 6 플러스 a 괄호 닫고 cm 제곱 \n\n④ 괄호 열고 6 곱하기 a 괄호 닫고 cm 제곱\n\n4. 일차방정식 3 x 마이너스 5 는 3 플러스 x 의 해는?\n① 1 ② 2 ③ 3 ④ 4\n\n5. 다음은 어느 학생이 집에서부터 5 킬로미터 떨어진 도서관까지 자전거를 타고 가는 동안 시간에 따른 이동 거리를 나타낸 그래프이다. 이 학생이 집을 출발한 후 10분 동안 이동한 거리는?\n\n6. 그림과 같이 평행한 두 직선 l, m이 다른 한 직선 n과 만날 때, 각 x 의 크기는?\n\n① 135 도 \n\n② 140 도 \n\n③ 145 도 \n\n④ 150 도\n\n7. 다음은 어느 번 학생 25명의 통학 시간을 조사하여 나타낸\n허스토그램이다. 통학 시간이 30분 미만인 학생 수는?\n\n① 18명\n\n② 19명\n\n③ 20명\n\n④ 21명\n\n8. 분수 2 제곱 곱하기 7 분의 x 를 유한소수로 나타낼 수 있을 때, x의 값이 될 수 있는 가장 작은 자연수는?\n① 1 ② 3 ③ 5 ④ 7\n\n9. 괄호 열고 2 x 세제곱 괄호 닫고 제곱 을 간단히 한 것은?\n① 2 x 의 5 제곱 ② 2 x 의 6 제곱 ③ 4 x 의 5 제곱 ④ 4 x 의 6 제곱\n\n10. 괄호 열고 5 a 마이너스 2 b 괄호 닫고 플러스 괄호 열고 2 a 플러스 3 b 괄호 닫고 를 간단히 한 것은?\n① 7 a 마이너스 b ② 7 a 플러스 b ③ 8 a 마이너스 b ④ 8 a 플러스 b\n\n11. 일차부등식 5 x 마이너스 20 은 0 이상 의 해를 수직선 위에 나타낸 것은?\n① 총 줄 수 3 1행: 2 2행: 3 3행: 4 ④ 총 줄 수 3 1행: 2 2행: 3 3행: 4",
+   "ssml": null,
+   "strict_ok": true,
+   "summary": [
+    "[1] SUMMARY: 4 span(s), ok: 4",
+    "[1] (ssml) SUMMARY: 4 span(s), ok: 4",
+    "[2] SUMMARY: 4 span(s), ok: 4",
+    "[2] (ssml) SUMMARY: 4 span(s), ok: 4",
+    "[3] SUMMARY: 9 span(s), ok: 9",
+    "[3] (ssml) SUMMARY: 9 span(s), ok: 9",
+    "[4] SUMMARY: 1 span(s), ok: 1",
+    "[4] (ssml) SUMMARY: 1 span(s), ok: 1",
+    "[5] SUMMARY: 1 span(s), ok: 1",
+    "[5] (ssml) SUMMARY: 1 span(s), ok: 1",
+    "[6] SUMMARY: 5 span(s), ok: 5",
+    "[6] (ssml) SUMMARY: 5 span(s), ok: 5",
+    "[7] SUMMARY: 0 span(s), ok: 0",
+    "[7] (ssml) SUMMARY: 0 span(s), ok: 0",
+    "[8] SUMMARY: 1 span(s), ok: 1",
+    "[8] (ssml) SUMMARY: 1 span(s), ok: 1",
+    "[9] SUMMARY: 5 span(s), ok: 5",
+    "[9] (ssml) SUMMARY: 5 span(s), ok: 5",
+    "[10] SUMMARY: 5 span(s), ok: 5",
+    "[10] (ssml) SUMMARY: 5 span(s), ok: 5",
+    "[11] SUMMARY: 3 span(s), ok: 3",
+    "[11] (ssml) SUMMARY: 3 span(s), ok: 3"
+   ],
+   "korean_present": true,
+   "formal": {
+    "text": "1. 다음은 84를 소인수분해하는 과정을 나타낸 것이다.\n84를 소인수분해한 것은?\n① 3 곱하기 7 \n② 2 곱하기 3 곱하기 7 \n③ 2 제곱 곱하기 3 곱하기 7 \n④ 2 세제곱 곱하기 3 곱하기 7\n\n2. 다음 중 수의 대소 관계가 옳은 것은?\n① 마이너스 4 는 마이너스 3 보다 크다 ② 마이너스 2 분의 1 은 2 분의 5 보다 작다 \n③ 0 은 괄호 열고 마이너스 3 괄호 닫고 제곱 보다 크다 ④ 5 는 4 보다 작다\n\n3. 그림은 밑면의 길이가 6 센티미터 , 높이가 acm인 직각삼각형이다.\n이 직각삼각형의 넓이를 문자를 사용하여 나타낸 식으로 옳은 것은?\n\n① 분모가 2 이고 분자가 괄호 열고 6 더하기 a 괄호 닫고 인 분수 cm 제곱 \n\n② 분모가 2 이고 분자가 괄호 열고 6 곱하기 a 괄호 닫고 인 분수 cm 제곱 \n\n③ 괄호 열고 6 더하기 a 괄호 닫고 cm 제곱 \n\n④ 괄호 열고 6 곱하기 a 괄호 닫고 cm 제곱\n\n4. 일차방정식 3 x 빼기 5 는 3 더하기 x 의 해는?\n① 1 ② 2 ③ 3 ④ 4\n\n5. 다음은 어느 학생이 집에서부터 5 킬로미터 떨어진 도서관까지 자전거를 타고 가는 동안 시간에 따른 이동 거리를 나타낸 그래프이다. 이 학생이 집을 출발한 후 10분 동안 이동한 거리는?\n\n6. 그림과 같이 평행한 두 직선 l, m이 다른 한 직선 n과 만날 때, 각 x 의 크기는?\n\n① 135 도 \n\n② 140 도 \n\n③ 145 도 \n\n④ 150 도\n\n7. 다음은 어느 번 학생 25명의 통학 시간을 조사하여 나타낸\n허스토그램이다. 통학 시간이 30분 미만인 학생 수는?\n\n① 18명\n\n② 19명\n\n③ 20명\n\n④ 21명\n\n8. 분수 분모가 2 제곱 곱하기 7 이고 분자가 x 인 분수 를 유한소수로 나타낼 수 있을 때, x의 값이 될 수 있는 가장 작은 자연수는?\n① 1 ② 3 ③ 5 ④ 7\n\n9. 괄호 열고 2 x 세제곱 괄호 닫고 제곱 을 간단히 한 것은?\n① 2 x 의 5 제곱 ② 2 x 의 6 제곱 ③ 4 x 의 5 제곱 ④ 4 x 의 6 제곱\n\n10. 괄호 열고 5 a 빼기 2 b 괄호 닫고 더하기 괄호 열고 2 a 더하기 3 b 괄호 닫고 를 간단히 한 것은?\n① 7 a 빼기 b ② 7 a 더하기 b ③ 8 a 빼기 b ④ 8 a 더하기 b\n\n11. 일차부등식 5 x 빼기 20 은 0 보다 크거나 같다 의 해를 수직선 위에 나타낸 것은?\n① 총 줄 수 3 1행: 2 2행: 3 3행: 4 ④ 총 줄 수 3 1행: 2 2행: 3 3행: 4",
+    "ssml": null,
+    "strict_ok": true,
+    "summary": []
+   }
+  }
+ },
+ "audio": {
+  "status": "ready",
+  "message": "음성이 준비되었습니다.",
+  "problems": [
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/c8980c13caab9730c9f9acf6/1"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/c8980c13caab9730c9f9acf6/2"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/c8980c13caab9730c9f9acf6/3"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/c8980c13caab9730c9f9acf6/4"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/c8980c13caab9730c9f9acf6/5"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/c8980c13caab9730c9f9acf6/6"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/c8980c13caab9730c9f9acf6/7"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/c8980c13caab9730c9f9acf6/8"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/c8980c13caab9730c9f9acf6/9"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/c8980c13caab9730c9f9acf6/10"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/c8980c13caab9730c9f9acf6/11"
+   }
+  ],
+  "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/c8980c13caab9730c9f9acf6"
+ },
+ "timings_s": {
+  "ocr": 32.02,
+  "speech": 2.54,
+  "tts": 10.62
+ }
+}

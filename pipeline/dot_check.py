@@ -17,6 +17,8 @@ Guardrails, in order:
   - the model must name the 순환마디 and quote verbatim on-page evidence;
   - code accepts a correction only if the period matches the printed trailing
     digits and the evidence quote really is on the page;
+  - the dots go only into the problem the evidence was quoted from: the same
+    digits in another problem may be a finite decimal;
   - already-dotted numbers can't match the patch pattern, so they're left alone.
 
 Dot placement follows the Korean convention: first and last digit of the
@@ -67,6 +69,17 @@ _COSMETIC = re.compile(r"[\s$\\]+")
 
 def _canon(s):
     return _COSMETIC.sub("", _LATEX_DELIM.sub("", s))
+
+
+# a line that opens a problem: "5.", "**5.**", "## 5.", "[5]", "문제 5"
+_PROBLEM_START = re.compile(r"^[ \t#*]*(?:\d{1,3}\.(?!\d)|\[\d{1,3}\]|문제\s*\d{1,3})", re.MULTILINE)
+
+
+def _problems(text):
+    """The page cut at its problem numbers (the pieces join back to the page).
+    A page with no numbers is one piece."""
+    cuts = [0] + [m.start() for m in _PROBLEM_START.finditer(text) if m.start()] + [len(text)]
+    return [text[a:b] for a, b in zip(cuts, cuts[1:])]
 MAX_CHARS = 15000  # sent to the model; worksheet pages are normally way below
 
 SYSTEM = """\
@@ -136,7 +149,8 @@ def restore(cfg, text, tag):
                           temperature=0)
     if err:
         return text, [], err
-    notes, patched = [], text
+    notes, parts = [], _problems(text)
+    canon_parts = [_canon(p) for p in parts]    # of the page as the model saw it
     items = data.get("numbers")
     for item in items if isinstance(items, list) else []:
         if not isinstance(item, dict):
@@ -154,14 +168,24 @@ def restore(cfg, text, tag):
             notes.append(f"rejected {number}: evidence {evidence!r} not found "
                          "on the page")
             continue
+        # Only in the problem the evidence is in. "0.333... = 0.3" in problem 1
+        # says nothing about the 0.3 of problem 2, which may be the finite one.
+        where = [i for i, c in enumerate(canon_parts) if _canon(evidence) in c]
+        if not where:
+            notes.append(f"rejected {number}: evidence {evidence!r} runs across "
+                         "two problems")
+            continue
         dotted = _dotify(number, period)
-        # standalone token only: no digit/'.' before (avoid the tail of a longer
-        # number), no digit/dot after (avoid a prefix of "0.242424" / "0.24̇")
-        patched, n = re.subn(rf"(?<![0-9.]){re.escape(number)}(?![0-9{_DOT}])",
-                             dotted, patched)
+        n = 0
+        for i in where:
+            # standalone token only: no digit/'.' before (avoid the tail of a longer
+            # number), no digit/dot after (avoid a prefix of "0.242424" / "0.24̇")
+            parts[i], k = re.subn(rf"(?<![0-9.]){re.escape(number)}(?![0-9{_DOT}])",
+                                  dotted, parts[i])
+            n += k
         if n:
             notes.append(f"{number} -> {dotted} ({n}x; evidence: {evidence!r})")
-    return patched, notes, ""
+    return "".join(parts), notes, ""
 
 
 def main():

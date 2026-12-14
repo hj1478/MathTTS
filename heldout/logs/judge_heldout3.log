@@ -1,0 +1,24 @@
+# 2026-12-14 00:27:57 cap 4.0 GB  cmd: venv/bin/python scripts/grade_readings.py grade --run heldout3 --limit 21 --grading judge
+00:27:59 peak_rss_mb=98 | [grade] run heldout3  judge claude-fable-5-2  21 page(s)
+00:28:22 peak_rss_mb=112 |    1/21 kice_2024_2_middle_math_p01.png  11 problem(s)  in 10,962 / out 2,557 tok  23 s
+00:28:41 peak_rss_mb=51 |    2/21 kice_2024_2_middle_math_p02.png  9 problem(s)  in 9,752 / out 1,861 tok  19 s
+00:29:02 peak_rss_mb=54 |    3/21 kice_2025_1_high_math_p01.png  10 problem(s)  in 27,983 / out 2,210 tok  21 s
+00:29:12 peak_rss_mb=55 |    4/21 kice_2025_1_high_math_p02.png  10 problem(s)  in 10,683 / out 1,085 tok  10 s
+00:29:28 peak_rss_mb=58 |    5/21 kice_2025_2_middle_math_p01.png  10 problem(s)  in 10,820 / out 1,804 tok  16 s
+00:29:43 peak_rss_mb=58 |    6/21 kice_2025_2_middle_math_p02.png  10 problem(s)  in 9,773 / out 1,708 tok  16 s
+00:29:52 peak_rss_mb=58 |    7/21 kice_2026_1_middle_math_p01.png  10 problem(s)  in 10,116 / out 938 tok  8 s
+00:30:09 peak_rss_mb=58 |    8/21 kice_2026_1_middle_math_p02.png  10 problem(s)  in 10,326 / out 2,006 tok  18 s
+00:30:30 peak_rss_mb=62 |    9/21 kice_2026_2_high_math_p01.png  11 problem(s)  in 10,765 / out 2,277 tok  21 s
+00:30:57 peak_rss_mb=63 |   10/21 kice_2026_2_high_math_p02.png  9 problem(s)  in 9,731 / out 1,888 tok  27 s
+00:31:11 peak_rss_mb=63 |   11/21 kice_2026_2_middle_math_p01.png  11 problem(s)  in 10,442 / out 989 tok  14 s
+00:31:25 peak_rss_mb=63 |   12/21 kice_2026_2_middle_math_p02.png  9 problem(s)  in 9,452 / out 1,555 tok  14 s
+00:31:29 peak_rss_mb=63 |   13/21 textbook_202237_p12.png  4 problem(s)  in 7,527 / out 369 tok  4 s
+00:31:30 peak_rss_mb=69 |   14/21 textbook_202237_p13.png  0 problem(s)  in 7,156 / out 10 tok  1 s
+00:31:38 peak_rss_mb=78 |   15/21 textbook_202237_p14.png  2 problem(s)  in 8,051 / out 770 tok  8 s
+00:31:40 peak_rss_mb=78 |   16/21 textbook_202237_p15.png  2 problem(s)  in 7,134 / out 166 tok  2 s
+00:31:43 peak_rss_mb=78 |   17/21 textbook_202237_p16.png  3 problem(s)  in 7,611 / out 244 tok  3 s
+00:31:49 peak_rss_mb=78 |   18/21 textbook_202237_p17.png  2 problem(s)  in 8,378 / out 166 tok  6 s
+00:31:54 peak_rss_mb=78 |   19/21 textbook_202237_p18.png  1 problem(s)  in 6,971 / out 465 tok  5 s
+00:31:56 peak_rss_mb=75 |   20/21 textbook_202237_p19.png  1 problem(s)  in 7,646 / out 88 tok  2 s
+00:32:10 peak_rss_mb=75 |   21/21 textbook_202237_p20.png  5 problem(s)  in 8,678 / out 1,425 tok  14 s
+# exit 0  run_peak_rss_mb=112

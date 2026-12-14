@@ -1,0 +1,461 @@
+{
+ "stages": {
+  "ocr": {
+   "text": "12. 원점과 직선 4x+3y-15=0 사이의 거리는?\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_259_274_591_684.jpg\" alt=\"Image\" width=\"16%\" /></div>\n\n\n13. 직선 $x=a$ 와 원 $x^{2}+y^{2}=4$ 가 한 점에서 만날 때,\n\n양수 $a$의 값은?\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_240_975_610_1347.jpg\" alt=\"Image\" width=\"18%\" /></div>\n\n\n14. 좌표평면 위의 점 (2, 3)을 x 축의 방향으로 1 만큼,\n\ny 축의 방향으로 2만큼 평행이동한 점의 좌표는?\n\n① (2, 4) ② (2, 5) ③ (3, 3) ④ (3, 5)\n\n15. 두 집합 $A=\\{a, b\\}$, $B=\\{b, c, d\\}$에 대하여 $n(A\\cup B)$의 값은?\n\n① 2 ② 3 ③ 4 ④ 5\n\n16. 명제인 것을 <보기>에서 고른 것은?\n\n<보기>\n\n7. 2+3=5\n\nL. 10은 큰 수이다.\n\nC. 잔치국수는 맛있다.\n\n2. 삼각형의 세 내각의 크기의 합은 360°이다.\n\n① ∅, ⊂ ② ∅, ⊇ ③ ∅, ⊂ ④ ∅, ⊇\n\n17. 두 함수 $f: X \\to Y$, $g: Y \\to Z$ 가 그림과 같을 때, $(g \\circ f)(3)$의 값은?\n\n\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_1226_333_1714_600.jpg\" alt=\"Image\" width=\"24%\" /></div>\n\n\n<div style=\"text-align: center;\">①4</div>\n\n\n<div style=\"text-align: center;\">②5</div>\n\n\n<div style=\"text-align: center;\">③6</div>\n\n\n<div style=\"text-align: center;\">④ 7</div>\n\n\n18. 무리함수 $y=\\sqrt{x-a}+5$의 그래프는 무리함수 $y=\\sqrt{x}$의 그래프를 $x$ 축의 방향으로 2만큼, $y$ 축의 방향으로 $b$ 만큼 평행이동한 것이다. 두 상수 $a$, $b$ 에 대하여 $a+b$의 값은?\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_1188_977_1548_1321.jpg\" alt=\"Image\" width=\"17%\" /></div>\n\n\n19. 그림과 같이 과목별 학습 자료 4개가 있다. 이 중에서 서로\n\n다른 3개의 학습 자료를 택하여 순서대로 학습하는 경우의 수는?\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_1080_1589_1860_1875.jpg\" alt=\"Image\" width=\"38%\" /></div>\n\n\n① 18 ② 20 ③ 22\n\n<div style=\"text-align: center;\">④ 24</div>\n\n\n20. 그림은 어느 학교의 스포츠 클럽 활동에서 운영하는 5개의\n\n종목을 나타낸 것이다. 이 중에서 서로 다른 3개의 종목을\n\n선택하는 경우의 수는?\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_1075_2263_1230_2438.jpg\" alt=\"Image\" width=\"7%\" /></div>\n\n\n<div style=\"text-align: center;\">죽구</div>\n\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_1235_2263_1392_2440.jpg\" alt=\"Image\" width=\"7%\" /></div>\n\n\n<div style=\"text-align: center;\">농구</div>\n\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_1395_2259_1543_2438.jpg\" alt=\"Image\" width=\"7%\" /></div>\n\n\n<div style=\"text-align: center;\">배구</div>\n\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_1546_2265_1708_2438.jpg\" alt=\"Image\" width=\"8%\" /></div>\n\n\n<div style=\"text-align: center;\">야구</div>\n\n\n① 10 ② 12 ③ 14 ④ 16\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_1713_2263_1861_2435.jpg\" alt=\"Image\" width=\"7%\" /></div>\n\n\n<div style=\"text-align: center;\">배드민턴</div>\n"
+  },
+  "normalized": {
+   "text": "12. 원점과 직선 $4x+3y-15=0$ 사이의 거리는?\n\n   \n\n\n13. 직선 $x=a$ 와 원 $x^2+y^2=4$ 가 한 점에서 만날 때,\n\n양수 $a$의 값은?\n\n   \n\n\n14. 좌표평면 위의 점 $(2, 3)$을 x 축의 방향으로 1 만큼,\n\ny 축의 방향으로 2만큼 평행이동한 점의 좌표는?\n\n① $(2, 4)$ ② $(2, 5)$ ③ $(3, 3)$ ④ $(3, 5)$\n\n15. 두 집합 $A=\\{a, b\\}$, $B=\\{b, c, d\\}$에 대하여 $n(A\\cup B)$의 값은?\n\n① 2 ② 3 ③ 4 ④ 5\n\n16. 명제인 것을 <보기>에서 고른 것은?\n\n<보기>\n\n7. $2+3=5$\n\nL. 10은 큰 수이다.\n\nC. 잔치국수는 맛있다.\n\n2. 삼각형의 세 내각의 크기의 합은 $360°$이다.\n\n① ∅, ⊂ ② ∅, ⊇ ③ ∅, ⊂ ④ ∅, ⊇\n\n17. 두 함수 $f: X \\to Y$, $g: Y \\to Z$ 가 그림과 같을 때, $(g \\circ f)(3)$의 값은?\n\n\n\n   \n\n\n ①4 \n\n\n ②5 \n\n\n ③6 \n\n\n ④ 7 \n\n\n18. 무리함수 $y=\\sqrt{x-a}+5$의 그래프는 무리함수 $y=\\sqrt{x}$의 그래프를 $x$ 축의 방향으로 2만큼, $y$ 축의 방향으로 $b$ 만큼 평행이동한 것이다. 두 상수 $a$, $b$ 에 대하여 $a+b$의 값은?\n\n   \n\n\n19. 그림과 같이 과목별 학습 자료 4개가 있다. 이 중에서 서로\n\n다른 3개의 학습 자료를 택하여 순서대로 학습하는 경우의 수는?\n\n   \n\n\n① 18 ② 20 ③ 22\n\n ④ 24 \n\n\n20. 그림은 어느 학교의 스포츠 클럽 활동에서 운영하는 5개의\n\n종목을 나타낸 것이다. 이 중에서 서로 다른 3개의 종목을\n\n선택하는 경우의 수는?\n\n   \n\n\n 죽구 \n\n\n   \n\n\n 농구 \n\n\n   \n\n\n 배구 \n\n\n   \n\n\n 야구 \n\n\n① 10 ② 12 ③ 14 ④ 16\n\n   \n\n\n 배드민턴 \n"
+  },
+  "math_spans": [
+   {
+    "source": "$4x+3y-15=0$",
+    "latex": "4x+3y-15=0",
+    "display": false
+   },
+   {
+    "source": "$x=a$",
+    "latex": "x=a",
+    "display": false
+   },
+   {
+    "source": "$x^2+y^2=4$",
+    "latex": "x^2+y^2=4",
+    "display": false
+   },
+   {
+    "source": "$a$",
+    "latex": "a",
+    "display": false
+   },
+   {
+    "source": "$(2, 3)$",
+    "latex": "(2, 3)",
+    "display": false
+   },
+   {
+    "source": "$(2, 4)$",
+    "latex": "(2, 4)",
+    "display": false
+   },
+   {
+    "source": "$(2, 5)$",
+    "latex": "(2, 5)",
+    "display": false
+   },
+   {
+    "source": "$(3, 3)$",
+    "latex": "(3, 3)",
+    "display": false
+   },
+   {
+    "source": "$(3, 5)$",
+    "latex": "(3, 5)",
+    "display": false
+   },
+   {
+    "source": "$A=\\{a, b\\}$",
+    "latex": "A=\\{a, b\\}",
+    "display": false
+   },
+   {
+    "source": "$B=\\{b, c, d\\}$",
+    "latex": "B=\\{b, c, d\\}",
+    "display": false
+   },
+   {
+    "source": "$n(A\\cup B)$",
+    "latex": "n(A\\cup B)",
+    "display": false
+   },
+   {
+    "source": "$2+3=5$",
+    "latex": "2+3=5",
+    "display": false
+   },
+   {
+    "source": "$360°$",
+    "latex": "360°",
+    "display": false
+   },
+   {
+    "source": "$f: X \\to Y$",
+    "latex": "f: X \\to Y",
+    "display": false
+   },
+   {
+    "source": "$g: Y \\to Z$",
+    "latex": "g: Y \\to Z",
+    "display": false
+   },
+   {
+    "source": "$(g \\circ f)(3)$",
+    "latex": "(g \\circ f)(3)",
+    "display": false
+   },
+   {
+    "source": "$y=\\sqrt{x-a}+5$",
+    "latex": "y=\\sqrt{x-a}+5",
+    "display": false
+   },
+   {
+    "source": "$y=\\sqrt{x}$",
+    "latex": "y=\\sqrt{x}",
+    "display": false
+   },
+   {
+    "source": "$x$",
+    "latex": "x",
+    "display": false
+   },
+   {
+    "source": "$y$",
+    "latex": "y",
+    "display": false
+   },
+   {
+    "source": "$b$",
+    "latex": "b",
+    "display": false
+   },
+   {
+    "source": "$a+b$",
+    "latex": "a+b",
+    "display": false
+   }
+  ],
+  "problems": [
+   {
+    "label": "12",
+    "boxes": [
+     [
+      0.0756,
+      0.0725,
+      0.4089,
+      0.2386
+     ]
+    ],
+    "normalized": {
+     "text": "12. 원점과 직선 $4x+3y-15=0$ 사이의 거리는?"
+    },
+    "speech": {
+     "text": "12. 원점과 직선 4 x 플러스 3 y 마이너스 15 는 0 사이의 거리는?",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십이번\">12.</sub><break time=\"400ms\"/> 원점과 직선 사 <say-as interpret-as=\"characters\">x</say-as> <break time=\"250ms\"/> 플러스 삼 <say-as interpret-as=\"characters\">y</say-as> <break time=\"250ms\"/> 마이너스 십오 는 영 사이의 거리는?</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 1 span(s), ok: 1",
+      "(ssml) SUMMARY: 1 span(s), ok: 1"
+     ],
+     "formal": {
+      "text": "12. 원점과 직선 4 x 더하기 3 y 빼기 15 는 0 사이의 거리는?",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십이번\">12.</sub><break time=\"400ms\"/> 원점과 직선 사 <say-as interpret-as=\"characters\">x</say-as> <break time=\"250ms\"/> 더하기 삼 <say-as interpret-as=\"characters\">y</say-as> <break time=\"250ms\"/> 빼기 십오 는 영 사이의 거리는?</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 1 span(s), ok: 1",
+       "(ssml) SUMMARY: 1 span(s), ok: 1"
+      ]
+     }
+    }
+   },
+   {
+    "label": "13",
+    "boxes": [
+     [
+      0.0765,
+      0.2979,
+      0.4474,
+      0.4698
+     ]
+    ],
+    "normalized": {
+     "text": "13. 직선 $x=a$ 와 원 $x^2+y^2=4$ 가 한 점에서 만날 때,\n양수 $a$의 값은?"
+    },
+    "speech": {
+     "text": "13. 직선 x 는 a 와 원 x 제곱 플러스 y 제곱 은 4 가 한 점에서 만날 때,\n양수 a 의 값은?",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십삼번\">13.</sub><break time=\"400ms\"/> 직선 <say-as interpret-as=\"characters\">x</say-as> 는 <say-as interpret-as=\"characters\">a</say-as> 와 원 <say-as interpret-as=\"characters\">x</say-as> <prosody rate=\"-15%\">제곱</prosody> 플러스 <say-as interpret-as=\"characters\">y</say-as> <prosody rate=\"-15%\">제곱</prosody> 은 사 가 한 점에서 만날 때,\n양수 <say-as interpret-as=\"characters\">a</say-as> 의 값은?</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 3 span(s), ok: 3",
+      "(ssml) SUMMARY: 3 span(s), ok: 3"
+     ],
+     "formal": {
+      "text": "13. 직선 x 는 a 와 원 x 제곱 더하기 y 제곱 은 4 가 한 점에서 만날 때,\n양수 a 의 값은?",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십삼번\">13.</sub><break time=\"400ms\"/> 직선 <say-as interpret-as=\"characters\">x</say-as> 는 <say-as interpret-as=\"characters\">a</say-as> 와 원 <say-as interpret-as=\"characters\">x</say-as> <prosody rate=\"-15%\">제곱</prosody> 더하기 <say-as interpret-as=\"characters\">y</say-as> <prosody rate=\"-15%\">제곱</prosody> 은 사 가 한 점에서 만날 때,\n양수 <say-as interpret-as=\"characters\">a</say-as> 의 값은?</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 3 span(s), ok: 3",
+       "(ssml) SUMMARY: 3 span(s), ok: 3"
+      ]
+     }
+    }
+   },
+   {
+    "label": "14",
+    "boxes": [
+     [
+      0.0765,
+      0.5305,
+      0.4509,
+      0.5863
+     ]
+    ],
+    "normalized": {
+     "text": "14. 좌표평면 위의 점 $(2, 3)$을 x 축의 방향으로 1 만큼,\ny 축의 방향으로 2만큼 평행이동한 점의 좌표는?\n① $(2, 4)$ ② $(2, 5)$ ③ $(3, 3)$ ④ $(3, 5)$"
+    },
+    "speech": {
+     "text": "14. 좌표평면 위의 점 괄호 열고 2, 3 괄호 닫고 을 x 축의 방향으로 1 만큼,\ny 축의 방향으로 2만큼 평행이동한 점의 좌표는?\n① 괄호 열고 2, 4 괄호 닫고 ② 괄호 열고 2, 5 괄호 닫고 ③ 괄호 열고 3, 3 괄호 닫고 ④ 괄호 열고 3, 5 괄호 닫고",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십사번\">14.</sub><break time=\"400ms\"/> 좌표평면 위의 점 괄호 열고 이, 삼 괄호 닫고 을 x 축의 방향으로 1 만큼,\ny 축의 방향으로 2만큼 평행이동한 점의 좌표는?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 괄호 열고 이, 사 괄호 닫고 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 괄호 열고 이, 오 괄호 닫고 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 괄호 열고 삼, 삼 괄호 닫고 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 괄호 열고 삼, 오 괄호 닫고</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 5 span(s), ok: 5",
+      "(ssml) SUMMARY: 5 span(s), ok: 5"
+     ],
+     "formal": {
+      "text": "14. 좌표평면 위의 점 괄호 열고 2 콤마 3 괄호 닫고 을 x 축의 방향으로 1 만큼,\ny 축의 방향으로 2만큼 평행이동한 점의 좌표는?\n① 괄호 열고 2 콤마 4 괄호 닫고 ② 괄호 열고 2 콤마 5 괄호 닫고 ③ 괄호 열고 3 콤마 3 괄호 닫고 ④ 괄호 열고 3 콤마 5 괄호 닫고",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십사번\">14.</sub><break time=\"400ms\"/> 좌표평면 위의 점 괄호 열고 이 콤마 삼 괄호 닫고 을 x 축의 방향으로 1 만큼,\ny 축의 방향으로 2만큼 평행이동한 점의 좌표는?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 괄호 열고 이 콤마 사 괄호 닫고 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 괄호 열고 이 콤마 오 괄호 닫고 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 괄호 열고 삼 콤마 삼 괄호 닫고 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 괄호 열고 삼 콤마 오 괄호 닫고</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 5 span(s), ok: 5",
+       "(ssml) SUMMARY: 5 span(s), ok: 5"
+      ]
+     }
+    }
+   },
+   {
+    "label": "15",
+    "boxes": [
+     [
+      0.0765,
+      0.6421,
+      0.4805,
+      0.6972
+     ]
+    ],
+    "normalized": {
+     "text": "15. 두 집합 $A=\\{a, b\\}$, $B=\\{b, c, d\\}$에 대하여 $n(A\\cup B)$의 값은?\n① 2 ② 3 ③ 4 ④ 5"
+    },
+    "speech": {
+     "text": "15. 두 집합 A 는 집합 a, b , B 는 집합 b, c, d 에 대하여 n 괄호 열고 A 합집합 B 괄호 닫고 의 값은?\n① 2 ② 3 ③ 4 ④ 5",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십오번\">15.</sub><break time=\"400ms\"/> 두 집합 <say-as interpret-as=\"characters\">A</say-as> 는 집합 <break time=\"120ms\"/> <say-as interpret-as=\"characters\">a</say-as>, <say-as interpret-as=\"characters\">b</say-as> , <say-as interpret-as=\"characters\">B</say-as> 는 집합 <break time=\"120ms\"/> <say-as interpret-as=\"characters\">b</say-as>, <say-as interpret-as=\"characters\">c</say-as>, <say-as interpret-as=\"characters\">d</say-as> 에 대하여 <say-as interpret-as=\"characters\">n</say-as> 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">A</say-as> 합집합 <say-as interpret-as=\"characters\">B</say-as> 괄호 닫고 의 값은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 이 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 삼 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 사 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 오</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 3 span(s), ok: 3",
+      "(ssml) SUMMARY: 3 span(s), ok: 3"
+     ],
+     "formal": {
+      "text": "15. 두 집합 A 는 집합 a 콤마 b , B 는 집합 b 콤마 c 콤마 d 에 대하여 n 곱하기 괄호 열고 A 합집합 B 괄호 닫고 의 값은?\n① 2 ② 3 ③ 4 ④ 5",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십오번\">15.</sub><break time=\"400ms\"/> 두 집합 <say-as interpret-as=\"characters\">A</say-as> 는 집합 <say-as interpret-as=\"characters\">a</say-as> 콤마 <break time=\"120ms\"/> <say-as interpret-as=\"characters\">b</say-as> , <say-as interpret-as=\"characters\">B</say-as> 는 집합 <say-as interpret-as=\"characters\">b</say-as> 콤마 <say-as interpret-as=\"characters\">c</say-as> 콤마 <say-as interpret-as=\"characters\">d</say-as> 에 대하여 <say-as interpret-as=\"characters\">n</say-as> 곱하기 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">A</say-as> 합집합 <say-as interpret-as=\"characters\">B</say-as> 괄호 닫고 의 값은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 이 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 삼 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 사 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 오</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 3 span(s), ok: 3",
+       "(ssml) SUMMARY: 3 span(s), ok: 3"
+      ]
+     }
+    }
+   },
+   {
+    "label": "16",
+    "boxes": [
+     [
+      0.0765,
+      0.7534,
+      0.4879,
+      0.8804
+     ]
+    ],
+    "normalized": {
+     "text": "16. 명제인 것을 <보기>에서 고른 것은?\n<보기>\n7. $2+3=5$\nL. 10은 큰 수이다.\nC. 잔치국수는 맛있다.\n2. 삼각형의 세 내각의 크기의 합은 $360°$이다.\n\n① ∅, ⊂ ② ∅, ⊇ ③ ∅, ⊂ ④ ∅, ⊇"
+    },
+    "speech": {
+     "text": "16. 명제인 것을 <보기>에서 고른 것은?\n<보기>\n7. 2 플러스 3 은 5 \nL. 10은 큰 수이다.\nC. 잔치국수는 맛있다.\n2. 삼각형의 세 내각의 크기의 합은 360 도 이다.\n\n① ∅, ⊂ ② ∅, ⊇ ③ ∅, ⊂ ④ ∅, ⊇",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십육번\">16.</sub><break time=\"400ms\"/> 명제인 것을 &lt;보기&gt;에서 고른 것은?\n&lt;보기&gt;\n<sub alias=\"칠번\">7.</sub><break time=\"400ms\"/> 이 플러스 삼 은 오 \nL. 10은 큰 수이다.\nC. 잔치국수는 맛있다.\n<sub alias=\"이번\">2.</sub><break time=\"400ms\"/> 삼각형의 세 내각의 크기의 합은 삼백육십 도 이다.\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> ∅, ⊂ <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> ∅, ⊇ <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> ∅, ⊂ <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> ∅, ⊇</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 2 span(s), ok: 2",
+      "(ssml) SUMMARY: 2 span(s), ok: 2"
+     ],
+     "formal": {
+      "text": "16. 명제인 것을 <보기>에서 고른 것은?\n<보기>\n7. 2 더하기 3 은 5 \nL. 10은 큰 수이다.\nC. 잔치국수는 맛있다.\n2. 삼각형의 세 내각의 크기의 합은 360 도 이다.\n\n① ∅, ⊂ ② ∅, ⊇ ③ ∅, ⊂ ④ ∅, ⊇",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십육번\">16.</sub><break time=\"400ms\"/> 명제인 것을 &lt;보기&gt;에서 고른 것은?\n&lt;보기&gt;\n<sub alias=\"칠번\">7.</sub><break time=\"400ms\"/> 이 더하기 삼 은 오 \nL. 10은 큰 수이다.\nC. 잔치국수는 맛있다.\n<sub alias=\"이번\">2.</sub><break time=\"400ms\"/> 삼각형의 세 내각의 크기의 합은 삼백육십 도 이다.\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> ∅, ⊂ <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> ∅, ⊇ <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> ∅, ⊂ <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> ∅, ⊇</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 2 span(s), ok: 2",
+       "(ssml) SUMMARY: 2 span(s), ok: 2"
+      ]
+     }
+    }
+   },
+   {
+    "label": "17",
+    "boxes": [
+     [
+      0.0899,
+      0.8804,
+      0.4548,
+      0.8884
+     ],
+     [
+      0.5249,
+      0.218,
+      0.5635,
+      0.2333
+     ],
+     [
+      0.6054,
+      0.1161,
+      0.8583,
+      0.2326
+     ]
+    ],
+    "normalized": {
+     "text": "17. 두 함수 $f: X \\to Y$, $g: Y \\to Z$ 가 그림과 같을 때, $(g \\circ f)(3)$의 값은?\n\n①4\n\n②5\n\n③6\n\n④ 7"
+    },
+    "speech": {
+     "text": "17. 두 함수 f 대 X 오른쪽 화살표 Y , g 대 Y 오른쪽 화살표 Z 가 그림과 같을 때, 괄호 열고 g 합성 함수 f 괄호 닫고 의 3 의 값은?\n\n①4\n\n②5\n\n③6\n\n④ 7",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십칠번\">17.</sub><break time=\"400ms\"/> 두 함수 <say-as interpret-as=\"characters\">f</say-as> 대 <say-as interpret-as=\"characters\">X</say-as> 오른쪽 화살표 <break time=\"120ms\"/> <say-as interpret-as=\"characters\">Y</say-as> , <say-as interpret-as=\"characters\">g</say-as> 대 <say-as interpret-as=\"characters\">Y</say-as> 오른쪽 화살표 <say-as interpret-as=\"characters\">Z</say-as> 가 그림과 같을 때, 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">g</say-as> 합성 함수 <say-as interpret-as=\"characters\">f</say-as> 괄호 닫고 <break time=\"250ms\"/> 의 삼 의 값은?\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/>사\n\n<break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/>오\n\n<break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/>육\n\n<break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 칠</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 3 span(s), ok: 3",
+      "(ssml) SUMMARY: 3 span(s), ok: 3"
+     ],
+     "formal": {
+      "text": "17. 두 함수 f 대 X 오른쪽 화살표 Y , g 대 Y 오른쪽 화살표 Z 가 그림과 같을 때, 괄호 열고 g 합성 함수 f 괄호 닫고 의 3 의 값은?\n\n①4\n\n②5\n\n③6\n\n④ 7",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십칠번\">17.</sub><break time=\"400ms\"/> 두 함수 <say-as interpret-as=\"characters\">f</say-as> 대 <say-as interpret-as=\"characters\">X</say-as> 오른쪽 화살표 <break time=\"120ms\"/> <say-as interpret-as=\"characters\">Y</say-as> , <say-as interpret-as=\"characters\">g</say-as> 대 <say-as interpret-as=\"characters\">Y</say-as> 오른쪽 화살표 <say-as interpret-as=\"characters\">Z</say-as> 가 그림과 같을 때, 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">g</say-as> 합성 함수 <say-as interpret-as=\"characters\">f</say-as> 괄호 닫고 <break time=\"250ms\"/> 의 삼 의 값은?\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/>사\n\n<break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/>오\n\n<break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/>육\n\n<break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 칠</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 3 span(s), ok: 3",
+       "(ssml) SUMMARY: 3 span(s), ok: 3"
+      ]
+     }
+    }
+   },
+   {
+    "label": "18",
+    "boxes": [
+     [
+      0.5121,
+      0.2822,
+      0.923,
+      0.4608
+     ]
+    ],
+    "normalized": {
+     "text": "18. 무리함수 $y=\\sqrt{x-a}+5$의 그래프는 무리함수 $y=\\sqrt{x}$의 그래프를 $x$ 축의 방향으로 2만큼, $y$ 축의 방향으로 $b$ 만큼 평행이동한 것이다. 두 상수 $a$, $b$ 에 대하여 $a+b$의 값은?"
+    },
+    "speech": {
+     "text": "18. 무리함수 y 는 루트 x 마이너스 a 플러스 5 의 그래프는 무리함수 y 는 루트 x 의 그래프를 x 축의 방향으로 2만큼, y 축의 방향으로 b 만큼 평행이동한 것이다. 두 상수 a , b 에 대하여 a 플러스 b 의 값은?",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십팔번\">18.</sub><break time=\"400ms\"/> 무리함수 <break time=\"120ms\"/> <say-as interpret-as=\"characters\">y</say-as> 는 루트 <say-as interpret-as=\"characters\">x</say-as> 마이너스 <say-as interpret-as=\"characters\">a</say-as> <break time=\"250ms\"/> 플러스 오 의 그래프는 무리함수 <break time=\"120ms\"/> <say-as interpret-as=\"characters\">y</say-as> 는 루트 <say-as interpret-as=\"characters\">x</say-as> 의 그래프를 <say-as interpret-as=\"characters\">x</say-as> 축의 방향으로 2만큼, <say-as interpret-as=\"characters\">y</say-as> 축의 방향으로 <say-as interpret-as=\"characters\">b</say-as> 만큼 평행이동한 것이다. 두 상수 <break time=\"120ms\"/> <say-as interpret-as=\"characters\">a</say-as> , <say-as interpret-as=\"characters\">b</say-as> 에 대하여 <say-as interpret-as=\"characters\">a</say-as> 플러스 <say-as interpret-as=\"characters\">b</say-as> 의 값은?</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 8 span(s), ok: 8",
+      "(ssml) SUMMARY: 8 span(s), ok: 8"
+     ],
+     "formal": {
+      "text": "18. 무리함수 y 는 루트 x 빼기 a 더하기 5 의 그래프는 무리함수 y 는 루트 x 의 그래프를 x 축의 방향으로 2만큼, y 축의 방향으로 b 만큼 평행이동한 것이다. 두 상수 a , b 에 대하여 a 더하기 b 의 값은?",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십팔번\">18.</sub><break time=\"400ms\"/> 무리함수 <break time=\"120ms\"/> <say-as interpret-as=\"characters\">y</say-as> 는 루트 <say-as interpret-as=\"characters\">x</say-as> 빼기 <say-as interpret-as=\"characters\">a</say-as> <break time=\"250ms\"/> 더하기 오 의 그래프는 무리함수 <break time=\"120ms\"/> <say-as interpret-as=\"characters\">y</say-as> 는 루트 <say-as interpret-as=\"characters\">x</say-as> 의 그래프를 <say-as interpret-as=\"characters\">x</say-as> 축의 방향으로 2만큼, <say-as interpret-as=\"characters\">y</say-as> 축의 방향으로 <say-as interpret-as=\"characters\">b</say-as> 만큼 평행이동한 것이다. 두 상수 <break time=\"120ms\"/> <say-as interpret-as=\"characters\">a</say-as> , <say-as interpret-as=\"characters\">b</say-as> 에 대하여 <say-as interpret-as=\"characters\">a</say-as> 더하기 <say-as interpret-as=\"characters\">b</say-as> 의 값은?</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 8 span(s), ok: 8",
+       "(ssml) SUMMARY: 8 span(s), ok: 8"
+      ]
+     }
+    }
+   },
+   {
+    "label": "19",
+    "boxes": [
+     [
+      0.5101,
+      0.511,
+      0.9254,
+      0.6812
+     ]
+    ],
+    "normalized": {
+     "text": "19. 그림과 같이 과목별 학습 자료 4개가 있다. 이 중에서 서로\n다른 3개의 학습 자료를 택하여 순서대로 학습하는 경우의 수는?\n\n① 18 ② 20 ③ 22\n\n④ 24"
+    },
+    "speech": {
+     "text": "19. 그림과 같이 과목별 학습 자료 4개가 있다. 이 중에서 서로\n다른 3개의 학습 자료를 택하여 순서대로 학습하는 경우의 수는?\n\n① 18 ② 20 ③ 22\n\n④ 24",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십구번\">19.</sub><break time=\"400ms\"/> 그림과 같이 과목별 학습 자료 4개가 있다. 이 중에서 서로\n다른 3개의 학습 자료를 택하여 순서대로 학습하는 경우의 수는?\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 십팔 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 이십 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 이십이\n\n<break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 이십사</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 0 span(s), ok: 0",
+      "(ssml) SUMMARY: 0 span(s), ok: 0"
+     ],
+     "formal": {
+      "text": "19. 그림과 같이 과목별 학습 자료 4개가 있다. 이 중에서 서로\n다른 3개의 학습 자료를 택하여 순서대로 학습하는 경우의 수는?\n\n① 18 ② 20 ③ 22\n\n④ 24",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십구번\">19.</sub><break time=\"400ms\"/> 그림과 같이 과목별 학습 자료 4개가 있다. 이 중에서 서로\n다른 3개의 학습 자료를 택하여 순서대로 학습하는 경우의 수는?\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 십팔 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 이십 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 이십이\n\n<break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 이십사</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 0 span(s), ok: 0",
+       "(ssml) SUMMARY: 0 span(s), ok: 0"
+      ]
+     }
+    }
+   },
+   {
+    "label": "20",
+    "boxes": [
+     [
+      0.5096,
+      0.7286,
+      0.923,
+      0.8891
+     ]
+    ],
+    "normalized": {
+     "text": "20. 그림은 어느 학교의 스포츠 클럽 활동에서 운영하는 5개의\n종목을 나타낸 것이다. 이 중에서 서로 다른 3개의 종목을\n선택하는 경우의 수는?\n\n죽구\n\n농구\n\n배구\n\n야구\n\n배드민턴\n\n① 10 ② 12 ③ 14 ④ 16"
+    },
+    "speech": {
+     "text": "20. 그림은 어느 학교의 스포츠 클럽 활동에서 운영하는 5개의\n종목을 나타낸 것이다. 이 중에서 서로 다른 3개의 종목을\n선택하는 경우의 수는?\n\n죽구\n\n농구\n\n배구\n\n야구\n\n배드민턴\n\n① 10 ② 12 ③ 14 ④ 16",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"이십번\">20.</sub><break time=\"400ms\"/> 그림은 어느 학교의 스포츠 클럽 활동에서 운영하는 5개의\n종목을 나타낸 것이다. 이 중에서 서로 다른 3개의 종목을\n선택하는 경우의 수는?\n\n죽구\n\n농구\n\n배구\n\n야구\n\n배드민턴\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 십 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 십이 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 십사 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 십육</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 0 span(s), ok: 0",
+      "(ssml) SUMMARY: 0 span(s), ok: 0"
+     ],
+     "formal": {
+      "text": "20. 그림은 어느 학교의 스포츠 클럽 활동에서 운영하는 5개의\n종목을 나타낸 것이다. 이 중에서 서로 다른 3개의 종목을\n선택하는 경우의 수는?\n\n죽구\n\n농구\n\n배구\n\n야구\n\n배드민턴\n\n① 10 ② 12 ③ 14 ④ 16",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"이십번\">20.</sub><break time=\"400ms\"/> 그림은 어느 학교의 스포츠 클럽 활동에서 운영하는 5개의\n종목을 나타낸 것이다. 이 중에서 서로 다른 3개의 종목을\n선택하는 경우의 수는?\n\n죽구\n\n농구\n\n배구\n\n야구\n\n배드민턴\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 십 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 십이 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 십사 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 십육</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 0 span(s), ok: 0",
+       "(ssml) SUMMARY: 0 span(s), ok: 0"
+      ]
+     }
+    }
+   }
+  ],
+  "speech": {
+   "text": "12. 원점과 직선 4 x 플러스 3 y 마이너스 15 는 0 사이의 거리는?\n\n13. 직선 x 는 a 와 원 x 제곱 플러스 y 제곱 은 4 가 한 점에서 만날 때,\n양수 a 의 값은?\n\n14. 좌표평면 위의 점 괄호 열고 2, 3 괄호 닫고 을 x 축의 방향으로 1 만큼,\ny 축의 방향으로 2만큼 평행이동한 점의 좌표는?\n① 괄호 열고 2, 4 괄호 닫고 ② 괄호 열고 2, 5 괄호 닫고 ③ 괄호 열고 3, 3 괄호 닫고 ④ 괄호 열고 3, 5 괄호 닫고\n\n15. 두 집합 A 는 집합 a, b , B 는 집합 b, c, d 에 대하여 n 괄호 열고 A 합집합 B 괄호 닫고 의 값은?\n① 2 ② 3 ③ 4 ④ 5\n\n16. 명제인 것을 <보기>에서 고른 것은?\n<보기>\n7. 2 플러스 3 은 5 \nL. 10은 큰 수이다.\nC. 잔치국수는 맛있다.\n2. 삼각형의 세 내각의 크기의 합은 360 도 이다.\n\n① ∅, ⊂ ② ∅, ⊇ ③ ∅, ⊂ ④ ∅, ⊇\n\n17. 두 함수 f 대 X 오른쪽 화살표 Y , g 대 Y 오른쪽 화살표 Z 가 그림과 같을 때, 괄호 열고 g 합성 함수 f 괄호 닫고 의 3 의 값은?\n\n①4\n\n②5\n\n③6\n\n④ 7\n\n18. 무리함수 y 는 루트 x 마이너스 a 플러스 5 의 그래프는 무리함수 y 는 루트 x 의 그래프를 x 축의 방향으로 2만큼, y 축의 방향으로 b 만큼 평행이동한 것이다. 두 상수 a , b 에 대하여 a 플러스 b 의 값은?\n\n19. 그림과 같이 과목별 학습 자료 4개가 있다. 이 중에서 서로\n다른 3개의 학습 자료를 택하여 순서대로 학습하는 경우의 수는?\n\n① 18 ② 20 ③ 22\n\n④ 24\n\n20. 그림은 어느 학교의 스포츠 클럽 활동에서 운영하는 5개의\n종목을 나타낸 것이다. 이 중에서 서로 다른 3개의 종목을\n선택하는 경우의 수는?\n\n죽구\n\n농구\n\n배구\n\n야구\n\n배드민턴\n\n① 10 ② 12 ③ 14 ④ 16",
+   "ssml": null,
+   "strict_ok": true,
+   "summary": [
+    "[12] SUMMARY: 1 span(s), ok: 1",
+    "[12] (ssml) SUMMARY: 1 span(s), ok: 1",
+    "[13] SUMMARY: 3 span(s), ok: 3",
+    "[13] (ssml) SUMMARY: 3 span(s), ok: 3",
+    "[14] SUMMARY: 5 span(s), ok: 5",
+    "[14] (ssml) SUMMARY: 5 span(s), ok: 5",
+    "[15] SUMMARY: 3 span(s), ok: 3",
+    "[15] (ssml) SUMMARY: 3 span(s), ok: 3",
+    "[16] SUMMARY: 2 span(s), ok: 2",
+    "[16] (ssml) SUMMARY: 2 span(s), ok: 2",
+    "[17] SUMMARY: 3 span(s), ok: 3",
+    "[17] (ssml) SUMMARY: 3 span(s), ok: 3",
+    "[18] SUMMARY: 8 span(s), ok: 8",
+    "[18] (ssml) SUMMARY: 8 span(s), ok: 8",
+    "[19] SUMMARY: 0 span(s), ok: 0",
+    "[19] (ssml) SUMMARY: 0 span(s), ok: 0",
+    "[20] SUMMARY: 0 span(s), ok: 0",
+    "[20] (ssml) SUMMARY: 0 span(s), ok: 0"
+   ],
+   "korean_present": true,
+   "formal": {
+    "text": "12. 원점과 직선 4 x 더하기 3 y 빼기 15 는 0 사이의 거리는?\n\n13. 직선 x 는 a 와 원 x 제곱 더하기 y 제곱 은 4 가 한 점에서 만날 때,\n양수 a 의 값은?\n\n14. 좌표평면 위의 점 괄호 열고 2 콤마 3 괄호 닫고 을 x 축의 방향으로 1 만큼,\ny 축의 방향으로 2만큼 평행이동한 점의 좌표는?\n① 괄호 열고 2 콤마 4 괄호 닫고 ② 괄호 열고 2 콤마 5 괄호 닫고 ③ 괄호 열고 3 콤마 3 괄호 닫고 ④ 괄호 열고 3 콤마 5 괄호 닫고\n\n15. 두 집합 A 는 집합 a 콤마 b , B 는 집합 b 콤마 c 콤마 d 에 대하여 n 곱하기 괄호 열고 A 합집합 B 괄호 닫고 의 값은?\n① 2 ② 3 ③ 4 ④ 5\n\n16. 명제인 것을 <보기>에서 고른 것은?\n<보기>\n7. 2 더하기 3 은 5 \nL. 10은 큰 수이다.\nC. 잔치국수는 맛있다.\n2. 삼각형의 세 내각의 크기의 합은 360 도 이다.\n\n① ∅, ⊂ ② ∅, ⊇ ③ ∅, ⊂ ④ ∅, ⊇\n\n17. 두 함수 f 대 X 오른쪽 화살표 Y , g 대 Y 오른쪽 화살표 Z 가 그림과 같을 때, 괄호 열고 g 합성 함수 f 괄호 닫고 의 3 의 값은?\n\n①4\n\n②5\n\n③6\n\n④ 7\n\n18. 무리함수 y 는 루트 x 빼기 a 더하기 5 의 그래프는 무리함수 y 는 루트 x 의 그래프를 x 축의 방향으로 2만큼, y 축의 방향으로 b 만큼 평행이동한 것이다. 두 상수 a , b 에 대하여 a 더하기 b 의 값은?\n\n19. 그림과 같이 과목별 학습 자료 4개가 있다. 이 중에서 서로\n다른 3개의 학습 자료를 택하여 순서대로 학습하는 경우의 수는?\n\n① 18 ② 20 ③ 22\n\n④ 24\n\n20. 그림은 어느 학교의 스포츠 클럽 활동에서 운영하는 5개의\n종목을 나타낸 것이다. 이 중에서 서로 다른 3개의 종목을\n선택하는 경우의 수는?\n\n죽구\n\n농구\n\n배구\n\n야구\n\n배드민턴\n\n① 10 ② 12 ③ 14 ④ 16",
+    "ssml": null,
+    "strict_ok": true,
+    "summary": []
+   }
+  }
+ }
+}

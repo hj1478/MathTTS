@@ -63,7 +63,20 @@ DEV_ORIGINS = ["http://localhost:3000", "http://localhost:5173", "http://localho
                "http://127.0.0.1:3000", "http://127.0.0.1:5173"]
 CORS_ORIGINS = os.environ.get("MATHTTS_CORS_ORIGINS", "")
 
-RATE_LIMIT_PER_HOUR = 10       # jobs per client IP per clock hour
+# --- metering (pipeline/meter.py) ----------------------------------------------
+# Everything metering changes in this file hangs off this one flag, read at
+# deploy time and passed to the containers:
+#   MATHTTS_METER=1 modal deploy backend/modal_app.py
+# deploys a SEPARATE app, "mathtts-meter", with its own URL, volume and job
+# store, so its billed cost can be read on its own (`modal billing report`) and
+# the production app is never touched. Its workers append the meter's records
+# to /data/metering/<container>.jsonl. Its per-IP limits are not applied so one
+# driver can run a whole sample (scripts/meter_modal.py); stop the app after.
+# Without the flag none of this exists and the app deploys as before.
+METER = os.environ.get("MATHTTS_METER", "") not in ("", "0")
+METER_ENV = {"MATHTTS_METER": "1"} if METER else {}
+
+RATE_LIMIT_PER_HOUR = 10       # jobs per client IP per clock hour (not applied when METER)
 WARMUP_LIMIT_PER_HOUR = 30     # POST /warmup per client IP per clock hour (own budget)
 FORMAL_AUDIO_LIMIT_PER_HOUR = 30  # POST /jobs/{id}/formal-audio that reach Azure, the same way
 MAX_WORKERS = 2                # concurrent GPU containers
@@ -86,6 +99,9 @@ RETENTION_S = 24 * 3600        # uploads, audio and job records
 # only when its record has gone this long without an update: the check adds
 # ~0.24 s to a poll (docs/FINDINGS.md, 2026-10-19), and a live worker writes at each stage.
 LOST_CHECK_AFTER_S = 10
+# ...and then not on every poll (one every 0.5 s) but this often, per web
+# container: a lost job is reported at most this much later.
+LOST_CHECK_EVERY_S = 5
 # A running job's record is written at every stage and Modal stops the call at
 # JOB_TIMEOUT_S, so a running record this old has no worker behind it, whatever
 # Modal answers (or fails to answer) about the call.
@@ -103,13 +119,13 @@ GPU = "T4"
 # a GPU build; keep it on one GPU type so changing GPU doesn't rebuild that layer.
 WEIGHTS_BUILD_GPU = "T4"
 
-APP_NAME = "mathtts"
+APP_NAME = "mathtts" if not METER else "mathtts-meter"
 DATA = Path("/data")
 JOBS_DIR = DATA / "jobs"
 
-app = modal.App(APP_NAME)
-volume = modal.Volume.from_name("mathtts-data", create_if_missing=True)
-store = modal.Dict.from_name("mathtts-jobs", create_if_missing=True)
+app = modal.App(APP_NAME, tags={"purpose": "metering"} if METER else None)
+volume = modal.Volume.from_name(f"{APP_NAME}-data", create_if_missing=True)
+store = modal.Dict.from_name(f"{APP_NAME}-jobs", create_if_missing=True)
 azure = modal.Secret.from_name("azure-speech")  # SPEECH_KEY, SPEECH_REGION
 
 # --- images ------------------------------------------------------------------
@@ -141,7 +157,7 @@ def pipeline_image(paddle="gpu"):
         modal.Image.debian_slim(python_version="3.11")
         .apt_install("curl", "ca-certificates", "gnupg", "libgl1", "libglib2.0-0",
                      "libgomp1", "libssl3", "libasound2")
-        # Node 22 LTS for sre-probe/speak.js (Debian's own nodejs is too old)
+        # Node 22 LTS for pipeline/speech/speak.js (Debian's own nodejs is too old)
         .run_commands("curl -fsSL https://deb.nodesource.com/setup_22.x | bash -",
                       "apt-get install -y nodejs")
     )
@@ -151,7 +167,7 @@ def pipeline_image(paddle="gpu"):
         image = image.pip_install("paddlepaddle-gpu==3.3.1", extra_index_url=PADDLE_GPU_INDEX)
     else:
         image = image.pip_install("paddlepaddle==3.3.1")
-    image = image.uv_pip_install("paddleocr==3.7.0", "paddlex[ocr]==3.7.2",
+    image = image.uv_pip_install("paddleocr==3.8.0", "paddlex[ocr]==3.8.0",
                                  "azure-cognitiveservices-speech==1.50.0")
     if paddle == "gpu":
         image = image.run_function(_download_weights, gpu=WEIGHTS_BUILD_GPU)
@@ -164,12 +180,12 @@ def pipeline_image(paddle="gpu"):
             'use_seal_recognition=False, use_chart_recognition=False)"')
     image = (
         image
-        # sre-probe dependencies, from the lockfile (temml, speech-rule-engine)
-        .add_local_file(REPO / "sre-probe" / "package.json", "/root/sre-probe/package.json",
+        # pipeline/speech dependencies, from the lockfile (temml, speech-rule-engine)
+        .add_local_file(REPO / "pipeline" / "speech" / "package.json", "/root/pipeline/speech/package.json",
                         copy=True)
-        .add_local_file(REPO / "sre-probe" / "package-lock.json",
-                        "/root/sre-probe/package-lock.json", copy=True)
-        .run_commands("cd /root/sre-probe && npm ci --omit=dev")
+        .add_local_file(REPO / "pipeline" / "speech" / "package-lock.json",
+                        "/root/pipeline/speech/package-lock.json", copy=True)
+        .run_commands("cd /root/pipeline/speech && npm ci --omit=dev")
     )
     return _with_pipeline_source(image)
 
@@ -179,11 +195,12 @@ def _with_pipeline_source(image):
     Only the stage files job.py runs — never .env (azure_tts would load it)."""
     return (
         image
-        .add_local_file(REPO / "sre-probe" / "speak.js", "/root/sre-probe/speak.js")
-        .add_local_file(REPO / "sre-probe" / "casual.js", "/root/sre-probe/casual.js")
+        .add_local_file(REPO / "pipeline" / "speech" / "speak.js", "/root/pipeline/speech/speak.js")
+        .add_local_file(REPO / "pipeline" / "speech" / "casual.js", "/root/pipeline/speech/casual.js")
         .add_local_file(REPO / "pipeline" / "normalize.py", "/root/pipeline/normalize.py")
         .add_local_file(REPO / "pipeline" / "ocr_vl.py", "/root/pipeline/ocr_vl.py")
         .add_local_file(REPO / "pipeline" / "azure_tts.py", "/root/pipeline/azure_tts.py")
+        .add_local_file(REPO / "pipeline" / "meter.py", "/root/pipeline/meter.py")
         .add_local_file(REPO / "backend" / "job.py", "/root/backend/job.py")
         .add_local_file(REPO / "backend" / "limits.py", "/root/backend/limits.py")
         .add_local_file(REPO / "backend" / "ocr_proc.py", "/root/backend/ocr_proc.py")
@@ -210,6 +227,7 @@ tts_image = (
     .uv_pip_install("azure-cognitiveservices-speech==1.50.0")
     .add_local_file(REPO / "pipeline" / "normalize.py", "/root/pipeline/normalize.py")
     .add_local_file(REPO / "pipeline" / "azure_tts.py", "/root/pipeline/azure_tts.py")
+    .add_local_file(REPO / "pipeline" / "meter.py", "/root/pipeline/meter.py")
     .add_local_file(REPO / "backend" / "job.py", "/root/backend/job.py")
     .add_local_file(REPO / "backend" / "limits.py", "/root/backend/limits.py")
     .add_local_file(REPO / "backend" / "problems.py", "/root/backend/problems.py")
@@ -263,7 +281,7 @@ def _retire_container():
 
 
 # --- worker ------------------------------------------------------------------
-@app.cls(image=worker_image, gpu=GPU, secrets=[azure], volumes={DATA: volume},
+@app.cls(image=worker_image, gpu=GPU, secrets=[azure], volumes={DATA: volume}, env=METER_ENV,
          max_containers=MAX_WORKERS, scaledown_window=SCALEDOWN_S, timeout=JOB_TIMEOUT_S,
          startup_timeout=STARTUP_TIMEOUT_S, retries=0, memory=16384)
 class Worker:
@@ -275,6 +293,12 @@ class Worker:
         os.environ["AZURE_SPEECH_REGION"] = os.environ.get("SPEECH_REGION", "")
         os.environ.pop("AZURE_SPEECH_ENDPOINT", None)
         from backend.ocr_proc import OcrProcess
+        from pipeline import meter
+        t_load = time.monotonic()
+        if METER:  # one file per container (set before the OCR child inherits it)
+            self.task = os.environ.get("MODAL_TASK_ID", "unknown")
+            os.environ["MATHTTS_METER_FILE"] = str(DATA / "metering" / f"{self.task}.jsonl")
+            os.environ["MATHTTS_METER_ROUTE"] = "modal"
         # the model loads once per container, in the child; killed if loading hangs
         self.ocr = OcrProcess("gpu", env=OCR_ENV)
         # load + warm-up call stay inside Modal's startup_timeout, with 30 s for the
@@ -286,10 +310,18 @@ class Worker:
         self.ocr.run(REPO / WARMUP_IMAGE, Path("/tmp/warmup-ocr"), timeout=WARMUP_CALL_S)
         print(f"[worker] OCR process ready: {self.ocr.info}; warm-up OCR call "
               f"{time.monotonic() - t:.1f}s", flush=True)
+        if METER:
+            meter.record("container", "start", task=self.task, gpu=GPU, hw=meter.hardware(),
+                         load_s=round(time.monotonic() - t_load, 2),
+                         warmup_call_s=round(time.monotonic() - t, 2))
 
     @modal.exit()
     def unload(self):
         self.ocr.close()
+        if METER:
+            from pipeline import meter
+            meter.record("container", "stop", task=self.task)
+            volume.commit()  # the records written since the last background commit
 
     @modal.method()
     def warm(self):
@@ -300,9 +332,16 @@ class Worker:
     @modal.method()
     def run(self, job_id, image_bytes, ext, photo=False):
         done = False
+        if METER:
+            from pipeline import meter
+            meter.set_tags(problem=job_id)
+            t_job = time.monotonic()
         try:
             done = self._run(job_id, image_bytes, ext, photo)
         finally:
+            if METER:  # the whole job as the worker saw it, failed ones included
+                meter.record("job", "job", task=self.task, ok=done,
+                             wall_s=round(time.monotonic() - t_job, 3))
             # Nothing the web serves is on the volume; a job's files are kept for
             # debugging. Commit at once only when the job failed. A finished job's
             # files go in Modal's background commit (or at container exit), which
@@ -438,7 +477,7 @@ class Worker:
 
 # --- the formal reading's audio, on request ------------------------------------
 @app.function(image=tts_image, secrets=[azure], timeout=120, scaledown_window=120,
-              max_containers=2, retries=0)
+              max_containers=2, retries=0, env=METER_ENV)
 def formal_tts(ssml):
     """One formal reading through Azure -> (status, detail, MP3 bytes or None).
     Runs only when a listener presses the button (POST /jobs/{id}/formal-audio)."""
@@ -465,7 +504,7 @@ def _origins():
     return list(dict.fromkeys(extra + DEV_ORIGINS))
 
 
-@app.function(image=web_image, env={"MATHTTS_CORS_ORIGINS": CORS_ORIGINS},
+@app.function(image=web_image, env={"MATHTTS_CORS_ORIGINS": CORS_ORIGINS, **METER_ENV},
               scaledown_window=300)
 @modal.concurrent(max_inputs=50)
 @modal.asgi_app(label=APP_NAME)
@@ -530,6 +569,8 @@ def web():
         round trips, instead of one per slot already used this hour. A taken
         slot stays taken for the window, so only free ones are worth trying."""
         now = time.time()
+        if METER:  # no limit on the metering app: one driver runs a whole sample
+            return f"rl:meter:{who}:{now}", 0
         keys = [f"rl:{k}" for k in limits.slot_keys(who, now, limit)]
         taken = await asyncio.gather(*(store.contains.aio(k) for k in keys))
         for key, used in zip(keys, taken):
@@ -639,17 +680,30 @@ def web():
     from modal.exception import ClientClosed, ConnectionError as ModalConnectionError
     unreachable = (GRPCError, ModalConnectionError, ClientClosed, OSError)
 
+    # job id -> [its call's id once read (it never changes), when this container
+    # last asked about it]
+    asked = {}
+
     async def call_ended(job_id, rec):
         """True once the spawned call has certainly finished, by return or by crash
         (out-of-memory, timeout, lost container). False while it may still run,
-        and when Modal can't be asked right now: failed is final, so a live job
-        must not be marked failed over a network blip."""
-        call = await store.get.aio(_call_key(job_id))
-        if not call:
-            # spawn in flight, or lost with the web container that made it
-            return time.time() - rec["created"] > SPAWN_LOST_AFTER_S
+        when Modal can't be asked right now, and when it was asked less than
+        LOST_CHECK_EVERY_S ago: failed is final, so a live job must not be
+        marked failed over a network blip."""
+        if len(asked) > 1000:  # jobs long finished; a job still polled is read again
+            asked.clear()
+        seen = asked.setdefault(job_id, [None, 0.0])
+        if time.time() - seen[1] < LOST_CHECK_EVERY_S:
+            return False
+        seen[1] = time.time()
+        if seen[0] is None:
+            call = await store.get.aio(_call_key(job_id))
+            if not call:
+                # spawn in flight, or lost with the web container that made it
+                return time.time() - rec["created"] > SPAWN_LOST_AFTER_S
+            seen[0] = call["id"]
         try:
-            await modal.FunctionCall.from_id(call["id"]).get.aio(timeout=0)
+            await modal.FunctionCall.from_id(seen[0]).get.aio(timeout=0)
         except TimeoutError:
             return False  # builtin TimeoutError: no output yet, still queued or running
         except unreachable as e:
@@ -660,6 +714,12 @@ def web():
             # RemoteError, OutputExpiredError, or run()'s own exception
             return True
         return True
+
+    def problem_number(s):
+        """A problem's 1-based number from the URL, or None. isascii: "²".isdigit()
+        is True, but int("²") raises; the length: int() also raises on a digit
+        string longer than 4300 (a 500, not a 404), and no page has 10,000 problems."""
+        return int(s) if s.isascii() and s.isdigit() and len(s) <= 4 else None
 
     def audio_url(request, name, **params):
         proto = request.headers.get("x-forwarded-proto")
@@ -675,9 +735,9 @@ def web():
             return error(404, "not_found", "작업을 찾을 수 없습니다. 24시간이 지나 삭제되었을 수 있습니다.")
         if rec.get("status") != "done":
             return error(409, "not_done", "아직 처리가 끝나지 않았습니다.")
-        if problem and not (problem.isascii() and problem.isdigit()):
+        n = problem_number(problem) if problem else None
+        if problem and n is None:
             return error(404, "not_found", "문제를 찾을 수 없습니다.")
-        n = int(problem) if problem else None
 
         def pick(result):
             """-> (speech, audio entry) of the page or of problem n, or None."""
@@ -705,22 +765,28 @@ def web():
             return answer("ready")  # made before: no second Azure call
         if not formal["strict_ok"] or not formal["ssml"]:
             return answer("skipped")
-        slot, wait = await take_slot(f"tts:{client_ip(request)}", FORMAL_AUDIO_LIMIT_PER_HOUR)
-        if slot is None:
-            return error(429, "rate_limited",
-                         f"요청이 너무 많습니다. 한 시간에 {FORMAL_AUDIO_LIMIT_PER_HOUR}번까지 요청할 수 있습니다.",
-                         headers={"Retry-After": str(wait)})
-        try:
-            status, detail, data = await formal_tts.remote.aio(formal["ssml"])
-        except Exception as e:
-            status, detail, data = "failed", f"{type(e).__name__}: {e}", None
-        if status != "ready" or not data:
-            print(f"[job {job_id}] formal audio {problem or 'page'} {status}: {detail}", flush=True)
-            return answer(status if status != "ready" else "failed")  # not recorded: may be asked again
-        await store.put.aio(_audio_key(job_id, n, formal=True),
-                            {"data": data, "created": rec["created"]})
-        # the job is done, so the worker no longer writes its record; re-read it,
-        # another problem's formal audio may have been recorded meanwhile
+        # The MP3 can be stored without the record saying so: the record is read
+        # and then written (below), so of two requests at once for two problems
+        # the later write drops the other's entry. Then only the record is
+        # mended here; Azure is not asked again.
+        if not await store.contains.aio(_audio_key(job_id, n, formal=True)):
+            slot, wait = await take_slot(f"tts:{client_ip(request)}", FORMAL_AUDIO_LIMIT_PER_HOUR)
+            if slot is None:
+                return error(429, "rate_limited",
+                             f"요청이 너무 많습니다. 한 시간에 {FORMAL_AUDIO_LIMIT_PER_HOUR}번까지 요청할 수 있습니다.",
+                             headers={"Retry-After": str(wait)})
+            try:
+                status, detail, data = await formal_tts.remote.aio(formal["ssml"])
+            except Exception as e:
+                status, detail, data = "failed", f"{type(e).__name__}: {e}", None
+            if status != "ready" or not data:
+                print(f"[job {job_id}] formal audio {problem or 'page'} {status}: {detail}", flush=True)
+                return answer(status if status != "ready" else "failed")  # not recorded: may be asked again
+            await store.put.aio(_audio_key(job_id, n, formal=True),
+                                {"data": data, "created": rec["created"]})
+        # the job is done, so the worker no longer writes its record; re-read it
+        # right before the write, another problem's formal audio may have been
+        # recorded meanwhile
         rec = await store.get.aio(_key(job_id)) or rec
         pick(rec["result"])[1]["formal"] = {"status": "ready",
                                              "message": FORMAL_AUDIO_MESSAGES["ready"]}
@@ -798,10 +864,10 @@ def web():
 
     @api.get("/audio/{job_id}/{n}", name="get_problem_audio")
     async def get_problem_audio(job_id: str, n: str, style: str = ""):
-        # isascii: "²".isdigit() is True, but int("²") raises (a 500, not a 404)
-        if not job_id.isalnum() or not (n.isascii() and n.isdigit()):
+        number = problem_number(n)
+        if not job_id.isalnum() or number is None:
             return error(404, "not_found", "음성 파일이 없습니다.")
-        audio = await store.get.aio(_audio_key(job_id, int(n), formal=style == "formal"))
+        audio = await store.get.aio(_audio_key(job_id, number, formal=style == "formal"))
         if audio is None:
             return error(404, "not_found", "음성 파일이 없습니다. 24시간이 지나 삭제되었을 수 있습니다.")
         return Response(audio["data"], media_type="audio/mpeg", headers={
@@ -811,22 +877,13 @@ def web():
 
 
 # --- retention -----------------------------------------------------------------
-@app.function(image=web_image, volumes={DATA: volume}, schedule=modal.Period(hours=1))
+@app.function(image=web_image, volumes={DATA: volume}, schedule=modal.Period(hours=1),
+              env=METER_ENV)
 def cleanup():
     from backend import limits
 
     now = time.time()
     cutoff = now - RETENTION_S
-    removed = 0
-    if JOBS_DIR.exists():
-        for d in JOBS_DIR.iterdir():
-            rec = store.get(_key(d.name))
-            created = rec["created"] if rec else max(
-                (p.stat().st_mtime for p in d.rglob("*")), default=d.stat().st_mtime)
-            if created < cutoff:
-                shutil.rmtree(d, ignore_errors=True)
-                removed += 1
-        volume.commit()
     current = int(now // 3600)
     stale, audio, created = [], [], {}
     for key in store.keys():
@@ -846,14 +903,25 @@ def cleanup():
     # the MP3 bytes aren't downloaded just to read a timestamp. Audio whose job
     # record is already gone is past retention too.
     # audio:<id> and audio:<id>:<problem>, each also with ":formal". A job created while keys() was being
-    # listed can have its audio listed but not its record: look that record up
-    # again rather than delete fresh audio.
+    # listed can have its audio (or its folder) listed but not its record: look
+    # that record up again rather than delete fresh audio.
     def job_created(job_id):
         if job_id not in created:
             rec = store.get(_key(job_id))
             created[job_id] = rec.get("created", 0) if rec else 0
         return created[job_id]
     stale += [key for key in audio if job_created(key.split(":")[1]) < cutoff]
+    # A job's folder is dated by its record too, read once above; a folder whose
+    # record is gone, by its newest file.
+    removed = 0
+    if JOBS_DIR.exists():
+        for d in JOBS_DIR.iterdir():
+            made = job_created(d.name) or max(
+                (p.stat().st_mtime for p in d.rglob("*")), default=d.stat().st_mtime)
+            if made < cutoff:
+                shutil.rmtree(d, ignore_errors=True)
+                removed += 1
+        volume.commit()
     for key in stale:
         store.pop(key, None)
     print(f"[cleanup] removed {removed} job folder(s), {len(stale)} record(s)")

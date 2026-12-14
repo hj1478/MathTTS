@@ -76,10 +76,12 @@ def collect():
     """-> [(source, label, raw_text)] for every cached question."""
     out = []
     for md in sorted((ROOT / "work" / "output").glob("*.md")):
-        if md.name.endswith(".norm.md") or md.stem.startswith("page"):
-            continue  # page.png is the English salvage fixture, not a question
+        if md.name.endswith((".norm.md", ".dots.md")) or md.stem.startswith("page"):
+            continue  # page.png is the English salvage fixture, not a question;
+                      # x.dots.md is x with its dots restored, not another question
         src = md.stem.replace(" ", "_")
-        out.append((src, "q1", md.read_text(encoding="utf-8")))
+        dots = md.parent / (md.stem + ".dots.md")   # prefer dot-restored text
+        out.append((src, "q1", (dots if dots.exists() else md).read_text(encoding="utf-8")))
     for run in sorted((ROOT / "work" / "runs").iterdir()):
         if not run.is_dir():
             continue
@@ -128,7 +130,7 @@ def main():
 
     print("[stitch] one speak.js --ssml pass over all chunks...")
     proc = subprocess.run(
-        ["node", str(ROOT / "sre-probe" / "speak.js"), "--ssml", "--voice", a.voice,
+        ["node", str(ROOT / "pipeline" / "speech" / "speak.js"), "--ssml", "--voice", a.voice,
          "--write", str(tmp), *[str(f) for _, _, f in files]],
         capture_output=True, text=True)
     if proc.returncode != 0:

@@ -1,0 +1,231 @@
+{
+ "id": "3a56ae93f4b0d3aeabb84ece",
+ "status": "done",
+ "stage": null,
+ "stage_status": {
+  "ocr": "done",
+  "normalize": "done",
+  "speech": "done",
+  "tts": "done"
+ },
+ "created_at": 1797174616,
+ "expires_at": 1797261016,
+ "stages": {
+  "ocr": {
+   "text": "<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_153_175_214_237.jpg\" alt=\"Image\" width=\"3%\" /></div>\n\n\n## 제곱근의 대소 관계를 어떻게 판단할까?\n\n## 탐구하기\n\n오른쪽 그림은 넓이가 각각 5, 7인 두 정사각형 모양의 색종이를 귀퉁이가 겹치게 포개어 놓은 것이다. 다음 물음 에 답하여 보자.\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_1158_326_1404_568.jpg\" alt=\"Image\" width=\"14%\" /></div>\n\n\n## 활동 1 두 정사각형의 한 변의 길이를 각각 구하여 보자\n\n활동 ②\n\n활동 1에서 구한 두 변의 길이의 대소 관계를 부등호를 사용하여 나타내어 보자.\n\n\n\n계산기를 이용하여 √5와\n\n√7의 값을 확인하고 그 대\n\n소관계를확인할수도있다\n\n다음과 같이 컴퓨터의 계\n\n산기를 이용하여 √5의 어림\n\n한 값을 구할 수 있다.\n\n① 5 를 누른다.\n\n② 를 누른다.\n\n탐구하기에서넓이가각각5,7인두정사각형의한변의길이는각각5,7\n\n이다.\n\n이때 정사각형은 넓이가 넓을수록 한 변의 길이가 길다. 따라서\n\n $ 5<7 $이면 $ \\sqrt{5}<\\sqrt{7} $\n\n임을 알 수 있다.\n\n또,정사각형은한변의길이가길수록넓이가넓다.따라서\n\n $ \\sqrt{5}<\\sqrt{7} $이면 $ 5<7 $\n\n임을 알 수 있다.\n\n\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_156_1159_345_1432.jpg\" alt=\"Image\" width=\"11%\" /></div>\n\n\n일반적으로 다음이 성립한다.\n\n제곱근의 대소 관계\n\n $ a>0, b>0 $일 때,\n\n1.  $ a<b $이면  $ \\sqrt{a}<\\sqrt{b} $\n\n2.  $ \\sqrt{a}<\\sqrt{b} $이면  $ a<b $\n\n### 8. 다음 두 수의 대소를 비교하시오\n\n(1) $ \\sqrt{15},\\sqrt{17} $\n\n $$ (2)\\sqrt{\\frac{3}{7}},\\sqrt{\\frac{5}{7}} $$ "
+  },
+  "normalized": {
+   "text": "   \n\n\n제곱근의 대소 관계를 어떻게 판단할까?\n\n탐구하기\n\n오른쪽 그림은 넓이가 각각 5, 7인 두 정사각형 모양의 색종이를 귀퉁이가 겹치게 포개어 놓은 것이다. 다음 물음 에 답하여 보자.\n\n   \n\n\n활동 1 두 정사각형의 한 변의 길이를 각각 구하여 보자\n\n활동 ②\n\n활동 1에서 구한 두 변의 길이의 대소 관계를 부등호를 사용하여 나타내어 보자.\n\n\n\n계산기를 이용하여 $\\sqrt{5}$와\n\n$\\sqrt{7}$의 값을 확인하고 그 대\n\n소관계를확인할수도있다\n\n다음과 같이 컴퓨터의 계\n\n산기를 이용하여 $\\sqrt{5}$의 어림\n\n한 값을 구할 수 있다.\n\n① 5 를 누른다.\n\n② 를 누른다.\n\n탐구하기에서넓이가각각5,7인두정사각형의한변의길이는각각5,7\n\n이다.\n\n이때 정사각형은 넓이가 넓을수록 한 변의 길이가 길다. 따라서\n\n $5<7$이면 $\\sqrt{5}<\\sqrt{7}$\n\n임을 알 수 있다.\n\n또,정사각형은한변의길이가길수록넓이가넓다.따라서\n\n $\\sqrt{5}<\\sqrt{7}$이면 $5<7$\n\n임을 알 수 있다.\n\n\n\n   \n\n\n일반적으로 다음이 성립한다.\n\n제곱근의 대소 관계\n\n $a>0, b>0$일 때,\n\n1.  $a<b$이면  $\\sqrt{a}<\\sqrt{b}$\n\n2.  $\\sqrt{a}<\\sqrt{b}$이면  $a<b$\n\n8. 다음 두 수의 대소를 비교하시오\n\n(1) $\\sqrt{15},\\sqrt{17}$\n\n $$(2)\\sqrt{\\frac{3}{7}},\\sqrt{\\frac{5}{7}}$$ "
+  },
+  "math_spans": [
+   {
+    "source": "$\\sqrt{5}$",
+    "latex": "\\sqrt{5}",
+    "display": false
+   },
+   {
+    "source": "$\\sqrt{7}$",
+    "latex": "\\sqrt{7}",
+    "display": false
+   },
+   {
+    "source": "$5<7$",
+    "latex": "5<7",
+    "display": false
+   },
+   {
+    "source": "$\\sqrt{5}<\\sqrt{7}$",
+    "latex": "\\sqrt{5}<\\sqrt{7}",
+    "display": false
+   },
+   {
+    "source": "$a>0, b>0$",
+    "latex": "a>0, b>0",
+    "display": false
+   },
+   {
+    "source": "$a<b$",
+    "latex": "a<b",
+    "display": false
+   },
+   {
+    "source": "$\\sqrt{a}<\\sqrt{b}$",
+    "latex": "\\sqrt{a}<\\sqrt{b}",
+    "display": false
+   },
+   {
+    "source": "$\\sqrt{15},\\sqrt{17}$",
+    "latex": "\\sqrt{15},\\sqrt{17}",
+    "display": false
+   },
+   {
+    "source": "$$(2)\\sqrt{\\frac{3}{7}},\\sqrt{\\frac{5}{7}}$$",
+    "latex": "(2)\\sqrt{\\frac{3}{7}},\\sqrt{\\frac{5}{7}}",
+    "display": true
+   }
+  ],
+  "problems": [
+   {
+    "label": "1",
+    "boxes": [
+     [
+      0.2775,
+      0.1491,
+      0.6826,
+      0.7622
+     ],
+     [
+      0.7001,
+      0.1505,
+      0.8489,
+      0.2622
+     ],
+     [
+      0.0907,
+      0.0808,
+      0.2588,
+      0.6611
+     ]
+    ],
+    "normalized": {
+     "text": "오른쪽 그림은 넓이가 각각 5, 7인 두 정사각형 모양의 색종이를 귀퉁이가 겹치게 포개어 놓은 것이다. 다음 물음 에 답하여 보자.\n\n활동 ②\n활동 1에서 구한 두 변의 길이의 대소 관계를 부등호를 사용하여 나타내어 보자.\n\n계산기를 이용하여 $\\sqrt{5}$와\n$\\sqrt{7}$의 값을 확인하고 그 대\n소관계를확인할수도있다\n다음과 같이 컴퓨터의 계\n산기를 이용하여 $\\sqrt{5}$의 어림\n한 값을 구할 수 있다.\n① 5 를 누른다.\n② 를 누른다.\n탐구하기에서넓이가각각5,7인두정사각형의한변의길이는각각5,7\n이다.\n이때 정사각형은 넓이가 넓을수록 한 변의 길이가 길다. 따라서\n $5<7$이면 $\\sqrt{5}<\\sqrt{7}$\n임을 알 수 있다.\n또,정사각형은한변의길이가길수록넓이가넓다.따라서\n $\\sqrt{5}<\\sqrt{7}$이면 $5<7$\n임을 알 수 있다.\n\n일반적으로 다음이 성립한다.\n\n제곱근의 대소 관계\n $a>0, b>0$일 때,\n\n1.  $a<b$이면  $\\sqrt{a}<\\sqrt{b}$"
+    },
+    "speech": {
+     "text": "오른쪽 그림은 넓이가 각각 5, 7인 두 정사각형 모양의 색종이를 귀퉁이가 겹치게 포개어 놓은 것이다. 다음 물음 에 답하여 보자.\n\n활동 ②\n활동 1에서 구한 두 변의 길이의 대소 관계를 부등호를 사용하여 나타내어 보자.\n\n계산기를 이용하여 루트 5 와\n 루트 7 의 값을 확인하고 그 대\n소관계를확인할수도있다\n다음과 같이 컴퓨터의 계\n산기를 이용하여 루트 5 의 어림\n한 값을 구할 수 있다.\n① 5 를 누른다.\n② 를 누른다.\n탐구하기에서넓이가각각5,7인두정사각형의한변의길이는각각5,7\n이다.\n이때 정사각형은 넓이가 넓을수록 한 변의 길이가 길다. 따라서\n 5 는 7 보다 작다 이면 루트 5 는 루트 7 보다 작다 \n임을 알 수 있다.\n또,정사각형은한변의길이가길수록넓이가넓다.따라서\n 루트 5 는 루트 7 보다 작다 이면 5 는 7 보다 작다 \n임을 알 수 있다.\n\n일반적으로 다음이 성립한다.\n\n제곱근의 대소 관계\n a 는 0 보다 크다, b 는 0 보다 크다 일 때,\n\n1. a 는 b 보다 작다 이면 루트 a 는 루트 b 보다 작다",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\">오른쪽 그림은 넓이가 각각 5, 7인 두 정사각형 모양의 색종이를 귀퉁이가 겹치게 포개어 놓은 것이다. 다음 물음 에 답하여 보자.\n\n활동 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/>\n활동 1에서 구한 두 변의 길이의 대소 관계를 부등호를 사용하여 나타내어 보자.\n\n계산기를 이용하여 루트 오 와\n 루트 칠 의 값을 확인하고 그 대\n소관계를확인할수도있다\n다음과 같이 컴퓨터의 계\n산기를 이용하여 루트 오 의 어림\n한 값을 구할 수 있다.\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 5 를 누른다.\n<break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 를 누른다.\n탐구하기에서넓이가각각5,7인두정사각형의한변의길이는각각5,7\n이다.\n이때 정사각형은 넓이가 넓을수록 한 변의 길이가 길다. 따라서\n 오 는 칠 보다 작다 이면 루트 오 는 루트 칠 <break time=\"250ms\"/> 보다 작다 \n임을 알 수 있다.\n또,정사각형은한변의길이가길수록넓이가넓다.따라서\n 루트 오 는 루트 칠 <break time=\"250ms\"/> 보다 작다 이면 오 는 칠 보다 작다 \n임을 알 수 있다.\n\n일반적으로 다음이 성립한다.\n\n제곱근의 대소 관계\n <say-as interpret-as=\"characters\">a</say-as> 는 영 보다 크다 <break time=\"250ms\"/>, <break time=\"250ms\"/> <say-as interpret-as=\"characters\">b</say-as> 는 영 보다 크다 일 때,\n\n<sub alias=\"일번\">1.</sub><break time=\"400ms\"/> <say-as interpret-as=\"characters\">a</say-as> 는 <say-as interpret-as=\"characters\">b</say-as> 보다 작다 이면 루트 <say-as interpret-as=\"characters\">a</say-as> 는 루트 <say-as interpret-as=\"characters\">b</say-as> <break time=\"250ms\"/> 보다 작다</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 10 span(s), ok: 10",
+      "(ssml) SUMMARY: 10 span(s), ok: 10"
+     ],
+     "formal": {
+      "text": "오른쪽 그림은 넓이가 각각 5, 7인 두 정사각형 모양의 색종이를 귀퉁이가 겹치게 포개어 놓은 것이다. 다음 물음 에 답하여 보자.\n\n활동 ②\n활동 1에서 구한 두 변의 길이의 대소 관계를 부등호를 사용하여 나타내어 보자.\n\n계산기를 이용하여 루트 5 와\n 루트 7 의 값을 확인하고 그 대\n소관계를확인할수도있다\n다음과 같이 컴퓨터의 계\n산기를 이용하여 루트 5 의 어림\n한 값을 구할 수 있다.\n① 5 를 누른다.\n② 를 누른다.\n탐구하기에서넓이가각각5,7인두정사각형의한변의길이는각각5,7\n이다.\n이때 정사각형은 넓이가 넓을수록 한 변의 길이가 길다. 따라서\n 5 는 7 보다 작다 이면 루트 5 는 루트 7 보다 작다 \n임을 알 수 있다.\n또,정사각형은한변의길이가길수록넓이가넓다.따라서\n 루트 5 는 루트 7 보다 작다 이면 5 는 7 보다 작다 \n임을 알 수 있다.\n\n일반적으로 다음이 성립한다.\n\n제곱근의 대소 관계\n a 는 0 보다 크다 콤마 b 는 0 보다 크다 일 때,\n\n1. a 는 b 보다 작다 이면 루트 a 는 루트 b 보다 작다",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\">오른쪽 그림은 넓이가 각각 5, 7인 두 정사각형 모양의 색종이를 귀퉁이가 겹치게 포개어 놓은 것이다. 다음 물음 에 답하여 보자.\n\n활동 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/>\n활동 1에서 구한 두 변의 길이의 대소 관계를 부등호를 사용하여 나타내어 보자.\n\n계산기를 이용하여 루트 오 와\n 루트 칠 의 값을 확인하고 그 대\n소관계를확인할수도있다\n다음과 같이 컴퓨터의 계\n산기를 이용하여 루트 오 의 어림\n한 값을 구할 수 있다.\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 5 를 누른다.\n<break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 를 누른다.\n탐구하기에서넓이가각각5,7인두정사각형의한변의길이는각각5,7\n이다.\n이때 정사각형은 넓이가 넓을수록 한 변의 길이가 길다. 따라서\n 오 는 칠 보다 작다 이면 루트 오 는 루트 칠 <break time=\"250ms\"/> 보다 작다 \n임을 알 수 있다.\n또,정사각형은한변의길이가길수록넓이가넓다.따라서\n 루트 오 는 루트 칠 <break time=\"250ms\"/> 보다 작다 이면 오 는 칠 보다 작다 \n임을 알 수 있다.\n\n일반적으로 다음이 성립한다.\n\n제곱근의 대소 관계\n <say-as interpret-as=\"characters\">a</say-as> 는 영 보다 크다 <break time=\"250ms\"/> 콤마 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">b</say-as> 는 영 보다 크다 일 때,\n\n<sub alias=\"일번\">1.</sub><break time=\"400ms\"/> <say-as interpret-as=\"characters\">a</say-as> 는 <say-as interpret-as=\"characters\">b</say-as> 보다 작다 이면 루트 <say-as interpret-as=\"characters\">a</say-as> 는 루트 <say-as interpret-as=\"characters\">b</say-as> <break time=\"250ms\"/> 보다 작다</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 10 span(s), ok: 10",
+       "(ssml) SUMMARY: 10 span(s), ok: 10"
+      ]
+     }
+    }
+   },
+   {
+    "label": "2",
+    "boxes": [
+     [
+      0.2914,
+      0.7622,
+      0.4746,
+      0.7872
+     ]
+    ],
+    "normalized": {
+     "text": "2.  $\\sqrt{a}<\\sqrt{b}$이면  $a<b$"
+    },
+    "speech": {
+     "text": "2. 루트 a 는 루트 b 보다 작다 이면 a 는 b 보다 작다",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"이번\">2.</sub><break time=\"400ms\"/> 루트 <say-as interpret-as=\"characters\">a</say-as> 는 루트 <say-as interpret-as=\"characters\">b</say-as> <break time=\"250ms\"/> 보다 작다 이면 <say-as interpret-as=\"characters\">a</say-as> 는 <say-as interpret-as=\"characters\">b</say-as> 보다 작다</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 2 span(s), ok: 2",
+      "(ssml) SUMMARY: 2 span(s), ok: 2"
+     ],
+     "formal": {
+      "text": "2. 루트 a 는 루트 b 보다 작다 이면 a 는 b 보다 작다",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"이번\">2.</sub><break time=\"400ms\"/> 루트 <say-as interpret-as=\"characters\">a</say-as> 는 루트 <say-as interpret-as=\"characters\">b</say-as> <break time=\"250ms\"/> 보다 작다 이면 <say-as interpret-as=\"characters\">a</say-as> 는 <say-as interpret-as=\"characters\">b</say-as> 보다 작다</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 2 span(s), ok: 2",
+       "(ssml) SUMMARY: 2 span(s), ok: 2"
+      ]
+     }
+    }
+   },
+   {
+    "label": "8",
+    "boxes": [
+     [
+      0.231,
+      0.849,
+      0.4909,
+      0.9035
+     ],
+     [
+      0.5774,
+      0.8777,
+      0.6693,
+      0.9104
+     ]
+    ],
+    "normalized": {
+     "text": "8. 다음 두 수의 대소를 비교하시오.\n\n(1) $\\sqrt{15},\\sqrt{17}$\n\n$$(2)\\sqrt{\\frac{3}{7}},\\sqrt{\\frac{5}{7}}$$"
+    },
+    "speech": {
+     "text": "8. 다음 두 수의 대소를 비교하시오.\n\n(1) 루트 15, 루트 17 \n\n 2 곱하기 루트 7 분의 3, 루트 7 분의 5",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"팔번\">8.</sub><break time=\"400ms\"/> 다음 두 수의 대소를 비교하시오.\n\n(1) 루트 십오 <break time=\"250ms\"/>, <break time=\"250ms\"/> 루트 십칠 \n\n 이 곱하기 루트 칠 분의 삼 <break time=\"250ms\"/>, <break time=\"250ms\"/> 루트 칠 분의 오</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 2 span(s), ok: 2",
+      "(ssml) SUMMARY: 2 span(s), ok: 2"
+     ],
+     "formal": {
+      "text": "8. 다음 두 수의 대소를 비교하시오.\n\n(1) 루트 15 콤마 루트 17 \n\n 2 곱하기 루트 7 분의 3 콤마 루트 7 분의 5",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"팔번\">8.</sub><break time=\"400ms\"/> 다음 두 수의 대소를 비교하시오.\n\n(1) 루트 십오 <break time=\"250ms\"/> 콤마 <break time=\"250ms\"/> 루트 십칠 \n\n 이 곱하기 루트 칠 분의 삼 <break time=\"250ms\"/> 콤마 <break time=\"250ms\"/> 루트 칠 분의 오</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 2 span(s), ok: 2",
+       "(ssml) SUMMARY: 2 span(s), ok: 2"
+      ]
+     }
+    }
+   }
+  ],
+  "speech": {
+   "text": "오른쪽 그림은 넓이가 각각 5, 7인 두 정사각형 모양의 색종이를 귀퉁이가 겹치게 포개어 놓은 것이다. 다음 물음 에 답하여 보자.\n\n활동 ②\n활동 1에서 구한 두 변의 길이의 대소 관계를 부등호를 사용하여 나타내어 보자.\n\n계산기를 이용하여 루트 5 와\n 루트 7 의 값을 확인하고 그 대\n소관계를확인할수도있다\n다음과 같이 컴퓨터의 계\n산기를 이용하여 루트 5 의 어림\n한 값을 구할 수 있다.\n① 5 를 누른다.\n② 를 누른다.\n탐구하기에서넓이가각각5,7인두정사각형의한변의길이는각각5,7\n이다.\n이때 정사각형은 넓이가 넓을수록 한 변의 길이가 길다. 따라서\n 5 는 7 보다 작다 이면 루트 5 는 루트 7 보다 작다 \n임을 알 수 있다.\n또,정사각형은한변의길이가길수록넓이가넓다.따라서\n 루트 5 는 루트 7 보다 작다 이면 5 는 7 보다 작다 \n임을 알 수 있다.\n\n일반적으로 다음이 성립한다.\n\n제곱근의 대소 관계\n a 는 0 보다 크다, b 는 0 보다 크다 일 때,\n\n1. a 는 b 보다 작다 이면 루트 a 는 루트 b 보다 작다\n\n2. 루트 a 는 루트 b 보다 작다 이면 a 는 b 보다 작다\n\n8. 다음 두 수의 대소를 비교하시오.\n\n(1) 루트 15, 루트 17 \n\n 2 곱하기 루트 7 분의 3, 루트 7 분의 5",
+   "ssml": null,
+   "strict_ok": true,
+   "summary": [
+    "[1] SUMMARY: 10 span(s), ok: 10",
+    "[1] (ssml) SUMMARY: 10 span(s), ok: 10",
+    "[2] SUMMARY: 2 span(s), ok: 2",
+    "[2] (ssml) SUMMARY: 2 span(s), ok: 2",
+    "[8] SUMMARY: 2 span(s), ok: 2",
+    "[8] (ssml) SUMMARY: 2 span(s), ok: 2"
+   ],
+   "korean_present": true,
+   "formal": {
+    "text": "오른쪽 그림은 넓이가 각각 5, 7인 두 정사각형 모양의 색종이를 귀퉁이가 겹치게 포개어 놓은 것이다. 다음 물음 에 답하여 보자.\n\n활동 ②\n활동 1에서 구한 두 변의 길이의 대소 관계를 부등호를 사용하여 나타내어 보자.\n\n계산기를 이용하여 루트 5 와\n 루트 7 의 값을 확인하고 그 대\n소관계를확인할수도있다\n다음과 같이 컴퓨터의 계\n산기를 이용하여 루트 5 의 어림\n한 값을 구할 수 있다.\n① 5 를 누른다.\n② 를 누른다.\n탐구하기에서넓이가각각5,7인두정사각형의한변의길이는각각5,7\n이다.\n이때 정사각형은 넓이가 넓을수록 한 변의 길이가 길다. 따라서\n 5 는 7 보다 작다 이면 루트 5 는 루트 7 보다 작다 \n임을 알 수 있다.\n또,정사각형은한변의길이가길수록넓이가넓다.따라서\n 루트 5 는 루트 7 보다 작다 이면 5 는 7 보다 작다 \n임을 알 수 있다.\n\n일반적으로 다음이 성립한다.\n\n제곱근의 대소 관계\n a 는 0 보다 크다 콤마 b 는 0 보다 크다 일 때,\n\n1. a 는 b 보다 작다 이면 루트 a 는 루트 b 보다 작다\n\n2. 루트 a 는 루트 b 보다 작다 이면 a 는 b 보다 작다\n\n8. 다음 두 수의 대소를 비교하시오.\n\n(1) 루트 15 콤마 루트 17 \n\n 2 곱하기 루트 7 분의 3 콤마 루트 7 분의 5",
+    "ssml": null,
+    "strict_ok": true,
+    "summary": []
+   }
+  }
+ },
+ "audio": {
+  "status": "ready",
+  "message": "음성이 준비되었습니다.",
+  "problems": [
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/3a56ae93f4b0d3aeabb84ece/1"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/3a56ae93f4b0d3aeabb84ece/2"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/3a56ae93f4b0d3aeabb84ece/3"
+   }
+  ],
+  "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/3a56ae93f4b0d3aeabb84ece"
+ },
+ "timings_s": {
+  "ocr": 22.91,
+  "speech": 0.59,
+  "tts": 1.14
+ }
+}

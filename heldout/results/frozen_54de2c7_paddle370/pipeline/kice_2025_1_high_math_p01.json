@@ -1,0 +1,621 @@
+{
+ "id": "691023088931d8da5f4fc66b",
+ "status": "done",
+ "stage": null,
+ "stage_status": {
+  "ocr": "done",
+  "normalize": "done",
+  "speech": "done",
+  "tts": "done"
+ },
+ "created_at": 1797090321,
+ "expires_at": 1797176721,
+ "stages": {
+  "ocr": {
+   "text": "# 2025년도 제1회 고등학교 졸업학력 검정고시\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_1664_117_1861_228.jpg\" alt=\"Image\" width=\"9%\" /></div>\n\n\n# 제②교시 수 학\n\n1. 두 다항식 $A=2x^{2}+3x$, $B=ax^{2}+x$ 에 대하여\n\n$A+B=bx$ 일 때, 두 상수 $a$와 $b$의 합은?\n\n① -2 ② 0 ③ 2 ④ 4\n\n2. 다항식  $ x^{3} + ax^{2} - 4 $가  $ x - 1 $로 나누어떨어질 때,\n\n상수 a의 값은?\n\n① 3 ② 4 ③ 5 ④ 6\n\n3. 다항식  $ x^{3}+8 $ 을 인수분해한 식이  $ (x+2)(x^{2}+ax+4) $ 일 때,\n\n상수 a의 값은?\n\n①-2 ②-1 ③1 ④2\n\n4. 복소수 $z = a + 2i$ 에 대하여 $z + \\overline{z} = 6$ 일 때, 실수 $a$의 값은?\n\n(단, $i = \\sqrt{-1}$ 이고, $\\overline{z}$는 $z$의 컬레복소수이다.)\n\n① 1 ② 2 ③ 3 ④ 4\n\n5. 이차방정식  $ x^{2}+ax+4=0 $ 서로 다른 두 실근을 가질 때,\n\n자연수 a의 최숫값은?\n\n① 4 ② 5 ③ 6 ④ 7\n\n6. 이차방정식  $ x^2 - 4x + a = 0 $ 드 근이  $ 2 + \\sqrt{2} $,  $ 2 - \\sqrt{2} $ 일 때, 상수  $ a $의 값은?\n\n① 2 ② 4 ③ 6 ④ 8\n\n7.  $ -1 \\leq x \\leq 2 $ 일 때, 이차함수  $ y = (x-1)^2 + 2 $ 의 최솟값은?\n\n\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_1238_517_1517_925.jpg\" alt=\"Image\" width=\"13%\" /></div>\n\n\n8. 연립방정식 $\\left\\{\\begin{aligned}&x-2y=0\\\\ &x^{2}+2y^{2}=a\\end{aligned}\\right.$ 의 해는 $\\left\\{\\begin{aligned}x=2\\\\ y=b\\end{aligned}\\right.$ 또는\n\n$\\left\\{\\begin{aligned}x=-2\\\\ y=-1\\end{aligned}\\right.$이다. 두 상수 $a$, $b$ 에 대하여 $a+b$ 의 값은?\n\n① 4 ② 5 ③ 6 ④ 7\n\n9. 이차부등식 $(x-1)(x-3)>0$의 모든 해를 구한 것은?\n\n① $x<1$ ② $x>3$\n\n③ $1<x<3$ ④ $x<1$ 또는 $x>3$\n\n10. 좌표평면 위의 두 점 A(-3, 5), B(6, -1)에 대하여 선분 AB를 1:2로 내분하는 점의 좌표는?\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_1147_2292_1580_2604.jpg\" alt=\"Image\" width=\"21%\" /></div>\n\n\n① (0, 3)\n\n② (1, 2)\n\n③ (3, 1)\n\n④ (4, 0)"
+  },
+  "normalized": {
+   "text": "2025년도 제1회 고등학교 졸업학력 검정고시\n\n   \n\n\n제②교시 수 학\n\n1. 두 다항식 $A=2x^2+3x$, $B=ax^2+x$ 에 대하여\n\n$A+B=bx$ 일 때, 두 상수 $a$와 $b$의 합은?\n\n① $-2$ ② 0 ③ 2 ④ 4\n\n2. 다항식  $x^3 + ax^2 - 4$가  $x - 1$로 나누어떨어질 때,\n\n상수 a의 값은?\n\n① 3 ② 4 ③ 5 ④ 6\n\n3. 다항식  $x^3+8$ 을 인수분해한 식이  $(x+2)(x^2+ax+4)$ 일 때,\n\n상수 a의 값은?\n\n①$-2$ ②$-1$ ③1 ④2\n\n4. 복소수 $z = a + 2i$ 에 대하여 $z + \\overline{z} = 6$ 일 때, 실수 $a$의 값은?\n\n(단, $i = \\sqrt{-1}$ 이고, $\\overline{z}$는 $z$의 컬레복소수이다.)\n\n① 1 ② 2 ③ 3 ④ 4\n\n5. 이차방정식  $x^2+ax+4=0$ 서로 다른 두 실근을 가질 때,\n\n자연수 a의 최숫값은?\n\n① 4 ② 5 ③ 6 ④ 7\n\n6. 이차방정식  $x^2 - 4x + a = 0$ 드 근이  $2 + \\sqrt{2}$,  $2 - \\sqrt{2}$ 일 때, 상수  $a$의 값은?\n\n① 2 ② 4 ③ 6 ④ 8\n\n7.  $-1 \\leq x \\leq 2$ 일 때, 이차함수  $y = (x-1)^2 + 2$ 의 최솟값은?\n\n\n\n   \n\n\n8. 연립방정식 $\\left\\{\\begin{aligned}x-2y=0\\\\ x^2+2y^2=a\\end{aligned}\\right.$ 의 해는 $\\left\\{\\begin{aligned}x=2\\\\ y=b\\end{aligned}\\right.$ 또는\n\n$\\left\\{\\begin{aligned}x=-2\\\\ y=-1\\end{aligned}\\right.$이다. 두 상수 $a$, $b$ 에 대하여 $a+b$ 의 값은?\n\n① 4 ② 5 ③ 6 ④ 7\n\n9. 이차부등식 $(x-1)(x-3)>0$의 모든 해를 구한 것은?\n\n① $x<1$ ② $x>3$\n\n③ $1<x<3$ ④ $x<1$ 또는 $x>3$\n\n10. 좌표평면 위의 두 점 $A(-3, 5), B(6, -1)$에 대하여 선분 AB를 $1:2$로 내분하는 점의 좌표는?\n\n   \n\n\n① $(0, 3)$\n\n② $(1, 2)$\n\n③ $(3, 1)$\n\n④ $(4, 0)$"
+  },
+  "math_spans": [
+   {
+    "source": "$A=2x^2+3x$",
+    "latex": "A=2x^2+3x",
+    "display": false
+   },
+   {
+    "source": "$B=ax^2+x$",
+    "latex": "B=ax^2+x",
+    "display": false
+   },
+   {
+    "source": "$A+B=bx$",
+    "latex": "A+B=bx",
+    "display": false
+   },
+   {
+    "source": "$a$",
+    "latex": "a",
+    "display": false
+   },
+   {
+    "source": "$b$",
+    "latex": "b",
+    "display": false
+   },
+   {
+    "source": "$-2$",
+    "latex": "-2",
+    "display": false
+   },
+   {
+    "source": "$x^3 + ax^2 - 4$",
+    "latex": "x^3 + ax^2 - 4",
+    "display": false
+   },
+   {
+    "source": "$x - 1$",
+    "latex": "x - 1",
+    "display": false
+   },
+   {
+    "source": "$x^3+8$",
+    "latex": "x^3+8",
+    "display": false
+   },
+   {
+    "source": "$(x+2)(x^2+ax+4)$",
+    "latex": "(x+2)(x^2+ax+4)",
+    "display": false
+   },
+   {
+    "source": "$-1$",
+    "latex": "-1",
+    "display": false
+   },
+   {
+    "source": "$z = a + 2i$",
+    "latex": "z = a + 2i",
+    "display": false
+   },
+   {
+    "source": "$z + \\overline{z} = 6$",
+    "latex": "z + \\overline{z} = 6",
+    "display": false
+   },
+   {
+    "source": "$i = \\sqrt{-1}$",
+    "latex": "i = \\sqrt{-1}",
+    "display": false
+   },
+   {
+    "source": "$\\overline{z}$",
+    "latex": "\\overline{z}",
+    "display": false
+   },
+   {
+    "source": "$z$",
+    "latex": "z",
+    "display": false
+   },
+   {
+    "source": "$x^2+ax+4=0$",
+    "latex": "x^2+ax+4=0",
+    "display": false
+   },
+   {
+    "source": "$x^2 - 4x + a = 0$",
+    "latex": "x^2 - 4x + a = 0",
+    "display": false
+   },
+   {
+    "source": "$2 + \\sqrt{2}$",
+    "latex": "2 + \\sqrt{2}",
+    "display": false
+   },
+   {
+    "source": "$2 - \\sqrt{2}$",
+    "latex": "2 - \\sqrt{2}",
+    "display": false
+   },
+   {
+    "source": "$-1 \\leq x \\leq 2$",
+    "latex": "-1 \\leq x \\leq 2",
+    "display": false
+   },
+   {
+    "source": "$y = (x-1)^2 + 2$",
+    "latex": "y = (x-1)^2 + 2",
+    "display": false
+   },
+   {
+    "source": "$\\left\\{\\begin{aligned}x-2y=0\\\\ x^2+2y^2=a\\end{aligned}\\right.$",
+    "latex": "\\left\\{\\begin{aligned}x-2y=0\\\\ x^2+2y^2=a\\end{aligned}\\right.",
+    "display": false
+   },
+   {
+    "source": "$\\left\\{\\begin{aligned}x=2\\\\ y=b\\end{aligned}\\right.$",
+    "latex": "\\left\\{\\begin{aligned}x=2\\\\ y=b\\end{aligned}\\right.",
+    "display": false
+   },
+   {
+    "source": "$\\left\\{\\begin{aligned}x=-2\\\\ y=-1\\end{aligned}\\right.$",
+    "latex": "\\left\\{\\begin{aligned}x=-2\\\\ y=-1\\end{aligned}\\right.",
+    "display": false
+   },
+   {
+    "source": "$a+b$",
+    "latex": "a+b",
+    "display": false
+   },
+   {
+    "source": "$(x-1)(x-3)>0$",
+    "latex": "(x-1)(x-3)>0",
+    "display": false
+   },
+   {
+    "source": "$x<1$",
+    "latex": "x<1",
+    "display": false
+   },
+   {
+    "source": "$x>3$",
+    "latex": "x>3",
+    "display": false
+   },
+   {
+    "source": "$1<x<3$",
+    "latex": "1<x<3",
+    "display": false
+   },
+   {
+    "source": "$A(-3, 5), B(6, -1)$",
+    "latex": "A(-3, 5), B(6, -1)",
+    "display": false
+   },
+   {
+    "source": "$1:2$",
+    "latex": "1:2",
+    "display": false
+   },
+   {
+    "source": "$(0, 3)$",
+    "latex": "(0, 3)",
+    "display": false
+   },
+   {
+    "source": "$(1, 2)$",
+    "latex": "(1, 2)",
+    "display": false
+   },
+   {
+    "source": "$(3, 1)$",
+    "latex": "(3, 1)",
+    "display": false
+   },
+   {
+    "source": "$(4, 0)$",
+    "latex": "(4, 0)",
+    "display": false
+   }
+  ],
+  "problems": [
+   {
+    "label": "1",
+    "boxes": [
+     [
+      0.0731,
+      0.157,
+      0.4237,
+      0.2149
+     ]
+    ],
+    "normalized": {
+     "text": "1. 두 다항식 $A=2x^2+3x$, $B=ax^2+x$ 에 대하여\n$A+B=bx$ 일 때, 두 상수 $a$와 $b$의 합은?\n① $-2$ ② 0 ③ 2 ④ 4"
+    },
+    "speech": {
+     "text": "1. 두 다항식 A 는 2 x 제곱 플러스 3 x , B 는 a x 제곱 플러스 x 에 대하여\n A 플러스 B 는 b x 일 때, 두 상수 a 와 b 의 합은?\n① 마이너스 2 ② 0 ③ 2 ④ 4",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"일번\">1.</sub><break time=\"400ms\"/> 두 다항식 <say-as interpret-as=\"characters\">A</say-as> 는 <prosody rate=\"-25%\">이</prosody> <say-as interpret-as=\"characters\">x</say-as> <prosody rate=\"-15%\">제곱</prosody> 플러스 삼 <break time=\"120ms\"/> <say-as interpret-as=\"characters\">x</say-as> , <say-as interpret-as=\"characters\">B</say-as> 는 <say-as interpret-as=\"characters\">a</say-as> <break time=\"120ms\"/> <say-as interpret-as=\"characters\">x</say-as> <prosody rate=\"-15%\">제곱</prosody> 플러스 <say-as interpret-as=\"characters\">x</say-as> 에 대하여\n <say-as interpret-as=\"characters\">A</say-as> 플러스 <say-as interpret-as=\"characters\">B</say-as> 는 <say-as interpret-as=\"characters\">b</say-as> <say-as interpret-as=\"characters\">x</say-as> 일 때, 두 상수 <say-as interpret-as=\"characters\">a</say-as> 와 <say-as interpret-as=\"characters\">b</say-as> 의 합은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 마이너스 이 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 영 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 이 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 사</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 6 span(s), ok: 6",
+      "(ssml) SUMMARY: 6 span(s), ok: 6"
+     ],
+     "formal": {
+      "text": "1. 두 다항식 A 는 2 x 제곱 더하기 3 x , B 는 a x 제곱 더하기 x 에 대하여\n A 더하기 B 는 b x 일 때, 두 상수 a 와 b 의 합은?\n① 마이너스 2 ② 0 ③ 2 ④ 4",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"일번\">1.</sub><break time=\"400ms\"/> 두 다항식 <say-as interpret-as=\"characters\">A</say-as> 는 <prosody rate=\"-25%\">이</prosody> <say-as interpret-as=\"characters\">x</say-as> <prosody rate=\"-15%\">제곱</prosody> 더하기 삼 <break time=\"120ms\"/> <say-as interpret-as=\"characters\">x</say-as> , <say-as interpret-as=\"characters\">B</say-as> 는 <say-as interpret-as=\"characters\">a</say-as> <break time=\"120ms\"/> <say-as interpret-as=\"characters\">x</say-as> <prosody rate=\"-15%\">제곱</prosody> 더하기 <say-as interpret-as=\"characters\">x</say-as> 에 대하여\n <say-as interpret-as=\"characters\">A</say-as> 더하기 <say-as interpret-as=\"characters\">B</say-as> 는 <say-as interpret-as=\"characters\">b</say-as> <say-as interpret-as=\"characters\">x</say-as> 일 때, 두 상수 <say-as interpret-as=\"characters\">a</say-as> 와 <say-as interpret-as=\"characters\">b</say-as> 의 합은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 마이너스 이 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 영 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 이 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 사</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 6 span(s), ok: 6",
+       "(ssml) SUMMARY: 6 span(s), ok: 6"
+      ]
+     }
+    }
+   },
+   {
+    "label": "2",
+    "boxes": [
+     [
+      0.0736,
+      0.2947,
+      0.4232,
+      0.3526
+     ]
+    ],
+    "normalized": {
+     "text": "2. 다항식  $x^3 + ax^2 - 4$가  $x - 1$로 나누어떨어질 때,\n상수 a의 값은?\n① 3 ② 4 ③ 5 ④ 6"
+    },
+    "speech": {
+     "text": "2. 다항식 x 세제곱 플러스 a x 제곱 마이너스 4 가 x 마이너스 1 로 나누어떨어질 때,\n상수 a의 값은?\n① 3 ② 4 ③ 5 ④ 6",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"이번\">2.</sub><break time=\"400ms\"/> 다항식 <say-as interpret-as=\"characters\">x</say-as> <prosody rate=\"-15%\">세제곱</prosody> 플러스 <say-as interpret-as=\"characters\">a</say-as> <break time=\"120ms\"/> <say-as interpret-as=\"characters\">x</say-as> <prosody rate=\"-15%\">제곱</prosody> 마이너스 사 가 <say-as interpret-as=\"characters\">x</say-as> 마이너스 일 로 나누어떨어질 때,\n상수 a의 값은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 삼 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 사 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 오 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 육</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 2 span(s), ok: 2",
+      "(ssml) SUMMARY: 2 span(s), ok: 2"
+     ],
+     "formal": {
+      "text": "2. 다항식 x 세제곱 더하기 a x 제곱 빼기 4 가 x 빼기 1 로 나누어떨어질 때,\n상수 a의 값은?\n① 3 ② 4 ③ 5 ④ 6",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"이번\">2.</sub><break time=\"400ms\"/> 다항식 <say-as interpret-as=\"characters\">x</say-as> <prosody rate=\"-15%\">세제곱</prosody> 더하기 <say-as interpret-as=\"characters\">a</say-as> <break time=\"120ms\"/> <say-as interpret-as=\"characters\">x</say-as> <prosody rate=\"-15%\">제곱</prosody> 빼기 사 가 <say-as interpret-as=\"characters\">x</say-as> 빼기 일 로 나누어떨어질 때,\n상수 a의 값은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 삼 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 사 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 오 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 육</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 2 span(s), ok: 2",
+       "(ssml) SUMMARY: 2 span(s), ok: 2"
+      ]
+     }
+    }
+   },
+   {
+    "label": "3",
+    "boxes": [
+     [
+      0.0731,
+      0.4318,
+      0.4889,
+      0.4897
+     ]
+    ],
+    "normalized": {
+     "text": "3. 다항식  $x^3+8$ 을 인수분해한 식이  $(x+2)(x^2+ax+4)$ 일 때,\n상수 a의 값은?\n①$-2$ ②$-1$ ③1 ④2"
+    },
+    "speech": {
+     "text": "3. 다항식 x 세제곱 플러스 8 을 인수분해한 식이 괄호 열고 x 플러스 2 괄호 닫고 곱하기 괄호 열고 x 제곱 플러스 a x 플러스 4 괄호 닫고 일 때,\n상수 a의 값은?\n① 마이너스 2 ② 마이너스 1 ③1 ④2",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"삼번\">3.</sub><break time=\"400ms\"/> 다항식 <say-as interpret-as=\"characters\">x</say-as> <prosody rate=\"-15%\">세제곱</prosody> 플러스 팔 을 인수분해한 식이 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 플러스 이 괄호 닫고 <break time=\"250ms\"/> 곱하기 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> <prosody rate=\"-15%\">제곱</prosody> 플러스 <say-as interpret-as=\"characters\">a</say-as> <say-as interpret-as=\"characters\">x</say-as> <break time=\"250ms\"/> 플러스 사 괄호 닫고 일 때,\n상수 a의 값은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 마이너스 이 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 마이너스 일 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/>일 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/>이</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 4 span(s), ok: 4",
+      "(ssml) SUMMARY: 4 span(s), ok: 4"
+     ],
+     "formal": {
+      "text": "3. 다항식 x 세제곱 더하기 8 을 인수분해한 식이 괄호 열고 x 더하기 2 괄호 닫고 곱하기 괄호 열고 x 제곱 더하기 a x 더하기 4 괄호 닫고 일 때,\n상수 a의 값은?\n① 마이너스 2 ② 마이너스 1 ③1 ④2",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"삼번\">3.</sub><break time=\"400ms\"/> 다항식 <say-as interpret-as=\"characters\">x</say-as> <prosody rate=\"-15%\">세제곱</prosody> 더하기 팔 을 인수분해한 식이 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 더하기 이 괄호 닫고 <break time=\"250ms\"/> 곱하기 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> <prosody rate=\"-15%\">제곱</prosody> 더하기 <say-as interpret-as=\"characters\">a</say-as> <say-as interpret-as=\"characters\">x</say-as> <break time=\"250ms\"/> 더하기 사 괄호 닫고 일 때,\n상수 a의 값은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 마이너스 이 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 마이너스 일 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/>일 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/>이</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 4 span(s), ok: 4",
+       "(ssml) SUMMARY: 4 span(s), ok: 4"
+      ]
+     }
+    }
+   },
+   {
+    "label": "4",
+    "boxes": [
+     [
+      0.0721,
+      0.5703,
+      0.4894,
+      0.6292
+     ]
+    ],
+    "normalized": {
+     "text": "4. 복소수 $z = a + 2i$ 에 대하여 $z + \\overline{z} = 6$ 일 때, 실수 $a$의 값은?\n(단, $i = \\sqrt{-1}$ 이고, $\\overline{z}$는 $z$의 컬레복소수이다.)\n① 1 ② 2 ③ 3 ④ 4"
+    },
+    "speech": {
+     "text": "4. 복소수 z 는 a 플러스 2 i 에 대하여 z 플러스 z 윗줄 은 6 일 때, 실수 a 의 값은?\n(단, i 는 루트 마이너스 1 이고, z 윗줄 는 z 의 컬레복소수이다.)\n① 1 ② 2 ③ 3 ④ 4",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"사번\">4.</sub><break time=\"400ms\"/> 복소수 <say-as interpret-as=\"characters\">z</say-as> 는 <say-as interpret-as=\"characters\">a</say-as> 플러스 이 <say-as interpret-as=\"characters\">i</say-as> 에 대하여 <say-as interpret-as=\"characters\">z</say-as> 플러스 <say-as interpret-as=\"characters\">z</say-as> 윗줄 은 육 일 때, 실수 <say-as interpret-as=\"characters\">a</say-as> 의 값은?\n(단, <say-as interpret-as=\"characters\">i</say-as> 는 루트 마이너스 일 이고, <say-as interpret-as=\"characters\">z</say-as> 윗줄 는 <say-as interpret-as=\"characters\">z</say-as> 의 컬레복소수이다.)\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 일 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 이 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 삼 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 사</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 6 span(s), ok: 6",
+      "(ssml) SUMMARY: 6 span(s), ok: 6"
+     ],
+     "formal": {
+      "text": "4. 복소수 z 는 a 더하기 2 i 에 대하여 z 더하기 z 윗줄 은 6 일 때, 실수 a 의 값은?\n(단, i 는 루트 마이너스 1 이고, z 윗줄 는 z 의 컬레복소수이다.)\n① 1 ② 2 ③ 3 ④ 4",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"사번\">4.</sub><break time=\"400ms\"/> 복소수 <say-as interpret-as=\"characters\">z</say-as> 는 <say-as interpret-as=\"characters\">a</say-as> 더하기 이 <say-as interpret-as=\"characters\">i</say-as> 에 대하여 <say-as interpret-as=\"characters\">z</say-as> 더하기 <say-as interpret-as=\"characters\">z</say-as> 윗줄 은 육 일 때, 실수 <say-as interpret-as=\"characters\">a</say-as> 의 값은?\n(단, <say-as interpret-as=\"characters\">i</say-as> 는 루트 마이너스 일 이고, <say-as interpret-as=\"characters\">z</say-as> 윗줄 는 <say-as interpret-as=\"characters\">z</say-as> 의 컬레복소수이다.)\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 일 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 이 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 삼 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 사</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 6 span(s), ok: 6",
+       "(ssml) SUMMARY: 6 span(s), ok: 6"
+      ]
+     }
+    }
+   },
+   {
+    "label": "5",
+    "boxes": [
+     [
+      0.0726,
+      0.7098,
+      0.4894,
+      0.7674
+     ]
+    ],
+    "normalized": {
+     "text": "5. 이차방정식  $x^2+ax+4=0$ 서로 다른 두 실근을 가질 때,\n자연수 a의 최숫값은?\n① 4 ② 5 ③ 6 ④ 7"
+    },
+    "speech": {
+     "text": "5. 이차방정식 x 제곱 플러스 a x 플러스 4 는 0 서로 다른 두 실근을 가질 때,\n자연수 a의 최숫값은?\n① 4 ② 5 ③ 6 ④ 7",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"오번\">5.</sub><break time=\"400ms\"/> 이차방정식 <say-as interpret-as=\"characters\">x</say-as> <prosody rate=\"-15%\">제곱</prosody> 플러스 <say-as interpret-as=\"characters\">a</say-as> <say-as interpret-as=\"characters\">x</say-as> <break time=\"250ms\"/> 플러스 사 는 영 서로 다른 두 실근을 가질 때,\n자연수 a의 최숫값은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 사 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 오 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 육 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 칠</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 1 span(s), ok: 1",
+      "(ssml) SUMMARY: 1 span(s), ok: 1"
+     ],
+     "formal": {
+      "text": "5. 이차방정식 x 제곱 더하기 a x 더하기 4 는 0 서로 다른 두 실근을 가질 때,\n자연수 a의 최숫값은?\n① 4 ② 5 ③ 6 ④ 7",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"오번\">5.</sub><break time=\"400ms\"/> 이차방정식 <say-as interpret-as=\"characters\">x</say-as> <prosody rate=\"-15%\">제곱</prosody> 더하기 <say-as interpret-as=\"characters\">a</say-as> <say-as interpret-as=\"characters\">x</say-as> <break time=\"250ms\"/> 더하기 사 는 영 서로 다른 두 실근을 가질 때,\n자연수 a의 최숫값은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 사 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 오 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 육 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 칠</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 1 span(s), ok: 1",
+       "(ssml) SUMMARY: 1 span(s), ok: 1"
+      ]
+     }
+    }
+   },
+   {
+    "label": "6",
+    "boxes": [
+     [
+      0.0731,
+      0.8465,
+      0.4904,
+      0.8849
+     ]
+    ],
+    "normalized": {
+     "text": "6. 이차방정식  $x^2 - 4x + a = 0$ 드 근이  $2 + \\sqrt{2}$,  $2 - \\sqrt{2}$ 일 때, 상수  $a$의 값은?\n① 2 ② 4 ③ 6 ④ 8"
+    },
+    "speech": {
+     "text": "6. 이차방정식 x 제곱 마이너스 4 x 플러스 a 는 0 드 근이 2 플러스 루트 2 , 2 마이너스 루트 2 일 때, 상수 a 의 값은?\n① 2 ② 4 ③ 6 ④ 8",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"육번\">6.</sub><break time=\"400ms\"/> 이차방정식 <say-as interpret-as=\"characters\">x</say-as> <prosody rate=\"-15%\">제곱</prosody> 마이너스 사 <say-as interpret-as=\"characters\">x</say-as> <break time=\"250ms\"/> 플러스 <say-as interpret-as=\"characters\">a</say-as> 는 영 드 근이 이 플러스 루트 이 , 이 마이너스 루트 이 일 때, 상수 <say-as interpret-as=\"characters\">a</say-as> 의 값은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 이 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 사 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 육 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 팔</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 4 span(s), ok: 4",
+      "(ssml) SUMMARY: 4 span(s), ok: 4"
+     ],
+     "formal": {
+      "text": "6. 이차방정식 x 제곱 빼기 4 x 더하기 a 는 0 드 근이 2 더하기 루트 2 , 2 빼기 루트 2 일 때, 상수 a 의 값은?\n① 2 ② 4 ③ 6 ④ 8",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"육번\">6.</sub><break time=\"400ms\"/> 이차방정식 <say-as interpret-as=\"characters\">x</say-as> <prosody rate=\"-15%\">제곱</prosody> 빼기 사 <say-as interpret-as=\"characters\">x</say-as> <break time=\"250ms\"/> 더하기 <say-as interpret-as=\"characters\">a</say-as> 는 영 드 근이 이 더하기 루트 이 , 이 빼기 루트 이 일 때, 상수 <say-as interpret-as=\"characters\">a</say-as> 의 값은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 이 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 사 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 육 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 팔</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 4 span(s), ok: 4",
+       "(ssml) SUMMARY: 4 span(s), ok: 4"
+      ]
+     }
+    }
+   },
+   {
+    "label": "7",
+    "boxes": [
+     [
+      0.0731,
+      0.8849,
+      0.4904,
+      0.9041
+     ]
+    ],
+    "normalized": {
+     "text": "7.  $-1 \\leq x \\leq 2$ 일 때, 이차함수  $y = (x-1)^2 + 2$ 의 최솟값은?"
+    },
+    "speech": {
+     "text": "7. 마이너스 1 은 x 이하 , x 는 2 이하 일 때, 이차함수 y 는 괄호 열고 x 마이너스 1 괄호 닫고 제곱 플러스 2 의 최솟값은?",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"칠번\">7.</sub><break time=\"400ms\"/> 마이너스 일 은 <say-as interpret-as=\"characters\">x</say-as> 이하 , <say-as interpret-as=\"characters\">x</say-as> 는 <prosody rate=\"-25%\">이</prosody> 이하 일 때, 이차함수 <break time=\"120ms\"/> <say-as interpret-as=\"characters\">y</say-as> 는 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 마이너스 일 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 플러스 이 의 최솟값은?</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 2 span(s), ok: 2",
+      "(ssml) SUMMARY: 2 span(s), ok: 2"
+     ],
+     "formal": {
+      "text": "7. 마이너스 1 은 x 보다 작거나 같다 , x 는 2 보다 작거나 같다 일 때, 이차함수 y 는 괄호 열고 x 빼기 1 괄호 닫고 제곱 더하기 2 의 최솟값은?",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"칠번\">7.</sub><break time=\"400ms\"/> 마이너스 일 은 <say-as interpret-as=\"characters\">x</say-as> 보다 작거나 같다 , <say-as interpret-as=\"characters\">x</say-as> 는 <prosody rate=\"-25%\">이</prosody> 보다 작거나 같다 일 때, 이차함수 <break time=\"120ms\"/> <say-as interpret-as=\"characters\">y</say-as> 는 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 빼기 일 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 더하기 이 의 최솟값은?</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 2 span(s), ok: 2",
+       "(ssml) SUMMARY: 2 span(s), ok: 2"
+      ]
+     }
+    }
+   },
+   {
+    "label": "8",
+    "boxes": [
+     [
+      0.5091,
+      0.0408,
+      0.919,
+      0.5092
+     ]
+    ],
+    "normalized": {
+     "text": "8. 연립방정식 $\\left\\{\\begin{aligned}x-2y=0\\\\ x^2+2y^2=a\\end{aligned}\\right.$ 의 해는 $\\left\\{\\begin{aligned}x=2\\\\ y=b\\end{aligned}\\right.$ 또는\n$\\left\\{\\begin{aligned}x=-2\\\\ y=-1\\end{aligned}\\right.$이다. 두 상수 $a$, $b$ 에 대하여 $a+b$ 의 값은?\n① 4 ② 5 ③ 6 ④ 7"
+    },
+    "speech": {
+     "text": "8. 연립방정식 첫째, x 마이너스 2 y 는 0 둘째, x 제곱 플러스 2 y 제곱 은 a 의 해는 첫째, x 는 2 둘째, y 는 b 또는\n 첫째, x 는 마이너스 2 둘째, y 는 마이너스 1 이다. 두 상수 a , b 에 대하여 a 플러스 b 의 값은?\n① 4 ② 5 ③ 6 ④ 7",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"팔번\">8.</sub><break time=\"400ms\"/> 연립방정식 첫째, x 마이너스 이 <say-as interpret-as=\"characters\">y</say-as> 는 영 <break time=\"750ms\"/> 둘째, x <prosody rate=\"-15%\">제곱</prosody> 플러스 이 <say-as interpret-as=\"characters\">y</say-as> <prosody rate=\"-15%\">제곱</prosody> 은 <say-as interpret-as=\"characters\">a</say-as> 의 해는 첫째, x 는 <prosody rate=\"-25%\">이</prosody> <break time=\"750ms\"/> 둘째, y 는 <say-as interpret-as=\"characters\">b</say-as> 또는\n 첫째, x 는 마이너스 이 <break time=\"750ms\"/> 둘째, y 는 마이너스 일 이다. 두 상수 <break time=\"120ms\"/> <say-as interpret-as=\"characters\">a</say-as> , <say-as interpret-as=\"characters\">b</say-as> 에 대하여 <say-as interpret-as=\"characters\">a</say-as> 플러스 <say-as interpret-as=\"characters\">b</say-as> 의 값은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 사 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 오 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 육 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 칠</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 6 span(s), ok: 6",
+      "(ssml) SUMMARY: 6 span(s), ok: 6"
+     ],
+     "formal": {
+      "text": "8. 연립방정식 첫째, x 빼기 2 y 는 0 둘째, x 제곱 더하기 2 y 제곱 은 a 의 해는 첫째, x 는 2 둘째, y 는 b 또는\n 첫째, x 는 마이너스 2 둘째, y 는 마이너스 1 이다. 두 상수 a , b 에 대하여 a 더하기 b 의 값은?\n① 4 ② 5 ③ 6 ④ 7",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"팔번\">8.</sub><break time=\"400ms\"/> 연립방정식 첫째, x 빼기 이 <say-as interpret-as=\"characters\">y</say-as> 는 영 <break time=\"750ms\"/> 둘째, x <prosody rate=\"-15%\">제곱</prosody> 더하기 이 <say-as interpret-as=\"characters\">y</say-as> <prosody rate=\"-15%\">제곱</prosody> 은 <say-as interpret-as=\"characters\">a</say-as> 의 해는 첫째, x 는 <prosody rate=\"-25%\">이</prosody> <break time=\"750ms\"/> 둘째, y 는 <say-as interpret-as=\"characters\">b</say-as> 또는\n 첫째, x 는 마이너스 이 <break time=\"750ms\"/> 둘째, y 는 마이너스 일 이다. 두 상수 <break time=\"120ms\"/> <say-as interpret-as=\"characters\">a</say-as> , <say-as interpret-as=\"characters\">b</say-as> 에 대하여 <say-as interpret-as=\"characters\">a</say-as> 더하기 <say-as interpret-as=\"characters\">b</say-as> 의 값은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 사 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 오 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 육 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 칠</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 6 span(s), ok: 6",
+       "(ssml) SUMMARY: 6 span(s), ok: 6"
+      ]
+     }
+    }
+   },
+   {
+    "label": "9",
+    "boxes": [
+     [
+      0.5096,
+      0.6045,
+      0.8923,
+      0.6613
+     ]
+    ],
+    "normalized": {
+     "text": "9. 이차부등식 $(x-1)(x-3)>0$의 모든 해를 구한 것은?\n① $x<1$ ② $x>3$\n③ $1<x<3$ ④ $x<1$ 또는 $x>3$"
+    },
+    "speech": {
+     "text": "9. 이차부등식 괄호 열고 x 마이너스 1 괄호 닫고 곱하기 괄호 열고 x 마이너스 3 괄호 닫고 는 0 보다 크다 의 모든 해를 구한 것은?\n① x 는 1 보다 작다 ② x 는 3 보다 크다 \n③ 1 은 x 보다 작다 , x 는 3 보다 작다 ④ x 는 1 보다 작다 또는 x 는 3 보다 크다",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"구번\">9.</sub><break time=\"400ms\"/> 이차부등식 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 마이너스 일 괄호 닫고 <break time=\"250ms\"/> 곱하기 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 마이너스 삼 괄호 닫고 는 영 보다 크다 의 모든 해를 구한 것은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 는 일 보다 작다 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 는 삼 보다 크다 \n<break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 일 은 <say-as interpret-as=\"characters\">x</say-as> 보다 작다 , <say-as interpret-as=\"characters\">x</say-as> 는 삼 보다 작다 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 는 일 보다 작다 또는 <say-as interpret-as=\"characters\">x</say-as> 는 삼 보다 크다</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 6 span(s), ok: 6",
+      "(ssml) SUMMARY: 6 span(s), ok: 6"
+     ],
+     "formal": {
+      "text": "9. 이차부등식 괄호 열고 x 빼기 1 괄호 닫고 곱하기 괄호 열고 x 빼기 3 괄호 닫고 는 0 보다 크다 의 모든 해를 구한 것은?\n① x 는 1 보다 작다 ② x 는 3 보다 크다 \n③ 1 은 x 보다 작다 , x 는 3 보다 작다 ④ x 는 1 보다 작다 또는 x 는 3 보다 크다",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"구번\">9.</sub><break time=\"400ms\"/> 이차부등식 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 빼기 일 괄호 닫고 <break time=\"250ms\"/> 곱하기 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 빼기 삼 괄호 닫고 는 영 보다 크다 의 모든 해를 구한 것은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 는 일 보다 작다 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 는 삼 보다 크다 \n<break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 일 은 <say-as interpret-as=\"characters\">x</say-as> 보다 작다 , <say-as interpret-as=\"characters\">x</say-as> 는 삼 보다 작다 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 는 일 보다 작다 또는 <say-as interpret-as=\"characters\">x</say-as> 는 삼 보다 크다</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 6 span(s), ok: 6",
+       "(ssml) SUMMARY: 6 span(s), ok: 6"
+      ]
+     }
+    }
+   },
+   {
+    "label": "10",
+    "boxes": [
+     [
+      0.5106,
+      0.7576,
+      0.8909,
+      0.9083
+     ]
+    ],
+    "normalized": {
+     "text": "10. 좌표평면 위의 두 점 $A(-3, 5), B(6, -1)$에 대하여 선분 AB를 $1:2$로 내분하는 점의 좌표는?\n\n① $(0, 3)$\n② $(1, 2)$\n③ $(3, 1)$\n④ $(4, 0)$"
+    },
+    "speech": {
+     "text": "10. 좌표평면 위의 두 점 A 괄호 열고 마이너스 3, 5 괄호 닫고 , B 괄호 열고 6, 마이너스 1 괄호 닫고 에 대하여 선분 AB를 1 대 2 로 내분하는 점의 좌표는?\n\n① 괄호 열고 0, 3 괄호 닫고 \n② 괄호 열고 1, 2 괄호 닫고 \n③ 괄호 열고 3, 1 괄호 닫고 \n④ 괄호 열고 4, 0 괄호 닫고",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십번\">10.</sub><break time=\"400ms\"/> 좌표평면 위의 두 점 <say-as interpret-as=\"characters\">A</say-as> 괄호 열고 마이너스 삼, 오 괄호 닫고 , <say-as interpret-as=\"characters\">B</say-as> 괄호 열고 육, 마이너스 일 괄호 닫고 에 대하여 선분 AB를 일 대 이 로 내분하는 점의 좌표는?\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 괄호 열고 영, 삼 괄호 닫고 \n<break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 괄호 열고 일, 이 괄호 닫고 \n<break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 괄호 열고 삼, 일 괄호 닫고 \n<break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 괄호 열고 사, 영 괄호 닫고</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 6 span(s), ok: 6",
+      "(ssml) SUMMARY: 6 span(s), ok: 6"
+     ],
+     "formal": {
+      "text": "10. 좌표평면 위의 두 점 A 괄호 열고 마이너스 3 콤마 5 괄호 닫고 콤마 B 괄호 열고 6 콤마 마이너스 1 괄호 닫고 에 대하여 선분 AB를 1 대 2 로 내분하는 점의 좌표는?\n\n① 괄호 열고 0 콤마 3 괄호 닫고 \n② 괄호 열고 1 콤마 2 괄호 닫고 \n③ 괄호 열고 3 콤마 1 괄호 닫고 \n④ 괄호 열고 4 콤마 0 괄호 닫고",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십번\">10.</sub><break time=\"400ms\"/> 좌표평면 위의 두 점 <say-as interpret-as=\"characters\">A</say-as> 괄호 열고 마이너스 삼 콤마 오 괄호 닫고 콤마 <say-as interpret-as=\"characters\">B</say-as> 괄호 열고 육 콤마 마이너스 일 괄호 닫고 에 대하여 선분 AB를 일 대 이 로 내분하는 점의 좌표는?\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 괄호 열고 영 콤마 삼 괄호 닫고 \n<break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 괄호 열고 일 콤마 이 괄호 닫고 \n<break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 괄호 열고 삼 콤마 일 괄호 닫고 \n<break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 괄호 열고 사 콤마 영 괄호 닫고</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 6 span(s), ok: 6",
+       "(ssml) SUMMARY: 6 span(s), ok: 6"
+      ]
+     }
+    }
+   }
+  ],
+  "speech": {
+   "text": "1. 두 다항식 A 는 2 x 제곱 플러스 3 x , B 는 a x 제곱 플러스 x 에 대하여\n A 플러스 B 는 b x 일 때, 두 상수 a 와 b 의 합은?\n① 마이너스 2 ② 0 ③ 2 ④ 4\n\n2. 다항식 x 세제곱 플러스 a x 제곱 마이너스 4 가 x 마이너스 1 로 나누어떨어질 때,\n상수 a의 값은?\n① 3 ② 4 ③ 5 ④ 6\n\n3. 다항식 x 세제곱 플러스 8 을 인수분해한 식이 괄호 열고 x 플러스 2 괄호 닫고 곱하기 괄호 열고 x 제곱 플러스 a x 플러스 4 괄호 닫고 일 때,\n상수 a의 값은?\n① 마이너스 2 ② 마이너스 1 ③1 ④2\n\n4. 복소수 z 는 a 플러스 2 i 에 대하여 z 플러스 z 윗줄 은 6 일 때, 실수 a 의 값은?\n(단, i 는 루트 마이너스 1 이고, z 윗줄 는 z 의 컬레복소수이다.)\n① 1 ② 2 ③ 3 ④ 4\n\n5. 이차방정식 x 제곱 플러스 a x 플러스 4 는 0 서로 다른 두 실근을 가질 때,\n자연수 a의 최숫값은?\n① 4 ② 5 ③ 6 ④ 7\n\n6. 이차방정식 x 제곱 마이너스 4 x 플러스 a 는 0 드 근이 2 플러스 루트 2 , 2 마이너스 루트 2 일 때, 상수 a 의 값은?\n① 2 ② 4 ③ 6 ④ 8\n\n7. 마이너스 1 은 x 이하 , x 는 2 이하 일 때, 이차함수 y 는 괄호 열고 x 마이너스 1 괄호 닫고 제곱 플러스 2 의 최솟값은?\n\n8. 연립방정식 첫째, x 마이너스 2 y 는 0 둘째, x 제곱 플러스 2 y 제곱 은 a 의 해는 첫째, x 는 2 둘째, y 는 b 또는\n 첫째, x 는 마이너스 2 둘째, y 는 마이너스 1 이다. 두 상수 a , b 에 대하여 a 플러스 b 의 값은?\n① 4 ② 5 ③ 6 ④ 7\n\n9. 이차부등식 괄호 열고 x 마이너스 1 괄호 닫고 곱하기 괄호 열고 x 마이너스 3 괄호 닫고 는 0 보다 크다 의 모든 해를 구한 것은?\n① x 는 1 보다 작다 ② x 는 3 보다 크다 \n③ 1 은 x 보다 작다 , x 는 3 보다 작다 ④ x 는 1 보다 작다 또는 x 는 3 보다 크다\n\n10. 좌표평면 위의 두 점 A 괄호 열고 마이너스 3, 5 괄호 닫고 , B 괄호 열고 6, 마이너스 1 괄호 닫고 에 대하여 선분 AB를 1 대 2 로 내분하는 점의 좌표는?\n\n① 괄호 열고 0, 3 괄호 닫고 \n② 괄호 열고 1, 2 괄호 닫고 \n③ 괄호 열고 3, 1 괄호 닫고 \n④ 괄호 열고 4, 0 괄호 닫고",
+   "ssml": null,
+   "strict_ok": true,
+   "summary": [
+    "[1] SUMMARY: 6 span(s), ok: 6",
+    "[1] (ssml) SUMMARY: 6 span(s), ok: 6",
+    "[2] SUMMARY: 2 span(s), ok: 2",
+    "[2] (ssml) SUMMARY: 2 span(s), ok: 2",
+    "[3] SUMMARY: 4 span(s), ok: 4",
+    "[3] (ssml) SUMMARY: 4 span(s), ok: 4",
+    "[4] SUMMARY: 6 span(s), ok: 6",
+    "[4] (ssml) SUMMARY: 6 span(s), ok: 6",
+    "[5] SUMMARY: 1 span(s), ok: 1",
+    "[5] (ssml) SUMMARY: 1 span(s), ok: 1",
+    "[6] SUMMARY: 4 span(s), ok: 4",
+    "[6] (ssml) SUMMARY: 4 span(s), ok: 4",
+    "[7] SUMMARY: 2 span(s), ok: 2",
+    "[7] (ssml) SUMMARY: 2 span(s), ok: 2",
+    "[8] SUMMARY: 6 span(s), ok: 6",
+    "[8] (ssml) SUMMARY: 6 span(s), ok: 6",
+    "[9] SUMMARY: 6 span(s), ok: 6",
+    "[9] (ssml) SUMMARY: 6 span(s), ok: 6",
+    "[10] SUMMARY: 6 span(s), ok: 6",
+    "[10] (ssml) SUMMARY: 6 span(s), ok: 6"
+   ],
+   "korean_present": true,
+   "formal": {
+    "text": "1. 두 다항식 A 는 2 x 제곱 더하기 3 x , B 는 a x 제곱 더하기 x 에 대하여\n A 더하기 B 는 b x 일 때, 두 상수 a 와 b 의 합은?\n① 마이너스 2 ② 0 ③ 2 ④ 4\n\n2. 다항식 x 세제곱 더하기 a x 제곱 빼기 4 가 x 빼기 1 로 나누어떨어질 때,\n상수 a의 값은?\n① 3 ② 4 ③ 5 ④ 6\n\n3. 다항식 x 세제곱 더하기 8 을 인수분해한 식이 괄호 열고 x 더하기 2 괄호 닫고 곱하기 괄호 열고 x 제곱 더하기 a x 더하기 4 괄호 닫고 일 때,\n상수 a의 값은?\n① 마이너스 2 ② 마이너스 1 ③1 ④2\n\n4. 복소수 z 는 a 더하기 2 i 에 대하여 z 더하기 z 윗줄 은 6 일 때, 실수 a 의 값은?\n(단, i 는 루트 마이너스 1 이고, z 윗줄 는 z 의 컬레복소수이다.)\n① 1 ② 2 ③ 3 ④ 4\n\n5. 이차방정식 x 제곱 더하기 a x 더하기 4 는 0 서로 다른 두 실근을 가질 때,\n자연수 a의 최숫값은?\n① 4 ② 5 ③ 6 ④ 7\n\n6. 이차방정식 x 제곱 빼기 4 x 더하기 a 는 0 드 근이 2 더하기 루트 2 , 2 빼기 루트 2 일 때, 상수 a 의 값은?\n① 2 ② 4 ③ 6 ④ 8\n\n7. 마이너스 1 은 x 보다 작거나 같다 , x 는 2 보다 작거나 같다 일 때, 이차함수 y 는 괄호 열고 x 빼기 1 괄호 닫고 제곱 더하기 2 의 최솟값은?\n\n8. 연립방정식 첫째, x 빼기 2 y 는 0 둘째, x 제곱 더하기 2 y 제곱 은 a 의 해는 첫째, x 는 2 둘째, y 는 b 또는\n 첫째, x 는 마이너스 2 둘째, y 는 마이너스 1 이다. 두 상수 a , b 에 대하여 a 더하기 b 의 값은?\n① 4 ② 5 ③ 6 ④ 7\n\n9. 이차부등식 괄호 열고 x 빼기 1 괄호 닫고 곱하기 괄호 열고 x 빼기 3 괄호 닫고 는 0 보다 크다 의 모든 해를 구한 것은?\n① x 는 1 보다 작다 ② x 는 3 보다 크다 \n③ 1 은 x 보다 작다 , x 는 3 보다 작다 ④ x 는 1 보다 작다 또는 x 는 3 보다 크다\n\n10. 좌표평면 위의 두 점 A 괄호 열고 마이너스 3 콤마 5 괄호 닫고 콤마 B 괄호 열고 6 콤마 마이너스 1 괄호 닫고 에 대하여 선분 AB를 1 대 2 로 내분하는 점의 좌표는?\n\n① 괄호 열고 0 콤마 3 괄호 닫고 \n② 괄호 열고 1 콤마 2 괄호 닫고 \n③ 괄호 열고 3 콤마 1 괄호 닫고 \n④ 괄호 열고 4 콤마 0 괄호 닫고",
+    "ssml": null,
+    "strict_ok": true,
+    "summary": []
+   }
+  }
+ },
+ "audio": {
+  "status": "ready",
+  "message": "음성이 준비되었습니다.",
+  "problems": [
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/691023088931d8da5f4fc66b/1"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/691023088931d8da5f4fc66b/2"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/691023088931d8da5f4fc66b/3"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/691023088931d8da5f4fc66b/4"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/691023088931d8da5f4fc66b/5"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/691023088931d8da5f4fc66b/6"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/691023088931d8da5f4fc66b/7"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/691023088931d8da5f4fc66b/8"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/691023088931d8da5f4fc66b/9"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/691023088931d8da5f4fc66b/10"
+   }
+  ],
+  "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/691023088931d8da5f4fc66b"
+ },
+ "timings_s": {
+  "ocr": 28.04,
+  "speech": 2.42,
+  "tts": 11.33
+ }
+}

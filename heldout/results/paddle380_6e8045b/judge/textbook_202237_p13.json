@@ -1,0 +1,15 @@
+{
+ "page": "textbook_202237_p13",
+ "labels": {
+  "A": "opus",
+  "B": "haiku",
+  "C": "pipeline"
+ },
+ "judge": "claude-fable-5-2",
+ "returned": {
+  "pipeline": true,
+  "haiku": true,
+  "opus": true
+ },
+ "problems": []
+}

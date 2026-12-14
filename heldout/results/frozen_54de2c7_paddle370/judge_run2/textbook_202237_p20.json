@@ -1,0 +1,121 @@
+{
+ "page": "textbook_202237_p20",
+ "labels": {
+  "A": "haiku",
+  "B": "opus",
+  "C": "pipeline"
+ },
+ "judge": "claude-fable-5-2",
+ "returned": {
+  "pipeline": true,
+  "haiku": true,
+  "opus": true
+ },
+ "problems": [
+  {
+   "number": "1",
+   "has_figure": false,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "missing",
+     "note": "Nothing was read for this problem."
+    }
+   ]
+  },
+  {
+   "number": "2",
+   "has_figure": false,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "ambiguous",
+     "note": "Page has √((-11)²) and (-√1.4)²×√25; heard without brackets, so the scope of the root, the minus sign and the square cannot be told."
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "missing",
+     "note": "Nothing was read for this problem."
+    }
+   ]
+  },
+  {
+   "number": "3",
+   "has_figure": false,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "ambiguous",
+     "note": "Page has √(a²)+√((3-a)²); heard '루트 삼 빼기 에이의 제곱', which could also be √(3-a²)."
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "missing",
+     "note": "Nothing was read for this problem."
+    }
+   ]
+  },
+  {
+   "number": "4",
+   "has_figure": true,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "missing",
+     "note": "Nothing was read for this problem."
+    }
+   ]
+  },
+  {
+   "number": "5",
+   "has_figure": false,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "missing",
+     "note": "Nothing was read for this problem."
+    }
+   ]
+  }
+ ]
+}

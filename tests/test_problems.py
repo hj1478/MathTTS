@@ -22,8 +22,8 @@ def page(*blocks, w=1000, h=2000):
     ("1. 다음 수", 1), ("12) 계산", 12), ("[3] 다음", 3), ("문제 4 다음", 4), ("5번 다음", 5),
     ("1.23은 유한소수", None), ("1.5배", None), ("① 정수", None), ("(1) 소문항", None), ("다음", None),
 ])
-def test_number_of(text, n):
-    assert problems.number_of(text) == n
+def test_the_number_a_block_starts_with(text, n):
+    assert problems._label(text)[0] == n
 
 
 def test_split_basic_and_skips_page_furniture():
@@ -289,3 +289,146 @@ def test_formal_audio_on_request(monkeypatch):
     assert job.formal_audio(None)[0] == "skipped"
     monkeypatch.setattr(job, "_synthesize", lambda ssml, path: ("quota_reached", "429"))
     assert job.formal_audio("<speak/>") == ("quota_reached", "429", None)
+
+
+def test_split_keeps_a_table_with_its_problem():
+    """A table has no reading order and used to be dropped as "HTML": the
+    problems about a frequency table were read without the table (2026-12-10)."""
+    table = "<table><tr><td>계급</td><td>도수</td></tr><tr><td>50 이상 ~ 60 미만</td><td>2</td></tr></table>"
+    res = page(
+        block("text", [100, 200, 900, 300], "1. 다음 표를 보고 답하시오.", 1),
+        block("table", [100, 320, 900, 500], table, None),
+        block("text", [100, 600, 900, 700], "2. 둘째 문제", 2),
+        block("image", [100, 720, 900, 900], "<div><img src='x.png'/></div>", None),
+    )
+    got = problems.split(res)
+    assert got[0]["text"] == "1. 다음 표를 보고 답하시오.\n\n" + table
+    assert "<" not in got[1]["text"]          # figure scaffolding still stays out
+    # a table printed above the first number is read before that problem, not after it
+    above = page(
+        block("table", [100, 50, 900, 180], table, None),
+        block("text", [100, 200, 900, 300], "1. 첫 문제", 1),
+        block("text", [100, 600, 900, 700], "2. 둘째 문제", 2),
+    )
+    assert problems.split(above)[0]["text"] == table + "\n\n1. 첫 문제"
+
+
+def test_numbers_start_again_under_a_section_heading():
+    res = page(
+        block("text", [0, 0, 400, 50], "1. 가", 1),
+        block("text", [0, 50, 400, 100], "2. 나", 2),
+        block("paragraph_title", [0, 100, 400, 150], "7-2. 일차함수", 3),
+        block("text", [0, 150, 400, 200], "표기 대상: 함수", 4),
+        block("text", [0, 200, 400, 250], "1. 다", 5),
+        block("text", [0, 250, 400, 300], "2. 라", 6))
+    got = problems.split(res)
+    assert [p["label"] for p in got] == ["1", "2", "2-1", "2-2"]
+    # the section's introduction is read with its first problem, not with "2. 나"
+    assert got[1]["text"] == "2. 나" and got[2]["text"] == "표기 대상: 함수\n\n1. 다"
+
+
+def test_a_one_without_a_heading_before_it_is_not_a_new_problem():
+    res = page(block("text", [0, 0, 400, 50], "3. 가", 1),
+               block("text", [0, 50, 400, 100], "4. 나", 2),
+               block("text", [0, 100, 400, 150], "1. 보기 하나", 3))
+    assert [p["label"] for p in problems.split(res)] == ["3", "4"]
+
+
+def test_the_answer_key_is_not_read():
+    res = page(block("text", [0, 0, 400, 50], "24. 가", 1),
+               block("text", [0, 50, 400, 100], "25. 나", 2),
+               block("paragraph_title", [0, 100, 400, 150], "정답 (Answer key)", 3),
+               block("text", [0, 150, 400, 200], "1. 85; 37", 4),
+               block("text", [0, 200, 400, 250], "25. 다", 5))
+    got = problems.split(res)
+    assert [p["label"] for p in got] == ["24", "25"]
+    assert got[1]["text"] == "25. 나"
+
+
+def test_choices_outside_the_reading_order_go_to_their_own_problem_in_order():
+    # two columns; problem 2 starts at the foot of the left one and its choices,
+    # which the OCR returned as unordered captions, sit at the top of the right one
+    res = page(block("text", [0, 0, 400, 50], "1. 가", 1),
+               block("text", [0, 900, 400, 950], "2. 그림과 같을 때 값은?", 2),
+               block("text", [500, 300, 900, 350], "3. 다", 3),
+               block("text", [500, 500, 900, 550], "① 18 ② 20 ③ 22", 4),
+               block("figure_title", [620, 101, 700, 140], "②5", None),
+               block("figure_title", [520, 100, 600, 142], "①4", None),
+               block("figure_title", [820, 500, 900, 548], "④ 24", None),
+               w=1000, h=1000)
+    got = problems.split(res)
+    assert got[1]["text"] == "2. 그림과 같을 때 값은?\n\n①4\n\n②5"
+    assert got[2]["text"] == "3. 다\n\n① 18 ② 20 ③ 22\n\n④ 24"
+
+
+def test_an_unordered_block_between_two_lines_is_read_between_them():
+    res = page(block("text", [0, 0, 400, 50], "1. 옳은 것은?", 1),
+               block("text", [0, 200, 400, 250], "③ 축으로 한다.", 2),
+               block("text", [0, 400, 400, 450], "2. 나", 3),
+               block("vision_footnote", [0, 100, 400, 150], "① 원점을 지난다.", None))
+    assert problems.split(res)[0]["text"] == "1. 옳은 것은?\n\n① 원점을 지난다.\n\n③ 축으로 한다."
+
+
+def test_a_number_alone_on_its_line_opens_a_problem_when_nothing_else_does():
+    res = page(block("paragraph_title", [0, 0, 100, 40], "1", 1),
+               block("paragraph_title", [0, 50, 400, 90], "다음 수의 제곱근을 구하시오.", 2),
+               block("text", [0, 100, 100, 140], "(1) 25", 3),
+               block("text", [0, 300, 100, 340], "2 ☀☀☀\n다음을 계산하시오.", 4),
+               block("text", [0, 350, 100, 390], "(1) 3", 5))
+    got = problems.split(res)
+    assert [p["label"] for p in got] == ["1", "2"]
+    assert got[0]["text"].startswith("1. ") and "제곱근" in got[0]["text"]
+
+
+# --- found in review, 2026-12-13 ---------------------------------------------
+
+def test_a_box_heading_inside_a_problem_does_not_move_its_text_to_the_next_one():
+    # "조건" over a box of conditions is labelled a heading by the layout model
+    # (kma_21_p04: problem 14's conditions were read as the start of problem 15)
+    res = page(block("text", [100, 0, 900, 50], "14. 다음 조건을 만족시키는 값은?", 1),
+               block("paragraph_title", [300, 60, 380, 90], "조건", 2),
+               block("text", [300, 100, 800, 200], "(가) $a+b=8$", 3),
+               block("text", [100, 400, 900, 450], "15. 둘째 문제", 4))
+    got = problems.split(res)
+    assert got[0]["text"] == "14. 다음 조건을 만족시키는 값은?\n\n(가) $a+b=8$"
+    assert got[1]["text"] == "15. 둘째 문제"
+    assert got[1]["boxes"] == [[0.1, 0.2, 0.9, 0.225]]
+
+
+def test_a_section_heading_whose_numbers_go_on_still_keeps_its_introduction():
+    # at the problems' left edge: a section, so the line under it is read with problem 3
+    res = page(block("text", [100, 0, 900, 50], "1. 가", 1),
+               block("text", [100, 100, 900, 150], "2. 나", 2),
+               block("paragraph_title", [100, 200, 500, 250], "서술형", 3),
+               block("text", [100, 260, 900, 300], "풀이 과정을 쓰시오.", 4),
+               block("text", [100, 320, 900, 370], "3. 다", 5))
+    got = problems.split(res)
+    assert got[1]["text"] == "2. 나" and got[2]["text"] == "풀이 과정을 쓰시오.\n\n3. 다"
+
+
+@pytest.mark.parametrize("blocks", [
+    # a list of numbers inside the one problem
+    [block("text", [0, 0, 400, 50], "다음 수 중 가장 큰 수를 고르시오.", 1),
+     block("text", [0, 50, 400, 200], "3\n5\n8", 2)],
+    # two cells of a table, each a block of its own
+    [block("text", [0, 0, 400, 50], "다음 표의 빈칸에 알맞은 수를 구하시오.", 1),
+     block("text", [0, 50, 100, 100], "12", 2), block("text", [100, 50, 200, 100], "15", 3),
+     block("text", [0, 100, 400, 150], "두 수의 합은?", 4)],
+])
+def test_numbers_alone_inside_one_problem_do_not_split_it(blocks):
+    assert problems.split(page(*blocks)) == []
+
+
+def test_a_table_under_the_answer_key_heading_is_not_read():
+    answers = "<table><tr><td>24</td><td>③</td></tr></table>"
+    figure = "<table><tr><td>x</td><td>1</td></tr></table>"
+    res = page(block("text", [0, 0, 400, 50], "24. 가", 1),
+               block("text", [0, 300, 400, 350], "25. 나", 2),
+               block("text", [500, 0, 900, 50], "26. 다", 3),
+               block("paragraph_title", [500, 200, 900, 250], "정답", 4),
+               block("table", [500, 260, 900, 400], answers, None),
+               block("table", [0, 360, 400, 500], figure, None))   # problem 25's own, left column
+    got = problems.split(res)
+    assert got[1]["text"] == "25. 나\n\n" + figure
+    assert got[2]["text"] == "26. 다"
+    assert got[2]["boxes"] == [[0.5, 0.0, 0.9, 0.025]]

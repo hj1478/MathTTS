@@ -1,0 +1,13 @@
+direct-claude-haiku-5-5
+  calls 21 (0 failed)   pages read 21   problems 143
+  tokens in 108,054  out 40,181   per page in 5,145  out 1,913
+  LLM $0.031   Azure (computed, 17,158 billable chars, 120/problem) $0.257
+  per page $0.0137  (LLM $0.0015 + Azure $0.0123)   per problem $0.0020
+  seconds per page: mean 8.4  p50 9.5  max 14.7
+
+direct-claude-opus-5-5
+  calls 21 (0 failed)   pages read 21   problems 147
+  tokens in 108,054  out 25,826   per page in 5,145  out 1,230
+  LLM $0.949   Azure (computed, 22,577 billable chars, 154/problem) $0.339
+  per page $0.0613  (LLM $0.0452 + Azure $0.0161)   per problem $0.0088
+  seconds per page: mean 10.4  p50 11.1  max 17.4

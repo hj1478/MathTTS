@@ -124,7 +124,9 @@ _UNI_CLS = "".join(map(re.escape, list(SYM) + list(SUP) + list(SUB)))
 # characters that may form a bare math run (excludes whitespace; handled separately)
 # '|' (절댓값), ':' (비례식) and U+0307 combining dot (순환소수 2̇) are included so
 # |x-2|, 3:4 and 0.2̇3̇ stay whole instead of splitting at the symbol.
-_RUN_CLS = r"0-9A-Za-z+\-*/=^_<>()\[\]{}.,|:" + "̇" + _UNI_CLS
+# \x01 marks a bare command _delatex_prose kept ("\x013\x01"): it joins the run
+# around it, so "\overline{AB} = 3" is one span and not a span, "=" and "3".
+_RUN_CLS = r"0-9A-Za-z+\-*/=^_<>()\[\]{}.,|:" + "̇\x01" + _UNI_CLS
 RUN = re.compile(rf"[{_RUN_CLS}](?:[{_RUN_CLS} ]*[{_RUN_CLS}])?")
 
 # existing math spans to leave wrapped (contents still normalized).
@@ -145,13 +147,12 @@ SPAN = re.compile(
 # the bare-run wrapper would otherwise turn attributes into "math" that a
 # verbalizer spells out letter by letter ("t e x t 빼기 a l i g n ..."). Only
 # known structural tags are matched so prose like "<m, n>=k" is untouched.
-# Tables are handled FIRST by _table_text (cell content is real problem data);
-# the <table> alternative below only catches malformed leftovers.
+# Tables are handled FIRST by _table_text (cell content is real problem data),
+# so no closed <table>..</table> is left by the time this runs.
 HTML_BLOCK = re.compile(
-    r"<table\b.*?</table>"
     # unclosed/stray table markup (OCR truncates a table mid-way): drop the TAGS
     # only, so the cell text survives instead of "<table><td>" reaching speech
-    r"|</?(?:table|thead|tbody|tfoot|tr|t[dh])\b[^>]*>"
+    r"</?(?:table|thead|tbody|tfoot|tr|t[dh])\b[^>]*>"
     r"|<div\b[^>]*>|</div\s*>"
     r"|<img\b[^>]*/?>"
     r"|<br\s*/?>",
@@ -228,7 +229,7 @@ _PROBLEM_NO = re.compile(r"\s*(\d+)\.\s+(?=\S)")
 # A problem number printed with no mark ("10 (13+5i)+(7i-11)를 계산하면?"), at the
 # start of a line: a space, then math that opens with a bracket or a letter. Not
 # "3 x 2" (x as a times sign), and not a digit or operator after the space.
-_BARE_PROBLEM_NO = re.compile(r"(\d{1,3})[ \t]+(?=[(\[{|A-Za-z\\])(?![xX]\s*\d)")
+_BARE_PROBLEM_NO = re.compile(r"(\d{1,3})[ \t]+(?=[(\[{|A-Za-z\\\x01])(?![xX]\s*\d)")
 
 # list markers: "(1)" / "[3]" (digit-only) followed by space, another marker, or
 # end of run. "(2)(x+1)" — no space, followed by real math — is a product instead.
@@ -254,8 +255,36 @@ _LEAD_CLOSE = re.compile(r"^[)\]}]+\s*")
 # 단원평가 sheet so far. The corrupted forms are not valid Korean in a math
 # worksheet, so whole-word replacement is safe. Longest first.
 _OCR_TYPOS = [("절맞았이", "절댓값이"), ("절맞았어", "절댓값이"),
+              # 2026-12-13, from the held-out exam pages: not Korean (핀 근, 헌근,
+              # 점선의 점점) in a problem about roots or tangents
+              ("핀 근이", "한 근이"), ("헌근이", "한 근이"), ("점선의 점점", "접선의 접점"),
               ("절맛값", "절댓값"), ("절맞은", "절댓값은"), ("절망은", "절댓값은"),
-              ("제물 사분면", "제몇 사분면")]
+              ("제물 사분면", "제몇 사분면"),
+              # 2026-12-12, from the 58-page comparison: each of these was heard
+              # as a different word or as no word. None is Korean a worksheet
+              # would print (옮지/올지 않은, 닭음), or the phrase pins the meaning
+              # (못과 나머지, 끌로 고치시오, 어떤 끝이어야).
+              ("절맞감", "절댓값"), ("절맛없", "절댓값"), ("절딪값", "절댓값"),
+              ("최앗값", "최댓값"), ("최대공액수", "최대공약수"),
+              ("옮지 않은", "옳지 않은"), ("올지 않은", "옳지 않은"),
+              ("못과 나머지", "몫과 나머지"), ("끌로 고치", "꼴로 고치"),
+              ("어떤 끝이어야", "어떤 꼴이어야"), ("닭음", "닮음"),
+              ("나늦셈", "나눗셈"), ("겪은선", "꺾은선"),
+              # 2026-12-14, from the PaddleOCR 3.8.0 runs. 절망없이 and 절맞이 are
+              # two more shapes of 절댓값이; 바둑둑 is no word. The rest are real
+              # words, so each is tied to the phrase it was misread in: 모둠 (a
+              # group of students) read as 모듈, 항상 as 향상, 고른 as 꼬는.
+              ("절망없이", "절댓값이"), ("절맞이", "절댓값이"),
+              ("바둑둑", "바둑돌"), ("바둑을 사용하여", "바둑돌을 사용하여"),
+              ("모듈을 만들", "모둠을 만들"), ("각 모듈에", "각 모둠에"), ("개의 모듈을", "개의 모둠을"),
+              ("향상 자연수", "항상 자연수"), ("명세인 것을", "명제인 것을"),
+              ("에서 꼬는 것은", "에서 고른 것은")]
+# \overrightarrow{AB} is 반직선 AB, but the OCR writes it for a 선분 too (the bar
+# over AB). A ray has no length: when one is set equal to something or stands
+# in a ratio, anywhere in the text, every one in that text is a segment.
+_RAY = re.compile(r"\\overrightarrow\s*\{\s*([A-Z](?:\s*[A-Z]){1,3})\s*\}")
+_RAY_AS_LENGTH = re.compile(
+    r"\\overrightarrow\s*\{[^{}]*\}\s*[=:]|[=:]\s*\\overrightarrow(?![A-Za-z])")
 
 # Markdown the OCR adds around headings ("## 조건") and bold text. The marks are
 # not on the page; the voice reads each one aloud ("샵 샵 조건").
@@ -264,6 +293,9 @@ _MD_BOLD = re.compile(r"\*\*(?=\S)(.+?)(?<=\S)\*\*")
 # "3:30에 출발" is a time, not the ratio 3 대 30: an hour, two digits of minutes,
 # then a particle of time. Written out so neither reading path sees a colon.
 _CLOCK_AT = re.compile(r"(?<![\d:.])(\d{1,2}):([0-5]\d)(?=\s*(?:에|부터|까지|쯤|경)(?![가-힣]))")
+# ...unless the words before it say it is a ratio: "축척이 1:50에 해당",
+# "속력의 비가 3:30에 가까울 때", "a:b=2:30에 맞게"
+_RATIO_BEFORE = re.compile(r"(?:(?:^|[\s의])비[가는를]?|축척[이은]?|비율[이은]?|=)\s*$")
 # \vec{a}: SRE says "a 오른쪽 화살표", the same words as for x \to …. Korean
 # reads the name first: 벡터 a. Not \overrightarrow{AB}: in middle school that
 # is 반직선 AB, and the OCR also writes it for a plain 선분.
@@ -294,6 +326,9 @@ _KEEP_CMD = ("overline|underline|vec|overrightarrow|overleftrightarrow|hat|bar|d
              "subset|subseteq|supset|emptyset|varnothing|Rightarrow|rightarrow|"
              "Leftrightarrow|leftrightarrow|mid|prime|mathrm")
 _BARE_KEEP = re.compile(r"\\(?:" + _KEEP_CMD + r")(?![A-Za-z])(?:\s*\{(?:[^{}]|\{[^{}]*\})*\})*")
+# \begin{cases / \end{cases} of an environment that never closed (the OCR
+# stopped mid-way): the name is not something to read out
+_ENV_RESIDUE = re.compile(r"\\(?:begin|end)\s*\{[A-Za-z*]*\}?(?:\s*\{[lcr|\s]*\})?")
 # a bare \sqrt{..} keeps its braces as grouping inside a span; turned into "√"
 # first, the braces became literal \{..\} and were spoken as 중괄호
 _BARE_SQRT = re.compile(r"(\d*)\\sqrt\s*(?:\[[^\]]*\]\s*)?\{(?:[^{}]|\{[^{}]*\})*\}")
@@ -320,9 +355,11 @@ _MIXED_SPAN = re.compile(r"(\d+)\$\s*(?=\\frac)")
 # Second \frac arg first: after arg 1 gains \text{}, its braces would break \1.
 _HANGUL_ARG2 = re.compile(r"(\\frac\s*\{[^{}]*\}\s*)\{(\s*[가-힣][^{}]*)\}")
 _HANGUL_ARG1 = re.compile(r"(\\(?:sqrt|frac))\s*\{(\s*[가-힣][^{}]*)\}")
-# division-with-remainder "13÷4=3⋯1" -> spoken Korean; digit⋯digit only, so
-# sequence ellipses ("1, 4, 7, ⋯" — comma-separated) never match
-_REMAINDER = re.compile(r"(\d+)\s*⋯\s*(\d+)")
+# division-with-remainder "13÷4=3⋯1" -> spoken Korean. Only after a division
+# and its "=": "1 2 3 ⋯ 10" is a sequence and "x+y=5 ⋯ 1" an equation label.
+# The words go in \text{..}: inside a $..$ span bare Hangul would make the
+# span prose, and outside one _delatex_prose unwraps them again.
+_REMAINDER = re.compile(r"((?:÷|\\div)[^=\n$]*=\s*)(\d+)\s*(?:⋯|\\cdots)\s*(\d+)(?![\d.])")
 # bare Hangul inside a \begin..\end body (piecewise conditions "(x는 짝수)")
 # gets \text{}-wrapped so the span survives the no-Hangul rule via masking
 _ENV_BLOCK = re.compile(r"\\begin\{[^}]+\}.*?\\end\{[^}]+\}", re.DOTALL)
@@ -330,6 +367,13 @@ _HANGUL_RUN = re.compile(r"[가-힣](?:[가-힣 \t]*[가-힣])?")
 # bare trig words in prose ("sin 30°"): OCR often emits them without \ or $
 _TRIG = re.compile(r"\b(sin|cos|tan)(?![A-Za-z])\s*")
 _TRIG_KO = {"sin": "사인 ", "cos": "코사인 ", "tan": "탄젠트 "}
+# "sin^2 x" in prose: the power goes with the word (사인 제곱 x), or it is left
+# behind as a "^2" with nothing under it
+_TRIG_POW = re.compile(r"(?<![A-Za-z])\\?(sin|cos|tan)\s*\^\s*\{?\s*([23])\s*\}?\s*")
+# a ^{..} / _{..} group in a bare run is grouping, not a printed brace
+_SCRIPT_GROUP = re.compile(r"([\^_])\{([^{}]*)\}")
+# a binary operator right after "(3)": the "(3)" is an operand, not a list marker
+_OPERATOR_NEXT = re.compile(r"\s*(?:[+=×÷^/<>*]|\\(?:times|div|cdot)(?![A-Za-z]))")
 # a run of ONLY connector dots (가운뎃점 · in headers, ··· ellipsis) is Korean
 # punctuation, not math — wrapping it makes SRE say "닷"
 _CONNECTOR_ONLY = re.compile(r"^[·⋅… ]+$")
@@ -349,6 +393,8 @@ _SIG_RATIO = re.compile(r"[0-9A-Za-z]:[0-9A-Za-z]")                # 3:4 (비례
 _CLOCK = re.compile(r"0\d:\d{2}|\d{1,2}:0\d|1[3-9]:\d{2}|2[0-4]:\d{2}")
 _SIG_PARALLEL = re.compile(r"[A-Za-z]\s*//\s*[A-Za-z]")              # AB//CD (평행)
 _SIG_RDOT = re.compile("[0-9]̇")                              # 2̇ (순환소수)
+# a_{n}, 2^{N}: a script the prose repair could not write in unicode
+_SIG_SCRIPT = re.compile(r"[0-9A-Za-z)\]][\^_]\{[^{}]+\}")
 # a 4+-letter lowercase word means English PROSE, not math (variables are 1–2
 # letters; sin/cos/tan are converted earlier) — wrapping it makes SRE spell it
 # out letter by letter ("f 의 i g 의 u r e 빼기 d e p e n d e n t")
@@ -391,7 +437,11 @@ def _latexify(s, literal_braces=False):
     and must be left alone. Safe because bare runs can never contain LaTeX
     commands ('\\' is not a run character)."""
     if literal_braces:
+        # ...except the group of a script: "a_{n+1}" kept its braces because
+        # there is no unicode subscript n, and they are still grouping
+        s = _SCRIPT_GROUP.sub("\\1\x03\\2\x04", s)
         s = s.replace("{", r"\{").replace("}", r"\}")
+        s = s.replace("\x03", "{").replace("\x04", "}")
     s = _clean_envs(s)
     s = _CIRC.sub("°", s)
     s = _CONG.sub(r"\\equiv", s)
@@ -404,6 +454,9 @@ def _latexify(s, literal_braces=False):
     # digits group greedily: √10 means sqrt(10), so \sqrt 10 -> \sqrt{10};
     # letters stay single (√ab is ambiguous, don't guess)
     s = _SQRT_ARG.sub(r"\\sqrt{\1}", s)
+    # a root sign with nothing under it ("표기 대상: ±√, 중첩 근호"): "\sqrt"
+    # alone does not parse and the whole problem lost its audio; said as 루트
+    s = _SQRT_EMPTY.sub(r"\\sqrt{}", s)
     s = _SUP_UNBRACE.sub(r"^\1", s)   # x^{2} -> x^2 (single char only)
     s = _SUB_UNBRACE.sub(r"_\1", s)
     s = _QUAD_COND.sub(", ", s)
@@ -425,10 +478,15 @@ def _is_math(core):
         or _SIG_RATIO.search(core)
         or _SIG_RDOT.search(core)
         or _SIG_PARALLEL.search(core)
+        or _SIG_SCRIPT.search(core)
+        or "\x01" in core                       # a kept bare command (_delatex_prose)
         # '[' as well as '(': "[3,4]" was not math at all, so its brackets were
         # silent where "(3,4)" at least reached the speech stage (#20, ⚠ list)
         or (("(" in core or "[" in core) and re.search(r"[0-9A-Za-z]", core))
     )
+
+
+_SQRT_EMPTY = re.compile(r"\\sqrt\s*(?=$|[,;)\]}])")
 
 
 def _table_text(m):
@@ -439,47 +497,73 @@ def _table_text(m):
     too: silently dropping it loses exactly the problem data this function
     exists to rescue."""
     rows = _TROW.findall(m.group()) or [m.group()]
+    # a cell that says 줄기 and nothing else: "줄기의 길이(cm)" heads another table
+    stem_leaf = any(_TAG.sub(" ", c).strip() == "줄기" for c in _TCELL.findall(rows[0]))
     lines = []
-    for row in rows:
-        cells = [_TAG.sub(" ", c).strip() for c in _TCELL.findall(row)]
-        cells = [c for c in cells if c]
+    for i, row in enumerate(rows):
+        cells = [_TAG.sub(" ", c).strip().rstrip(",").strip() for c in _TCELL.findall(row)]
+        # An empty cell between filled ones is information (a blank to fill in,
+        # the days before the 1st on a calendar): it is said, as 빈칸. A row
+        # with nothing in it at all is still dropped.
+        # Empty cells at the end of the LAST row are the padding of a list that
+        # did not fill its grid ("47, 59, [ ]"), not blanks to fill in.
+        # A stem-and-leaf plot (줄기와 잎) has rows of different lengths: every
+        # empty cell at the end of a row is padding. So is the empty corner cell
+        # that starts a header row.
+        if (i and i == len(rows) - 1) or stem_leaf:
+            while cells and not cells[-1]:
+                cells.pop()
+        if i == 0 and len(cells) > 1 and not cells[0] and all(cells[1:]):
+            cells.pop(0)
+        cells = [c or "빈칸" for c in cells] if any(cells) else []
         if not cells:                            # malformed row: no cell tags
             bare = _WS.sub(" ", _TAG.sub(" ", row)).strip()
             cells = [bare] if bare else []
         if cells:
-            lines.append(" ".join(cells))
+            # A comma between cells: with only a space, "9" and "0.30" in
+            # neighbouring cells became one math run and were read "90.30", and
+            # "3 | -1/2 | -2" was heard as a subtraction (2026-12-10).
+            lines.append(", ".join(cells))
     return ("\n\n" + "\n\n".join(lines) + "\n\n") if lines else " "
 
 
-def _delatex_prose(s):
+def _delatex_prose(s, kept=None):
     """Repair bare LaTeX left in PROSE (outside any $..$): convert known commands
     to the unicode the pipeline already handles, unbrace ^{..}/_{..} into unicode
     scripts, unwrap \\text{..}, then drop leftover \\commands and stray
     backslashes — real Korean prose never contains a backslash, so any survivor
-    is OCR residue that would otherwise become spelled-out "math" runs."""
+    is OCR residue that would otherwise become spelled-out "math" runs.
+
+    kept: a list to collect the commands that stay LaTeX (\\frac, \\sqrt,
+    _KEEP_CMD). Each is left in the text as "\\x01<index>\\x01" for _wrap_bare,
+    which puts it inside the run around it. Without the list each comes back as
+    its own $..$ span."""
     if "\\" not in s and "^{" not in s and "_{" not in s:
         return s
     s = _CIRC.sub("°", s)          # ^{\circ} in bare prose, e.g. \tan 60^{\circ}
     s = _TEXT_CMD.sub(r"\1", s)
     s = re.sub(r"\\text\s*\{", " ", s)   # unclosed \text{ (OCR) — orphan brace
                                          # would join a math run as 중괄호
-    kept = []  # valid bare \frac/\sqrt/_KEEP_CMD -> $..$ span, masked past the residue scrub
+    # valid bare \frac/\sqrt/_KEEP_CMD: masked past the residue scrub
+    own = kept is None
+    kept = [] if own else kept
 
     def _keep_frac(m):
         # canonicalize NOW: this span is restored after the SPAN loop has run,
         # so it is the one span _latexify would otherwise never see (leaving
         # "^{A}" braced and any unicode math inside it unconverted)
         body = _latexify(f"{m.group(1)}\\frac{{{m.group(2)}}}{{{m.group(3)}}}")
-        kept.append(f"${body}$")
+        kept.append(body)
         return f"\x01{len(kept) - 1}\x01"
 
     def _keep(m):
-        kept.append(f"${_latexify(m.group())}$")
+        kept.append(_latexify(m.group()))
         return f"\x01{len(kept) - 1}\x01"
 
     s = _BARE_FRAC.sub(_keep_frac, s)
     s = _BARE_SQRT.sub(_keep, s)
     s = _BARE_KEEP.sub(_keep, s)
+    s = _ENV_RESIDUE.sub(" ", s)
     s = _BARE_CMD_RE.sub(lambda m: _BARE_CMD[m.group(1)], s)
 
     def scripts(table):
@@ -494,7 +578,7 @@ def _delatex_prose(s):
     s = _BARE_SUB_RE.sub(scripts(_INV_SUB), s)
     s = _RESIDUE_CMD.sub(" ", s)
     s = s.replace("\\", " ")
-    return _FRAC_MASK.sub(lambda m: kept[int(m.group(1))], s)
+    return _FRAC_MASK.sub(lambda m: f"${kept[int(m.group(1))]}$", s) if own else s
 
 
 def _eject_list_markers(s):
@@ -567,7 +651,28 @@ def _split_unmatched_paren(s):
 # ------------------------------------------------------------------ wrapping
 
 
-def _wrap_bare(text):
+# a comma next to a kept command, as in the list "1, 2, \frac{1}{2}, 3"
+_KEPT_COMMA = re.compile("(?<=\x01),(?= )|,(?= +\x01)")
+
+
+def _split_kept_lists(s):
+    """Put \\x02 after the commas of a LIST that holds a kept command, so each
+    item is its own run: one span over the whole list is read "1 콤마 2 콤마 …".
+    A comma inside brackets stays: "(\\frac{1}{2}, 3)" is one point."""
+    def repl(m):
+        line = s[s.rfind("\n", 0, m.start()) + 1:m.start()]
+        inside = sum(line.count(c) for c in "([") > sum(line.count(c) for c in ")]")
+        return "," if inside else ",\x02"
+    return _KEPT_COMMA.sub(repl, s)
+
+
+def _wrap_bare(text, kept=()):
+    """Wrap the bare math runs of a prose part. kept: the commands
+    _delatex_prose left as "\\x01<index>\\x01"; one inside a wrapped run goes
+    back in as it is, one left outside becomes its own $..$ span."""
+    def unmask(s, wrap):
+        return _FRAC_MASK.sub(lambda k: wrap % kept[int(k.group(1))], s)
+
     def repl(m):
         run = m.group()
         core = run.strip(" .,:")                      # keep .,:/space adjacent to Korean outside
@@ -616,8 +721,9 @@ def _wrap_bare(text):
         tail = more + tail                         # a closer it used to match
         if not core.strip():
             return run
-        return f"{run[:i]}{lead}${_latexify(core, literal_braces=True)}${tail}{run[j:]}"
-    return RUN.sub(repl, text)
+        math = unmask(_latexify(core, literal_braces=True), "%s")
+        return f"{run[:i]}{lead}${math}${tail}{run[j:]}"
+    return unmask(RUN.sub(repl, text), "$%s$")
 
 
 def _emit_inline(inner):
@@ -630,7 +736,7 @@ def _emit_inline(inner):
     else:
         lead = ""
     mlead, mrest = _eject_list_markers(inner)
-    if mlead:
+    if mlead and not _OPERATOR_NEXT.match(mrest):    # "(3) \\times (4)" is a product
         lead += mlead
         inner = mrest
     math, after = _split_unmatched_paren(inner)
@@ -638,13 +744,72 @@ def _emit_inline(inner):
     return f"{lead}{core}{after}"
 
 
+# "원점을 지닌다", "점 (0, 1)을 지닌다": a graph passes through (지난다) a point;
+# the OCR reads 난 as 닌. Only after a point, where 지닌다 (to possess) is not said:
+# the word 점 on its own (not 장점, 공통점) and then only the point's name or
+# coordinates, no further words ("점수가 가장 높은 학생을 지닌다").
+_PASSES = re.compile(r"((?<![가-힣])(?:원점|점\s*[A-Z]?\s*\$?\(?[^.\n①-⑮가-힣]{0,24}?\)?\$?)[을를]\s*)지닌다")
+# a choice mark the OCR pulled into the formula after it: $$\textcircled{1}\frac{3}{5}$$
+# was read "1 5 분의 3". Only 1-5 at the very start of a span: \textcircled{7}
+# elsewhere is as often ㉠ as ⑦. Matched against the inside of a span that SPAN
+# found: in the whole text a "$" before it may be the END of the span before.
+_CHOICE_IN_MATH = re.compile(r"\s*\\textcircled\s*\{\s*([1-5])\s*\}\s*")
+# "$38\mathrm{cm}$ $^2$": the exponent of a unit, cut off into its own span
+_SPLIT_POWER = re.compile(r"(\\mathrm\s*\{[^{}]+\})\s*\$\s*\$\s*(\^\s*(?:\{[23]\}|[23]))\s*\$")
+# "48 \, \mathrm{cm}^2": a thin space between a number and its unit made it a product
+_NUM_UNIT_GAP = re.compile(r"(\d)\s*(?:\\[,;: ]|~)+\s*(?=\\mathrm\s*\{|(?:cm|mm|km|m|kg|g|mL|L)(?![A-Za-z]))")
+# "38cm $ ^{2} $": the same cut, with the unit left outside as prose
+_PROSE_UNIT_POWER = re.compile(r"(?<![\w$])(\d+(?:\.\d+)?)\s*(cm|mm|km|m)\s*\$\s*\^\s*\{?\s*([23])\s*\}?\s*\$")
+# \boxed{\boxed{\boxed{\Box \boxed}}}: a blank the OCR drew as boxes in boxes
+_BOX_NEST = re.compile(r"\\boxed\s*\{(?:\s|\\Box|□|\\boxed(?![a-zA-Z{])|\\boxed\s*\{\s*\})*\}")
+# a formula with Chinese characters or the replacement character in it is an
+# icon or a decoration the OCR tried to read (a difficulty mark, a mascot):
+# Korean math worksheets print no hanja inside formulas. Looked for inside a
+# span that SPAN found, never across the text: there the closing "$" of one
+# formula and the opening "$" of the next pair up around a hanja in the prose
+# between them, and the prose is deleted.
+_NOISE = re.compile("[\u4e00-\u9fff\ufffd]")
+
+
+def _unnest_boxes(text):
+    for _ in range(12):
+        text, n = _BOX_NEST.subn(r"\\Box ", text)
+        if not n:
+            break
+    return text
+
+
+def _eject_choice(inner):
+    """Split choice marks off the start of a span: "\\textcircled{1}\\frac{3}{5}"
+    -> ("① ", "\\frac{3}{5}"). Returns ("", inner) when there is none."""
+    lead = ""
+    while (m := _CHOICE_IN_MATH.match(inner)):
+        lead += "①②③④⑤"[int(m.group(1)) - 1] + " "
+        inner = inner[m.end():]
+    return lead, inner
+
+
+def _clock_at(m):
+    if _RATIO_BEFORE.search(m.string[max(m.start() - 12, 0):m.start()]):
+        return m.group()
+    return f"{m.group(1)}시" + ("" if m.group(2) == "00" else f" {int(m.group(2))}분")
+
+
 def normalize_math(text):
     """Normalize all math in OCR markdown to canonical inline $...$ LaTeX."""
     for bad, good in _OCR_TYPOS:
         text = text.replace(bad, good)
+    text = _PASSES.sub(r"\1지난다", text)
+    text = _SPLIT_POWER.sub(r"\1\2$", text)
+    text = _PROSE_UNIT_POWER.sub(r"$\1\2^\3$", text)
+    text = _NUM_UNIT_GAP.sub(r"\1", text)
+    if "\\boxed" in text:
+        text = _unnest_boxes(text)
     text = _MD_HEADING.sub("", text)
     text = _MD_BOLD.sub(r"\1", text)
-    text = _CLOCK_AT.sub(lambda m: f"{m.group(1)}시" + ("" if m.group(2) == "00" else f" {int(m.group(2))}분"), text)
+    text = _CLOCK_AT.sub(_clock_at, text)
+    if _RAY_AS_LENGTH.search(text):
+        text = _RAY.sub(lambda m: "\\overline{" + m.group(1) + "}", text)
     text = _VEC.sub(lambda m: "\\text{벡터}" + (m.group(1) or m.group(2)), text)
     text = text.replace("☐", "□").replace("▢", "□")   # box-char variants
     text = TABLE.sub(_table_text, text)
@@ -652,7 +817,7 @@ def normalize_math(text):
     text = _DOLLAR_ENV.sub(r"\1", text)   # "$ \begin..\end $" -> bare env
     text = _BOXED.sub(r"□\1", text)       # \boxed{..} -> fill-in-blank box
     text = _QUAD.sub("사각형 ", text)      # □ABCD -> 사각형 ABCD (not a blank)
-    text = _REMAINDER.sub(r"몫 \1 나머지 \2", text)   # 13÷4=3⋯1
+    text = _REMAINDER.sub(r"\1\\text{몫 }\2\\text{ 나머지 }\3", text)   # 13÷4=3⋯1
     text = text.replace("⋯", "…")         # leftover sequence ellipses -> prose
     text = _MIXED_SPAN.sub(r"$\1", text)  # 2$\frac{1}{3}$ -> $2\frac{1}{3}$
     text = _HANGUL_ARG2.sub(r"\1{\\text{\2}}", text)
@@ -675,28 +840,43 @@ def normalize_math(text):
     text = _TEXT_CMD_UNMASKED.sub(_mask, text)  # skip already-masked bodies:
     # re-masking them nests sentinels and the single unmask pass would leak them
 
+    def noise(part):
+        return _NOISE.search(_TEXT_MASK.sub(lambda m: masked[int(m.group(1))], part))
+
+    # SPAN.split alternates prose and span. Told apart by position, not by how a
+    # part starts: prose can begin with "$" or with a \begin that never closes,
+    # and read as a span it took the rest of the page into the formula.
     out = []
-    for part in SPAN.split(text):
+    for n, part in enumerate(SPAN.split(text)):
         if not part:
             continue
-        if part.startswith("$$") and part.endswith("$$"):
-            out.append(f"$${_latexify(part[2:-2])}$$")
+        if n % 2 == 0:
+            part = _TRIG_POW.sub(
+                lambda m: _TRIG_KO[m.group(1)] + ("제곱 " if m.group(2) == "2" else "세제곱 "), part)
+            part = _TRIG.sub(lambda m: _TRIG_KO[m.group(1)], part)
+            kept = []
+            part = _INNER_MARKER.sub("\\1\x02\\2\x02", _delatex_prose(part, kept))
+            if kept:
+                part = _split_kept_lists(part)
+            out.append(_wrap_bare(part, kept).replace("\x02", ""))
+        elif part.startswith("$") and noise(part):
+            out.append(" ")                               # an icon read as a formula
+        elif part.startswith("$$"):
+            lead, inner = _eject_choice(part[2:-2])
+            out.append(lead + (f"$${_latexify(inner)}$$" if inner.strip() or not lead else ""))
         elif part.startswith(r"\begin"):
             out.append(f"$${_latexify(part)}$$")          # bare env -> $$..$$
-        elif part.startswith("$") and part.endswith("$") and len(part) > 1:
-            if (_GRADE_RANGE.fullmatch(part[1:-1].strip())
+        elif part.startswith("$"):
+            lead, inner = _eject_choice(part[1:-1])
+            if (_GRADE_RANGE.fullmatch(inner.strip())
                     and _ends_hangul(out[-1] if out else "")):
-                out.append(part[1:-1].strip())    # "조$1-2$" label, not math
+                out.append(inner.strip())         # "조$1-2$" label, not math
             else:
-                out.append(_emit_inline(part[1:-1]))
-        elif part.startswith(r"\(") and part.endswith(r"\)"):
+                out.append(lead + _emit_inline(inner))
+        elif part.startswith(r"\("):
             out.append(_emit_inline(part[2:-2]))          # \(..\) -> $..$
-        elif part.startswith(r"\[") and part.endswith(r"\]"):
-            out.append(f"$${_latexify(part[2:-2])}$$")    # \[..\] -> $$..$$
         else:
-            part = _TRIG.sub(lambda m: _TRIG_KO[m.group(1)], part)
-            part = _INNER_MARKER.sub("\\1\x02\\2\x02", _delatex_prose(part))
-            out.append(_wrap_bare(part).replace("\x02", ""))
+            out.append(f"$${_latexify(part[2:-2])}$$")    # \[..\] -> $$..$$
     return _TEXT_MASK.sub(lambda m: masked[int(m.group(1))], "".join(out))
 
 

@@ -1,0 +1,209 @@
+{
+ "id": "b9a363a6d20191d3e217feef",
+ "status": "done",
+ "stage": null,
+ "stage_status": {
+  "ocr": "done",
+  "normalize": "done",
+  "speech": "done",
+  "tts": "done"
+ },
+ "created_at": 1797174516,
+ "expires_at": 1797260916,
+ "stages": {
+  "ocr": {
+   "text": "한편, 양수와 음수를 제곱하면 항상 양수이므로 음수의 제곱근은 생각하지 않 는다. 또, 제곱하여 0이 되는 수는 0뿐이므로 0의 제곱근은 0이다.\n\n바로 확인 (1) 2$^{2}$=4, (-2)$^{2}$=4이므로 4의 제곱근은 2와 □이다.\n\n(2) 3$^{2}$=9, (-3)$^{2}$=9이므로 □의 제곱근은 3과 -3이다.\n\n### 1. 다음 수의 제곱근을 구하시오\n\n(1) 16\n\n(2)  $ \\frac{1}{36} $\n\n## 참고\n\n기호 백리(root)\n\n를 뜻하는 라틴어 radix의\n\n첫 글자 r를 변형하여 만든\n\n것이다. 그리고 근호는 ‘제\n\n곱근을 나타내는 기호를 줄\n\n인말이다.\n\n일반적으로 양수의 제곱근은 양수와 음수 2개가 있고, 그 두 수의 절맞은 서\n\n로 같다.\n\n양수a의제곱근중에서양수인것을양의제\n\n곱근, 음수인 것을 음의 제곱근이라 하고, 기호\n\nㄱ를 사용하여\n\n\n\n\n\n양의 제곱근을 $\\sqrt{a}$,\n\n음의 제곱근을 $-\\sqrt{a}$\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_1123_954_1498_1153.jpg\" alt=\"Image\" width=\"22%\" /></div>\n\n\n로 나타낸다.\n\n이때 기호 √를 근호라고 하며, √a를 ‘제곱근 a’ 또는 ‘루트 a’라고 읽는다. 그리고 √a와 −√a를 한꺼번에 ±√a로 나타내기도 한다.\n\n예를 들어 7의 제곱근은  $ \\sqrt{7} $과  $ -\\sqrt{7} $이고, 한꺼번에  $ \\pm\\sqrt{7} $로 나타내기도 한다.\n\n탐구하기의 활동 ②에서 정사각형 BFGC의 넓이는 피타고라스 정리에 의하여\n\n $ x^{2}=4+9=13 $\n\n이고, 이때 x는 13의 양의 제곱근이므로 $\\sqrt{13}$이다.\n\n### 2. 다음 수의 제곱근을 구하시오\n\n(1) 11\n\n(2)  $ \\frac{1}{7} $"
+  },
+  "normalized": {
+   "text": "한편, 양수와 음수를 제곱하면 항상 양수이므로 음수의 제곱근은 생각하지 않 는다. 또, 제곱하여 0이 되는 수는 0뿐이므로 0의 제곱근은 0이다.\n\n바로 확인 (1) 2$^2$$=4, (-2)$$^2$=4이므로 4의 제곱근은 2와 $\\Box$이다.\n\n(2) 3$^2$$=9, (-3)$$^2$=9이므로 $\\Box$의 제곱근은 3과 $-3$이다.\n\n1. 다음 수의 제곱근을 구하시오\n\n(1) 16\n\n(2)  $\\frac{1}{36}$\n\n참고\n\n기호 백리(root)\n\n를 뜻하는 라틴어 radix의\n\n첫 글자 r를 변형하여 만든\n\n것이다. 그리고 근호는 ‘제\n\n곱근을 나타내는 기호를 줄\n\n인말이다.\n\n일반적으로 양수의 제곱근은 양수와 음수 2개가 있고, 그 두 수의 절댓값은 서\n\n로 같다.\n\n양수a의제곱근중에서양수인것을양의제\n\n곱근, 음수인 것을 음의 제곱근이라 하고, 기호\n\nㄱ를 사용하여\n\n\n\n\n\n양의 제곱근을 $\\sqrt{a}$,\n\n음의 제곱근을 $-\\sqrt{a}$\n\n   \n\n\n로 나타낸다.\n\n이때 기호 $\\sqrt{}$를 근호라고 하며, $\\sqrt{a}$를 ‘제곱근 a’ 또는 ‘루트 a’라고 읽는다. 그리고 $\\sqrt{a}$와 $-\\sqrt{a}$를 한꺼번에 $\\pm \\sqrt{a}$로 나타내기도 한다.\n\n예를 들어 7의 제곱근은  $\\sqrt{7}$과  $-\\sqrt{7}$이고, 한꺼번에  $\\pm\\sqrt{7}$로 나타내기도 한다.\n\n탐구하기의 활동 ②에서 정사각형 BFGC의 넓이는 피타고라스 정리에 의하여\n\n $x^2=4+9=13$\n\n이고, 이때 x는 13의 양의 제곱근이므로 $\\sqrt{13}$이다.\n\n2. 다음 수의 제곱근을 구하시오\n\n(1) 11\n\n(2)  $\\frac{1}{7}$"
+  },
+  "math_spans": [
+   {
+    "source": "$^2$",
+    "latex": "^2",
+    "display": false
+   },
+   {
+    "source": "$=4, (-2)$",
+    "latex": "=4, (-2)",
+    "display": false
+   },
+   {
+    "source": "$\\Box$",
+    "latex": "\\Box",
+    "display": false
+   },
+   {
+    "source": "$=9, (-3)$",
+    "latex": "=9, (-3)",
+    "display": false
+   },
+   {
+    "source": "$-3$",
+    "latex": "-3",
+    "display": false
+   },
+   {
+    "source": "$\\frac{1}{36}$",
+    "latex": "\\frac{1}{36}",
+    "display": false
+   },
+   {
+    "source": "$\\sqrt{a}$",
+    "latex": "\\sqrt{a}",
+    "display": false
+   },
+   {
+    "source": "$-\\sqrt{a}$",
+    "latex": "-\\sqrt{a}",
+    "display": false
+   },
+   {
+    "source": "$\\sqrt{}$",
+    "latex": "\\sqrt{}",
+    "display": false
+   },
+   {
+    "source": "$\\pm \\sqrt{a}$",
+    "latex": "\\pm \\sqrt{a}",
+    "display": false
+   },
+   {
+    "source": "$\\sqrt{7}$",
+    "latex": "\\sqrt{7}",
+    "display": false
+   },
+   {
+    "source": "$-\\sqrt{7}$",
+    "latex": "-\\sqrt{7}",
+    "display": false
+   },
+   {
+    "source": "$\\pm\\sqrt{7}$",
+    "latex": "\\pm\\sqrt{7}",
+    "display": false
+   },
+   {
+    "source": "$x^2=4+9=13$",
+    "latex": "x^2=4+9=13",
+    "display": false
+   },
+   {
+    "source": "$\\sqrt{13}$",
+    "latex": "\\sqrt{13}",
+    "display": false
+   },
+   {
+    "source": "$\\frac{1}{7}$",
+    "latex": "\\frac{1}{7}",
+    "display": false
+   }
+  ],
+  "problems": [
+   {
+    "label": "1",
+    "boxes": [
+     [
+      0.2545,
+      0.0794,
+      0.9081,
+      0.3029
+     ]
+    ],
+    "normalized": {
+     "text": "한편, 양수와 음수를 제곱하면 항상 양수이므로 음수의 제곱근은 생각하지 않 는다. 또, 제곱하여 0이 되는 수는 0뿐이므로 0의 제곱근은 0이다.\n\n바로 확인 (1) 2$^2$$=4, (-2)$$^2$=4이므로 4의 제곱근은 2와 $\\Box$이다.\n(2) 3$^2$$=9, (-3)$$^2$=9이므로 $\\Box$의 제곱근은 3과 $-3$이다.\n\n1. 다음 수의 제곱근을 구하시오.\n\n(1) 16\n(2)  $\\frac{1}{36}$"
+    },
+    "speech": {
+     "text": "한편, 양수와 음수를 제곱하면 항상 양수이므로 음수의 제곱근은 생각하지 않 는다. 또, 제곱하여 0이 되는 수는 0뿐이므로 0의 제곱근은 0이다.\n\n바로 확인 (1) 2 제곱 는 4, 마이너스 2 제곱 =4이므로 4의 제곱근은 2와 네모 이다.\n(2) 3 제곱 는 9, 마이너스 3 제곱 =9이므로 네모 의 제곱근은 3과 마이너스 3 이다.\n\n1. 다음 수의 제곱근을 구하시오.\n\n(1) 16\n(2) 36 분의 1",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\">한편, 양수와 음수를 제곱하면 항상 양수이므로 음수의 제곱근은 생각하지 않 는다. 또, 제곱하여 0이 되는 수는 0뿐이므로 0의 제곱근은 0이다.\n\n바로 확인 (1) 2 <prosody rate=\"-15%\">제곱</prosody> 는 사 <break time=\"250ms\"/>, <break time=\"250ms\"/> 마이너스 이 <prosody rate=\"-15%\">제곱</prosody> =4이므로 4의 제곱근은 2와 네모 이다.\n(2) 3 <prosody rate=\"-15%\">제곱</prosody> 는 구 <break time=\"250ms\"/>, <break time=\"250ms\"/> 마이너스 삼 <prosody rate=\"-15%\">제곱</prosody> =9이므로 네모 의 제곱근은 3과 마이너스 삼 이다.\n\n<sub alias=\"일번\">1.</sub><break time=\"400ms\"/> 다음 수의 제곱근을 구하시오.\n\n(1) 16\n(2) 삼십육 분의 일</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 10 span(s), ok: 10",
+      "(ssml) SUMMARY: 10 span(s), ok: 10"
+     ],
+     "formal": {
+      "text": "한편, 양수와 음수를 제곱하면 항상 양수이므로 음수의 제곱근은 생각하지 않 는다. 또, 제곱하여 0이 되는 수는 0뿐이므로 0의 제곱근은 0이다.\n\n바로 확인 (1) 2 제곱 는 4 콤마 마이너스 2 제곱 =4이므로 4의 제곱근은 2와 네모 이다.\n(2) 3 제곱 는 9 콤마 마이너스 3 제곱 =9이므로 네모 의 제곱근은 3과 마이너스 3 이다.\n\n1. 다음 수의 제곱근을 구하시오.\n\n(1) 16\n(2) 36 분의 1",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\">한편, 양수와 음수를 제곱하면 항상 양수이므로 음수의 제곱근은 생각하지 않 는다. 또, 제곱하여 0이 되는 수는 0뿐이므로 0의 제곱근은 0이다.\n\n바로 확인 (1) 2 <prosody rate=\"-15%\">제곱</prosody> 는 사 <break time=\"250ms\"/> 콤마 <break time=\"250ms\"/> 마이너스 이 <prosody rate=\"-15%\">제곱</prosody> =4이므로 4의 제곱근은 2와 네모 이다.\n(2) 3 <prosody rate=\"-15%\">제곱</prosody> 는 구 <break time=\"250ms\"/> 콤마 <break time=\"250ms\"/> 마이너스 삼 <prosody rate=\"-15%\">제곱</prosody> =9이므로 네모 의 제곱근은 3과 마이너스 삼 이다.\n\n<sub alias=\"일번\">1.</sub><break time=\"400ms\"/> 다음 수의 제곱근을 구하시오.\n\n(1) 16\n(2) 삼십육 분의 일</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 10 span(s), ok: 10",
+       "(ssml) SUMMARY: 10 span(s), ok: 10"
+      ]
+     }
+    }
+   },
+   {
+    "label": "2",
+    "boxes": [
+     [
+      0.1143,
+      0.4404,
+      0.9075,
+      0.9095
+     ]
+    ],
+    "normalized": {
+     "text": "기호 백리(root)\n를 뜻하는 라틴어 radix의\n첫 글자 r를 변형하여 만든\n것이다. 그리고 근호는 ‘제\n곱근을 나타내는 기호를 줄\n인말이다.\n일반적으로 양수의 제곱근은 양수와 음수 2개가 있고, 그 두 수의 절댓값은 서\n로 같다.\n양수a의제곱근중에서양수인것을양의제\n곱근, 음수인 것을 음의 제곱근이라 하고, 기호\nㄱ를 사용하여\n\n양의 제곱근을 $\\sqrt{a}$,\n음의 제곱근을 $-\\sqrt{a}$\n\n로 나타낸다.\n\n이때 기호 $\\sqrt{}$를 근호라고 하며, $\\sqrt{a}$를 ‘제곱근 a’ 또는 ‘루트 a’라고 읽는다. 그리고 $\\sqrt{a}$와 $-\\sqrt{a}$를 한꺼번에 $\\pm \\sqrt{a}$로 나타내기도 한다.\n\n예를 들어 7의 제곱근은  $\\sqrt{7}$과  $-\\sqrt{7}$이고, 한꺼번에  $\\pm\\sqrt{7}$로 나타내기도 한다.\n\n탐구하기의 활동 ②에서 정사각형 BFGC의 넓이는 피타고라스 정리에 의하여\n $x^2=4+9=13$\n\n이고, 이때 x는 13의 양의 제곱근이므로 $\\sqrt{13}$이다.\n\n2. 다음 수의 제곱근을 구하시오.\n\n(1) 11\n(2)  $\\frac{1}{7}$"
+    },
+    "speech": {
+     "text": "기호 백리(root)\n를 뜻하는 라틴어 radix의\n첫 글자 r를 변형하여 만든\n것이다. 그리고 근호는 ‘제\n곱근을 나타내는 기호를 줄\n인말이다.\n일반적으로 양수의 제곱근은 양수와 음수 2개가 있고, 그 두 수의 절댓값은 서\n로 같다.\n양수a의제곱근중에서양수인것을양의제\n곱근, 음수인 것을 음의 제곱근이라 하고, 기호\nㄱ를 사용하여\n\n양의 제곱근을 루트 a ,\n음의 제곱근을 마이너스 루트 a \n\n로 나타낸다.\n\n이때 기호 루트 를 근호라고 하며, 루트 a 를 ‘제곱근 a’ 또는 ‘루트 a’라고 읽는다. 그리고 루트 a 와 마이너스 루트 a 를 한꺼번에 플러스마이너스 루트 a 로 나타내기도 한다.\n\n예를 들어 7의 제곱근은 루트 7 과 마이너스 루트 7 이고, 한꺼번에 플러스마이너스 루트 7 로 나타내기도 한다.\n\n탐구하기의 활동 ②에서 정사각형 BFGC의 넓이는 피타고라스 정리에 의하여\n x 제곱 같다 4 플러스 9 같다 13 \n\n이고, 이때 x는 13의 양의 제곱근이므로 루트 13 이다.\n\n2. 다음 수의 제곱근을 구하시오.\n\n(1) 11\n(2) 7 분의 1",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\">기호 백리(root)\n를 뜻하는 라틴어 radix의\n첫 글자 r를 변형하여 만든\n것이다. 그리고 근호는 ‘제\n곱근을 나타내는 기호를 줄\n인말이다.\n일반적으로 양수의 제곱근은 양수와 음수 2개가 있고, 그 두 수의 절댓값은 서\n로 같다.\n양수a의제곱근중에서양수인것을양의제\n곱근, 음수인 것을 음의 제곱근이라 하고, 기호\nㄱ를 사용하여\n\n양의 제곱근을 루트 <break time=\"120ms\"/> <say-as interpret-as=\"characters\">a</say-as> ,\n음의 제곱근을 마이너스 루트 <say-as interpret-as=\"characters\">a</say-as> \n\n로 나타낸다.\n\n이때 기호 루트 를 근호라고 하며, 루트 <say-as interpret-as=\"characters\">a</say-as> 를 ‘제곱근 a’ 또는 ‘루트 a’라고 읽는다. 그리고 루트 <say-as interpret-as=\"characters\">a</say-as> 와 마이너스 루트 <say-as interpret-as=\"characters\">a</say-as> 를 한꺼번에 플러스마이너스 루트 <say-as interpret-as=\"characters\">a</say-as> 로 나타내기도 한다.\n\n예를 들어 7의 제곱근은 루트 칠 과 마이너스 루트 칠 이고, 한꺼번에 플러스마이너스 루트 칠 로 나타내기도 한다.\n\n탐구하기의 활동 <sub alias=\"이번\">②</sub>에서 정사각형 BFGC의 넓이는 피타고라스 정리에 의하여\n <say-as interpret-as=\"characters\">x</say-as> <prosody rate=\"-15%\">제곱</prosody> 같다 사 플러스 구 같다 십삼 \n\n이고, 이때 x는 13의 양의 제곱근이므로 루트 십삼 이다.\n\n<sub alias=\"이번\">2.</sub><break time=\"400ms\"/> 다음 수의 제곱근을 구하시오.\n\n(1) 11\n(2) 칠 분의 일</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 13 span(s), ok: 13",
+      "(ssml) SUMMARY: 13 span(s), ok: 13"
+     ],
+     "formal": {
+      "text": "기호 백리(root)\n를 뜻하는 라틴어 radix의\n첫 글자 r를 변형하여 만든\n것이다. 그리고 근호는 ‘제\n곱근을 나타내는 기호를 줄\n인말이다.\n일반적으로 양수의 제곱근은 양수와 음수 2개가 있고, 그 두 수의 절댓값은 서\n로 같다.\n양수a의제곱근중에서양수인것을양의제\n곱근, 음수인 것을 음의 제곱근이라 하고, 기호\nㄱ를 사용하여\n\n양의 제곱근을 루트 a ,\n음의 제곱근을 마이너스 루트 a \n\n로 나타낸다.\n\n이때 기호 루트 를 근호라고 하며, 루트 a 를 ‘제곱근 a’ 또는 ‘루트 a’라고 읽는다. 그리고 루트 a 와 마이너스 루트 a 를 한꺼번에 플러스마이너스 루트 a 로 나타내기도 한다.\n\n예를 들어 7의 제곱근은 루트 7 과 마이너스 루트 7 이고, 한꺼번에 플러스마이너스 루트 7 로 나타내기도 한다.\n\n탐구하기의 활동 ②에서 정사각형 BFGC의 넓이는 피타고라스 정리에 의하여\n x 제곱 같다 4 더하기 9 같다 13 \n\n이고, 이때 x는 13의 양의 제곱근이므로 루트 13 이다.\n\n2. 다음 수의 제곱근을 구하시오.\n\n(1) 11\n(2) 7 분의 1",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\">기호 백리(root)\n를 뜻하는 라틴어 radix의\n첫 글자 r를 변형하여 만든\n것이다. 그리고 근호는 ‘제\n곱근을 나타내는 기호를 줄\n인말이다.\n일반적으로 양수의 제곱근은 양수와 음수 2개가 있고, 그 두 수의 절댓값은 서\n로 같다.\n양수a의제곱근중에서양수인것을양의제\n곱근, 음수인 것을 음의 제곱근이라 하고, 기호\nㄱ를 사용하여\n\n양의 제곱근을 루트 <break time=\"120ms\"/> <say-as interpret-as=\"characters\">a</say-as> ,\n음의 제곱근을 마이너스 루트 <say-as interpret-as=\"characters\">a</say-as> \n\n로 나타낸다.\n\n이때 기호 루트 를 근호라고 하며, 루트 <say-as interpret-as=\"characters\">a</say-as> 를 ‘제곱근 a’ 또는 ‘루트 a’라고 읽는다. 그리고 루트 <say-as interpret-as=\"characters\">a</say-as> 와 마이너스 루트 <say-as interpret-as=\"characters\">a</say-as> 를 한꺼번에 플러스마이너스 루트 <say-as interpret-as=\"characters\">a</say-as> 로 나타내기도 한다.\n\n예를 들어 7의 제곱근은 루트 칠 과 마이너스 루트 칠 이고, 한꺼번에 플러스마이너스 루트 칠 로 나타내기도 한다.\n\n탐구하기의 활동 <sub alias=\"이번\">②</sub>에서 정사각형 BFGC의 넓이는 피타고라스 정리에 의하여\n <say-as interpret-as=\"characters\">x</say-as> <prosody rate=\"-15%\">제곱</prosody> 같다 사 더하기 구 같다 십삼 \n\n이고, 이때 x는 13의 양의 제곱근이므로 루트 십삼 이다.\n\n<sub alias=\"이번\">2.</sub><break time=\"400ms\"/> 다음 수의 제곱근을 구하시오.\n\n(1) 11\n(2) 칠 분의 일</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 13 span(s), ok: 13",
+       "(ssml) SUMMARY: 13 span(s), ok: 13"
+      ]
+     }
+    }
+   }
+  ],
+  "speech": {
+   "text": "한편, 양수와 음수를 제곱하면 항상 양수이므로 음수의 제곱근은 생각하지 않 는다. 또, 제곱하여 0이 되는 수는 0뿐이므로 0의 제곱근은 0이다.\n\n바로 확인 (1) 2 제곱 는 4, 마이너스 2 제곱 =4이므로 4의 제곱근은 2와 네모 이다.\n(2) 3 제곱 는 9, 마이너스 3 제곱 =9이므로 네모 의 제곱근은 3과 마이너스 3 이다.\n\n1. 다음 수의 제곱근을 구하시오.\n\n(1) 16\n(2) 36 분의 1\n\n기호 백리(root)\n를 뜻하는 라틴어 radix의\n첫 글자 r를 변형하여 만든\n것이다. 그리고 근호는 ‘제\n곱근을 나타내는 기호를 줄\n인말이다.\n일반적으로 양수의 제곱근은 양수와 음수 2개가 있고, 그 두 수의 절댓값은 서\n로 같다.\n양수a의제곱근중에서양수인것을양의제\n곱근, 음수인 것을 음의 제곱근이라 하고, 기호\nㄱ를 사용하여\n\n양의 제곱근을 루트 a ,\n음의 제곱근을 마이너스 루트 a \n\n로 나타낸다.\n\n이때 기호 루트 를 근호라고 하며, 루트 a 를 ‘제곱근 a’ 또는 ‘루트 a’라고 읽는다. 그리고 루트 a 와 마이너스 루트 a 를 한꺼번에 플러스마이너스 루트 a 로 나타내기도 한다.\n\n예를 들어 7의 제곱근은 루트 7 과 마이너스 루트 7 이고, 한꺼번에 플러스마이너스 루트 7 로 나타내기도 한다.\n\n탐구하기의 활동 ②에서 정사각형 BFGC의 넓이는 피타고라스 정리에 의하여\n x 제곱 같다 4 플러스 9 같다 13 \n\n이고, 이때 x는 13의 양의 제곱근이므로 루트 13 이다.\n\n2. 다음 수의 제곱근을 구하시오.\n\n(1) 11\n(2) 7 분의 1",
+   "ssml": null,
+   "strict_ok": true,
+   "summary": [
+    "[1] SUMMARY: 10 span(s), ok: 10",
+    "[1] (ssml) SUMMARY: 10 span(s), ok: 10",
+    "[2] SUMMARY: 13 span(s), ok: 13",
+    "[2] (ssml) SUMMARY: 13 span(s), ok: 13"
+   ],
+   "korean_present": true,
+   "formal": {
+    "text": "한편, 양수와 음수를 제곱하면 항상 양수이므로 음수의 제곱근은 생각하지 않 는다. 또, 제곱하여 0이 되는 수는 0뿐이므로 0의 제곱근은 0이다.\n\n바로 확인 (1) 2 제곱 는 4 콤마 마이너스 2 제곱 =4이므로 4의 제곱근은 2와 네모 이다.\n(2) 3 제곱 는 9 콤마 마이너스 3 제곱 =9이므로 네모 의 제곱근은 3과 마이너스 3 이다.\n\n1. 다음 수의 제곱근을 구하시오.\n\n(1) 16\n(2) 36 분의 1\n\n기호 백리(root)\n를 뜻하는 라틴어 radix의\n첫 글자 r를 변형하여 만든\n것이다. 그리고 근호는 ‘제\n곱근을 나타내는 기호를 줄\n인말이다.\n일반적으로 양수의 제곱근은 양수와 음수 2개가 있고, 그 두 수의 절댓값은 서\n로 같다.\n양수a의제곱근중에서양수인것을양의제\n곱근, 음수인 것을 음의 제곱근이라 하고, 기호\nㄱ를 사용하여\n\n양의 제곱근을 루트 a ,\n음의 제곱근을 마이너스 루트 a \n\n로 나타낸다.\n\n이때 기호 루트 를 근호라고 하며, 루트 a 를 ‘제곱근 a’ 또는 ‘루트 a’라고 읽는다. 그리고 루트 a 와 마이너스 루트 a 를 한꺼번에 플러스마이너스 루트 a 로 나타내기도 한다.\n\n예를 들어 7의 제곱근은 루트 7 과 마이너스 루트 7 이고, 한꺼번에 플러스마이너스 루트 7 로 나타내기도 한다.\n\n탐구하기의 활동 ②에서 정사각형 BFGC의 넓이는 피타고라스 정리에 의하여\n x 제곱 같다 4 더하기 9 같다 13 \n\n이고, 이때 x는 13의 양의 제곱근이므로 루트 13 이다.\n\n2. 다음 수의 제곱근을 구하시오.\n\n(1) 11\n(2) 7 분의 1",
+    "ssml": null,
+    "strict_ok": true,
+    "summary": []
+   }
+  }
+ },
+ "audio": {
+  "status": "ready",
+  "message": "음성이 준비되었습니다.",
+  "problems": [
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/b9a363a6d20191d3e217feef/1"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/b9a363a6d20191d3e217feef/2"
+   }
+  ],
+  "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/b9a363a6d20191d3e217feef"
+ },
+ "timings_s": {
+  "ocr": 24.45,
+  "speech": 0.56,
+  "tts": 1.4
+ }
+}

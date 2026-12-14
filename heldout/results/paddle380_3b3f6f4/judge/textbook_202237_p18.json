@@ -1,0 +1,37 @@
+{
+ "page": "textbook_202237_p18",
+ "labels": {
+  "A": "pipeline",
+  "B": "haiku",
+  "C": "opus"
+ },
+ "judge": "claude-fable-5-2",
+ "returned": {
+  "pipeline": true,
+  "haiku": true,
+  "opus": true
+ },
+ "problems": [
+  {
+   "number": "8",
+   "has_figure": false,
+   "grades": [
+    {
+     "system": "A",
+     "verdict": "wrong",
+     "note": "The page has part label (2) before root of 3/7, but it was read as '2 곱하기 루트 7 분의 3', turning the label into multiplication by 2."
+    },
+    {
+     "system": "B",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "system": "C",
+     "verdict": "ambiguous",
+     "note": "The page has the root over the whole fractions 3/7 and 5/7, but '루트 칠 분의 삼' could also be heard as 3 over root 7."
+    }
+   ]
+  }
+ ]
+}

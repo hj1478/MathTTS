@@ -16,9 +16,20 @@ and "1.23은" (a decimal) is not a number label. Every problem on a page is
 numbered the same way as the first one, so once the page uses "1.", a "3)"
 sub-item or a "3번 학생" line inside a problem is not a new problem either.
 
+A worksheet in sections ("7-1. 유리수와 순환소수", "7-2. 일차함수") starts its
+numbers again under each heading. So right after a section heading, and only
+there, a "1." opens a new problem although the number went down. Its label
+carries the section ("2-1": the first problem of the page's second section) so
+that labels stay unique on the page. A heading that starts further in than
+the problem's own first line ("조건" over a box of conditions, a note beside the
+problem) is not a section heading: when the numbers simply go on after it, the
+text under it stays with the problem it is in.
+
 Some books print the number with no mark at all ("34 삼차방정식 …"). That is
 only tried when the page has no marked numbers, since a bare number at the
-start of a line is much more often part of the text.
+start of a line is much more often part of the text. Last comes a number alone
+on the first line of a block (a textbook's exercises), and only if every such
+number has text under it.
 
 Pure, with no OCR or Modal import, so tests/test_problems.py can check it locally.
 """
@@ -44,12 +55,17 @@ BARE = re.compile(r"^\s*(\d{1,3})[ \t]+(?=[가-힣A-Za-z$(\[\\])"
                   r"km|cm|mm|m|kg|g|L|mL)(?![가-힣A-Za-z]))")
 
 
+# "3", "4 ☀☀☀": a number on a line of its own, with at most a row of marks
+# after it (a textbook's difficulty stars); the problem's text starts on the next line
+ALONE = re.compile(r"^\s*(\d{1,2})[ \t]*[^\w\s$\\(\[]{0,6}[ \t]*(?=\n|$)")
+
+
 def _label(text, bare=False):
     """(number, style) of the problem label a text starts with, or (None, None).
     The style is how it is written: "[]", ".", ")", "번" or "문제"; with `bare`,
     only a number with no mark counts (style "")."""
     if bare:
-        m = BARE.match(text or "")
+        m = (ALONE if bare == "alone" else BARE).match(text or "")
         return (int(m.group(1)), "") if m else (None, None)
     m = NUMBER.match(text or "")
     if not m:
@@ -62,18 +78,14 @@ def _label(text, bare=False):
     return int(word), "문제"
 
 
-def number_of(text):
-    """The problem number a block starts with, or None."""
-    return _label(text)[0]
-
-
-def _opens(text, last, style, bare=False):
+def _opens(text, last, style, bare=False, restart=False):
     """The label's (number, style) if text starts the next problem, else None:
-    the number goes up by at most MAX_JUMP and is written like the first one."""
+    the number goes up by at most MAX_JUMP and is written like the first one.
+    With `restart` (a section heading came just before), a 1 also opens."""
     n, st = _label(text, bare)
     if n is None or (style is not None and st != style):
         return None
-    if last is not None and not last < n <= last + MAX_JUMP:
+    if last is not None and not last < n <= last + MAX_JUMP and not (restart and n == 1):
         return None
     return n, st
 
@@ -96,21 +108,26 @@ def _merge(boxes):
     return out
 
 
-def _pieces(b, after, style, bare=False):
+def _pieces(b, after, style, bare=False, restart=False):
     """One block -> [(bbox, text)]: split where a line starts the next problem
     number. OCR sometimes runs the end of one problem and the start of the next
     into one block, or an intro ("[1~2] 다음을 읽고") and problem 1; the box is
     cut at the same line, in proportion."""
     text = (b.get("block_content") or "").strip()
     bbox = b["block_bbox"]
+    if bare == "alone":
+        # A number alone on a line inside a block is far more often data (a list
+        # of numbers, an answer) than a problem number: only a block's first line counts.
+        return [(bbox, text)]
     lines = text.split("\n")
     cuts, last = [0], after
     for i, line in enumerate(lines):
-        opened = _opens(line, last, style, bare)
+        opened = _opens(line, last, style, bare, restart)
         if opened:
             if i:
                 cuts.append(i)
             last, style = opened
+            restart = False
     if len(cuts) == 1:
         return [(bbox, text)]
     x0, y0, x1, y1 = bbox
@@ -132,14 +149,65 @@ def _owner(problems, bbox):
     if above:
         return problems[max(above)[1]]
     start = [p["boxes"][0] for p in problems]
+    # At the top of a column, above the first problem that starts there: it is
+    # the rest of the problem before that one, which began in the column before
+    # (its own text up here may be a figure, or nothing the OCR kept).
+    below = [(o[1], i) for i, o in enumerate(start)
+             if bbox[0] < o[2] and o[0] < bbox[2] and o[1] > bbox[1]]
+    if below and min(below)[1] > 0:
+        return problems[min(below)[1] - 1]
     return problems[min(range(len(problems)),
                         key=lambda i: abs(start[i][1] - bbox[1]) + abs(start[i][0] - bbox[0]))]
 
 
+def _rows(blocks):
+    """Blocks top to bottom, and left to right within a row: boxes whose middles
+    are within half a box height of the row's first one are one row."""
+    out, row = [], []
+    for b in sorted(blocks, key=lambda b: b["block_bbox"][1] + b["block_bbox"][3]):
+        x0, y0, x1, y1 = b["block_bbox"]
+        if row:
+            r = row[0]["block_bbox"]
+            if abs((y0 + y1) - (r[1] + r[3])) / 2 > 0.5 * min(y1 - y0, r[3] - r[1]):
+                out += sorted(row, key=lambda b: b["block_bbox"][0])
+                row = []
+        row.append(b)
+    return out + sorted(row, key=lambda b: b["block_bbox"][0])
+
+
+def _slot(at, bbox):
+    """Where a block outside the reading order goes among a problem's parts,
+    whose boxes are `at`: after the last part above it in its column (or to its
+    left on the same row), else before the first part below it in its column,
+    else at the end (the problem has nothing in this column)."""
+    mid = (bbox[1] + bbox[3]) / 2
+    col = [i for i, o in enumerate(at) if bbox[0] < o[2] and o[0] < bbox[2]]
+    row = [i for i, o in enumerate(at) if o[1] <= mid <= o[3] and o[0] < bbox[0]
+           and min(o[3], bbox[3]) - max(o[1], bbox[1]) > 0.5 * (bbox[3] - bbox[1])]
+    before = [i for i in col if (at[i][1] + at[i][3]) / 2 <= mid and at[i][1] <= bbox[1]] + row
+    if before:
+        return max(before) + 1
+    return min(col) if col else len(at)
+
+
 def split(res):
     """OCR result dict -> the page's problems; see _split. Marked numbers
-    ("1.", "2)") first, and bare ones ("34 삼차방정식") only if there are none."""
-    return _split(res) or _split(res, bare=True)
+    ("1.", "2)") first, bare ones ("34 삼차방정식") only if there are none, and
+    last a number alone on its line (a textbook's exercise page)."""
+    return _split(res) or _split(res, bare=True) or _split(res, bare="alone")
+
+
+# a heading that opens the answer key ("정답", "정답 및 해설", "Answer key")
+ANSWERS = re.compile(r"\s*(?:#+\s*)?(?:정답(?!률)|해답|모범\s*답안|answer\s*key|answers\b)", re.I)
+
+
+def _add(problem, pieces):
+    """Put (bbox, text) pieces at the end of a problem."""
+    for bbox, text in pieces:
+        problem["boxes"].append(bbox)
+        if text:
+            problem["parts"].append(text)
+            problem["at"].append(bbox)
 
 
 def _split(res, bare=False):
@@ -164,30 +232,84 @@ def _split(res, bare=False):
     loose = [b for b in blocks if b.get("block_order") is None]
     problems, lead = [], []  # lead: text before the first number
     last = style = None
+    restart, section = False, 1  # section: which run of numbers this is, from 1
+    pending = []  # (bbox, text) under a section heading, before its first number
+    left = 0       # the left edge of the line that opened the last problem
+    boxed = False  # the heading `pending` is under sits inside that problem
     for b in ordered:
-        for bbox, text in _pieces(b, last, style, bare):
-            opened = _opens(text, last, style, bare)
+        if (problems and b.get("block_label") == "paragraph_title"
+                and ANSWERS.match(b.get("block_content") or "")):
+            # the answer key: not read to someone still solving the problems
+            key = b["block_bbox"]
+            # nor is what lies under its heading outside the reading order (a
+            # table of answers): below the heading's top and not in a column left of it
+            loose = [o for o in loose
+                     if not (o["block_bbox"][1] >= key[1] and o["block_bbox"][2] > key[0])]
+            break
+        for bbox, text in _pieces(b, last, style, bare, restart):
+            opened = _opens(text, last, style, bare, restart)
             if opened:
+                if last is not None and opened[0] <= last:  # the numbers start again
+                    section += 1
+                elif boxed:
+                    # The numbers go on and the heading was indented: a box inside
+                    # the problem before ("조건", a note beside it), not a section.
+                    # The text under it is that problem's, not this one's.
+                    _add(problems[-1], pending)
+                    pending = []
                 last, style = opened
+                restart, boxed, left = False, False, bbox[0]
                 if bare:  # "34 삼차방정식" -> "34. 삼차방정식": heard as a number, then a pause
-                    text = BARE.sub(lambda m: f"{m.group(1)}. ", text, count=1)
-                problems.append({"label": str(last), "boxes": [bbox], "parts": [text]})
-            elif b.get("block_label") == "paragraph_title":
-                continue  # a section heading ("서술형"), not problem text
+                    text = (ALONE if bare == "alone" else BARE).sub(
+                        lambda m: f"{m.group(1)}. ", text, count=1)
+                problems.append({"label": str(last) if section == 1 else f"{section}-{last}",
+                                 "boxes": [b_ for b_, _ in pending] + [bbox],
+                                 "parts": [t for _, t in pending if t] + [text],
+                                 "at": [b_ for b_, t in pending if t] + [bbox]})
+                pending = []
+            elif b.get("block_label") == "paragraph_title" and bare != "alone":
+                # a section heading ("서술형", "7-2. 일차함수"), not problem text;
+                # the numbers may start again under it
+                if problems and not restart:
+                    # a section heading starts at the problems' left edge or left
+                    # of it; one that starts further in is part of the problem
+                    boxed = b["block_bbox"][0] > left + 0.02 * w
+                restart = bool(problems)
+                continue
+            elif restart:
+                # the section's own introduction ("표기 대상: …"): it goes with the
+                # section's first problem, not with the last one of the section before
+                pending.append((bbox, text))
             elif problems:
                 problems[-1]["boxes"].append(bbox)
                 if text:
                     problems[-1]["parts"].append(text)
+                    problems[-1]["at"].append(bbox)
             else:
                 lead.append((bbox, text))
     if len(problems) < 2:
         return []
-    for b in loose:
-        p = _owner(problems, b["block_bbox"])
+    if bare == "alone" and not all(len(p["parts"]) > 1 or "\n" in p["parts"][0].strip()
+                                   for p in problems):
+        # A number with nothing under it is a number in the problem ("12", "15"
+        # in the cells of a table), not a problem: the page is read as one piece.
+        return []
+    _add(problems[-1], pending)  # a heading with no numbered problem under it
+    # top to bottom, and left to right along a row, so that several of them
+    # that land in one problem ("① 4", "② 5", … under a figure) keep their order
+    loose = _rows(loose)
+    owners = [_owner(problems, b["block_bbox"]) for b in loose]  # before any of them is placed
+    for b, p in zip(loose, owners):
         p["boxes"].append(b["block_bbox"])
         text = (b.get("block_content") or "").strip()
-        if text and not text.startswith("<"):  # an HTML table is not read aloud
-            p["parts"].append(text)
+        # A table's cells are problem data (a frequency table, a number list): its
+        # HTML goes along and normalize.py turns it into cell text, one line per
+        # row, as it does for a page read whole. Other markup ("<div><img>") is
+        # figure scaffolding and stays out.
+        if text and (not text.startswith("<") or b.get("block_label") == "table"):
+            i = _slot(p["at"], b["block_bbox"])
+            p["parts"].insert(i, text)
+            p["at"].insert(i, b["block_bbox"])
     # Text before the first number ("[1~3] 다음을 읽고 …") is read with problem 1.
     if lead:
         problems[0]["boxes"][:0] = [b for b, _ in lead]

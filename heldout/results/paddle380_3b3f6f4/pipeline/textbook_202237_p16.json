@@ -1,0 +1,191 @@
+{
+ "stages": {
+  "ocr": {
+   "text": "25의 제곱근을 근호를 사용하여 나타내면  $ \\sqrt{25} $와  $ -\\sqrt{25} $이고, 25의 양의 제곱근은 5, 음의 제곱근은 -5이므로\n\n $ \\sqrt{25}=5, -\\sqrt{25}=-5 $\n\n임을 알 수 있다.\n\n이와 같이 근호 안의 수가 어떤 유리수의 제곱이면 근호를 사용하지 않고 나타낼 수 있다.\n\n하편 0의 제곱근은 0이므로  $ \\sqrt{0}=0 $이다\n\n한편, 0의 제곱근은 0이므로  $ \\sqrt{0}=0 $이다.\n\n3. 다음수를근호를사용하지않고나타내시오.\n\n(1) $ \\sqrt{4} $ (2) $ -\\sqrt{0.16} $\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_154_778_337_1025.jpg\" alt=\"Image\" width=\"11%\" /></div>\n\n\n11쪽의정답을찾을수있겠군!\n\n4. 오른쪽 그림과 같이 한 변의 길이가 1인 정사각형의 넓이를 두 배로 늘렸\n\n을때,큰정사각형의한변의길이를구하시오.\n\n\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_1259_784_1462_989.jpg\" alt=\"Image\" width=\"12%\" /></div>\n\n\n5. 다음 제곱근에 대한 쿼츠를 푸시오.\n\n(1) 5의 음의 제곱근은  $ -\\sqrt{5} $이다.\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_589_1178_745_1285.jpg\" alt=\"Image\" width=\"9%\" /></div>\n\n\n(2) 제곱근 10은 ±√10이다.\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_1050_1177_1210_1285.jpg\" alt=\"Image\" width=\"9%\" /></div>\n\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_153_1357_216_1419.jpg\" alt=\"Image\" width=\"3%\" /></div>\n\n\n## 제곱근에는 어떤 성질이 있을까?\n\n## 탐구하기\n\n다음은 어떤 수와 그 수의 제곱근을 나타낸 표이다. 물음에 답하여 보자.\n\n\n<table border=1 style='margin: auto; word-wrap: break-word;'><tr><td style='text-align: center; word-wrap: break-word;'>a</td><td style='text-align: center; word-wrap: break-word;'>6</td><td style='text-align: center; word-wrap: break-word;'>9</td><td style='text-align: center; word-wrap: break-word;'>13</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>a의 양의 제곱근</td><td style='text-align: center; word-wrap: break-word;'>√6</td><td style='text-align: center; word-wrap: break-word;'></td><td style='text-align: center; word-wrap: break-word;'></td></tr><tr><td style='text-align: center; word-wrap: break-word;'>a의 음의 제곱근</td><td style='text-align: center; word-wrap: break-word;'></td><td style='text-align: center; word-wrap: break-word;'>-3</td><td style='text-align: center; word-wrap: break-word;'></td></tr></table>\n\n활동\n\n표를 완성하여 보자.\n\n\n\n활동 ②\n\n활동 1에서 구한 제곱근을 각각 제곱하면 어떤 수가 되는지 말하여 보자.\n\n"
+  },
+  "normalized": {
+   "text": "25의 제곱근을 근호를 사용하여 나타내면  $\\sqrt{25}$와  $-\\sqrt{25}$이고, 25의 양의 제곱근은 5, 음의 제곱근은 $-5$이므로\n\n $\\sqrt{25}=5, -\\sqrt{25}=-5$\n\n임을 알 수 있다.\n\n이와 같이 근호 안의 수가 어떤 유리수의 제곱이면 근호를 사용하지 않고 나타낼 수 있다.\n\n하편 0의 제곱근은 0이므로  $\\sqrt{0}=0$이다\n\n한편, 0의 제곱근은 0이므로  $\\sqrt{0}=0$이다.\n\n3. 다음수를근호를사용하지않고나타내시오.\n\n(1) $\\sqrt{4}$ (2) $-\\sqrt{0.16}$\n\n   \n\n\n11쪽의정답을찾을수있겠군!\n\n4. 오른쪽 그림과 같이 한 변의 길이가 1인 정사각형의 넓이를 두 배로 늘렸\n\n을때,큰정사각형의한변의길이를구하시오.\n\n\n\n   \n\n\n5. 다음 제곱근에 대한 쿼츠를 푸시오.\n\n(1) 5의 음의 제곱근은  $-\\sqrt{5}$이다.\n\n   \n\n\n(2) 제곱근 10은 $\\pm \\sqrt{10}$이다.\n\n   \n\n\n   \n\n\n제곱근에는 어떤 성질이 있을까?\n\n탐구하기\n\n다음은 어떤 수와 그 수의 제곱근을 나타낸 표이다. 물음에 답하여 보자.\n\n\n\n\na, 6, 9, 13\n\na의 양의 제곱근, $\\sqrt{6}$, 빈칸, 빈칸\n\na의 음의 제곱근, 빈칸, $-3$\n\n\n\n활동\n\n표를 완성하여 보자.\n\n\n\n활동 ②\n\n활동 1에서 구한 제곱근을 각각 제곱하면 어떤 수가 되는지 말하여 보자.\n\n"
+  },
+  "math_spans": [
+   {
+    "source": "$\\sqrt{25}$",
+    "latex": "\\sqrt{25}",
+    "display": false
+   },
+   {
+    "source": "$-\\sqrt{25}$",
+    "latex": "-\\sqrt{25}",
+    "display": false
+   },
+   {
+    "source": "$-5$",
+    "latex": "-5",
+    "display": false
+   },
+   {
+    "source": "$\\sqrt{25}=5, -\\sqrt{25}=-5$",
+    "latex": "\\sqrt{25}=5, -\\sqrt{25}=-5",
+    "display": false
+   },
+   {
+    "source": "$\\sqrt{0}=0$",
+    "latex": "\\sqrt{0}=0",
+    "display": false
+   },
+   {
+    "source": "$\\sqrt{4}$",
+    "latex": "\\sqrt{4}",
+    "display": false
+   },
+   {
+    "source": "$-\\sqrt{0.16}$",
+    "latex": "-\\sqrt{0.16}",
+    "display": false
+   },
+   {
+    "source": "$-\\sqrt{5}$",
+    "latex": "-\\sqrt{5}",
+    "display": false
+   },
+   {
+    "source": "$\\pm \\sqrt{10}$",
+    "latex": "\\pm \\sqrt{10}",
+    "display": false
+   },
+   {
+    "source": "$\\sqrt{6}$",
+    "latex": "\\sqrt{6}",
+    "display": false
+   },
+   {
+    "source": "$-3$",
+    "latex": "-3",
+    "display": false
+   }
+  ],
+  "problems": [
+   {
+    "label": "3",
+    "boxes": [
+     [
+      0.0931,
+      0.3592,
+      0.2037,
+      0.4732
+     ],
+     [
+      0.2279,
+      0.0808,
+      0.8845,
+      0.4566
+     ]
+    ],
+    "normalized": {
+     "text": "25의 제곱근을 근호를 사용하여 나타내면  $\\sqrt{25}$와  $-\\sqrt{25}$이고, 25의 양의 제곱근은 5, 음의 제곱근은 $-5$이므로\n $\\sqrt{25}=5, -\\sqrt{25}=-5$\n임을 알 수 있다.\n이와 같이 근호 안의 수가 어떤 유리수의 제곱이면 근호를 사용하지 않고 나타낼 수 있다.\n하편 0의 제곱근은 0이므로  $\\sqrt{0}=0$이다\n\n한편, 0의 제곱근은 0이므로  $\\sqrt{0}=0$이다.\n\n3. 다음수를근호를사용하지않고나타내시오.\n(1) $\\sqrt{4}$ (2) $-\\sqrt{0.16}$\n\n11쪽의정답을찾을수있겠군!"
+    },
+    "speech": {
+     "text": "25의 제곱근을 근호를 사용하여 나타내면 루트 25 와 마이너스 루트 25 이고, 25의 양의 제곱근은 5, 음의 제곱근은 마이너스 5 이므로\n 루트 25 는 5, 마이너스 루트 25 는 마이너스 5 \n임을 알 수 있다.\n이와 같이 근호 안의 수가 어떤 유리수의 제곱이면 근호를 사용하지 않고 나타낼 수 있다.\n하편 0의 제곱근은 0이므로 루트 0 은 0 이다\n\n한편, 0의 제곱근은 0이므로 루트 0 은 0 이다.\n\n3. 다음수를근호를사용하지않고나타내시오.\n(1) 루트 4 (2) 마이너스 루트 0.16 \n\n11쪽의정답을찾을수있겠군!",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\">25의 제곱근을 근호를 사용하여 나타내면 루트 이십오 와 마이너스 루트 이십오 이고, 25의 양의 제곱근은 5, 음의 제곱근은 마이너스 오 이므로\n 루트 이십오 는 오 <break time=\"250ms\"/>, <break time=\"250ms\"/> 마이너스 루트 이십오 는 마이너스 오 \n임을 알 수 있다.\n이와 같이 근호 안의 수가 어떤 유리수의 제곱이면 근호를 사용하지 않고 나타낼 수 있다.\n하편 0의 제곱근은 0이므로 루트 영 은 영 이다\n\n한편, 0의 제곱근은 0이므로 루트 영 은 영 이다.\n\n<sub alias=\"삼번\">3.</sub><break time=\"400ms\"/> 다음수를근호를사용하지않고나타내시오.\n(1) 루트 사 (2) 마이너스 루트 영 점 일 육 \n\n11쪽의정답을찾을수있겠군!</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 8 span(s), ok: 8",
+      "(ssml) SUMMARY: 8 span(s), ok: 8"
+     ],
+     "formal": {
+      "text": "25의 제곱근을 근호를 사용하여 나타내면 루트 25 와 마이너스 루트 25 이고, 25의 양의 제곱근은 5, 음의 제곱근은 마이너스 5 이므로\n 루트 25 는 5 콤마 마이너스 루트 25 는 마이너스 5 \n임을 알 수 있다.\n이와 같이 근호 안의 수가 어떤 유리수의 제곱이면 근호를 사용하지 않고 나타낼 수 있다.\n하편 0의 제곱근은 0이므로 루트 0 은 0 이다\n\n한편, 0의 제곱근은 0이므로 루트 0 은 0 이다.\n\n3. 다음수를근호를사용하지않고나타내시오.\n(1) 루트 4 (2) 마이너스 루트 0.16 \n\n11쪽의정답을찾을수있겠군!",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\">25의 제곱근을 근호를 사용하여 나타내면 루트 이십오 와 마이너스 루트 이십오 이고, 25의 양의 제곱근은 5, 음의 제곱근은 마이너스 오 이므로\n 루트 이십오 는 오 <break time=\"250ms\"/> 콤마 <break time=\"250ms\"/> 마이너스 루트 이십오 는 마이너스 오 \n임을 알 수 있다.\n이와 같이 근호 안의 수가 어떤 유리수의 제곱이면 근호를 사용하지 않고 나타낼 수 있다.\n하편 0의 제곱근은 0이므로 루트 영 은 영 이다\n\n한편, 0의 제곱근은 0이므로 루트 영 은 영 이다.\n\n<sub alias=\"삼번\">3.</sub><break time=\"400ms\"/> 다음수를근호를사용하지않고나타내시오.\n(1) 루트 사 (2) 마이너스 루트 영 점 일 육 \n\n11쪽의정답을찾을수있겠군!</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 8 span(s), ok: 8",
+       "(ssml) SUMMARY: 8 span(s), ok: 8"
+      ]
+     }
+    }
+   },
+   {
+    "label": "4",
+    "boxes": [
+     [
+      0.0925,
+      0.3703,
+      0.2007,
+      0.6551
+     ]
+    ],
+    "normalized": {
+     "text": "4. 오른쪽 그림과 같이 한 변의 길이가 1인 정사각형의 넓이를 두 배로 늘렸\n을때,큰정사각형의한변의길이를구하시오."
+    },
+    "speech": {
+     "text": "4. 오른쪽 그림과 같이 한 변의 길이가 1인 정사각형의 넓이를 두 배로 늘렸\n을때,큰정사각형의한변의길이를구하시오.",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"사번\">4.</sub><break time=\"400ms\"/> 오른쪽 그림과 같이 한 변의 길이가 1인 정사각형의 넓이를 두 배로 늘렸\n을때,큰정사각형의한변의길이를구하시오.</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 0 span(s), ok: 0",
+      "(ssml) SUMMARY: 0 span(s), ok: 0"
+     ],
+     "formal": {
+      "text": "4. 오른쪽 그림과 같이 한 변의 길이가 1인 정사각형의 넓이를 두 배로 늘렸\n을때,큰정사각형의한변의길이를구하시오.",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"사번\">4.</sub><break time=\"400ms\"/> 오른쪽 그림과 같이 한 변의 길이가 1인 정사각형의 넓이를 두 배로 늘렸\n을때,큰정사각형의한변의길이를구하시오.</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 0 span(s), ok: 0",
+       "(ssml) SUMMARY: 0 span(s), ok: 0"
+      ]
+     }
+    }
+   },
+   {
+    "label": "5",
+    "boxes": [
+     [
+      0.2068,
+      0.4866,
+      0.8476,
+      0.8846
+     ]
+    ],
+    "normalized": {
+     "text": "5. 다음 제곱근에 대한 쿼츠를 푸시오.\n\n(1) 5의 음의 제곱근은  $-\\sqrt{5}$이다.\n\n(2) 제곱근 10은 $\\pm \\sqrt{10}$이다.\n\n다음은 어떤 수와 그 수의 제곱근을 나타낸 표이다. 물음에 답하여 보자.\n\n\n\na, 6, 9, 13\n\na의 양의 제곱근, $\\sqrt{6}$, 빈칸, 빈칸\n\na의 음의 제곱근, 빈칸, $-3$\n\n\n\n활동\n표를 완성하여 보자.\n\n활동 ②\n활동 1에서 구한 제곱근을 각각 제곱하면 어떤 수가 되는지 말하여 보자."
+    },
+    "speech": {
+     "text": "5. 다음 제곱근에 대한 쿼츠를 푸시오.\n\n(1) 5의 음의 제곱근은 마이너스 루트 5 이다.\n\n(2) 제곱근 10은 플러스마이너스 루트 10 이다.\n\n다음은 어떤 수와 그 수의 제곱근을 나타낸 표이다. 물음에 답하여 보자.\n\n\n\na, 6, 9, 13\n\na의 양의 제곱근, 루트 6 , 빈칸, 빈칸\n\na의 음의 제곱근, 빈칸, 마이너스 3 \n\n\n\n활동\n표를 완성하여 보자.\n\n활동 ②\n활동 1에서 구한 제곱근을 각각 제곱하면 어떤 수가 되는지 말하여 보자.",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"오번\">5.</sub><break time=\"400ms\"/> 다음 제곱근에 대한 쿼츠를 푸시오.\n\n(1) 5의 음의 제곱근은 마이너스 루트 오 이다.\n\n(2) 제곱근 10은 플러스마이너스 루트 십 이다.\n\n다음은 어떤 수와 그 수의 제곱근을 나타낸 표이다. 물음에 답하여 보자.\n\n\n\na, 6, 9, 13\n\na의 양의 제곱근, 루트 육 , 빈칸, 빈칸\n\na의 음의 제곱근, 빈칸, 마이너스 삼 \n\n\n\n활동\n표를 완성하여 보자.\n\n활동 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/>\n활동 1에서 구한 제곱근을 각각 제곱하면 어떤 수가 되는지 말하여 보자.</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 4 span(s), ok: 4",
+      "(ssml) SUMMARY: 4 span(s), ok: 4"
+     ],
+     "formal": {
+      "text": "5. 다음 제곱근에 대한 쿼츠를 푸시오.\n\n(1) 5의 음의 제곱근은 마이너스 루트 5 이다.\n\n(2) 제곱근 10은 플러스마이너스 루트 10 이다.\n\n다음은 어떤 수와 그 수의 제곱근을 나타낸 표이다. 물음에 답하여 보자.\n\n\n\na, 6, 9, 13\n\na의 양의 제곱근, 루트 6 , 빈칸, 빈칸\n\na의 음의 제곱근, 빈칸, 마이너스 3 \n\n\n\n활동\n표를 완성하여 보자.\n\n활동 ②\n활동 1에서 구한 제곱근을 각각 제곱하면 어떤 수가 되는지 말하여 보자.",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"오번\">5.</sub><break time=\"400ms\"/> 다음 제곱근에 대한 쿼츠를 푸시오.\n\n(1) 5의 음의 제곱근은 마이너스 루트 오 이다.\n\n(2) 제곱근 10은 플러스마이너스 루트 십 이다.\n\n다음은 어떤 수와 그 수의 제곱근을 나타낸 표이다. 물음에 답하여 보자.\n\n\n\na, 6, 9, 13\n\na의 양의 제곱근, 루트 육 , 빈칸, 빈칸\n\na의 음의 제곱근, 빈칸, 마이너스 삼 \n\n\n\n활동\n표를 완성하여 보자.\n\n활동 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/>\n활동 1에서 구한 제곱근을 각각 제곱하면 어떤 수가 되는지 말하여 보자.</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 4 span(s), ok: 4",
+       "(ssml) SUMMARY: 4 span(s), ok: 4"
+      ]
+     }
+    }
+   }
+  ],
+  "speech": {
+   "text": "25의 제곱근을 근호를 사용하여 나타내면 루트 25 와 마이너스 루트 25 이고, 25의 양의 제곱근은 5, 음의 제곱근은 마이너스 5 이므로\n 루트 25 는 5, 마이너스 루트 25 는 마이너스 5 \n임을 알 수 있다.\n이와 같이 근호 안의 수가 어떤 유리수의 제곱이면 근호를 사용하지 않고 나타낼 수 있다.\n하편 0의 제곱근은 0이므로 루트 0 은 0 이다\n\n한편, 0의 제곱근은 0이므로 루트 0 은 0 이다.\n\n3. 다음수를근호를사용하지않고나타내시오.\n(1) 루트 4 (2) 마이너스 루트 0.16 \n\n11쪽의정답을찾을수있겠군!\n\n4. 오른쪽 그림과 같이 한 변의 길이가 1인 정사각형의 넓이를 두 배로 늘렸\n을때,큰정사각형의한변의길이를구하시오.\n\n5. 다음 제곱근에 대한 쿼츠를 푸시오.\n\n(1) 5의 음의 제곱근은 마이너스 루트 5 이다.\n\n(2) 제곱근 10은 플러스마이너스 루트 10 이다.\n\n다음은 어떤 수와 그 수의 제곱근을 나타낸 표이다. 물음에 답하여 보자.\n\n\n\na, 6, 9, 13\n\na의 양의 제곱근, 루트 6 , 빈칸, 빈칸\n\na의 음의 제곱근, 빈칸, 마이너스 3 \n\n\n\n활동\n표를 완성하여 보자.\n\n활동 ②\n활동 1에서 구한 제곱근을 각각 제곱하면 어떤 수가 되는지 말하여 보자.",
+   "ssml": null,
+   "strict_ok": true,
+   "summary": [
+    "[3] SUMMARY: 8 span(s), ok: 8",
+    "[3] (ssml) SUMMARY: 8 span(s), ok: 8",
+    "[4] SUMMARY: 0 span(s), ok: 0",
+    "[4] (ssml) SUMMARY: 0 span(s), ok: 0",
+    "[5] SUMMARY: 4 span(s), ok: 4",
+    "[5] (ssml) SUMMARY: 4 span(s), ok: 4"
+   ],
+   "korean_present": true,
+   "formal": {
+    "text": "25의 제곱근을 근호를 사용하여 나타내면 루트 25 와 마이너스 루트 25 이고, 25의 양의 제곱근은 5, 음의 제곱근은 마이너스 5 이므로\n 루트 25 는 5 콤마 마이너스 루트 25 는 마이너스 5 \n임을 알 수 있다.\n이와 같이 근호 안의 수가 어떤 유리수의 제곱이면 근호를 사용하지 않고 나타낼 수 있다.\n하편 0의 제곱근은 0이므로 루트 0 은 0 이다\n\n한편, 0의 제곱근은 0이므로 루트 0 은 0 이다.\n\n3. 다음수를근호를사용하지않고나타내시오.\n(1) 루트 4 (2) 마이너스 루트 0.16 \n\n11쪽의정답을찾을수있겠군!\n\n4. 오른쪽 그림과 같이 한 변의 길이가 1인 정사각형의 넓이를 두 배로 늘렸\n을때,큰정사각형의한변의길이를구하시오.\n\n5. 다음 제곱근에 대한 쿼츠를 푸시오.\n\n(1) 5의 음의 제곱근은 마이너스 루트 5 이다.\n\n(2) 제곱근 10은 플러스마이너스 루트 10 이다.\n\n다음은 어떤 수와 그 수의 제곱근을 나타낸 표이다. 물음에 답하여 보자.\n\n\n\na, 6, 9, 13\n\na의 양의 제곱근, 루트 6 , 빈칸, 빈칸\n\na의 음의 제곱근, 빈칸, 마이너스 3 \n\n\n\n활동\n표를 완성하여 보자.\n\n활동 ②\n활동 1에서 구한 제곱근을 각각 제곱하면 어떤 수가 되는지 말하여 보자.",
+    "ssml": null,
+    "strict_ok": true,
+    "summary": []
+   }
+  }
+ }
+}

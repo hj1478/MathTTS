@@ -1,0 +1,29 @@
+# 2026-12-12 20:05:14 cap 4.0 GB  cmd: venv/bin/python scripts/direct_claude.py read --run heldout1 --model claude-haiku-5-5 --limit 2
+20:05:15 peak_rss_mb=66 | [direct] run heldout1  route direct-claude-haiku-5-5  2 page(s)
+20:05:26 peak_rss_mb=109 |    1/2 kice_2024_2_middle_math_p01.png  11 problem(s)  in 5,178 / out 2,630 tok  11 s
+20:05:35 peak_rss_mb=112 |    2/2 kice_2024_2_middle_math_p02.png  9 problem(s)  in 5,178 / out 2,452 tok  9 s
+# exit 0  run_peak_rss_mb=112
+# 2026-12-14 00:05:00 cap 4.0 GB  cmd: venv/bin/python scripts/direct_claude.py read --run heldout1 --model claude-haiku-5-5 --limit 21
+00:05:01 peak_rss_mb=66 | [direct] run heldout1  route direct-claude-haiku-5-5  21 page(s)
+00:05:01 peak_rss_mb=0 |    1/21 kice_2024_2_middle_math_p01.png  already read
+00:05:01 peak_rss_mb=0 |    2/21 kice_2024_2_middle_math_p02.png  already read
+00:05:12 peak_rss_mb=108 |    3/21 kice_2025_1_high_math_p01.png  10 problem(s)  in 5,178 / out 2,540 tok  11 s
+00:05:22 peak_rss_mb=111 |    4/21 kice_2025_1_high_math_p02.png  10 problem(s)  in 5,178 / out 2,715 tok  10 s
+00:05:32 peak_rss_mb=115 |    5/21 kice_2025_2_middle_math_p01.png  10 problem(s)  in 5,178 / out 2,551 tok  10 s
+00:05:41 peak_rss_mb=116 |    6/21 kice_2025_2_middle_math_p02.png  10 problem(s)  in 5,178 / out 2,311 tok  9 s
+00:05:56 peak_rss_mb=117 |    7/21 kice_2026_1_middle_math_p01.png  10 problem(s)  in 5,178 / out 3,151 tok  15 s
+00:06:05 peak_rss_mb=117 |    8/21 kice_2026_1_middle_math_p02.png  10 problem(s)  in 5,178 / out 2,548 tok  10 s
+00:06:18 peak_rss_mb=117 |    9/21 kice_2026_2_high_math_p01.png  11 problem(s)  in 5,178 / out 2,897 tok  12 s
+00:06:28 peak_rss_mb=119 |   10/21 kice_2026_2_high_math_p02.png  9 problem(s)  in 5,178 / out 2,347 tok  10 s
+00:06:39 peak_rss_mb=119 |   11/21 kice_2026_2_middle_math_p01.png  11 problem(s)  in 5,178 / out 2,786 tok  12 s
+00:06:49 peak_rss_mb=119 |   12/21 kice_2026_2_middle_math_p02.png  9 problem(s)  in 5,178 / out 2,090 tok  9 s
+00:06:51 peak_rss_mb=119 |   13/21 textbook_202237_p12.png  4 problem(s)  in 5,102 / out 432 tok  3 s
+00:06:58 peak_rss_mb=134 |   14/21 textbook_202237_p13.png  1 problem(s)  in 5,102 / out 1,356 tok  7 s
+00:07:04 peak_rss_mb=134 |   15/21 textbook_202237_p14.png  2 problem(s)  in 5,102 / out 1,157 tok  6 s
+00:07:07 peak_rss_mb=134 |   16/21 textbook_202237_p15.png  2 problem(s)  in 5,102 / out 275 tok  3 s
+00:07:14 peak_rss_mb=134 |   17/21 textbook_202237_p16.png  4 problem(s)  in 5,102 / out 1,400 tok  6 s
+00:07:20 peak_rss_mb=134 |   18/21 textbook_202237_p17.png  2 problem(s)  in 5,102 / out 1,167 tok  6 s
+00:07:23 peak_rss_mb=120 |   19/21 textbook_202237_p18.png  1 problem(s)  in 5,102 / out 492 tok  4 s
+00:07:27 peak_rss_mb=120 |   20/21 textbook_202237_p19.png  1 problem(s)  in 5,102 / out 642 tok  4 s
+00:07:37 peak_rss_mb=120 |   21/21 textbook_202237_p20.png  6 problem(s)  in 5,102 / out 2,242 tok  10 s
+# exit 0  run_peak_rss_mb=134

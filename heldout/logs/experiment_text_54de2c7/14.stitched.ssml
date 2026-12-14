@@ -1,0 +1,1 @@
+<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="ko-KR"><voice name="ko-KR-SunHiNeural"><prosody rate="-15%"><sub alias="십사번">14.</sub><break time="400ms"/> 이 <say-as interpret-as="characters">x</say-as> <break time="250ms"/> 마이너스 일 의 절댓값 은 오 이하 를 만족하는 정수 <say-as interpret-as="characters">x</say-as> 의 개수를 구하시오.</prosody></voice></speak>

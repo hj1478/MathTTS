@@ -1,0 +1,354 @@
+{
+ "id": "8a0ec202aa2796b95328147e",
+ "status": "done",
+ "stage": null,
+ "stage_status": {
+  "ocr": "done",
+  "normalize": "done",
+  "speech": "done",
+  "tts": "done"
+ },
+ "created_at": 1797090996,
+ "expires_at": 1797177396,
+ "stages": {
+  "ocr": {
+   "text": "탐구하기에서√6과 —√6은 6의 제곱근이므로\n\n $$ (\\sqrt{6})^{2}{=}6,(-\\sqrt{6})^{2}{=}6 $$ \n\n이다.\n\n또,  $ 3^{2}=9, (-3)^{2}=9 $이고, 9의 양의 제곱근은 3이므로  $ \\sqrt{9}=3 $이다. 즉,\n\n $$ \\sqrt{3^{2}}=\\sqrt{9}=3,\\sqrt{(-3)^{2}}=\\sqrt{9}=3 $$ \n\n이다.\n\n## 일반적으로 다음이 성립한다\n\n## →제곱근의 성질\n\na>0일 때,\n\n1.  $ (\\sqrt{a})^{2}=a, (-\\sqrt{a})^{2}=a $\n\n2.  $ \\sqrt{a^{2}}=a $,  $ \\sqrt{(-a)^{2}}=a $\n\n### 6. 다음 값을 구하시오\n\n(1)\n\n $$ \\left(\\sqrt{3}\\right)^{2} $$ \n\n(2) $ \\left(-\\sqrt{\\frac{2}{3}}\\right)^{2} $\n\n(3)\n\n $$ \\sqrt{0.3^{2}} $$ \n\n(4) $ \\sqrt{(-17)^{2}} $\n\n## 함께해 보기 1\n\n### 다음은 제곱근의 성질을 이용하여 주어진 식을 계산하는 과정이다. □ 안에 알맞은 수를 써넣어 보자\n\n(1)\n\n $$ (\\sqrt{3})^{2}+\\sqrt{(-4)^{2}} $$ \n\n $$ (\\sqrt{3})^{2}=\\Box, $$ \n\n(2) $ \\sqrt{64}-(-\\sqrt{5})^{2} $\n\n $ \\sqrt{64}=\\sqrt{8^2}=\\boxed{\\boxed{2}} $,\n\n $$ \\sqrt{(-4)^{2}}= 囗  이旦로 $$ \n\n $ (-\\sqrt{5})^2 = \\boxed{0} $\n\n $$ (\\sqrt{3})^{2}+\\sqrt{(-4)^{2}}=☐ $$ \n\n $$ \\sqrt{64}-(-\\sqrt{5})^{2}=☐ $$ \n\n### 7. 다음을 계산하시오\n\n(1)  $ (\\sqrt{2})^2 + (-\\sqrt{11})^2 $\n\n(2) $ \\sqrt{7^{2}}-\\sqrt{(-3)^{2}} $\n\n(3)\n\n $$ \\sqrt{1.44}\\times\\sqrt{\\left(-\\frac{1}{3}\\right)^{2}} $$ \n\n(4)\n\n $$ \\sqrt{\\left(\\frac{2}{3}\\right)^{2}}\\div\\sqrt{4} $$ "
+  },
+  "normalized": {
+   "text": "탐구하기에서$\\sqrt{6}$과 —$\\sqrt{6}$은 6의 제곱근이므로\n\n $$(\\sqrt{6})^2{=}6,(-\\sqrt{6})^2{=}6$$ \n\n이다.\n\n또,  $3^2=9, (-3)^2=9$이고, 9의 양의 제곱근은 3이므로  $\\sqrt{9}=3$이다. 즉,\n\n $$\\sqrt{3^2}=\\sqrt{9}=3,\\sqrt{(-3)^2}=\\sqrt{9}=3$$ \n\n이다.\n\n일반적으로 다음이 성립한다\n\n$\\to$제곱근의 성질\n\n$a>0$일 때,\n\n1.  $(\\sqrt{a})^2=a, (-\\sqrt{a})^2=a$\n\n2.  $\\sqrt{a^2}=a$,  $\\sqrt{(-a)^2}=a$\n\n6. 다음 값을 구하시오\n\n(1)\n\n $$\\left(\\sqrt{3}\\right)^2$$ \n\n(2) $\\left(-\\sqrt{\\frac{2}{3}}\\right)^2$\n\n(3)\n\n $$\\sqrt{0.3^2}$$ \n\n(4) $\\sqrt{(-17)^2}$\n\n함께해 보기 1\n\n다음은 제곱근의 성질을 이용하여 주어진 식을 계산하는 과정이다. $\\Box$ 안에 알맞은 수를 써넣어 보자\n\n(1)\n\n $$(\\sqrt{3})^2+\\sqrt{(-4)^2}$$ \n\n $$(\\sqrt{3})^2=\\Box,$$ \n\n(2) $\\sqrt{64}-(-\\sqrt{5})^2$\n\n $\\sqrt{64}=\\sqrt{8^2}=\\boxed{\\Box 2}$,\n\n $$\\sqrt{(-4)^2}= 囗 이旦로$$ \n\n $(-\\sqrt{5})^2 = \\Box 0$\n\n $$(\\sqrt{3})^2+\\sqrt{(-4)^2}=\\Box$$ \n\n $$\\sqrt{64}-(-\\sqrt{5})^2=\\Box$$ \n\n7. 다음을 계산하시오\n\n(1)  $(\\sqrt{2})^2 + (-\\sqrt{11})^2$\n\n(2) $\\sqrt{7^2}-\\sqrt{(-3)^2}$\n\n(3)\n\n $$\\sqrt{1.44}\\times\\sqrt{\\left(-\\frac{1}{3}\\right)^2}$$ \n\n(4)\n\n $$\\sqrt{\\left(\\frac{2}{3}\\right)^2}\\div\\sqrt{4}$$ "
+  },
+  "math_spans": [
+   {
+    "source": "$\\sqrt{6}$",
+    "latex": "\\sqrt{6}",
+    "display": false
+   },
+   {
+    "source": "$$(\\sqrt{6})^2{=}6,(-\\sqrt{6})^2{=}6$$",
+    "latex": "(\\sqrt{6})^2{=}6,(-\\sqrt{6})^2{=}6",
+    "display": true
+   },
+   {
+    "source": "$3^2=9, (-3)^2=9$",
+    "latex": "3^2=9, (-3)^2=9",
+    "display": false
+   },
+   {
+    "source": "$\\sqrt{9}=3$",
+    "latex": "\\sqrt{9}=3",
+    "display": false
+   },
+   {
+    "source": "$$\\sqrt{3^2}=\\sqrt{9}=3,\\sqrt{(-3)^2}=\\sqrt{9}=3$$",
+    "latex": "\\sqrt{3^2}=\\sqrt{9}=3,\\sqrt{(-3)^2}=\\sqrt{9}=3",
+    "display": true
+   },
+   {
+    "source": "$\\to$",
+    "latex": "\\to",
+    "display": false
+   },
+   {
+    "source": "$a>0$",
+    "latex": "a>0",
+    "display": false
+   },
+   {
+    "source": "$(\\sqrt{a})^2=a, (-\\sqrt{a})^2=a$",
+    "latex": "(\\sqrt{a})^2=a, (-\\sqrt{a})^2=a",
+    "display": false
+   },
+   {
+    "source": "$\\sqrt{a^2}=a$",
+    "latex": "\\sqrt{a^2}=a",
+    "display": false
+   },
+   {
+    "source": "$\\sqrt{(-a)^2}=a$",
+    "latex": "\\sqrt{(-a)^2}=a",
+    "display": false
+   },
+   {
+    "source": "$$\\left(\\sqrt{3}\\right)^2$$",
+    "latex": "\\left(\\sqrt{3}\\right)^2",
+    "display": true
+   },
+   {
+    "source": "$\\left(-\\sqrt{\\frac{2}{3}}\\right)^2$",
+    "latex": "\\left(-\\sqrt{\\frac{2}{3}}\\right)^2",
+    "display": false
+   },
+   {
+    "source": "$$\\sqrt{0.3^2}$$",
+    "latex": "\\sqrt{0.3^2}",
+    "display": true
+   },
+   {
+    "source": "$\\sqrt{(-17)^2}$",
+    "latex": "\\sqrt{(-17)^2}",
+    "display": false
+   },
+   {
+    "source": "$\\Box$",
+    "latex": "\\Box",
+    "display": false
+   },
+   {
+    "source": "$$(\\sqrt{3})^2+\\sqrt{(-4)^2}$$",
+    "latex": "(\\sqrt{3})^2+\\sqrt{(-4)^2}",
+    "display": true
+   },
+   {
+    "source": "$$(\\sqrt{3})^2=\\Box,$$",
+    "latex": "(\\sqrt{3})^2=\\Box,",
+    "display": true
+   },
+   {
+    "source": "$\\sqrt{64}-(-\\sqrt{5})^2$",
+    "latex": "\\sqrt{64}-(-\\sqrt{5})^2",
+    "display": false
+   },
+   {
+    "source": "$\\sqrt{64}=\\sqrt{8^2}=\\boxed{\\Box 2}$",
+    "latex": "\\sqrt{64}=\\sqrt{8^2}=\\boxed{\\Box 2}",
+    "display": false
+   },
+   {
+    "source": "$$\\sqrt{(-4)^2}= 囗 이旦로$$",
+    "latex": "\\sqrt{(-4)^2}= 囗 이旦로",
+    "display": true
+   },
+   {
+    "source": "$(-\\sqrt{5})^2 = \\Box 0$",
+    "latex": "(-\\sqrt{5})^2 = \\Box 0",
+    "display": false
+   },
+   {
+    "source": "$$(\\sqrt{3})^2+\\sqrt{(-4)^2}=\\Box$$",
+    "latex": "(\\sqrt{3})^2+\\sqrt{(-4)^2}=\\Box",
+    "display": true
+   },
+   {
+    "source": "$$\\sqrt{64}-(-\\sqrt{5})^2=\\Box$$",
+    "latex": "\\sqrt{64}-(-\\sqrt{5})^2=\\Box",
+    "display": true
+   },
+   {
+    "source": "$(\\sqrt{2})^2 + (-\\sqrt{11})^2$",
+    "latex": "(\\sqrt{2})^2 + (-\\sqrt{11})^2",
+    "display": false
+   },
+   {
+    "source": "$\\sqrt{7^2}-\\sqrt{(-3)^2}$",
+    "latex": "\\sqrt{7^2}-\\sqrt{(-3)^2}",
+    "display": false
+   },
+   {
+    "source": "$$\\sqrt{1.44}\\times\\sqrt{\\left(-\\frac{1}{3}\\right)^2}$$",
+    "latex": "\\sqrt{1.44}\\times\\sqrt{\\left(-\\frac{1}{3}\\right)^2}",
+    "display": true
+   },
+   {
+    "source": "$$\\sqrt{\\left(\\frac{2}{3}\\right)^2}\\div\\sqrt{4}$$",
+    "latex": "\\sqrt{\\left(\\frac{2}{3}\\right)^2}\\div\\sqrt{4}",
+    "display": true
+   }
+  ],
+  "problems": [
+   {
+    "label": "1",
+    "boxes": [
+     [
+      0.3017,
+      0.0849,
+      0.8543,
+      0.3758
+     ]
+    ],
+    "normalized": {
+     "text": "탐구하기에서$\\sqrt{6}$과 —$\\sqrt{6}$은 6의 제곱근이므로\n\n$$(\\sqrt{6})^2{=}6,(-\\sqrt{6})^2{=}6$$\n\n이다.\n\n또,  $3^2=9, (-3)^2=9$이고, 9의 양의 제곱근은 3이므로  $\\sqrt{9}=3$이다. 즉,\n\n$$\\sqrt{3^2}=\\sqrt{9}=3,\\sqrt{(-3)^2}=\\sqrt{9}=3$$\n\n이다.\n\n$a>0$일 때,\n\n1.  $(\\sqrt{a})^2=a, (-\\sqrt{a})^2=a$"
+    },
+    "speech": {
+     "text": "탐구하기에서 루트 6 과 — 루트 6 은 6의 제곱근이므로\n\n 괄호 열고 루트 6 괄호 닫고 제곱 은 6, 괄호 열고 마이너스 루트 6 괄호 닫고 제곱 은 6 \n\n이다.\n\n또, 3 제곱 은 9, 괄호 열고 마이너스 3 괄호 닫고 제곱 은 9 이고, 9의 양의 제곱근은 3이므로 루트 9 는 3 이다. 즉,\n\n 루트 3 제곱 같다 루트 9 같다 3, 루트 괄호 열고 마이너스 3 괄호 닫고 제곱 같다 루트 9 같다 3 \n\n이다.\n\n a 는 0 보다 크다 일 때,\n\n1. 괄호 열고 루트 a 괄호 닫고 제곱 은 a, 괄호 열고 마이너스 루트 a 괄호 닫고 제곱 은 a",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\">탐구하기에서 루트 육 과 — 루트 육 은 6의 제곱근이므로\n\n 괄호 열고 <break time=\"250ms\"/> 루트 육 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 은 육 <break time=\"250ms\"/>, <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 마이너스 루트 육 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 은 육 \n\n이다.\n\n또, 삼 <prosody rate=\"-15%\">제곱</prosody> 은 구 <break time=\"250ms\"/>, <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 마이너스 삼 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 은 구 이고, 9의 양의 제곱근은 3이므로 루트 구 는 삼 이다. 즉,\n\n 루트 삼 <prosody rate=\"-15%\">제곱</prosody> 같다 루트 구 <break time=\"250ms\"/> 같다 삼 <break time=\"250ms\"/>, <break time=\"250ms\"/> 루트 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 마이너스 삼 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 같다 루트 구 <break time=\"250ms\"/> 같다 삼 \n\n이다.\n\n <say-as interpret-as=\"characters\">a</say-as> 는 영 보다 크다 일 때,\n\n<sub alias=\"일번\">1.</sub><break time=\"400ms\"/> 괄호 열고 <break time=\"250ms\"/> 루트 <say-as interpret-as=\"characters\">a</say-as> 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 은 <say-as interpret-as=\"characters\">a</say-as> <break time=\"250ms\"/>, <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 마이너스 루트 <say-as interpret-as=\"characters\">a</say-as> 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 은 <say-as interpret-as=\"characters\">a</say-as></prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 8 span(s), ok: 8",
+      "(ssml) SUMMARY: 8 span(s), ok: 8"
+     ],
+     "formal": {
+      "text": "탐구하기에서 루트 6 과 — 루트 6 은 6의 제곱근이므로\n\n 괄호 열고 루트 6 괄호 닫고 제곱 은 6 콤마 괄호 열고 마이너스 루트 6 괄호 닫고 제곱 은 6 \n\n이다.\n\n또, 3 제곱 은 9 콤마 괄호 열고 마이너스 3 괄호 닫고 제곱 은 9 이고, 9의 양의 제곱근은 3이므로 루트 9 는 3 이다. 즉,\n\n 루트 3 제곱 같다 루트 9 같다 3 콤마 루트 괄호 열고 마이너스 3 괄호 닫고 제곱 같다 루트 9 같다 3 \n\n이다.\n\n a 는 0 보다 크다 일 때,\n\n1. 괄호 열고 루트 a 괄호 닫고 제곱 은 a 콤마 괄호 열고 마이너스 루트 a 괄호 닫고 제곱 은 a",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\">탐구하기에서 루트 육 과 — 루트 육 은 6의 제곱근이므로\n\n 괄호 열고 <break time=\"250ms\"/> 루트 육 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 은 육 <break time=\"250ms\"/> 콤마 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 마이너스 루트 육 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 은 육 \n\n이다.\n\n또, 삼 <prosody rate=\"-15%\">제곱</prosody> 은 구 <break time=\"250ms\"/> 콤마 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 마이너스 삼 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 은 구 이고, 9의 양의 제곱근은 3이므로 루트 구 는 삼 이다. 즉,\n\n 루트 삼 <prosody rate=\"-15%\">제곱</prosody> 같다 루트 구 <break time=\"250ms\"/> 같다 삼 <break time=\"250ms\"/> 콤마 <break time=\"250ms\"/> 루트 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 마이너스 삼 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 같다 루트 구 <break time=\"250ms\"/> 같다 삼 \n\n이다.\n\n <say-as interpret-as=\"characters\">a</say-as> 는 영 보다 크다 일 때,\n\n<sub alias=\"일번\">1.</sub><break time=\"400ms\"/> 괄호 열고 <break time=\"250ms\"/> 루트 <say-as interpret-as=\"characters\">a</say-as> 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 은 <say-as interpret-as=\"characters\">a</say-as> <break time=\"250ms\"/> 콤마 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 마이너스 루트 <say-as interpret-as=\"characters\">a</say-as> 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 은 <say-as interpret-as=\"characters\">a</say-as></prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 8 span(s), ok: 8",
+       "(ssml) SUMMARY: 8 span(s), ok: 8"
+      ]
+     }
+    }
+   },
+   {
+    "label": "2",
+    "boxes": [
+     [
+      0.3204,
+      0.3818,
+      0.5175,
+      0.4021
+     ]
+    ],
+    "normalized": {
+     "text": "2.  $\\sqrt{a^2}=a$,  $\\sqrt{(-a)^2}=a$"
+    },
+    "speech": {
+     "text": "2. 루트 a 제곱 은 a , 루트 괄호 열고 마이너스 a 괄호 닫고 제곱 은 a",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"이번\">2.</sub><break time=\"400ms\"/> 루트 <say-as interpret-as=\"characters\">a</say-as> <prosody rate=\"-15%\">제곱</prosody> 은 <break time=\"120ms\"/> <say-as interpret-as=\"characters\">a</say-as> , 루트 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 마이너스 <say-as interpret-as=\"characters\">a</say-as> 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 은 <say-as interpret-as=\"characters\">a</say-as></prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 2 span(s), ok: 2",
+      "(ssml) SUMMARY: 2 span(s), ok: 2"
+     ],
+     "formal": {
+      "text": "2. 루트 a 제곱 은 a , 루트 괄호 열고 마이너스 a 괄호 닫고 제곱 은 a",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"이번\">2.</sub><break time=\"400ms\"/> 루트 <say-as interpret-as=\"characters\">a</say-as> <prosody rate=\"-15%\">제곱</prosody> 은 <break time=\"120ms\"/> <say-as interpret-as=\"characters\">a</say-as> , 루트 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 마이너스 <say-as interpret-as=\"characters\">a</say-as> 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 은 <say-as interpret-as=\"characters\">a</say-as></prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 2 span(s), ok: 2",
+       "(ssml) SUMMARY: 2 span(s), ok: 2"
+      ]
+     }
+    }
+   },
+   {
+    "label": "6",
+    "boxes": [
+     [
+      0.2557,
+      0.4626,
+      0.4341,
+      0.5485
+     ],
+     [
+      0.601,
+      0.4917,
+      0.6983,
+      0.5494
+     ]
+    ],
+    "normalized": {
+     "text": "6. 다음 값을 구하시오.\n\n(1)\n\n$$\\left(\\sqrt{3}\\right)^2$$\n\n(2) $\\left(-\\sqrt{\\frac{2}{3}}\\right)^2$\n\n(3)\n\n$$\\sqrt{0.3^2}$$\n\n(4) $\\sqrt{(-17)^2}$"
+    },
+    "speech": {
+     "text": "6. 다음 값을 구하시오.\n\n(1)\n\n 괄호 열고 루트 3 괄호 닫고 제곱 \n\n(2) 괄호 열고 마이너스 루트 3 분의 2 괄호 닫고 제곱 \n\n(3)\n\n 루트 0.3 제곱 \n\n(4) 루트 괄호 열고 마이너스 17 괄호 닫고 제곱",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"육번\">6.</sub><break time=\"400ms\"/> 다음 값을 구하시오.\n\n(1)\n\n 괄호 열고 <break time=\"250ms\"/> 루트 삼 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> \n\n(2) 괄호 열고 <break time=\"250ms\"/> 마이너스 루트 삼 분의 <prosody rate=\"-25%\">이</prosody> 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> \n\n(3)\n\n 루트 영 점 삼 <prosody rate=\"-15%\">제곱</prosody> \n\n(4) 루트 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 마이너스 십칠 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody></prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 4 span(s), ok: 4",
+      "(ssml) SUMMARY: 4 span(s), ok: 4"
+     ],
+     "formal": {
+      "text": "6. 다음 값을 구하시오.\n\n(1)\n\n 괄호 열고 루트 3 괄호 닫고 제곱 \n\n(2) 괄호 열고 마이너스 루트 3 분의 2 괄호 닫고 제곱 \n\n(3)\n\n 루트 0.3 제곱 \n\n(4) 루트 괄호 열고 마이너스 17 괄호 닫고 제곱",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"육번\">6.</sub><break time=\"400ms\"/> 다음 값을 구하시오.\n\n(1)\n\n 괄호 열고 <break time=\"250ms\"/> 루트 삼 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> \n\n(2) 괄호 열고 <break time=\"250ms\"/> 마이너스 루트 삼 분의 <prosody rate=\"-25%\">이</prosody> 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> \n\n(3)\n\n 루트 영 점 삼 <prosody rate=\"-15%\">제곱</prosody> \n\n(4) 루트 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 마이너스 십칠 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody></prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 4 span(s), ok: 4",
+       "(ssml) SUMMARY: 4 span(s), ok: 4"
+      ]
+     }
+    }
+   },
+   {
+    "label": "7",
+    "boxes": [
+     [
+      0.2545,
+      0.6634,
+      0.5187,
+      0.9114
+     ],
+     [
+      0.6016,
+      0.6634,
+      0.7987,
+      0.9118
+     ]
+    ],
+    "normalized": {
+     "text": "(1)\n\n$$(\\sqrt{3})^2+\\sqrt{(-4)^2}$$\n\n$$(\\sqrt{3})^2=\\Box,$$\n\n(2) $\\sqrt{64}-(-\\sqrt{5})^2$\n\n$\\sqrt{64}=\\sqrt{8^2}=\\boxed{\\Box 2}$,\n\n$$\\sqrt{(-4)^2}= 囗 이旦로$$\n\n$(-\\sqrt{5})^2 = \\Box 0$\n\n$$(\\sqrt{3})^2+\\sqrt{(-4)^2}=\\Box$$\n\n$$\\sqrt{64}-(-\\sqrt{5})^2=\\Box$$\n\n7. 다음을 계산하시오.\n\n(1)  $(\\sqrt{2})^2 + (-\\sqrt{11})^2$\n\n(2) $\\sqrt{7^2}-\\sqrt{(-3)^2}$\n\n(3)\n\n$$\\sqrt{1.44}\\times\\sqrt{\\left(-\\frac{1}{3}\\right)^2}$$\n\n(4)\n\n$$\\sqrt{\\left(\\frac{2}{3}\\right)^2}\\div\\sqrt{4}$$"
+    },
+    "speech": {
+     "text": "(1)\n\n 괄호 열고 루트 3 괄호 닫고 제곱 플러스 루트 괄호 열고 마이너스 4 괄호 닫고 제곱 \n\n 괄호 열고 루트 3 괄호 닫고 제곱 같다 네모, \n\n(2) 루트 64 마이너스 괄호 열고 마이너스 루트 5 괄호 닫고 제곱 \n\n 루트 64 같다 루트 8 제곱 같다 네모 2 ,\n\n 루트 괄호 열고 마이너스 4 괄호 닫고 제곱 은 囗 이 旦 로 \n\n 괄호 열고 마이너스 루트 5 괄호 닫고 제곱 같다 네모 0 \n\n 괄호 열고 루트 3 괄호 닫고 제곱 플러스 루트 괄호 열고 마이너스 4 괄호 닫고 제곱 같다 네모 \n\n 루트 64 마이너스 괄호 열고 마이너스 루트 5 괄호 닫고 제곱 같다 네모 \n\n7. 다음을 계산하시오.\n\n(1) 괄호 열고 루트 2 괄호 닫고 제곱 플러스 괄호 열고 마이너스 루트 11 괄호 닫고 제곱 \n\n(2) 루트 7 제곱 마이너스 루트 괄호 열고 마이너스 3 괄호 닫고 제곱 \n\n(3)\n\n 루트 1.44 곱하기 루트 괄호 열고 마이너스 3 분의 1 괄호 닫고 제곱 \n\n(4)\n\n 루트 괄호 열고 3 분의 2 괄호 닫고 제곱 나누기 루트 4",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\">(1)\n\n 괄호 열고 <break time=\"250ms\"/> 루트 삼 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 플러스 루트 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 마이너스 사 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> \n\n 괄호 열고 <break time=\"250ms\"/> 루트 삼 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 같다 <break time=\"250ms\"/> 네모 <break time=\"250ms\"/>, \n\n(2) 루트 육십사 <break time=\"250ms\"/> 마이너스 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 마이너스 루트 오 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> \n\n 루트 육십사 <break time=\"250ms\"/> 같다 루트 팔 <prosody rate=\"-15%\">제곱</prosody> 같다 <break time=\"250ms\"/> 네모 이 ,\n\n 루트 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 마이너스 사 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 은 囗 이 旦 로 \n\n 괄호 열고 <break time=\"250ms\"/> 마이너스 루트 오 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 같다 <break time=\"250ms\"/> 네모 영 \n\n 괄호 열고 <break time=\"250ms\"/> 루트 삼 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 플러스 루트 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 마이너스 사 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 같다 <break time=\"250ms\"/> 네모 \n\n 루트 육십사 <break time=\"250ms\"/> 마이너스 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 마이너스 루트 오 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 같다 <break time=\"250ms\"/> 네모 \n\n<sub alias=\"칠번\">7.</sub><break time=\"400ms\"/> 다음을 계산하시오.\n\n(1) 괄호 열고 <break time=\"250ms\"/> 루트 이 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 플러스 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 마이너스 루트 십일 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> \n\n(2) 루트 칠 <prosody rate=\"-15%\">제곱</prosody> 마이너스 루트 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 마이너스 삼 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> \n\n(3)\n\n 루트 일 점 사 사 <break time=\"250ms\"/> 곱하기 루트 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 마이너스 삼 분의 일 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> \n\n(4)\n\n 루트 괄호 열고 삼 분의 <prosody rate=\"-25%\">이</prosody> 괄호 닫고 <prosody rate=\"-15%\">제곱</prosody> 나누기 루트 사</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 12 span(s), ok: 12",
+      "(ssml) SUMMARY: 12 span(s), ok: 12"
+     ],
+     "formal": {
+      "text": "(1)\n\n 괄호 열고 루트 3 괄호 닫고 제곱 더하기 루트 괄호 열고 마이너스 4 괄호 닫고 제곱 \n\n 괄호 열고 루트 3 괄호 닫고 제곱 같다 네모 콤마 \n\n(2) 루트 64 빼기 괄호 열고 마이너스 루트 5 괄호 닫고 제곱 \n\n 루트 64 같다 루트 8 제곱 같다 네모 2 ,\n\n 루트 괄호 열고 마이너스 4 괄호 닫고 제곱 은 囗 이 旦 로 \n\n 괄호 열고 마이너스 루트 5 괄호 닫고 제곱 같다 네모 0 \n\n 괄호 열고 루트 3 괄호 닫고 제곱 더하기 루트 괄호 열고 마이너스 4 괄호 닫고 제곱 같다 네모 \n\n 루트 64 빼기 괄호 열고 마이너스 루트 5 괄호 닫고 제곱 같다 네모 \n\n7. 다음을 계산하시오.\n\n(1) 괄호 열고 루트 2 괄호 닫고 제곱 더하기 괄호 열고 마이너스 루트 11 괄호 닫고 제곱 \n\n(2) 루트 7 제곱 빼기 루트 괄호 열고 마이너스 3 괄호 닫고 제곱 \n\n(3)\n\n 루트 1.44 곱하기 루트 괄호 열고 마이너스 3 분의 1 괄호 닫고 제곱 \n\n(4)\n\n 루트 괄호 열고 3 분의 2 괄호 닫고 제곱 나누기 루트 4",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\">(1)\n\n 괄호 열고 <break time=\"250ms\"/> 루트 삼 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 더하기 루트 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 마이너스 사 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> \n\n 괄호 열고 <break time=\"250ms\"/> 루트 삼 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 같다 <break time=\"250ms\"/> 네모 <break time=\"250ms\"/> 콤마 \n\n(2) 루트 육십사 <break time=\"250ms\"/> 빼기 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 마이너스 루트 오 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> \n\n 루트 육십사 <break time=\"250ms\"/> 같다 루트 팔 <prosody rate=\"-15%\">제곱</prosody> 같다 <break time=\"250ms\"/> 네모 이 ,\n\n 루트 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 마이너스 사 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 은 囗 이 旦 로 \n\n 괄호 열고 <break time=\"250ms\"/> 마이너스 루트 오 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 같다 <break time=\"250ms\"/> 네모 영 \n\n 괄호 열고 <break time=\"250ms\"/> 루트 삼 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 더하기 루트 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 마이너스 사 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 같다 <break time=\"250ms\"/> 네모 \n\n 루트 육십사 <break time=\"250ms\"/> 빼기 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 마이너스 루트 오 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 같다 <break time=\"250ms\"/> 네모 \n\n<sub alias=\"칠번\">7.</sub><break time=\"400ms\"/> 다음을 계산하시오.\n\n(1) 괄호 열고 <break time=\"250ms\"/> 루트 이 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 더하기 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 마이너스 루트 십일 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> \n\n(2) 루트 칠 <prosody rate=\"-15%\">제곱</prosody> 빼기 루트 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 마이너스 삼 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> \n\n(3)\n\n 루트 일 점 사 사 <break time=\"250ms\"/> 곱하기 루트 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 마이너스 삼 분의 일 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> \n\n(4)\n\n 루트 괄호 열고 삼 분의 <prosody rate=\"-25%\">이</prosody> 괄호 닫고 <prosody rate=\"-15%\">제곱</prosody> 나누기 루트 사</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 12 span(s), ok: 12",
+       "(ssml) SUMMARY: 12 span(s), ok: 12"
+      ]
+     }
+    }
+   }
+  ],
+  "speech": {
+   "text": "탐구하기에서 루트 6 과 — 루트 6 은 6의 제곱근이므로\n\n 괄호 열고 루트 6 괄호 닫고 제곱 은 6, 괄호 열고 마이너스 루트 6 괄호 닫고 제곱 은 6 \n\n이다.\n\n또, 3 제곱 은 9, 괄호 열고 마이너스 3 괄호 닫고 제곱 은 9 이고, 9의 양의 제곱근은 3이므로 루트 9 는 3 이다. 즉,\n\n 루트 3 제곱 같다 루트 9 같다 3, 루트 괄호 열고 마이너스 3 괄호 닫고 제곱 같다 루트 9 같다 3 \n\n이다.\n\n a 는 0 보다 크다 일 때,\n\n1. 괄호 열고 루트 a 괄호 닫고 제곱 은 a, 괄호 열고 마이너스 루트 a 괄호 닫고 제곱 은 a\n\n2. 루트 a 제곱 은 a , 루트 괄호 열고 마이너스 a 괄호 닫고 제곱 은 a\n\n6. 다음 값을 구하시오.\n\n(1)\n\n 괄호 열고 루트 3 괄호 닫고 제곱 \n\n(2) 괄호 열고 마이너스 루트 3 분의 2 괄호 닫고 제곱 \n\n(3)\n\n 루트 0.3 제곱 \n\n(4) 루트 괄호 열고 마이너스 17 괄호 닫고 제곱\n\n(1)\n\n 괄호 열고 루트 3 괄호 닫고 제곱 플러스 루트 괄호 열고 마이너스 4 괄호 닫고 제곱 \n\n 괄호 열고 루트 3 괄호 닫고 제곱 같다 네모, \n\n(2) 루트 64 마이너스 괄호 열고 마이너스 루트 5 괄호 닫고 제곱 \n\n 루트 64 같다 루트 8 제곱 같다 네모 2 ,\n\n 루트 괄호 열고 마이너스 4 괄호 닫고 제곱 은 囗 이 旦 로 \n\n 괄호 열고 마이너스 루트 5 괄호 닫고 제곱 같다 네모 0 \n\n 괄호 열고 루트 3 괄호 닫고 제곱 플러스 루트 괄호 열고 마이너스 4 괄호 닫고 제곱 같다 네모 \n\n 루트 64 마이너스 괄호 열고 마이너스 루트 5 괄호 닫고 제곱 같다 네모 \n\n7. 다음을 계산하시오.\n\n(1) 괄호 열고 루트 2 괄호 닫고 제곱 플러스 괄호 열고 마이너스 루트 11 괄호 닫고 제곱 \n\n(2) 루트 7 제곱 마이너스 루트 괄호 열고 마이너스 3 괄호 닫고 제곱 \n\n(3)\n\n 루트 1.44 곱하기 루트 괄호 열고 마이너스 3 분의 1 괄호 닫고 제곱 \n\n(4)\n\n 루트 괄호 열고 3 분의 2 괄호 닫고 제곱 나누기 루트 4",
+   "ssml": null,
+   "strict_ok": true,
+   "summary": [
+    "[1] SUMMARY: 8 span(s), ok: 8",
+    "[1] (ssml) SUMMARY: 8 span(s), ok: 8",
+    "[2] SUMMARY: 2 span(s), ok: 2",
+    "[2] (ssml) SUMMARY: 2 span(s), ok: 2",
+    "[6] SUMMARY: 4 span(s), ok: 4",
+    "[6] (ssml) SUMMARY: 4 span(s), ok: 4",
+    "[7] SUMMARY: 12 span(s), ok: 12",
+    "[7] (ssml) SUMMARY: 12 span(s), ok: 12"
+   ],
+   "korean_present": true,
+   "formal": {
+    "text": "탐구하기에서 루트 6 과 — 루트 6 은 6의 제곱근이므로\n\n 괄호 열고 루트 6 괄호 닫고 제곱 은 6 콤마 괄호 열고 마이너스 루트 6 괄호 닫고 제곱 은 6 \n\n이다.\n\n또, 3 제곱 은 9 콤마 괄호 열고 마이너스 3 괄호 닫고 제곱 은 9 이고, 9의 양의 제곱근은 3이므로 루트 9 는 3 이다. 즉,\n\n 루트 3 제곱 같다 루트 9 같다 3 콤마 루트 괄호 열고 마이너스 3 괄호 닫고 제곱 같다 루트 9 같다 3 \n\n이다.\n\n a 는 0 보다 크다 일 때,\n\n1. 괄호 열고 루트 a 괄호 닫고 제곱 은 a 콤마 괄호 열고 마이너스 루트 a 괄호 닫고 제곱 은 a\n\n2. 루트 a 제곱 은 a , 루트 괄호 열고 마이너스 a 괄호 닫고 제곱 은 a\n\n6. 다음 값을 구하시오.\n\n(1)\n\n 괄호 열고 루트 3 괄호 닫고 제곱 \n\n(2) 괄호 열고 마이너스 루트 3 분의 2 괄호 닫고 제곱 \n\n(3)\n\n 루트 0.3 제곱 \n\n(4) 루트 괄호 열고 마이너스 17 괄호 닫고 제곱\n\n(1)\n\n 괄호 열고 루트 3 괄호 닫고 제곱 더하기 루트 괄호 열고 마이너스 4 괄호 닫고 제곱 \n\n 괄호 열고 루트 3 괄호 닫고 제곱 같다 네모 콤마 \n\n(2) 루트 64 빼기 괄호 열고 마이너스 루트 5 괄호 닫고 제곱 \n\n 루트 64 같다 루트 8 제곱 같다 네모 2 ,\n\n 루트 괄호 열고 마이너스 4 괄호 닫고 제곱 은 囗 이 旦 로 \n\n 괄호 열고 마이너스 루트 5 괄호 닫고 제곱 같다 네모 0 \n\n 괄호 열고 루트 3 괄호 닫고 제곱 더하기 루트 괄호 열고 마이너스 4 괄호 닫고 제곱 같다 네모 \n\n 루트 64 빼기 괄호 열고 마이너스 루트 5 괄호 닫고 제곱 같다 네모 \n\n7. 다음을 계산하시오.\n\n(1) 괄호 열고 루트 2 괄호 닫고 제곱 더하기 괄호 열고 마이너스 루트 11 괄호 닫고 제곱 \n\n(2) 루트 7 제곱 빼기 루트 괄호 열고 마이너스 3 괄호 닫고 제곱 \n\n(3)\n\n 루트 1.44 곱하기 루트 괄호 열고 마이너스 3 분의 1 괄호 닫고 제곱 \n\n(4)\n\n 루트 괄호 열고 3 분의 2 괄호 닫고 제곱 나누기 루트 4",
+    "ssml": null,
+    "strict_ok": true,
+    "summary": []
+   }
+  }
+ },
+ "audio": {
+  "status": "ready",
+  "message": "음성이 준비되었습니다.",
+  "problems": [
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/8a0ec202aa2796b95328147e/1"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/8a0ec202aa2796b95328147e/2"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/8a0ec202aa2796b95328147e/3"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/8a0ec202aa2796b95328147e/4"
+   }
+  ],
+  "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/8a0ec202aa2796b95328147e"
+ },
+ "timings_s": {
+  "ocr": 27.18,
+  "speech": 0.98,
+  "tts": 11.33
+ }
+}

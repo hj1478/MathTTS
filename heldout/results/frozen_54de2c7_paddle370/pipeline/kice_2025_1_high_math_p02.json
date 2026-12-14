@@ -1,0 +1,611 @@
+{
+ "id": "e8a7c0434d9667daaff61c29",
+ "status": "done",
+ "stage": null,
+ "stage_status": {
+  "ocr": "done",
+  "normalize": "done",
+  "speech": "done",
+  "tts": "done"
+ },
+ "created_at": 1797090371,
+ "expires_at": 1797176771,
+ "stages": {
+  "ocr": {
+   "text": "11. 원점과 직선 3x+4y-12=0 사이의 거리는?\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_284_284_672_605.jpg\" alt=\"Image\" width=\"19%\" /></div>\n\n\n①  $ \\frac{11}{5} $\n\n②  $ \\frac{12}{5} $\n\n③  $ \\frac{13}{5} $\n\n④  $ \\frac{14}{5} $\n\n12. 직선 $x=a$ 와 원 $x^{2}+y^{2}=9$ 가 만나지 않을 때, $a<5$ 인 자연수 $a$ 의 값은?\n\n① 1\n\n② 2\n\n③ 3\n\n④ 4\n\n\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_345_964_620_1236.jpg\" alt=\"Image\" width=\"13%\" /></div>\n\n\n13. 원 $(x-2)^{2}+(y-1)^{2}=1$ 을 $x$ 축에 대하여 대칭이동한 도형의 방정식은?\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_245_1588_549_1834.jpg\" alt=\"Image\" width=\"15%\" /></div>\n\n\n①  $ (x-1)^{2}+(y-2)^{2}=1 $\n\n②  $ (x+1)^{2}+(y+2)^{2}=1 $\n\n③  $ (x-2)^{2}+(y+1)^{2}=1 $\n\n④  $ (x+2)^{2}+(y-1)^{2}=1 $\n\n14. 두 집합 $A=\\{1,3,5,7,9\\}$, $B=\\{3,4,5,6\\}$에 대하여 $n(A\\cup B)+n(A\\cap B)$의 값은?\n\n① 6 ② 7 ③ 8 ④ 9\n\n15. 두 조건 ‘p: x-3=0’, ‘q: x²-ax-3=0’에 대하여\n\nq가 p이기 위한 필요조건이 되도록 하는 상수 a의 값은?\n\n① 0 ② 2 ③ 4 ④ 6\n\n16. 두 함수 $f(x)=3x-1$, $g(x)=-2x+5$에 대하여\n\n$(g \\circ f)(1)$의 값은?\n\n① -3 ② -1 ③ 1 ④ 3\n\n\n\n17. 함수 $f: X \\to Y$ 가 그림과 같을 때, $f^{-1}(4)$의 값은?\n\n(단, $f^{-1}$는 $f$의 역함수이다.)\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_1285_657_1651_974.jpg\" alt=\"Image\" width=\"18%\" /></div>\n\n\n① 1 ② 2 ③ 3 ④ 4\n\n18. 유리함수 $y=\\frac{1}{x+a}+2$의 그래프는 유리함수 $y=\\frac{1}{x}$의 그래프를 $x$ 축의 방향으로 1만큼, $y$ 축의 방향으로 $b$ 만큼 평행이동한 것이다. 두 상수 $a$, $b$ 에 대하여 $a-b$의 값은?\n\n①-3 ②-1 ③1 ④3\n\n19. 그림과 같이 숫자 1, 2, 3, 4, 5가 각각 적힌\n\n카드 5장이 있다. 이 중에서 2장을 동시에 뽑을 때,\n\n카드에 적힌 수의 합이 3의 배수인 경우의 수는?\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_1161_1788_1270_1940.jpg\" alt=\"Image\" width=\"5%\" /></div>\n\n\n①3\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_1284_1788_1395_1942.jpg\" alt=\"Image\" width=\"5%\" /></div>\n\n\n②4\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_1543_1788_1651_1940.jpg\" alt=\"Image\" width=\"5%\" /></div>\n\n\n<div style=\"text-align: center;\">③5</div>\n\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_1668_1788_1776_1941.jpg\" alt=\"Image\" width=\"5%\" /></div>\n\n\n<div style=\"text-align: center;\">④ 6</div>\n\n\n20. 그림과 같이 아이스크림 위에 올릴 토핑 5종류가 있다.\n\n이 중에서 서로 다른 토핑 4개를 선택하는 경우의 수는?\n\n①1\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_1212_2307_1375_2519.jpg\" alt=\"Image\" width=\"8%\" /></div>\n\n\n<div style=\"text-align: center;\">②5</div>\n\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_1426_2292_1780_2533.jpg\" alt=\"Image\" width=\"17%\" /></div>\n\n\n<div style=\"text-align: center;\">③ 10</div>\n\n\n<div style=\"text-align: center;\">④ 15</div>\n"
+  },
+  "normalized": {
+   "text": "11. 원점과 직선 $3x+4y-12=0$ 사이의 거리는?\n\n   \n\n\n①  $\\frac{11}{5}$\n\n②  $\\frac{12}{5}$\n\n③  $\\frac{13}{5}$\n\n④  $\\frac{14}{5}$\n\n12. 직선 $x=a$ 와 원 $x^2+y^2=9$ 가 만나지 않을 때, $a<5$ 인 자연수 $a$ 의 값은?\n\n① 1\n\n② 2\n\n③ 3\n\n④ 4\n\n\n\n   \n\n\n13. 원 $(x-2)^2+(y-1)^2=1$ 을 $x$ 축에 대하여 대칭이동한 도형의 방정식은?\n\n   \n\n\n①  $(x-1)^2+(y-2)^2=1$\n\n②  $(x+1)^2+(y+2)^2=1$\n\n③  $(x-2)^2+(y+1)^2=1$\n\n④  $(x+2)^2+(y-1)^2=1$\n\n14. 두 집합 $A=\\{1,3,5,7,9\\}$, $B=\\{3,4,5,6\\}$에 대하여 $n(A\\cup B)+n(A\\cap B)$의 값은?\n\n① 6 ② 7 ③ 8 ④ 9\n\n15. 두 조건 ‘$p: x-3=0$’, ‘$q: x^2-ax-3=0$’에 대하여\n\nq가 p이기 위한 필요조건이 되도록 하는 상수 a의 값은?\n\n① 0 ② 2 ③ 4 ④ 6\n\n16. 두 함수 $f(x)=3x-1$, $g(x)=-2x+5$에 대하여\n\n$(g \\circ f)(1)$의 값은?\n\n① $-3$ ② $-1$ ③ 1 ④ 3\n\n\n\n17. 함수 $f: X \\to Y$ 가 그림과 같을 때, $f^{-1}(4)$의 값은?\n\n(단, $f^{-1}$는 $f$의 역함수이다.)\n\n   \n\n\n① 1 ② 2 ③ 3 ④ 4\n\n18. 유리함수 $y=\\frac{1}{x+a}+2$의 그래프는 유리함수 $y=\\frac{1}{x}$의 그래프를 $x$ 축의 방향으로 1만큼, $y$ 축의 방향으로 $b$ 만큼 평행이동한 것이다. 두 상수 $a$, $b$ 에 대하여 $a-b$의 값은?\n\n①$-3$ ②$-1$ ③1 ④3\n\n19. 그림과 같이 숫자 1, 2, 3, 4, 5가 각각 적힌\n\n카드 5장이 있다. 이 중에서 2장을 동시에 뽑을 때,\n\n카드에 적힌 수의 합이 3의 배수인 경우의 수는?\n\n   \n\n\n①3\n\n   \n\n\n②4\n\n   \n\n\n ③5 \n\n\n   \n\n\n ④ 6 \n\n\n20. 그림과 같이 아이스크림 위에 올릴 토핑 5종류가 있다.\n\n이 중에서 서로 다른 토핑 4개를 선택하는 경우의 수는?\n\n①1\n\n   \n\n\n ②5 \n\n\n   \n\n\n ③ 10 \n\n\n ④ 15 \n"
+  },
+  "math_spans": [
+   {
+    "source": "$3x+4y-12=0$",
+    "latex": "3x+4y-12=0",
+    "display": false
+   },
+   {
+    "source": "$\\frac{11}{5}$",
+    "latex": "\\frac{11}{5}",
+    "display": false
+   },
+   {
+    "source": "$\\frac{12}{5}$",
+    "latex": "\\frac{12}{5}",
+    "display": false
+   },
+   {
+    "source": "$\\frac{13}{5}$",
+    "latex": "\\frac{13}{5}",
+    "display": false
+   },
+   {
+    "source": "$\\frac{14}{5}$",
+    "latex": "\\frac{14}{5}",
+    "display": false
+   },
+   {
+    "source": "$x=a$",
+    "latex": "x=a",
+    "display": false
+   },
+   {
+    "source": "$x^2+y^2=9$",
+    "latex": "x^2+y^2=9",
+    "display": false
+   },
+   {
+    "source": "$a<5$",
+    "latex": "a<5",
+    "display": false
+   },
+   {
+    "source": "$a$",
+    "latex": "a",
+    "display": false
+   },
+   {
+    "source": "$(x-2)^2+(y-1)^2=1$",
+    "latex": "(x-2)^2+(y-1)^2=1",
+    "display": false
+   },
+   {
+    "source": "$x$",
+    "latex": "x",
+    "display": false
+   },
+   {
+    "source": "$(x-1)^2+(y-2)^2=1$",
+    "latex": "(x-1)^2+(y-2)^2=1",
+    "display": false
+   },
+   {
+    "source": "$(x+1)^2+(y+2)^2=1$",
+    "latex": "(x+1)^2+(y+2)^2=1",
+    "display": false
+   },
+   {
+    "source": "$(x-2)^2+(y+1)^2=1$",
+    "latex": "(x-2)^2+(y+1)^2=1",
+    "display": false
+   },
+   {
+    "source": "$(x+2)^2+(y-1)^2=1$",
+    "latex": "(x+2)^2+(y-1)^2=1",
+    "display": false
+   },
+   {
+    "source": "$A=\\{1,3,5,7,9\\}$",
+    "latex": "A=\\{1,3,5,7,9\\}",
+    "display": false
+   },
+   {
+    "source": "$B=\\{3,4,5,6\\}$",
+    "latex": "B=\\{3,4,5,6\\}",
+    "display": false
+   },
+   {
+    "source": "$n(A\\cup B)+n(A\\cap B)$",
+    "latex": "n(A\\cup B)+n(A\\cap B)",
+    "display": false
+   },
+   {
+    "source": "$p: x-3=0$",
+    "latex": "p: x-3=0",
+    "display": false
+   },
+   {
+    "source": "$q: x^2-ax-3=0$",
+    "latex": "q: x^2-ax-3=0",
+    "display": false
+   },
+   {
+    "source": "$f(x)=3x-1$",
+    "latex": "f(x)=3x-1",
+    "display": false
+   },
+   {
+    "source": "$g(x)=-2x+5$",
+    "latex": "g(x)=-2x+5",
+    "display": false
+   },
+   {
+    "source": "$(g \\circ f)(1)$",
+    "latex": "(g \\circ f)(1)",
+    "display": false
+   },
+   {
+    "source": "$-3$",
+    "latex": "-3",
+    "display": false
+   },
+   {
+    "source": "$-1$",
+    "latex": "-1",
+    "display": false
+   },
+   {
+    "source": "$f: X \\to Y$",
+    "latex": "f: X \\to Y",
+    "display": false
+   },
+   {
+    "source": "$f^{-1}(4)$",
+    "latex": "f^{-1}(4)",
+    "display": false
+   },
+   {
+    "source": "$f^{-1}$",
+    "latex": "f^{-1}",
+    "display": false
+   },
+   {
+    "source": "$f$",
+    "latex": "f",
+    "display": false
+   },
+   {
+    "source": "$y=\\frac{1}{x+a}+2$",
+    "latex": "y=\\frac{1}{x+a}+2",
+    "display": false
+   },
+   {
+    "source": "$y=\\frac{1}{x}$",
+    "latex": "y=\\frac{1}{x}",
+    "display": false
+   },
+   {
+    "source": "$y$",
+    "latex": "y",
+    "display": false
+   },
+   {
+    "source": "$b$",
+    "latex": "b",
+    "display": false
+   },
+   {
+    "source": "$a-b$",
+    "latex": "a-b",
+    "display": false
+   }
+  ],
+  "problems": [
+   {
+    "label": "11",
+    "boxes": [
+     [
+      0.0751,
+      0.0722,
+      0.4375,
+      0.2197
+     ]
+    ],
+    "normalized": {
+     "text": "11. 원점과 직선 $3x+4y-12=0$ 사이의 거리는?\n\n①  $\\frac{11}{5}$\n\n②  $\\frac{12}{5}$\n\n③  $\\frac{13}{5}$\n\n④  $\\frac{14}{5}$"
+    },
+    "speech": {
+     "text": "11. 원점과 직선 3 x 플러스 4 y 마이너스 12 는 0 사이의 거리는?\n\n① 5 분의 11 \n\n② 5 분의 12 \n\n③ 5 분의 13 \n\n④ 5 분의 14",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십일번\">11.</sub><break time=\"400ms\"/> 원점과 직선 삼 <say-as interpret-as=\"characters\">x</say-as> <break time=\"250ms\"/> 플러스 사 <say-as interpret-as=\"characters\">y</say-as> <break time=\"250ms\"/> 마이너스 십이 는 영 사이의 거리는?\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 오 분의 십일 \n\n<break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 오 분의 십이 \n\n<break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 오 분의 십삼 \n\n<break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 오 분의 십사</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 5 span(s), ok: 5",
+      "(ssml) SUMMARY: 5 span(s), ok: 5"
+     ],
+     "formal": {
+      "text": "11. 원점과 직선 3 x 더하기 4 y 빼기 12 는 0 사이의 거리는?\n\n① 5 분의 11 \n\n② 5 분의 12 \n\n③ 5 분의 13 \n\n④ 5 분의 14",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십일번\">11.</sub><break time=\"400ms\"/> 원점과 직선 삼 <say-as interpret-as=\"characters\">x</say-as> <break time=\"250ms\"/> 더하기 사 <say-as interpret-as=\"characters\">y</say-as> <break time=\"250ms\"/> 빼기 십이 는 영 사이의 거리는?\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 오 분의 십일 \n\n<break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 오 분의 십이 \n\n<break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 오 분의 십삼 \n\n<break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 오 분의 십사</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 5 span(s), ok: 5",
+       "(ssml) SUMMARY: 5 span(s), ok: 5"
+      ]
+     }
+    }
+   },
+   {
+    "label": "12",
+    "boxes": [
+     [
+      0.0756,
+      0.2937,
+      0.4257,
+      0.4311
+     ]
+    ],
+    "normalized": {
+     "text": "12. 직선 $x=a$ 와 원 $x^2+y^2=9$ 가 만나지 않을 때, $a<5$ 인 자연수 $a$ 의 값은?\n① 1\n② 2\n③ 3\n④ 4"
+    },
+    "speech": {
+     "text": "12. 직선 x 는 a 와 원 x 제곱 플러스 y 제곱 은 9 가 만나지 않을 때, a 는 5 보다 작다 인 자연수 a 의 값은?\n① 1\n② 2\n③ 3\n④ 4",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십이번\">12.</sub><break time=\"400ms\"/> 직선 <say-as interpret-as=\"characters\">x</say-as> 는 <say-as interpret-as=\"characters\">a</say-as> 와 원 <say-as interpret-as=\"characters\">x</say-as> <prosody rate=\"-15%\">제곱</prosody> 플러스 <say-as interpret-as=\"characters\">y</say-as> <prosody rate=\"-15%\">제곱</prosody> 은 구 가 만나지 않을 때, <say-as interpret-as=\"characters\">a</say-as> 는 오 보다 작다 인 자연수 <say-as interpret-as=\"characters\">a</say-as> 의 값은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 일\n<break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 이\n<break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 삼\n<break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 사</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 4 span(s), ok: 4",
+      "(ssml) SUMMARY: 4 span(s), ok: 4"
+     ],
+     "formal": {
+      "text": "12. 직선 x 는 a 와 원 x 제곱 더하기 y 제곱 은 9 가 만나지 않을 때, a 는 5 보다 작다 인 자연수 a 의 값은?\n① 1\n② 2\n③ 3\n④ 4",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십이번\">12.</sub><break time=\"400ms\"/> 직선 <say-as interpret-as=\"characters\">x</say-as> 는 <say-as interpret-as=\"characters\">a</say-as> 와 원 <say-as interpret-as=\"characters\">x</say-as> <prosody rate=\"-15%\">제곱</prosody> 더하기 <say-as interpret-as=\"characters\">y</say-as> <prosody rate=\"-15%\">제곱</prosody> 은 구 가 만나지 않을 때, <say-as interpret-as=\"characters\">a</say-as> 는 오 보다 작다 인 자연수 <say-as interpret-as=\"characters\">a</say-as> 의 값은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 일\n<break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 이\n<break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 삼\n<break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 사</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 4 span(s), ok: 4",
+       "(ssml) SUMMARY: 4 span(s), ok: 4"
+      ]
+     }
+    }
+   },
+   {
+    "label": "13",
+    "boxes": [
+     [
+      0.0756,
+      0.5103,
+      0.4677,
+      0.6397
+     ]
+    ],
+    "normalized": {
+     "text": "13. 원 $(x-2)^2+(y-1)^2=1$ 을 $x$ 축에 대하여 대칭이동한 도형의 방정식은?\n\n①  $(x-1)^2+(y-2)^2=1$\n\n②  $(x+1)^2+(y+2)^2=1$\n\n③  $(x-2)^2+(y+1)^2=1$\n\n④  $(x+2)^2+(y-1)^2=1$"
+    },
+    "speech": {
+     "text": "13. 원 괄호 열고 x 마이너스 2 괄호 닫고 제곱 플러스 괄호 열고 y 마이너스 1 괄호 닫고 제곱 은 1 을 x 축에 대하여 대칭이동한 도형의 방정식은?\n\n① 괄호 열고 x 마이너스 1 괄호 닫고 제곱 플러스 괄호 열고 y 마이너스 2 괄호 닫고 제곱 은 1 \n\n② 괄호 열고 x 플러스 1 괄호 닫고 제곱 플러스 괄호 열고 y 플러스 2 괄호 닫고 제곱 은 1 \n\n③ 괄호 열고 x 마이너스 2 괄호 닫고 제곱 플러스 괄호 열고 y 플러스 1 괄호 닫고 제곱 은 1 \n\n④ 괄호 열고 x 플러스 2 괄호 닫고 제곱 플러스 괄호 열고 y 마이너스 1 괄호 닫고 제곱 은 1",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십삼번\">13.</sub><break time=\"400ms\"/> 원 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 마이너스 이 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 플러스 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">y</say-as> 마이너스 일 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 은 일 을 <say-as interpret-as=\"characters\">x</say-as> 축에 대하여 대칭이동한 도형의 방정식은?\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 마이너스 일 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 플러스 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">y</say-as> 마이너스 이 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 은 일 \n\n<break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 플러스 일 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 플러스 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">y</say-as> 플러스 이 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 은 일 \n\n<break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 마이너스 이 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 플러스 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">y</say-as> 플러스 일 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 은 일 \n\n<break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 플러스 이 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 플러스 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">y</say-as> 마이너스 일 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 은 일</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 6 span(s), ok: 6",
+      "(ssml) SUMMARY: 6 span(s), ok: 6"
+     ],
+     "formal": {
+      "text": "13. 원 괄호 열고 x 빼기 2 괄호 닫고 제곱 더하기 괄호 열고 y 빼기 1 괄호 닫고 제곱 은 1 을 x 축에 대하여 대칭이동한 도형의 방정식은?\n\n① 괄호 열고 x 빼기 1 괄호 닫고 제곱 더하기 괄호 열고 y 빼기 2 괄호 닫고 제곱 은 1 \n\n② 괄호 열고 x 더하기 1 괄호 닫고 제곱 더하기 괄호 열고 y 더하기 2 괄호 닫고 제곱 은 1 \n\n③ 괄호 열고 x 빼기 2 괄호 닫고 제곱 더하기 괄호 열고 y 더하기 1 괄호 닫고 제곱 은 1 \n\n④ 괄호 열고 x 더하기 2 괄호 닫고 제곱 더하기 괄호 열고 y 빼기 1 괄호 닫고 제곱 은 1",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십삼번\">13.</sub><break time=\"400ms\"/> 원 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 빼기 이 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 더하기 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">y</say-as> 빼기 일 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 은 일 을 <say-as interpret-as=\"characters\">x</say-as> 축에 대하여 대칭이동한 도형의 방정식은?\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 빼기 일 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 더하기 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">y</say-as> 빼기 이 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 은 일 \n\n<break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 더하기 일 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 더하기 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">y</say-as> 더하기 이 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 은 일 \n\n<break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 빼기 이 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 더하기 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">y</say-as> 더하기 일 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 은 일 \n\n<break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 더하기 이 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 더하기 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">y</say-as> 빼기 일 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 은 일</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 6 span(s), ok: 6",
+       "(ssml) SUMMARY: 6 span(s), ok: 6"
+      ]
+     }
+    }
+   },
+   {
+    "label": "14",
+    "boxes": [
+     [
+      0.0746,
+      0.7196,
+      0.4677,
+      0.7775
+     ]
+    ],
+    "normalized": {
+     "text": "14. 두 집합 $A=\\{1,3,5,7,9\\}$, $B=\\{3,4,5,6\\}$에 대하여 $n(A\\cup B)+n(A\\cap B)$의 값은?\n① 6 ② 7 ③ 8 ④ 9"
+    },
+    "speech": {
+     "text": "14. 두 집합 A 는 집합 1, 3, 5, 7, 9 , B 는 집합 3, 4, 5, 6 에 대하여 n 괄호 열고 A 합집합 B 괄호 닫고 플러스 n 괄호 열고 A 교집합 B 괄호 닫고 의 값은?\n① 6 ② 7 ③ 8 ④ 9",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십사번\">14.</sub><break time=\"400ms\"/> 두 집합 <say-as interpret-as=\"characters\">A</say-as> 는 집합 일, 삼, 오, 칠, 구 , <say-as interpret-as=\"characters\">B</say-as> 는 집합 삼, 사, 오, 육 에 대하여 <say-as interpret-as=\"characters\">n</say-as> 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">A</say-as> 합집합 <say-as interpret-as=\"characters\">B</say-as> 괄호 닫고 <break time=\"250ms\"/> 플러스 <say-as interpret-as=\"characters\">n</say-as> 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">A</say-as> 교집합 <say-as interpret-as=\"characters\">B</say-as> 괄호 닫고 의 값은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 육 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 칠 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 팔 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 구</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 3 span(s), ok: 3",
+      "(ssml) SUMMARY: 3 span(s), ok: 3"
+     ],
+     "formal": {
+      "text": "14. 두 집합 A 는 집합 1 콤마 3 콤마 5 콤마 7 콤마 9 , B 는 집합 3 콤마 4 콤마 5 콤마 6 에 대하여 n 곱하기 괄호 열고 A 합집합 B 괄호 닫고 더하기 n 곱하기 괄호 열고 A 교집합 B 괄호 닫고 의 값은?\n① 6 ② 7 ③ 8 ④ 9",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십사번\">14.</sub><break time=\"400ms\"/> 두 집합 <say-as interpret-as=\"characters\">A</say-as> 는 집합 일 콤마 삼 콤마 오 콤마 칠 콤마 구 , <say-as interpret-as=\"characters\">B</say-as> 는 집합 삼 콤마 사 콤마 오 콤마 육 에 대하여 <say-as interpret-as=\"characters\">n</say-as> 곱하기 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">A</say-as> 합집합 <say-as interpret-as=\"characters\">B</say-as> 괄호 닫고 <break time=\"250ms\"/> 더하기 <say-as interpret-as=\"characters\">n</say-as> 곱하기 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">A</say-as> 교집합 <say-as interpret-as=\"characters\">B</say-as> 괄호 닫고 의 값은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 육 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 칠 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 팔 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 구</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 3 span(s), ok: 3",
+       "(ssml) SUMMARY: 3 span(s), ok: 3"
+      ]
+     }
+    }
+   },
+   {
+    "label": "15",
+    "boxes": [
+     [
+      0.076,
+      0.8511,
+      0.478,
+      0.8797
+     ]
+    ],
+    "normalized": {
+     "text": "15. 두 조건 ‘$p: x-3=0$’, ‘$q: x^2-ax-3=0$’에 대하여\nq가 p이기 위한 필요조건이 되도록 하는 상수 a의 값은?\n① 0 ② 2 ③ 4 ④ 6"
+    },
+    "speech": {
+     "text": "15. 두 조건 ‘ p 대 x 마이너스 3 은 0 ’, ‘ q 대 x 제곱 마이너스 a x 마이너스 3 은 0 ’에 대하여\nq가 p이기 위한 필요조건이 되도록 하는 상수 a의 값은?\n① 0 ② 2 ③ 4 ④ 6",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십오번\">15.</sub><break time=\"400ms\"/> 두 조건 ‘ <say-as interpret-as=\"characters\">p</say-as> 대 <say-as interpret-as=\"characters\">x</say-as> 마이너스 삼 은 영 ’, ‘ <say-as interpret-as=\"characters\">q</say-as> 대 <say-as interpret-as=\"characters\">x</say-as> <prosody rate=\"-15%\">제곱</prosody> 마이너스 <say-as interpret-as=\"characters\">a</say-as> <say-as interpret-as=\"characters\">x</say-as> <break time=\"250ms\"/> 마이너스 삼 은 영 ’에 대하여\nq가 p이기 위한 필요조건이 되도록 하는 상수 a의 값은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 영 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 이 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 사 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 육</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 2 span(s), ok: 2",
+      "(ssml) SUMMARY: 2 span(s), ok: 2"
+     ],
+     "formal": {
+      "text": "15. 두 조건 ‘ p 대 x 빼기 3 은 0 ’, ‘ q 대 x 제곱 빼기 a x 빼기 3 은 0 ’에 대하여\nq가 p이기 위한 필요조건이 되도록 하는 상수 a의 값은?\n① 0 ② 2 ③ 4 ④ 6",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십오번\">15.</sub><break time=\"400ms\"/> 두 조건 ‘ <say-as interpret-as=\"characters\">p</say-as> 대 <say-as interpret-as=\"characters\">x</say-as> 빼기 삼 은 영 ’, ‘ <say-as interpret-as=\"characters\">q</say-as> 대 <say-as interpret-as=\"characters\">x</say-as> <prosody rate=\"-15%\">제곱</prosody> 빼기 <say-as interpret-as=\"characters\">a</say-as> <say-as interpret-as=\"characters\">x</say-as> <break time=\"250ms\"/> 빼기 삼 은 영 ’에 대하여\nq가 p이기 위한 필요조건이 되도록 하는 상수 a의 값은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 영 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 이 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 사 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 육</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 2 span(s), ok: 2",
+       "(ssml) SUMMARY: 2 span(s), ok: 2"
+      ]
+     }
+    }
+   },
+   {
+    "label": "16",
+    "boxes": [
+     [
+      0.076,
+      0.8797,
+      0.478,
+      0.9083
+     ]
+    ],
+    "normalized": {
+     "text": "16. 두 함수 $f(x)=3x-1$, $g(x)=-2x+5$에 대하여\n$(g \\circ f)(1)$의 값은?\n① $-3$ ② $-1$ ③ 1 ④ 3"
+    },
+    "speech": {
+     "text": "16. 두 함수 f x 는 3 x 마이너스 1 , g x 는 마이너스 2 x 플러스 5 에 대하여\n 괄호 열고 g 합성 함수 f 괄호 닫고 의 1 의 값은?\n① 마이너스 3 ② 마이너스 1 ③ 1 ④ 3",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십육번\">16.</sub><break time=\"400ms\"/> 두 함수 <say-as interpret-as=\"characters\">f</say-as> <say-as interpret-as=\"characters\">x</say-as> 는 삼 <say-as interpret-as=\"characters\">x</say-as> <break time=\"250ms\"/> 마이너스 일 , <say-as interpret-as=\"characters\">g</say-as> <say-as interpret-as=\"characters\">x</say-as> 는 마이너스 이 <say-as interpret-as=\"characters\">x</say-as> <break time=\"250ms\"/> 플러스 오 에 대하여\n 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">g</say-as> 합성 함수 <say-as interpret-as=\"characters\">f</say-as> 괄호 닫고 <break time=\"250ms\"/> 의 일 의 값은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 마이너스 삼 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 마이너스 일 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 일 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 삼</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 5 span(s), ok: 5",
+      "(ssml) SUMMARY: 5 span(s), ok: 5"
+     ],
+     "formal": {
+      "text": "16. 두 함수 f 의 x 는 3 x 빼기 1 , g 의 x 는 마이너스 2 x 더하기 5 에 대하여\n 괄호 열고 g 합성 함수 f 괄호 닫고 의 1 의 값은?\n① 마이너스 3 ② 마이너스 1 ③ 1 ④ 3",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십육번\">16.</sub><break time=\"400ms\"/> 두 함수 <say-as interpret-as=\"characters\">f</say-as> 의 <say-as interpret-as=\"characters\">x</say-as> 는 삼 <say-as interpret-as=\"characters\">x</say-as> <break time=\"250ms\"/> 빼기 일 , <say-as interpret-as=\"characters\">g</say-as> 의 <say-as interpret-as=\"characters\">x</say-as> 는 마이너스 이 <say-as interpret-as=\"characters\">x</say-as> <break time=\"250ms\"/> 더하기 오 에 대하여\n 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">g</say-as> 합성 함수 <say-as interpret-as=\"characters\">f</say-as> 괄호 닫고 <break time=\"250ms\"/> 의 일 의 값은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 마이너스 삼 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 마이너스 일 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 일 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 삼</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 5 span(s), ok: 5",
+       "(ssml) SUMMARY: 5 span(s), ok: 5"
+      ]
+     }
+    }
+   },
+   {
+    "label": "17",
+    "boxes": [
+     [
+      0.5116,
+      0.1845,
+      0.8736,
+      0.3641
+     ]
+    ],
+    "normalized": {
+     "text": "17. 함수 $f: X \\to Y$ 가 그림과 같을 때, $f^{-1}(4)$의 값은?\n(단, $f^{-1}$는 $f$의 역함수이다.)\n\n① 1 ② 2 ③ 3 ④ 4"
+    },
+    "speech": {
+     "text": "17. 함수 f 대 X 오른쪽 화살표 Y 가 그림과 같을 때, 역함수 f 의 4 의 값은?\n(단, 역함수 f 는 f 의 역함수이다.)\n\n① 1 ② 2 ③ 3 ④ 4",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십칠번\">17.</sub><break time=\"400ms\"/> 함수 <say-as interpret-as=\"characters\">f</say-as> 대 <say-as interpret-as=\"characters\">X</say-as> 오른쪽 화살표 <say-as interpret-as=\"characters\">Y</say-as> 가 그림과 같을 때, 역함수 <say-as interpret-as=\"characters\">f</say-as> 의 사 의 값은?\n(단, 역함수 <say-as interpret-as=\"characters\">f</say-as> 는 <say-as interpret-as=\"characters\">f</say-as> 의 역함수이다.)\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 일 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 이 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 삼 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 사</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 4 span(s), ok: 4",
+      "(ssml) SUMMARY: 4 span(s), ok: 4"
+     ],
+     "formal": {
+      "text": "17. 함수 f 대 X 오른쪽 화살표 Y 가 그림과 같을 때, 역함수 f 의 4 의 값은?\n(단, 역함수 f 는 f 의 역함수이다.)\n\n① 1 ② 2 ③ 3 ④ 4",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십칠번\">17.</sub><break time=\"400ms\"/> 함수 <say-as interpret-as=\"characters\">f</say-as> 대 <say-as interpret-as=\"characters\">X</say-as> 오른쪽 화살표 <say-as interpret-as=\"characters\">Y</say-as> 가 그림과 같을 때, 역함수 <say-as interpret-as=\"characters\">f</say-as> 의 사 의 값은?\n(단, 역함수 <say-as interpret-as=\"characters\">f</say-as> 는 <say-as interpret-as=\"characters\">f</say-as> 의 역함수이다.)\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 일 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 이 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 삼 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 사</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 4 span(s), ok: 4",
+       "(ssml) SUMMARY: 4 span(s), ok: 4"
+      ]
+     }
+    }
+   },
+   {
+    "label": "18",
+    "boxes": [
+     [
+      0.5111,
+      0.4186,
+      0.9131,
+      0.5075
+     ]
+    ],
+    "normalized": {
+     "text": "18. 유리함수 $y=\\frac{1}{x+a}+2$의 그래프는 유리함수 $y=\\frac{1}{x}$의 그래프를 $x$ 축의 방향으로 1만큼, $y$ 축의 방향으로 $b$ 만큼 평행이동한 것이다. 두 상수 $a$, $b$ 에 대하여 $a-b$의 값은?\n①$-3$ ②$-1$ ③1 ④3"
+    },
+    "speech": {
+     "text": "18. 유리함수 y 는 x 플러스 a 분의 1 플러스 2 의 그래프는 유리함수 y 는 x 분의 1 의 그래프를 x 축의 방향으로 1만큼, y 축의 방향으로 b 만큼 평행이동한 것이다. 두 상수 a , b 에 대하여 a 마이너스 b 의 값은?\n① 마이너스 3 ② 마이너스 1 ③1 ④3",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십팔번\">18.</sub><break time=\"400ms\"/> 유리함수 <break time=\"120ms\"/> <say-as interpret-as=\"characters\">y</say-as> 는 <break time=\"400ms\"/> <say-as interpret-as=\"characters\">x</say-as> <break time=\"250ms\"/> 플러스 <say-as interpret-as=\"characters\">a</say-as> <break time=\"400ms\"/> 분의 <break time=\"300ms\"/> 일 플러스 이 의 그래프는 유리함수 <break time=\"120ms\"/> <say-as interpret-as=\"characters\">y</say-as> 는 <prosody rate=\"-25%\"><say-as interpret-as=\"characters\">x</say-as></prosody> 분의 일 의 그래프를 <say-as interpret-as=\"characters\">x</say-as> 축의 방향으로 1만큼, <say-as interpret-as=\"characters\">y</say-as> 축의 방향으로 <say-as interpret-as=\"characters\">b</say-as> 만큼 평행이동한 것이다. 두 상수 <break time=\"120ms\"/> <say-as interpret-as=\"characters\">a</say-as> , <say-as interpret-as=\"characters\">b</say-as> 에 대하여 <say-as interpret-as=\"characters\">a</say-as> 마이너스 <say-as interpret-as=\"characters\">b</say-as> 의 값은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 마이너스 삼 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 마이너스 일 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/>일 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/>삼</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 10 span(s), ok: 10",
+      "(ssml) SUMMARY: 10 span(s), ok: 10"
+     ],
+     "formal": {
+      "text": "18. 유리함수 y 는 분모가 x 더하기 a 이고 분자가 1 인 분수 더하기 2 의 그래프는 유리함수 y 는 x 분의 1 의 그래프를 x 축의 방향으로 1만큼, y 축의 방향으로 b 만큼 평행이동한 것이다. 두 상수 a , b 에 대하여 a 빼기 b 의 값은?\n① 마이너스 3 ② 마이너스 1 ③1 ④3",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십팔번\">18.</sub><break time=\"400ms\"/> 유리함수 <break time=\"120ms\"/> <say-as interpret-as=\"characters\">y</say-as> 는 <break time=\"400ms\"/> <say-as interpret-as=\"characters\">x</say-as> <break time=\"250ms\"/> 더하기 <say-as interpret-as=\"characters\">a</say-as> <break time=\"400ms\"/> 분의 <break time=\"300ms\"/> 일 더하기 이 의 그래프는 유리함수 <break time=\"120ms\"/> <say-as interpret-as=\"characters\">y</say-as> 는 <prosody rate=\"-25%\"><say-as interpret-as=\"characters\">x</say-as></prosody> 분의 일 의 그래프를 <say-as interpret-as=\"characters\">x</say-as> 축의 방향으로 1만큼, <say-as interpret-as=\"characters\">y</say-as> 축의 방향으로 <say-as interpret-as=\"characters\">b</say-as> 만큼 평행이동한 것이다. 두 상수 <break time=\"120ms\"/> <say-as interpret-as=\"characters\">a</say-as> , <say-as interpret-as=\"characters\">b</say-as> 에 대하여 <say-as interpret-as=\"characters\">a</say-as> 빼기 <say-as interpret-as=\"characters\">b</say-as> 의 값은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 마이너스 삼 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 마이너스 일 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/>일 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/>삼</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 10 span(s), ok: 10",
+       "(ssml) SUMMARY: 10 span(s), ok: 10"
+      ]
+     }
+    }
+   },
+   {
+    "label": "19",
+    "boxes": [
+     [
+      0.5101,
+      0.5619,
+      0.877,
+      0.7004
+     ]
+    ],
+    "normalized": {
+     "text": "19. 그림과 같이 숫자 1, 2, 3, 4, 5가 각각 적힌\n카드 5장이 있다. 이 중에서 2장을 동시에 뽑을 때,\n카드에 적힌 수의 합이 3의 배수인 경우의 수는?\n\n①3\n\n②4\n\n③5\n\n④ 6"
+    },
+    "speech": {
+     "text": "19. 그림과 같이 숫자 1, 2, 3, 4, 5가 각각 적힌\n카드 5장이 있다. 이 중에서 2장을 동시에 뽑을 때,\n카드에 적힌 수의 합이 3의 배수인 경우의 수는?\n\n①3\n\n②4\n\n③5\n\n④ 6",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십구번\">19.</sub><break time=\"400ms\"/> 그림과 같이 숫자 1, 2, 3, 4, 5가 각각 적힌\n카드 5장이 있다. 이 중에서 2장을 동시에 뽑을 때,\n카드에 적힌 수의 합이 3의 배수인 경우의 수는?\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/>삼\n\n<break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/>사\n\n<break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/>오\n\n<break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 육</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 0 span(s), ok: 0",
+      "(ssml) SUMMARY: 0 span(s), ok: 0"
+     ],
+     "formal": {
+      "text": "19. 그림과 같이 숫자 1, 2, 3, 4, 5가 각각 적힌\n카드 5장이 있다. 이 중에서 2장을 동시에 뽑을 때,\n카드에 적힌 수의 합이 3의 배수인 경우의 수는?\n\n①3\n\n②4\n\n③5\n\n④ 6",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십구번\">19.</sub><break time=\"400ms\"/> 그림과 같이 숫자 1, 2, 3, 4, 5가 각각 적힌\n카드 5장이 있다. 이 중에서 2장을 동시에 뽑을 때,\n카드에 적힌 수의 합이 3의 배수인 경우의 수는?\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/>삼\n\n<break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/>사\n\n<break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/>오\n\n<break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 육</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 0 span(s), ok: 0",
+       "(ssml) SUMMARY: 0 span(s), ok: 0"
+      ]
+     }
+    }
+   },
+   {
+    "label": "20",
+    "boxes": [
+     [
+      0.5091,
+      0.7548,
+      0.9235,
+      0.9083
+     ]
+    ],
+    "normalized": {
+     "text": "20. 그림과 같이 아이스크림 위에 올릴 토핑 5종류가 있다.\n이 중에서 서로 다른 토핑 4개를 선택하는 경우의 수는?\n\n①1\n\n②5\n\n③ 10\n\n④ 15"
+    },
+    "speech": {
+     "text": "20. 그림과 같이 아이스크림 위에 올릴 토핑 5종류가 있다.\n이 중에서 서로 다른 토핑 4개를 선택하는 경우의 수는?\n\n①1\n\n②5\n\n③ 10\n\n④ 15",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"이십번\">20.</sub><break time=\"400ms\"/> 그림과 같이 아이스크림 위에 올릴 토핑 5종류가 있다.\n이 중에서 서로 다른 토핑 4개를 선택하는 경우의 수는?\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/>일\n\n<break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/>오\n\n<break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 십\n\n<break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 십오</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 0 span(s), ok: 0",
+      "(ssml) SUMMARY: 0 span(s), ok: 0"
+     ],
+     "formal": {
+      "text": "20. 그림과 같이 아이스크림 위에 올릴 토핑 5종류가 있다.\n이 중에서 서로 다른 토핑 4개를 선택하는 경우의 수는?\n\n①1\n\n②5\n\n③ 10\n\n④ 15",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"이십번\">20.</sub><break time=\"400ms\"/> 그림과 같이 아이스크림 위에 올릴 토핑 5종류가 있다.\n이 중에서 서로 다른 토핑 4개를 선택하는 경우의 수는?\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/>일\n\n<break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/>오\n\n<break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 십\n\n<break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 십오</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 0 span(s), ok: 0",
+       "(ssml) SUMMARY: 0 span(s), ok: 0"
+      ]
+     }
+    }
+   }
+  ],
+  "speech": {
+   "text": "11. 원점과 직선 3 x 플러스 4 y 마이너스 12 는 0 사이의 거리는?\n\n① 5 분의 11 \n\n② 5 분의 12 \n\n③ 5 분의 13 \n\n④ 5 분의 14\n\n12. 직선 x 는 a 와 원 x 제곱 플러스 y 제곱 은 9 가 만나지 않을 때, a 는 5 보다 작다 인 자연수 a 의 값은?\n① 1\n② 2\n③ 3\n④ 4\n\n13. 원 괄호 열고 x 마이너스 2 괄호 닫고 제곱 플러스 괄호 열고 y 마이너스 1 괄호 닫고 제곱 은 1 을 x 축에 대하여 대칭이동한 도형의 방정식은?\n\n① 괄호 열고 x 마이너스 1 괄호 닫고 제곱 플러스 괄호 열고 y 마이너스 2 괄호 닫고 제곱 은 1 \n\n② 괄호 열고 x 플러스 1 괄호 닫고 제곱 플러스 괄호 열고 y 플러스 2 괄호 닫고 제곱 은 1 \n\n③ 괄호 열고 x 마이너스 2 괄호 닫고 제곱 플러스 괄호 열고 y 플러스 1 괄호 닫고 제곱 은 1 \n\n④ 괄호 열고 x 플러스 2 괄호 닫고 제곱 플러스 괄호 열고 y 마이너스 1 괄호 닫고 제곱 은 1\n\n14. 두 집합 A 는 집합 1, 3, 5, 7, 9 , B 는 집합 3, 4, 5, 6 에 대하여 n 괄호 열고 A 합집합 B 괄호 닫고 플러스 n 괄호 열고 A 교집합 B 괄호 닫고 의 값은?\n① 6 ② 7 ③ 8 ④ 9\n\n15. 두 조건 ‘ p 대 x 마이너스 3 은 0 ’, ‘ q 대 x 제곱 마이너스 a x 마이너스 3 은 0 ’에 대하여\nq가 p이기 위한 필요조건이 되도록 하는 상수 a의 값은?\n① 0 ② 2 ③ 4 ④ 6\n\n16. 두 함수 f x 는 3 x 마이너스 1 , g x 는 마이너스 2 x 플러스 5 에 대하여\n 괄호 열고 g 합성 함수 f 괄호 닫고 의 1 의 값은?\n① 마이너스 3 ② 마이너스 1 ③ 1 ④ 3\n\n17. 함수 f 대 X 오른쪽 화살표 Y 가 그림과 같을 때, 역함수 f 의 4 의 값은?\n(단, 역함수 f 는 f 의 역함수이다.)\n\n① 1 ② 2 ③ 3 ④ 4\n\n18. 유리함수 y 는 x 플러스 a 분의 1 플러스 2 의 그래프는 유리함수 y 는 x 분의 1 의 그래프를 x 축의 방향으로 1만큼, y 축의 방향으로 b 만큼 평행이동한 것이다. 두 상수 a , b 에 대하여 a 마이너스 b 의 값은?\n① 마이너스 3 ② 마이너스 1 ③1 ④3\n\n19. 그림과 같이 숫자 1, 2, 3, 4, 5가 각각 적힌\n카드 5장이 있다. 이 중에서 2장을 동시에 뽑을 때,\n카드에 적힌 수의 합이 3의 배수인 경우의 수는?\n\n①3\n\n②4\n\n③5\n\n④ 6\n\n20. 그림과 같이 아이스크림 위에 올릴 토핑 5종류가 있다.\n이 중에서 서로 다른 토핑 4개를 선택하는 경우의 수는?\n\n①1\n\n②5\n\n③ 10\n\n④ 15",
+   "ssml": null,
+   "strict_ok": true,
+   "summary": [
+    "[11] SUMMARY: 5 span(s), ok: 5",
+    "[11] (ssml) SUMMARY: 5 span(s), ok: 5",
+    "[12] SUMMARY: 4 span(s), ok: 4",
+    "[12] (ssml) SUMMARY: 4 span(s), ok: 4",
+    "[13] SUMMARY: 6 span(s), ok: 6",
+    "[13] (ssml) SUMMARY: 6 span(s), ok: 6",
+    "[14] SUMMARY: 3 span(s), ok: 3",
+    "[14] (ssml) SUMMARY: 3 span(s), ok: 3",
+    "[15] SUMMARY: 2 span(s), ok: 2",
+    "[15] (ssml) SUMMARY: 2 span(s), ok: 2",
+    "[16] SUMMARY: 5 span(s), ok: 5",
+    "[16] (ssml) SUMMARY: 5 span(s), ok: 5",
+    "[17] SUMMARY: 4 span(s), ok: 4",
+    "[17] (ssml) SUMMARY: 4 span(s), ok: 4",
+    "[18] SUMMARY: 10 span(s), ok: 10",
+    "[18] (ssml) SUMMARY: 10 span(s), ok: 10",
+    "[19] SUMMARY: 0 span(s), ok: 0",
+    "[19] (ssml) SUMMARY: 0 span(s), ok: 0",
+    "[20] SUMMARY: 0 span(s), ok: 0",
+    "[20] (ssml) SUMMARY: 0 span(s), ok: 0"
+   ],
+   "korean_present": true,
+   "formal": {
+    "text": "11. 원점과 직선 3 x 더하기 4 y 빼기 12 는 0 사이의 거리는?\n\n① 5 분의 11 \n\n② 5 분의 12 \n\n③ 5 분의 13 \n\n④ 5 분의 14\n\n12. 직선 x 는 a 와 원 x 제곱 더하기 y 제곱 은 9 가 만나지 않을 때, a 는 5 보다 작다 인 자연수 a 의 값은?\n① 1\n② 2\n③ 3\n④ 4\n\n13. 원 괄호 열고 x 빼기 2 괄호 닫고 제곱 더하기 괄호 열고 y 빼기 1 괄호 닫고 제곱 은 1 을 x 축에 대하여 대칭이동한 도형의 방정식은?\n\n① 괄호 열고 x 빼기 1 괄호 닫고 제곱 더하기 괄호 열고 y 빼기 2 괄호 닫고 제곱 은 1 \n\n② 괄호 열고 x 더하기 1 괄호 닫고 제곱 더하기 괄호 열고 y 더하기 2 괄호 닫고 제곱 은 1 \n\n③ 괄호 열고 x 빼기 2 괄호 닫고 제곱 더하기 괄호 열고 y 더하기 1 괄호 닫고 제곱 은 1 \n\n④ 괄호 열고 x 더하기 2 괄호 닫고 제곱 더하기 괄호 열고 y 빼기 1 괄호 닫고 제곱 은 1\n\n14. 두 집합 A 는 집합 1 콤마 3 콤마 5 콤마 7 콤마 9 , B 는 집합 3 콤마 4 콤마 5 콤마 6 에 대하여 n 곱하기 괄호 열고 A 합집합 B 괄호 닫고 더하기 n 곱하기 괄호 열고 A 교집합 B 괄호 닫고 의 값은?\n① 6 ② 7 ③ 8 ④ 9\n\n15. 두 조건 ‘ p 대 x 빼기 3 은 0 ’, ‘ q 대 x 제곱 빼기 a x 빼기 3 은 0 ’에 대하여\nq가 p이기 위한 필요조건이 되도록 하는 상수 a의 값은?\n① 0 ② 2 ③ 4 ④ 6\n\n16. 두 함수 f 의 x 는 3 x 빼기 1 , g 의 x 는 마이너스 2 x 더하기 5 에 대하여\n 괄호 열고 g 합성 함수 f 괄호 닫고 의 1 의 값은?\n① 마이너스 3 ② 마이너스 1 ③ 1 ④ 3\n\n17. 함수 f 대 X 오른쪽 화살표 Y 가 그림과 같을 때, 역함수 f 의 4 의 값은?\n(단, 역함수 f 는 f 의 역함수이다.)\n\n① 1 ② 2 ③ 3 ④ 4\n\n18. 유리함수 y 는 분모가 x 더하기 a 이고 분자가 1 인 분수 더하기 2 의 그래프는 유리함수 y 는 x 분의 1 의 그래프를 x 축의 방향으로 1만큼, y 축의 방향으로 b 만큼 평행이동한 것이다. 두 상수 a , b 에 대하여 a 빼기 b 의 값은?\n① 마이너스 3 ② 마이너스 1 ③1 ④3\n\n19. 그림과 같이 숫자 1, 2, 3, 4, 5가 각각 적힌\n카드 5장이 있다. 이 중에서 2장을 동시에 뽑을 때,\n카드에 적힌 수의 합이 3의 배수인 경우의 수는?\n\n①3\n\n②4\n\n③5\n\n④ 6\n\n20. 그림과 같이 아이스크림 위에 올릴 토핑 5종류가 있다.\n이 중에서 서로 다른 토핑 4개를 선택하는 경우의 수는?\n\n①1\n\n②5\n\n③ 10\n\n④ 15",
+    "ssml": null,
+    "strict_ok": true,
+    "summary": []
+   }
+  }
+ },
+ "audio": {
+  "status": "ready",
+  "message": "음성이 준비되었습니다.",
+  "problems": [
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/e8a7c0434d9667daaff61c29/1"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/e8a7c0434d9667daaff61c29/2"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/e8a7c0434d9667daaff61c29/3"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/e8a7c0434d9667daaff61c29/4"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/e8a7c0434d9667daaff61c29/5"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/e8a7c0434d9667daaff61c29/6"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/e8a7c0434d9667daaff61c29/7"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/e8a7c0434d9667daaff61c29/8"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/e8a7c0434d9667daaff61c29/9"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/e8a7c0434d9667daaff61c29/10"
+   }
+  ],
+  "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/e8a7c0434d9667daaff61c29"
+ },
+ "timings_s": {
+  "ocr": 32.16,
+  "speech": 2.35,
+  "tts": 11.75
+ }
+}

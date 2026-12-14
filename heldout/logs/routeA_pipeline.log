@@ -1,0 +1,35 @@
+# 2026-12-12 20:05:14 cap 4.0 GB  cmd: venv/bin/python scripts/meter_modal.py run --run heldout1 --pass warm --limit 2 --url https://joshuayoomin--mathtts-meter.us-east.modal.run
+20:05:14 peak_rss_mb=5 | [meter] modal-warm: 2 page(s) -> https://joshuayoomin--mathtts-meter.us-east.modal.run
+20:05:14 peak_rss_mb=0 |   primer job (not recorded) to bring a worker up ...
+20:05:53 peak_rss_mb=38 |    ('done', 37.76, 'ready')
+20:06:47 peak_rss_mb=40 |    1/2 kice_2024_2_middle_math_p01.png  ('done', 51.04, 'ready')
+20:07:34 peak_rss_mb=44 |    2/2 kice_2024_2_middle_math_p02.png  ('done', 45.04, 'ready')
+20:07:34 peak_rss_mb=0 | [meter] waiting for the app to scale to zero (the idle tail is billed too) ...
+20:13:35 peak_rss_mb=107 | [meter] zero containers after 361s
+# exit 0  run_peak_rss_mb=107
+# 2026-12-13 00:44:46 cap 4.0 GB  cmd: venv/bin/python scripts/meter_modal.py run --run heldout1 --pass warm --limit 21 --resume --url https://joshuayoomin--mathtts-meter.us-east.modal.run
+00:44:47 peak_rss_mb=4 | [meter] modal-warm: 19 page(s) -> https://joshuayoomin--mathtts-meter.us-east.modal.run
+00:44:47 peak_rss_mb=0 |   primer job (not recorded) to bring a worker up ...
+00:45:19 peak_rss_mb=38 |    ('done', 31.5, 'ready')
+00:46:10 peak_rss_mb=39 |    1/19 kice_2025_1_high_math_p01.png  ('done', 47.82, 'ready')
+00:47:04 peak_rss_mb=35 |    2/19 kice_2025_1_high_math_p02.png  ('done', 51.73, 'ready')
+00:48:05 peak_rss_mb=32 |    3/19 kice_2025_2_middle_math_p01.png  ('done', 58.69, 'ready')
+00:48:58 peak_rss_mb=32 |    4/19 kice_2025_2_middle_math_p02.png  ('done', 50.43, 'ready')
+00:49:48 peak_rss_mb=32 |    5/19 kice_2026_1_middle_math_p01.png  ('done', 48.54, 'ready')
+00:50:40 peak_rss_mb=32 |    6/19 kice_2026_1_middle_math_p02.png  ('done', 49.7, 'ready')
+00:51:31 peak_rss_mb=33 |    7/19 kice_2026_2_high_math_p01.png  ('done', 48.28, 'ready')
+00:52:16 peak_rss_mb=30 |    8/19 kice_2026_2_high_math_p02.png  ('done', 42.82, 'ready')
+00:53:06 peak_rss_mb=31 |    9/19 kice_2026_2_middle_math_p01.png  ('done', 48.55, 'ready')
+00:53:50 peak_rss_mb=31 |   10/19 kice_2026_2_middle_math_p02.png  ('done', 41.8, 'ready')
+00:54:26 peak_rss_mb=31 |   11/19 textbook_202237_p12.png  ('done', 33.37, 'ready')
+00:54:48 peak_rss_mb=35 |   12/19 textbook_202237_p13.png  ('done', 20.66, 'ready')
+00:55:28 peak_rss_mb=33 |   13/19 textbook_202237_p14.png  ('done', 37.87, 'ready')
+00:56:05 peak_rss_mb=30 |   14/19 textbook_202237_p15.png  ('done', 34.87, 'ready')
+00:56:34 peak_rss_mb=31 |   15/19 textbook_202237_p16.png  ('done', 27.96, 'ready')
+23:57:13 peak_rss_mb=30 |   16/19 textbook_202237_p17.png  ('done', 42.89, 'ready')
+23:57:53 peak_rss_mb=30 |   17/19 textbook_202237_p18.png  ('done', 38.34, 'ready')
+23:58:25 peak_rss_mb=28 |   18/19 textbook_202237_p19.png  ('done', 30.36, 'ready')
+23:58:57 peak_rss_mb=27 |   19/19 textbook_202237_p20.png  ('done', 31.51, 'skipped')
+23:58:57 peak_rss_mb=0 | [meter] waiting for the app to scale to zero (the idle tail is billed too) ...
+00:04:56 peak_rss_mb=91 | [meter] zero containers after 359s
+# exit 0  run_peak_rss_mb=91

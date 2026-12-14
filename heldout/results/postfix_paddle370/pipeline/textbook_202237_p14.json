@@ -1,0 +1,106 @@
+{
+ "stages": {
+  "ocr": {
+   "text": "## 01\n\n## 제곱근과 그 성질\n\n학습 목표 | • 제곱근의 뜻을 알고, 그 성질을 이해한다.\n\n    • 제곱근의 대소 관계를 판단할 수 있다.\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_1370_306_1457_426.jpg\" alt=\"Image\" width=\"5%\" /></div>\n\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_152_467_215_530.jpg\" alt=\"Image\" width=\"3%\" /></div>\n\n\n## 제곱근의 뜻은 무엇일까?\n\n## 탐구하기\n\n오른쪽 그림은 직각삼각형 ABC의 각 변을 한 변으로 하는 정사각형을 그린 것이다. 직각삼각형의 빗변이 아닌 두 변의 길이를 한 변으로 하는 정사각형의 넓이가 각각 4 cm², 9 cm²일 때, 다음 물음에 답하여 보자.\n\n활동 ①  $ \\overline{AB} $와  $ \\overline{AC} $의 길이를 각각 구하여 보자.\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_1032_611_1412_1014.jpg\" alt=\"Image\" width=\"22%\" /></div>\n\n\n활동 2 정사각형 BFGC의 한 변의 길이를 x cm라고 할 때, 다음 □ 안에 알맞은 수를 써넣어 보자.\n\n $$ x^{2}{=} $$ \n\n+(-2)^{2}=40|지만  $ \\overline{AB} $\n\n의 길이는 음수가 될 수 없\n\n으므로 -2는 답이 될 수\n\n없다.\n\n탐구하기의 활동 ①에서 정사각형 ADEB의 넓이는  $ 2^{2}=4(cm^{2}) $이므로  $ \\overline{AB} $의\n\n길이는 2 cm이다. 한편,\n\n\n\n $$ 2^{2}=4,(-2)^{2}=4 $$ \n\n이므로 제곱해서 4가 되는 수는 2 또는 -2이다.\n\n마찬가지로 정사각형 ACHI의 넓이는  $ 3^2 = 9(cm^2) $이므로  $ \\overline{AC} $의 길이는 3 cm이다. 한편,\n\n $$ 3^{2}=9,(-3)^{2}=9 $$ \n\n이므로 제곱해서 9가 되는 수는 3 또는 -3이다.\n\n이와 같이 어떤 수 x를 제곱하여 a가 될 때, 즉\n\n $ x^{2}=a $\n\n일 때, $x$ 를 $a$의 제곱근이라고 한다.\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_1097_1822_1449_1957.jpg\" alt=\"Image\" width=\"21%\" /></div>\n"
+  },
+  "normalized": {
+   "text": "01\n\n제곱근과 그 성질\n\n학습 목표 | • 제곱근의 뜻을 알고, 그 성질을 이해한다.\n\n    • 제곱근의 대소 관계를 판단할 수 있다.\n\n   \n\n\n   \n\n\n제곱근의 뜻은 무엇일까?\n\n탐구하기\n\n오른쪽 그림은 직각삼각형 ABC의 각 변을 한 변으로 하는 정사각형을 그린 것이다. 직각삼각형의 빗변이 아닌 두 변의 길이를 한 변으로 하는 정사각형의 넓이가 각각 $4\\mathrm{cm}^2, 9\\mathrm{cm}^2$일 때, 다음 물음에 답하여 보자.\n\n활동 ①  $\\overline{AB}$와  $\\overline{AC}$의 길이를 각각 구하여 보자.\n\n   \n\n\n활동 2 정사각형 BFGC의 한 변의 길이를 x cm라고 할 때, 다음 $\\Box$ 안에 알맞은 수를 써넣어 보자.\n\n $$x^2{=}$$ \n\n$+(-2)^2=40|$지만  $\\overline{AB}$\n\n의 길이는 음수가 될 수 없\n\n으므로 $-2$는 답이 될 수\n\n없다.\n\n탐구하기의 활동 ①에서 정사각형 ADEB의 넓이는  $2^2=4(\\mathrm{cm}^2)$이므로  $\\overline{AB}$의\n\n길이는 2 cm이다. 한편,\n\n\n\n $$2^2=4,(-2)^2=4$$ \n\n이므로 제곱해서 4가 되는 수는 2 또는 $-2$이다.\n\n마찬가지로 정사각형 ACHI의 넓이는  $3^2 = 9(\\mathrm{cm}^2)$이므로  $\\overline{AC}$의 길이는 3 cm이다. 한편,\n\n $$3^2=9,(-3)^2=9$$ \n\n이므로 제곱해서 9가 되는 수는 3 또는 $-3$이다.\n\n이와 같이 어떤 수 x를 제곱하여 a가 될 때, 즉\n\n $x^2=a$\n\n일 때, $x$ 를 $a$의 제곱근이라고 한다.\n\n   \n"
+  },
+  "math_spans": [
+   {
+    "source": "$4\\mathrm{cm}^2, 9\\mathrm{cm}^2$",
+    "latex": "4\\mathrm{cm}^2, 9\\mathrm{cm}^2",
+    "display": false
+   },
+   {
+    "source": "$\\overline{AB}$",
+    "latex": "\\overline{AB}",
+    "display": false
+   },
+   {
+    "source": "$\\overline{AC}$",
+    "latex": "\\overline{AC}",
+    "display": false
+   },
+   {
+    "source": "$\\Box$",
+    "latex": "\\Box",
+    "display": false
+   },
+   {
+    "source": "$$x^2{=}$$",
+    "latex": "x^2{=}",
+    "display": true
+   },
+   {
+    "source": "$+(-2)^2=40|$",
+    "latex": "+(-2)^2=40|",
+    "display": false
+   },
+   {
+    "source": "$-2$",
+    "latex": "-2",
+    "display": false
+   },
+   {
+    "source": "$2^2=4(\\mathrm{cm}^2)$",
+    "latex": "2^2=4(\\mathrm{cm}^2)",
+    "display": false
+   },
+   {
+    "source": "$$2^2=4,(-2)^2=4$$",
+    "latex": "2^2=4,(-2)^2=4",
+    "display": true
+   },
+   {
+    "source": "$3^2 = 9(\\mathrm{cm}^2)$",
+    "latex": "3^2 = 9(\\mathrm{cm}^2)",
+    "display": false
+   },
+   {
+    "source": "$$3^2=9,(-3)^2=9$$",
+    "latex": "3^2=9,(-3)^2=9",
+    "display": true
+   },
+   {
+    "source": "$-3$",
+    "latex": "-3",
+    "display": false
+   },
+   {
+    "source": "$x^2=a$",
+    "latex": "x^2=a",
+    "display": false
+   },
+   {
+    "source": "$x$",
+    "latex": "x",
+    "display": false
+   },
+   {
+    "source": "$a$",
+    "latex": "a",
+    "display": false
+   }
+  ],
+  "speech": {
+   "text": "01\n\n제곱근과 그 성질\n\n학습 목표 | • 제곱근의 뜻을 알고, 그 성질을 이해한다.\n\n • 제곱근의 대소 관계를 판단할 수 있다.\n\n \n\n\n \n\n\n제곱근의 뜻은 무엇일까?\n\n탐구하기\n\n오른쪽 그림은 직각삼각형 ABC의 각 변을 한 변으로 하는 정사각형을 그린 것이다. 직각삼각형의 빗변이 아닌 두 변의 길이를 한 변으로 하는 정사각형의 넓이가 각각 4 제곱센티미터, 9 제곱센티미터 일 때, 다음 물음에 답하여 보자.\n\n활동 ① 선분 A B 와 선분 A C 의 길이를 각각 구하여 보자.\n\n \n\n\n활동 2 정사각형 BFGC의 한 변의 길이를 x cm라고 할 때, 다음 네모 안에 알맞은 수를 써넣어 보자.\n\n x 제곱 은 \n\n 플러스 괄호 열고 마이너스 2 괄호 닫고 제곱 은 40 세로선 지만 선분 A B \n\n의 길이는 음수가 될 수 없\n\n으므로 마이너스 2 는 답이 될 수\n\n없다.\n\n탐구하기의 활동 ①에서 정사각형 ADEB의 넓이는 2 제곱 은 4 괄호 열고 제곱센티미터 괄호 닫고 이므로 선분 A B 의\n\n길이는 2 cm이다. 한편,\n\n\n\n 2 제곱 은 4, 괄호 열고 마이너스 2 괄호 닫고 제곱 은 4 \n\n이므로 제곱해서 4가 되는 수는 2 또는 마이너스 2 이다.\n\n마찬가지로 정사각형 ACHI의 넓이는 3 제곱 은 9 괄호 열고 제곱센티미터 괄호 닫고 이므로 선분 A C 의 길이는 3 cm이다. 한편,\n\n 3 제곱 은 9, 괄호 열고 마이너스 3 괄호 닫고 제곱 은 9 \n\n이므로 제곱해서 9가 되는 수는 3 또는 마이너스 3 이다.\n\n이와 같이 어떤 수 x를 제곱하여 a가 될 때, 즉\n\n x 제곱 은 a \n\n일 때, x 를 a 의 제곱근이라고 한다.",
+   "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\">01\n\n제곱근과 그 성질\n\n학습 목표 | • 제곱근의 뜻을 알고, 그 성질을 이해한다.\n\n • 제곱근의 대소 관계를 판단할 수 있다.\n\n \n\n\n \n\n\n제곱근의 뜻은 무엇일까?\n\n탐구하기\n\n오른쪽 그림은 직각삼각형 ABC의 각 변을 한 변으로 하는 정사각형을 그린 것이다. 직각삼각형의 빗변이 아닌 두 변의 길이를 한 변으로 하는 정사각형의 넓이가 각각 사 제곱센티미터 <break time=\"250ms\"/>, <break time=\"250ms\"/> 구 제곱센티미터 일 때, 다음 물음에 답하여 보자.\n\n활동 <break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 선분 A B 와 선분 A C 의 길이를 각각 구하여 보자.\n\n \n\n\n활동 2 정사각형 BFGC의 한 변의 길이를 x cm라고 할 때, 다음 네모 안에 알맞은 수를 써넣어 보자.\n\n <say-as interpret-as=\"characters\">x</say-as> <prosody rate=\"-15%\">제곱</prosody> 은 \n\n 플러스 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 마이너스 이 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 은 사십 세로선 지만 선분 A B \n\n의 길이는 음수가 될 수 없\n\n으므로 마이너스 이 는 답이 될 수\n\n없다.\n\n탐구하기의 활동 <sub alias=\"일번\">①</sub>에서 정사각형 ADEB의 넓이는 이 <prosody rate=\"-15%\">제곱</prosody> 은 사 괄호 열고 <break time=\"250ms\"/> 제곱센티미터 괄호 닫고 이므로 선분 A B 의\n\n길이는 2 cm이다. 한편,\n\n\n\n 이 <prosody rate=\"-15%\">제곱</prosody> 은 사 <break time=\"250ms\"/>, <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 마이너스 이 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 은 사 \n\n이므로 제곱해서 4가 되는 수는 2 또는 마이너스 이 이다.\n\n마찬가지로 정사각형 ACHI의 넓이는 삼 <prosody rate=\"-15%\">제곱</prosody> 은 구 괄호 열고 <break time=\"250ms\"/> 제곱센티미터 괄호 닫고 이므로 선분 A C 의 길이는 3 cm이다. 한편,\n\n 삼 <prosody rate=\"-15%\">제곱</prosody> 은 구 <break time=\"250ms\"/>, <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 마이너스 삼 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 은 구 \n\n이므로 제곱해서 9가 되는 수는 3 또는 마이너스 삼 이다.\n\n이와 같이 어떤 수 x를 제곱하여 a가 될 때, 즉\n\n <say-as interpret-as=\"characters\">x</say-as> <prosody rate=\"-15%\">제곱</prosody> 은 <say-as interpret-as=\"characters\">a</say-as> \n\n일 때, <say-as interpret-as=\"characters\">x</say-as> 를 <say-as interpret-as=\"characters\">a</say-as> 의 제곱근이라고 한다.</prosody></voice></speak>",
+   "strict_ok": true,
+   "summary": [
+    "SUMMARY: 19 span(s), ok: 19",
+    "(ssml) SUMMARY: 19 span(s), ok: 19"
+   ],
+   "formal": {
+    "text": "01\n\n제곱근과 그 성질\n\n학습 목표 | • 제곱근의 뜻을 알고, 그 성질을 이해한다.\n\n • 제곱근의 대소 관계를 판단할 수 있다.\n\n \n\n\n \n\n\n제곱근의 뜻은 무엇일까?\n\n탐구하기\n\n오른쪽 그림은 직각삼각형 ABC의 각 변을 한 변으로 하는 정사각형을 그린 것이다. 직각삼각형의 빗변이 아닌 두 변의 길이를 한 변으로 하는 정사각형의 넓이가 각각 4 제곱센티미터 콤마 9 제곱센티미터 일 때, 다음 물음에 답하여 보자.\n\n활동 ① 선분 A B 와 선분 A C 의 길이를 각각 구하여 보자.\n\n \n\n\n활동 2 정사각형 BFGC의 한 변의 길이를 x cm라고 할 때, 다음 네모 안에 알맞은 수를 써넣어 보자.\n\n x 제곱 은 \n\n 플러스 괄호 열고 마이너스 2 괄호 닫고 제곱 은 40 세로선 지만 선분 A B \n\n의 길이는 음수가 될 수 없\n\n으므로 마이너스 2 는 답이 될 수\n\n없다.\n\n탐구하기의 활동 ①에서 정사각형 ADEB의 넓이는 2 제곱 은 4 곱하기 괄호 열고 제곱센티미터 괄호 닫고 이므로 선분 A B 의\n\n길이는 2 cm이다. 한편,\n\n\n\n 2 제곱 은 4 콤마 괄호 열고 마이너스 2 괄호 닫고 제곱 은 4 \n\n이므로 제곱해서 4가 되는 수는 2 또는 마이너스 2 이다.\n\n마찬가지로 정사각형 ACHI의 넓이는 3 제곱 은 9 곱하기 괄호 열고 제곱센티미터 괄호 닫고 이므로 선분 A C 의 길이는 3 cm이다. 한편,\n\n 3 제곱 은 9 콤마 괄호 열고 마이너스 3 괄호 닫고 제곱 은 9 \n\n이므로 제곱해서 9가 되는 수는 3 또는 마이너스 3 이다.\n\n이와 같이 어떤 수 x를 제곱하여 a가 될 때, 즉\n\n x 제곱 은 a \n\n일 때, x 를 a 의 제곱근이라고 한다.",
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\">01\n\n제곱근과 그 성질\n\n학습 목표 | • 제곱근의 뜻을 알고, 그 성질을 이해한다.\n\n • 제곱근의 대소 관계를 판단할 수 있다.\n\n \n\n\n \n\n\n제곱근의 뜻은 무엇일까?\n\n탐구하기\n\n오른쪽 그림은 직각삼각형 ABC의 각 변을 한 변으로 하는 정사각형을 그린 것이다. 직각삼각형의 빗변이 아닌 두 변의 길이를 한 변으로 하는 정사각형의 넓이가 각각 사 제곱센티미터 <break time=\"250ms\"/> 콤마 <break time=\"250ms\"/> 구 제곱센티미터 일 때, 다음 물음에 답하여 보자.\n\n활동 <break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 선분 A B 와 선분 A C 의 길이를 각각 구하여 보자.\n\n \n\n\n활동 2 정사각형 BFGC의 한 변의 길이를 x cm라고 할 때, 다음 네모 안에 알맞은 수를 써넣어 보자.\n\n <say-as interpret-as=\"characters\">x</say-as> <prosody rate=\"-15%\">제곱</prosody> 은 \n\n 플러스 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 마이너스 이 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 은 사십 세로선 지만 선분 A B \n\n의 길이는 음수가 될 수 없\n\n으므로 마이너스 이 는 답이 될 수\n\n없다.\n\n탐구하기의 활동 <sub alias=\"일번\">①</sub>에서 정사각형 ADEB의 넓이는 이 <prosody rate=\"-15%\">제곱</prosody> 은 사 곱하기 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 제곱센티미터 괄호 닫고 이므로 선분 A B 의\n\n길이는 2 cm이다. 한편,\n\n\n\n 이 <prosody rate=\"-15%\">제곱</prosody> 은 사 <break time=\"250ms\"/> 콤마 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 마이너스 이 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 은 사 \n\n이므로 제곱해서 4가 되는 수는 2 또는 마이너스 이 이다.\n\n마찬가지로 정사각형 ACHI의 넓이는 삼 <prosody rate=\"-15%\">제곱</prosody> 은 구 곱하기 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 제곱센티미터 괄호 닫고 이므로 선분 A C 의 길이는 3 cm이다. 한편,\n\n 삼 <prosody rate=\"-15%\">제곱</prosody> 은 구 <break time=\"250ms\"/> 콤마 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> 마이너스 삼 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 은 구 \n\n이므로 제곱해서 9가 되는 수는 3 또는 마이너스 삼 이다.\n\n이와 같이 어떤 수 x를 제곱하여 a가 될 때, 즉\n\n <say-as interpret-as=\"characters\">x</say-as> <prosody rate=\"-15%\">제곱</prosody> 은 <say-as interpret-as=\"characters\">a</say-as> \n\n일 때, <say-as interpret-as=\"characters\">x</say-as> 를 <say-as interpret-as=\"characters\">a</say-as> 의 제곱근이라고 한다.</prosody></voice></speak>",
+    "strict_ok": true,
+    "summary": [
+     "SUMMARY: 19 span(s), ok: 19",
+     "(ssml) SUMMARY: 19 span(s), ok: 19"
+    ]
+   },
+   "korean_present": true
+  }
+ }
+}

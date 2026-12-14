@@ -1,0 +1,157 @@
+{
+ "id": "bf6e59adcf5fd210daeef06d",
+ "status": "done",
+ "stage": null,
+ "stage_status": {
+  "ocr": "done",
+  "normalize": "done",
+  "speech": "done",
+  "tts": "done"
+ },
+ "created_at": 1797174647,
+ "expires_at": 1797261047,
+ "stages": {
+  "ocr": {
+   "text": "## 함께해 보기 2\n\n다음은 두 수의 대소를 비교하는 과정이다. □ 안에 알맞은 수를, ○ 안에 알맞은 부 등호를 써넣어 보자.\n\n(1) $ \\sqrt{15}, 4 $\n\n4를 근호를 사용하여 나타내면 4=√16이고\n\n15<16이므로√15<√16이다.\n\n따라서  $ \\sqrt{15} $ 4\n\n## 이전 내용 톡톡\n\n $ a<b, c<0 $이면\n\n $ ac>bc, \\frac{a}{c}>\\frac{b}{c} $\n\n(2)  $ -\\frac{1}{5}, -\\sqrt{\\frac{1}{23}} $\n\n $ \\frac{1}{5} $을 근호를 사용하여 나타내면  $ \\sqrt{\\square} $이고\n\n\n\n $$ \\square <   \\frac {1}{2 3} \\text {   이므로   } \\sqrt {\\square} <   \\sqrt {\\frac {1}{2 3}} \\text {   이다. } $$ \n\n따라서  $ -\\frac{1}{5} \\bigcirc -\\sqrt{\\frac{1}{23}} $\n\n함께해 보기 2 와 같이 근호가 있는 수와 근호가 없는 수의 대소 관계는 근호가 없는 수를 근호를 사용하여 나타낸 후 판단한다.\n\n9. 다음 두 수의 대소를 비교하시오.\n\n(1)  $ 3, \\sqrt{10} $\n\n(2) $ \\frac{1}{3},\\sqrt{\\frac{1}{8}} $\n\n(3) -2,  $ -\\sqrt{5} $\n\n(4) -0.2,  $ -\\sqrt{0.06} $\n\n생각 나누기\n\n추론 의사소통 태도및실천\n\n다음 두 친구의 생각이 옳은지 판단하고, 그 까닭을 이야기하여 보자.\n\n4와 √4를 비교해 보면 4가 크다는 것을 알 수 있어.\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_630_1763_742_1907.jpg\" alt=\"Image\" width=\"6%\" /></div>\n\n\n미나\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_850_1760_979_1906.jpg\" alt=\"Image\" width=\"7%\" /></div>\n\n\n재진\n\n마찬가지로 0.81과 √0.81을 비교해 보면 0.81이 더 크겠네."
+  },
+  "normalized": {
+   "text": "함께해 보기 2\n\n다음은 두 수의 대소를 비교하는 과정이다. $\\Box$ 안에 알맞은 수를, ○ 안에 알맞은 부 등호를 써넣어 보자.\n\n(1) $\\sqrt{15}, 4$\n\n4를 근호를 사용하여 나타내면 $4=\\sqrt{16}$이고\n\n$15<16$이므로$\\sqrt{15}<\\sqrt{16}$이다.\n\n따라서  $\\sqrt{15}$ 4\n\n이전 내용 톡톡\n\n $a<b, c<0$이면\n\n $ac>bc, \\frac{a}{c}>\\frac{b}{c}$\n\n(2)  $-\\frac{1}{5}, -\\sqrt{\\frac{1}{23}}$\n\n $\\frac{1}{5}$을 근호를 사용하여 나타내면  $\\sqrt{\\square}$이고\n\n\n\n $$\\square < \\frac {1}{2 3} \\text{   이므로   } \\sqrt {\\square} < \\sqrt {\\frac {1}{2 3}} \\text{   이다. }$$ \n\n따라서  $-\\frac{1}{5} \\bigcirc -\\sqrt{\\frac{1}{23}}$\n\n함께해 보기 2 와 같이 근호가 있는 수와 근호가 없는 수의 대소 관계는 근호가 없는 수를 근호를 사용하여 나타낸 후 판단한다.\n\n9. 다음 두 수의 대소를 비교하시오.\n\n(1)  $3, \\sqrt{10}$\n\n(2) $\\frac{1}{3},\\sqrt{\\frac{1}{8}}$\n\n(3) $-2$,  $-\\sqrt{5}$\n\n(4) $-0.2$,  $-\\sqrt{0.06}$\n\n생각 나누기\n\n추론 의사소통 태도및실천\n\n다음 두 친구의 생각이 옳은지 판단하고, 그 까닭을 이야기하여 보자.\n\n4와 $\\sqrt{4}$를 비교해 보면 4가 크다는 것을 알 수 있어.\n\n   \n\n\n미나\n\n   \n\n\n재진\n\n마찬가지로 0.81과 $\\sqrt{0}.81$을 비교해 보면 0.81이 더 크겠네."
+  },
+  "math_spans": [
+   {
+    "source": "$\\Box$",
+    "latex": "\\Box",
+    "display": false
+   },
+   {
+    "source": "$\\sqrt{15}, 4$",
+    "latex": "\\sqrt{15}, 4",
+    "display": false
+   },
+   {
+    "source": "$4=\\sqrt{16}$",
+    "latex": "4=\\sqrt{16}",
+    "display": false
+   },
+   {
+    "source": "$15<16$",
+    "latex": "15<16",
+    "display": false
+   },
+   {
+    "source": "$\\sqrt{15}<\\sqrt{16}$",
+    "latex": "\\sqrt{15}<\\sqrt{16}",
+    "display": false
+   },
+   {
+    "source": "$\\sqrt{15}$",
+    "latex": "\\sqrt{15}",
+    "display": false
+   },
+   {
+    "source": "$a<b, c<0$",
+    "latex": "a<b, c<0",
+    "display": false
+   },
+   {
+    "source": "$ac>bc, \\frac{a}{c}>\\frac{b}{c}$",
+    "latex": "ac>bc, \\frac{a}{c}>\\frac{b}{c}",
+    "display": false
+   },
+   {
+    "source": "$-\\frac{1}{5}, -\\sqrt{\\frac{1}{23}}$",
+    "latex": "-\\frac{1}{5}, -\\sqrt{\\frac{1}{23}}",
+    "display": false
+   },
+   {
+    "source": "$\\frac{1}{5}$",
+    "latex": "\\frac{1}{5}",
+    "display": false
+   },
+   {
+    "source": "$\\sqrt{\\square}$",
+    "latex": "\\sqrt{\\square}",
+    "display": false
+   },
+   {
+    "source": "$$\\square < \\frac {1}{2 3} \\text{   이므로   } \\sqrt {\\square} < \\sqrt {\\frac {1}{2 3}} \\text{   이다. }$$",
+    "latex": "\\square < \\frac {1}{2 3} \\text{   이므로   } \\sqrt {\\square} < \\sqrt {\\frac {1}{2 3}} \\text{   이다. }",
+    "display": true
+   },
+   {
+    "source": "$-\\frac{1}{5} \\bigcirc -\\sqrt{\\frac{1}{23}}$",
+    "latex": "-\\frac{1}{5} \\bigcirc -\\sqrt{\\frac{1}{23}}",
+    "display": false
+   },
+   {
+    "source": "$3, \\sqrt{10}$",
+    "latex": "3, \\sqrt{10}",
+    "display": false
+   },
+   {
+    "source": "$\\frac{1}{3},\\sqrt{\\frac{1}{8}}$",
+    "latex": "\\frac{1}{3},\\sqrt{\\frac{1}{8}}",
+    "display": false
+   },
+   {
+    "source": "$-2$",
+    "latex": "-2",
+    "display": false
+   },
+   {
+    "source": "$-\\sqrt{5}$",
+    "latex": "-\\sqrt{5}",
+    "display": false
+   },
+   {
+    "source": "$-0.2$",
+    "latex": "-0.2",
+    "display": false
+   },
+   {
+    "source": "$-\\sqrt{0.06}$",
+    "latex": "-\\sqrt{0.06}",
+    "display": false
+   },
+   {
+    "source": "$\\sqrt{4}$",
+    "latex": "\\sqrt{4}",
+    "display": false
+   },
+   {
+    "source": "$\\sqrt{0}.81$",
+    "latex": "\\sqrt{0}.81",
+    "display": false
+   }
+  ],
+  "speech": {
+   "text": "함께해 보기 2\n\n다음은 두 수의 대소를 비교하는 과정이다. 네모 안에 알맞은 수를, ○ 안에 알맞은 부 등호를 써넣어 보자.\n\n(1) 루트 15, 4 \n\n4를 근호를 사용하여 나타내면 4 는 루트 16 이고\n\n 15 는 16 보다 작다 이므로 루트 15 는 루트 16 보다 작다 이다.\n\n따라서 루트 15 4\n\n이전 내용 톡톡\n\n a 는 b 보다 작다, c 는 0 보다 작다 이면\n\n a c 는 b c 보다 크다, c 분의 a 는 c 분의 b 보다 크다 \n\n(2) 마이너스 5 분의 1, 마이너스 루트 23 분의 1 \n\n 5 분의 1 을 근호를 사용하여 나타내면 루트 네모 이고\n\n\n\n 네모 작다 23 분의 1 이므로 루트 네모 는 루트 23 분의 1 보다 작다 이다 마침표 \n\n따라서 마이너스 5 분의 1 큰 원 마이너스 루트 23 분의 1 \n\n함께해 보기 2 와 같이 근호가 있는 수와 근호가 없는 수의 대소 관계는 근호가 없는 수를 근호를 사용하여 나타낸 후 판단한다.\n\n9. 다음 두 수의 대소를 비교하시오.\n\n(1) 3, 루트 10 \n\n(2) 3 분의 1, 루트 8 분의 1 \n\n(3) 마이너스 2 , 마이너스 루트 5 \n\n(4) 마이너스 0.2 , 마이너스 루트 0.06 \n\n생각 나누기\n\n추론 의사소통 태도및실천\n\n다음 두 친구의 생각이 옳은지 판단하고, 그 까닭을 이야기하여 보자.\n\n4와 루트 4 를 비교해 보면 4가 크다는 것을 알 수 있어.\n\n \n\n\n미나\n\n \n\n\n재진\n\n마찬가지로 0.81과 루트 0 .81 을 비교해 보면 0.81이 더 크겠네.",
+   "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\">함께해 보기 2\n\n다음은 두 수의 대소를 비교하는 과정이다. 네모 안에 알맞은 수를, <sub alias=\"동그라미\">○</sub> 안에 알맞은 부 등호를 써넣어 보자.\n\n(1) 루트 십오 <break time=\"250ms\"/>, 사 \n\n4를 근호를 사용하여 나타내면 사 는 루트 십육 이고\n\n 십오 는 십육 보다 작다 이므로 루트 십오 는 루트 십육 <break time=\"250ms\"/> 보다 작다 이다.\n\n따라서 루트 십오 4\n\n이전 내용 톡톡\n\n <say-as interpret-as=\"characters\">a</say-as> 는 <say-as interpret-as=\"characters\">b</say-as> 보다 작다 <break time=\"250ms\"/>, <break time=\"250ms\"/> <say-as interpret-as=\"characters\">c</say-as> 는 영 보다 작다 이면\n\n <say-as interpret-as=\"characters\">a</say-as> <say-as interpret-as=\"characters\">c</say-as> 는 <say-as interpret-as=\"characters\">b</say-as> <say-as interpret-as=\"characters\">c</say-as> <break time=\"250ms\"/> 보다 크다 <break time=\"250ms\"/>, <prosody rate=\"-25%\"><say-as interpret-as=\"characters\">c</say-as></prosody> 분의 <say-as interpret-as=\"characters\">a</say-as> 는 <prosody rate=\"-25%\"><say-as interpret-as=\"characters\">c</say-as></prosody> 분의 <say-as interpret-as=\"characters\">b</say-as> <break time=\"250ms\"/> 보다 크다 \n\n(2) 마이너스 오 분의 일 <break time=\"250ms\"/>, <break time=\"250ms\"/> 마이너스 루트 <break time=\"250ms\"/> 이십삼 분의 일 \n\n 오 분의 일 을 근호를 사용하여 나타내면 루트 네모 이고\n\n\n\n 네모 <break time=\"250ms\"/> 작다 <break time=\"250ms\"/> 이십삼 분의 일 <break time=\"250ms\"/> 이므로 루트 네모 는 루트 <break time=\"250ms\"/> 이십삼 분의 일 <break time=\"250ms\"/> 보다 작다 이다 마침표 \n\n따라서 마이너스 오 분의 일 큰 원 마이너스 루트 <break time=\"250ms\"/> 이십삼 분의 일 \n\n함께해 보기 2 와 같이 근호가 있는 수와 근호가 없는 수의 대소 관계는 근호가 없는 수를 근호를 사용하여 나타낸 후 판단한다.\n\n<sub alias=\"구번\">9.</sub><break time=\"400ms\"/> 다음 두 수의 대소를 비교하시오.\n\n(1) 삼, <break time=\"250ms\"/> 루트 십 \n\n(2) 삼 분의 일 <break time=\"250ms\"/>, <break time=\"250ms\"/> 루트 팔 분의 일 \n\n(3) 마이너스 이 , 마이너스 루트 오 \n\n(4) 마이너스 영 점 이 , 마이너스 루트 영 점 영 육 \n\n생각 나누기\n\n추론 의사소통 태도및실천\n\n다음 두 친구의 생각이 옳은지 판단하고, 그 까닭을 이야기하여 보자.\n\n4와 루트 사 를 비교해 보면 4가 크다는 것을 알 수 있어.\n\n \n\n\n미나\n\n \n\n\n재진\n\n마찬가지로 0.81과 루트 영 <break time=\"250ms\"/> .팔십일 을 비교해 보면 0.81이 더 크겠네.</prosody></voice></speak>",
+   "strict_ok": true,
+   "summary": [
+    "SUMMARY: 21 span(s), ok: 21",
+    "(ssml) SUMMARY: 21 span(s), ok: 21"
+   ],
+   "formal": {
+    "text": "함께해 보기 2\n\n다음은 두 수의 대소를 비교하는 과정이다. 네모 안에 알맞은 수를, ○ 안에 알맞은 부 등호를 써넣어 보자.\n\n(1) 루트 15 콤마 4 \n\n4를 근호를 사용하여 나타내면 4 는 루트 16 이고\n\n 15 는 16 보다 작다 이므로 루트 15 는 루트 16 보다 작다 이다.\n\n따라서 루트 15 4\n\n이전 내용 톡톡\n\n a 는 b 보다 작다 콤마 c 는 0 보다 작다 이면\n\n a c 는 b c 보다 크다 콤마 c 분의 a 는 c 분의 b 보다 크다 \n\n(2) 마이너스 5 분의 1 콤마 마이너스 루트 23 분의 1 \n\n 5 분의 1 을 근호를 사용하여 나타내면 루트 네모 이고\n\n\n\n 네모 작다 23 분의 1 이므로 루트 네모 는 루트 23 분의 1 보다 작다 이다 마침표 \n\n따라서 마이너스 5 분의 1 큰 원 마이너스 루트 23 분의 1 \n\n함께해 보기 2 와 같이 근호가 있는 수와 근호가 없는 수의 대소 관계는 근호가 없는 수를 근호를 사용하여 나타낸 후 판단한다.\n\n9. 다음 두 수의 대소를 비교하시오.\n\n(1) 3 콤마 루트 10 \n\n(2) 3 분의 1 콤마 루트 8 분의 1 \n\n(3) 마이너스 2 , 마이너스 루트 5 \n\n(4) 마이너스 0.2 , 마이너스 루트 0.06 \n\n생각 나누기\n\n추론 의사소통 태도및실천\n\n다음 두 친구의 생각이 옳은지 판단하고, 그 까닭을 이야기하여 보자.\n\n4와 루트 4 를 비교해 보면 4가 크다는 것을 알 수 있어.\n\n \n\n\n미나\n\n \n\n\n재진\n\n마찬가지로 0.81과 루트 0 .81 을 비교해 보면 0.81이 더 크겠네.",
+    "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\">함께해 보기 2\n\n다음은 두 수의 대소를 비교하는 과정이다. 네모 안에 알맞은 수를, <sub alias=\"동그라미\">○</sub> 안에 알맞은 부 등호를 써넣어 보자.\n\n(1) 루트 십오 <break time=\"250ms\"/> 콤마 사 \n\n4를 근호를 사용하여 나타내면 사 는 루트 십육 이고\n\n 십오 는 십육 보다 작다 이므로 루트 십오 는 루트 십육 <break time=\"250ms\"/> 보다 작다 이다.\n\n따라서 루트 십오 4\n\n이전 내용 톡톡\n\n <say-as interpret-as=\"characters\">a</say-as> 는 <say-as interpret-as=\"characters\">b</say-as> 보다 작다 <break time=\"250ms\"/> 콤마 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">c</say-as> 는 영 보다 작다 이면\n\n <say-as interpret-as=\"characters\">a</say-as> <say-as interpret-as=\"characters\">c</say-as> 는 <say-as interpret-as=\"characters\">b</say-as> <say-as interpret-as=\"characters\">c</say-as> <break time=\"250ms\"/> 보다 크다 <break time=\"250ms\"/> 콤마 <prosody rate=\"-25%\"><say-as interpret-as=\"characters\">c</say-as></prosody> 분의 <say-as interpret-as=\"characters\">a</say-as> 는 <prosody rate=\"-25%\"><say-as interpret-as=\"characters\">c</say-as></prosody> 분의 <say-as interpret-as=\"characters\">b</say-as> <break time=\"250ms\"/> 보다 크다 \n\n(2) 마이너스 오 분의 일 <break time=\"250ms\"/> 콤마 <break time=\"250ms\"/> 마이너스 루트 <break time=\"250ms\"/> 이십삼 분의 일 \n\n 오 분의 일 을 근호를 사용하여 나타내면 루트 네모 이고\n\n\n\n 네모 <break time=\"250ms\"/> 작다 <break time=\"250ms\"/> 이십삼 분의 일 <break time=\"250ms\"/> 이므로 루트 네모 는 루트 <break time=\"250ms\"/> 이십삼 분의 일 <break time=\"250ms\"/> 보다 작다 이다 마침표 \n\n따라서 마이너스 오 분의 일 큰 원 마이너스 루트 <break time=\"250ms\"/> 이십삼 분의 일 \n\n함께해 보기 2 와 같이 근호가 있는 수와 근호가 없는 수의 대소 관계는 근호가 없는 수를 근호를 사용하여 나타낸 후 판단한다.\n\n<sub alias=\"구번\">9.</sub><break time=\"400ms\"/> 다음 두 수의 대소를 비교하시오.\n\n(1) 삼 콤마 <break time=\"250ms\"/> 루트 십 \n\n(2) 삼 분의 일 <break time=\"250ms\"/> 콤마 <break time=\"250ms\"/> 루트 팔 분의 일 \n\n(3) 마이너스 이 , 마이너스 루트 오 \n\n(4) 마이너스 영 점 이 , 마이너스 루트 영 점 영 육 \n\n생각 나누기\n\n추론 의사소통 태도및실천\n\n다음 두 친구의 생각이 옳은지 판단하고, 그 까닭을 이야기하여 보자.\n\n4와 루트 사 를 비교해 보면 4가 크다는 것을 알 수 있어.\n\n \n\n\n미나\n\n \n\n\n재진\n\n마찬가지로 0.81과 루트 영 <break time=\"250ms\"/> .팔십일 을 비교해 보면 0.81이 더 크겠네.</prosody></voice></speak>",
+    "strict_ok": true,
+    "summary": [
+     "SUMMARY: 21 span(s), ok: 21",
+     "(ssml) SUMMARY: 21 span(s), ok: 21"
+    ]
+   },
+   "korean_present": true
+  }
+ },
+ "audio": {
+  "status": "ready",
+  "message": "음성이 준비되었습니다.",
+  "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/bf6e59adcf5fd210daeef06d"
+ },
+ "timings_s": {
+  "ocr": 22.21,
+  "speech": 0.64,
+  "tts": 1.26
+ }
+}

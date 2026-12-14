@@ -174,7 +174,7 @@ def main():
     runs = []
     for n in range(1, a.repeat + 1):
         print(f"\n== request {n}/{a.repeat}: {image.name} ==")
-        job_id, total, body = run_once(base, image)
+        _, total, body = run_once(base, image)
         runs.append((total, body["_first_seen"]))
         print(f"     total {total:.1f}s (submit -> done), server timings {body['timings_s']}")
     print_stages(body)

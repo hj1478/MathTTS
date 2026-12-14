@@ -1,0 +1,636 @@
+{
+ "id": "b985d7e4e9c7fe948983b6b9",
+ "status": "done",
+ "stage": null,
+ "stage_status": {
+  "ocr": "done",
+  "normalize": "done",
+  "speech": "done",
+  "tts": "done"
+ },
+ "created_at": 1797090486,
+ "expires_at": 1797176886,
+ "stages": {
+  "ocr": {
+   "text": "11. 일차함수 $y=x+1$의 그래프는 일차함수 $y=x$의 그래프를 $y$축의 방향으로 $b$만큼 평행이동한 것이다. 수 $b$의 값은?\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_296_336_627_606.jpg\" alt=\"Image\" width=\"16%\" /></div>\n\n\n12. 그림과 같이  $ \\overline{AB} = \\overline{AC} $ 인 이등변삼각형 ABC에서  $ \\angle A $의 이등분선과  $ \\overline{BC} $의 교점을 D라고 하자.  $ \\overline{BD} = 8cm $ 일 때,  $ \\overline{BC} $의 길이는?\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_353_910_791_1118.jpg\" alt=\"Image\" width=\"21%\" /></div>\n\n\n① 10cm ② 12cm ③ 14cm ④ 16cm\n\n13. 그림에서 $\\triangle ABC \\sim \\triangle DEF$ 일 때, $\\overline{EF}$ 의 길이는?\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_321_1467_484_1626.jpg\" alt=\"Image\" width=\"8%\" /></div>\n\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_541_1377_815_1610.jpg\" alt=\"Image\" width=\"13%\" /></div>\n\n\n① 5cm ② 6cm ③ 7cm ④ 8cm\n\n14. 다음은 어느 여행객이 준비한 상의 3 벌과 하의 2 벌이다.\n\n이 여행객이 상의와 하의를 각각 하나씩 입는 경우의 수는?\n\n\n<table border=1 style='margin: auto; word-wrap: break-word;'><tr><td style='text-align: center; word-wrap: break-word;'>상의</td><td style='text-align: center; word-wrap: break-word;'><img src=\"imgs/img_in_image_box_341_1954_453_2076.jpg\" alt=\"Image\"\" /></td><td style='text-align: center; word-wrap: break-word;'><img src=\"imgs/img_in_image_box_554_1944_671_2088.jpg\" alt=\"Image\"\" /></td><td style='text-align: center; word-wrap: break-word;'><img src=\"imgs/img_in_image_box_773_1950_904_2079.jpg\" alt=\"Image\"\" /></td></tr><tr><td style='text-align: center; word-wrap: break-word;'>하의</td><td colspan=\"2\"><img src=\"imgs/img_in_image_box_426_2104_583_2251.jpg\" alt=\"Image\"\" /></td><td style='text-align: center; word-wrap: break-word;'><img src=\"imgs/img_in_image_box_675_2103_773_2254.jpg\" alt=\"Image\"\" /></td></tr></table>\n\n① 6 ② 7 ③ 8 ④ 9\n\n15.  $ \\sqrt{50} = \\sqrt{5^2 \\times 2} = a\\sqrt{2} $ 얼 때, 수 a의 값은?\n\n① 4 ② 5 ③ 6 ④ 7\n\n16.  $ (x+2)(x+3) $을 전개한 식이  $ x^2 + mx + 6 $ 일 때,\n\n수 m의 값은?\n\n① 3 ② 4 ③ 5 ④ 6\n\n\n\n17. 이차함수 $y=(x-1)^{2}-1$의 그래프에 대한 설명으로 옳은 것은?\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_1069_595_1399_901.jpg\" alt=\"Image\" width=\"16%\" /></div>\n\n\n① 위로 볼록이다.\n\n② 점 (0,1)을 지닌다.\n\n③ 직선 $x = -1$ 을 축으로 한다.\n\n④ 꼭짓점의 좌표는 $(1,-1)$이다.\n\n18. 그림과 같은 직각삼각형 ABC에서  $ \\overline{AB}=5 $,  $ \\overline{BC}=3 $,  $ \\overline{CA}=4 $일 때,  $ \\cos B $의 값은?\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_1335_1148_1599_1476.jpg\" alt=\"Image\" width=\"13%\" /></div>\n\n\n①  $ \\frac{3}{4} $ ②  $ \\frac{3}{5} $ ③  $ \\frac{4}{5} $ ④  $ \\frac{5}{4} $\n\n19. 그림의 원 O에서 호 AB에 대한 원주각  $ \\angle APB = 50^{\\circ} $ 일 때, 호 AB에 대한 중심각  $ \\angle AOB $의 크기는?\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_1196_1811_1485_2095.jpg\" alt=\"Image\" width=\"14%\" /></div>\n\n\n $$ 60^{\\circ} $$ \n\n $$ 80^{\\circ} $$ \n\n $$ 100^{\\circ} $$ \n\n $$ 120^{\\circ} $$ \n\n20. 자료는 어느 소방서에서 최초 신고 시각부터 현장 도착\n\n시각까지의 소요 시간을 7차례 조사하여 나타낸 것이다.\n\n이 자료의 중앙값은?\n\n(단위: 분)\n\n\n\n\n<table border=1 style='margin: auto; word-wrap: break-word;'><tr><td style='text-align: center; word-wrap: break-word;'></td><td style='text-align: center; word-wrap: break-word;'>7</td><td style='text-align: center; word-wrap: break-word;'>8</td><td style='text-align: center; word-wrap: break-word;'>4</td><td style='text-align: center; word-wrap: break-word;'>9</td><td style='text-align: center; word-wrap: break-word;'>15</td><td style='text-align: center; word-wrap: break-word;'>5</td><td style='text-align: center; word-wrap: break-word;'>3</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>①</td><td style='text-align: center; word-wrap: break-word;'>4분</td><td style='text-align: center; word-wrap: break-word;'>②</td><td style='text-align: center; word-wrap: break-word;'>7분</td><td style='text-align: center; word-wrap: break-word;'>③</td><td style='text-align: center; word-wrap: break-word;'>8분</td><td style='text-align: center; word-wrap: break-word;'>④</td><td style='text-align: center; word-wrap: break-word;'>15분</td></tr></table>"
+  },
+  "normalized": {
+   "text": "11. 일차함수 $y=x+1$의 그래프는 일차함수 $y=x$의 그래프를 $y$축의 방향으로 $b$만큼 평행이동한 것이다. 수 $b$의 값은?\n\n   \n\n\n12. 그림과 같이  $\\overline{AB} = \\overline{AC}$ 인 이등변삼각형 ABC에서  $\\angle A$의 이등분선과  $\\overline{BC}$의 교점을 D라고 하자.  $\\overline{BD} = 8\\mathrm{cm}$ 일 때,  $\\overline{BC}$의 길이는?\n\n   \n\n\n① $10\\mathrm{cm}$ ② $12\\mathrm{cm}$ ③ $14\\mathrm{cm}$ ④ $16\\mathrm{cm}$\n\n13. 그림에서 $\\triangle ABC \\sim \\triangle DEF$ 일 때, $\\overline{EF}$ 의 길이는?\n\n   \n\n\n   \n\n\n① $5\\mathrm{cm}$ ② $6\\mathrm{cm}$ ③ $7\\mathrm{cm}$ ④ $8\\mathrm{cm}$\n\n14. 다음은 어느 여행객이 준비한 상의 3 벌과 하의 2 벌이다.\n\n이 여행객이 상의와 하의를 각각 하나씩 입는 경우의 수는?\n\n\n\n\n상의, 빈칸, 빈칸, 빈칸\n\n하의\n\n\n\n① 6 ② 7 ③ 8 ④ 9\n\n15.  $\\sqrt{50} = \\sqrt{5^2 \\times 2} = a\\sqrt{2}$ 얼 때, 수 a의 값은?\n\n① 4 ② 5 ③ 6 ④ 7\n\n16.  $(x+2)(x+3)$을 전개한 식이  $x^2 + mx + 6$ 일 때,\n\n수 m의 값은?\n\n① 3 ② 4 ③ 5 ④ 6\n\n\n\n17. 이차함수 $y=(x-1)^2-1$의 그래프에 대한 설명으로 옳은 것은?\n\n   \n\n\n① 위로 볼록이다.\n\n② 점 $(0,1)$을 지닌다.\n\n③ 직선 $x = -1$ 을 축으로 한다.\n\n④ 꼭짓점의 좌표는 $(1,-1)$이다.\n\n18. 그림과 같은 직각삼각형 ABC에서  $\\overline{AB}=5$,  $\\overline{BC}=3$,  $\\overline{CA}=4$일 때,  $\\cos B$의 값은?\n\n   \n\n\n①  $\\frac{3}{4}$ ②  $\\frac{3}{5}$ ③  $\\frac{4}{5}$ ④  $\\frac{5}{4}$\n\n19. 그림의 원 O에서 호 AB에 대한 원주각  $\\angle APB = 50°$ 일 때, 호 AB에 대한 중심각  $\\angle AOB$의 크기는?\n\n   \n\n\n $$60°$$ \n\n $$80°$$ \n\n $$100°$$ \n\n $$120°$$ \n\n20. 자료는 어느 소방서에서 최초 신고 시각부터 현장 도착\n\n시각까지의 소요 시간을 7차례 조사하여 나타낸 것이다.\n\n이 자료의 중앙값은?\n\n(단위: 분)\n\n\n\n\n\n\n빈칸, 7, 8, 4, 9, 15, 5, 3\n\n①, 4분, ②, 7분, ③, 8분, ④, 15분\n\n"
+  },
+  "math_spans": [
+   {
+    "source": "$y=x+1$",
+    "latex": "y=x+1",
+    "display": false
+   },
+   {
+    "source": "$y=x$",
+    "latex": "y=x",
+    "display": false
+   },
+   {
+    "source": "$y$",
+    "latex": "y",
+    "display": false
+   },
+   {
+    "source": "$b$",
+    "latex": "b",
+    "display": false
+   },
+   {
+    "source": "$\\overline{AB} = \\overline{AC}$",
+    "latex": "\\overline{AB} = \\overline{AC}",
+    "display": false
+   },
+   {
+    "source": "$\\angle A$",
+    "latex": "\\angle A",
+    "display": false
+   },
+   {
+    "source": "$\\overline{BC}$",
+    "latex": "\\overline{BC}",
+    "display": false
+   },
+   {
+    "source": "$\\overline{BD} = 8\\mathrm{cm}$",
+    "latex": "\\overline{BD} = 8\\mathrm{cm}",
+    "display": false
+   },
+   {
+    "source": "$10\\mathrm{cm}$",
+    "latex": "10\\mathrm{cm}",
+    "display": false
+   },
+   {
+    "source": "$12\\mathrm{cm}$",
+    "latex": "12\\mathrm{cm}",
+    "display": false
+   },
+   {
+    "source": "$14\\mathrm{cm}$",
+    "latex": "14\\mathrm{cm}",
+    "display": false
+   },
+   {
+    "source": "$16\\mathrm{cm}$",
+    "latex": "16\\mathrm{cm}",
+    "display": false
+   },
+   {
+    "source": "$\\triangle ABC \\sim \\triangle DEF$",
+    "latex": "\\triangle ABC \\sim \\triangle DEF",
+    "display": false
+   },
+   {
+    "source": "$\\overline{EF}$",
+    "latex": "\\overline{EF}",
+    "display": false
+   },
+   {
+    "source": "$5\\mathrm{cm}$",
+    "latex": "5\\mathrm{cm}",
+    "display": false
+   },
+   {
+    "source": "$6\\mathrm{cm}$",
+    "latex": "6\\mathrm{cm}",
+    "display": false
+   },
+   {
+    "source": "$7\\mathrm{cm}$",
+    "latex": "7\\mathrm{cm}",
+    "display": false
+   },
+   {
+    "source": "$8\\mathrm{cm}$",
+    "latex": "8\\mathrm{cm}",
+    "display": false
+   },
+   {
+    "source": "$\\sqrt{50} = \\sqrt{5^2 \\times 2} = a\\sqrt{2}$",
+    "latex": "\\sqrt{50} = \\sqrt{5^2 \\times 2} = a\\sqrt{2}",
+    "display": false
+   },
+   {
+    "source": "$(x+2)(x+3)$",
+    "latex": "(x+2)(x+3)",
+    "display": false
+   },
+   {
+    "source": "$x^2 + mx + 6$",
+    "latex": "x^2 + mx + 6",
+    "display": false
+   },
+   {
+    "source": "$y=(x-1)^2-1$",
+    "latex": "y=(x-1)^2-1",
+    "display": false
+   },
+   {
+    "source": "$(0,1)$",
+    "latex": "(0,1)",
+    "display": false
+   },
+   {
+    "source": "$x = -1$",
+    "latex": "x = -1",
+    "display": false
+   },
+   {
+    "source": "$(1,-1)$",
+    "latex": "(1,-1)",
+    "display": false
+   },
+   {
+    "source": "$\\overline{AB}=5$",
+    "latex": "\\overline{AB}=5",
+    "display": false
+   },
+   {
+    "source": "$\\overline{BC}=3$",
+    "latex": "\\overline{BC}=3",
+    "display": false
+   },
+   {
+    "source": "$\\overline{CA}=4$",
+    "latex": "\\overline{CA}=4",
+    "display": false
+   },
+   {
+    "source": "$\\cos B$",
+    "latex": "\\cos B",
+    "display": false
+   },
+   {
+    "source": "$\\frac{3}{4}$",
+    "latex": "\\frac{3}{4}",
+    "display": false
+   },
+   {
+    "source": "$\\frac{3}{5}$",
+    "latex": "\\frac{3}{5}",
+    "display": false
+   },
+   {
+    "source": "$\\frac{4}{5}$",
+    "latex": "\\frac{4}{5}",
+    "display": false
+   },
+   {
+    "source": "$\\frac{5}{4}$",
+    "latex": "\\frac{5}{4}",
+    "display": false
+   },
+   {
+    "source": "$\\angle APB = 50°$",
+    "latex": "\\angle APB = 50°",
+    "display": false
+   },
+   {
+    "source": "$\\angle AOB$",
+    "latex": "\\angle AOB",
+    "display": false
+   },
+   {
+    "source": "$$60°$$",
+    "latex": "60°",
+    "display": true
+   },
+   {
+    "source": "$$80°$$",
+    "latex": "80°",
+    "display": true
+   },
+   {
+    "source": "$$100°$$",
+    "latex": "100°",
+    "display": true
+   },
+   {
+    "source": "$$120°$$",
+    "latex": "120°",
+    "display": true
+   }
+  ],
+  "problems": [
+   {
+    "label": "11",
+    "boxes": [
+     [
+      0.0746,
+      0.0722,
+      0.4864,
+      0.2114
+     ]
+    ],
+    "normalized": {
+     "text": "11. 일차함수 $y=x+1$의 그래프는 일차함수 $y=x$의 그래프를 $y$축의 방향으로 $b$만큼 평행이동한 것이다. 수 $b$의 값은?"
+    },
+    "speech": {
+     "text": "11. 일차함수 y 는 x 플러스 1 의 그래프는 일차함수 y 는 x 의 그래프를 y 축의 방향으로 b 만큼 평행이동한 것이다. 수 b 의 값은?",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십일번\">11.</sub><break time=\"400ms\"/> 일차함수 <break time=\"120ms\"/> <say-as interpret-as=\"characters\">y</say-as> 는 <say-as interpret-as=\"characters\">x</say-as> 플러스 일 의 그래프는 일차함수 <break time=\"120ms\"/> <say-as interpret-as=\"characters\">y</say-as> 는 <say-as interpret-as=\"characters\">x</say-as> 의 그래프를 <say-as interpret-as=\"characters\">y</say-as> 축의 방향으로 <say-as interpret-as=\"characters\">b</say-as> 만큼 평행이동한 것이다. 수 <say-as interpret-as=\"characters\">b</say-as> 의 값은?</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 5 span(s), ok: 5",
+      "(ssml) SUMMARY: 5 span(s), ok: 5"
+     ],
+     "formal": {
+      "text": "11. 일차함수 y 는 x 더하기 1 의 그래프는 일차함수 y 는 x 의 그래프를 y 축의 방향으로 b 만큼 평행이동한 것이다. 수 b 의 값은?",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십일번\">11.</sub><break time=\"400ms\"/> 일차함수 <break time=\"120ms\"/> <say-as interpret-as=\"characters\">y</say-as> 는 <say-as interpret-as=\"characters\">x</say-as> 더하기 일 의 그래프는 일차함수 <break time=\"120ms\"/> <say-as interpret-as=\"characters\">y</say-as> 는 <say-as interpret-as=\"characters\">x</say-as> 의 그래프를 <say-as interpret-as=\"characters\">y</say-as> 축의 방향으로 <say-as interpret-as=\"characters\">b</say-as> 만큼 평행이동한 것이다. 수 <say-as interpret-as=\"characters\">b</say-as> 의 값은?</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 5 span(s), ok: 5",
+       "(ssml) SUMMARY: 5 span(s), ok: 5"
+      ]
+     }
+    }
+   },
+   {
+    "label": "12",
+    "boxes": [
+     [
+      0.076,
+      0.2518,
+      0.4884,
+      0.4182
+     ]
+    ],
+    "normalized": {
+     "text": "12. 그림과 같이  $\\overline{AB} = \\overline{AC}$ 인 이등변삼각형 ABC에서  $\\angle A$의 이등분선과  $\\overline{BC}$의 교점을 D라고 하자.  $\\overline{BD} = 8\\mathrm{cm}$ 일 때,  $\\overline{BC}$의 길이는?\n\n① $10\\mathrm{cm}$ ② $12\\mathrm{cm}$ ③ $14\\mathrm{cm}$ ④ $16\\mathrm{cm}$"
+    },
+    "speech": {
+     "text": "12. 그림과 같이 선분 A B 같다 선분 A C 인 이등변삼각형 ABC에서 각 A 의 이등분선과 선분 B C 의 교점을 D라고 하자. 선분 B D 는 8 센티미터 일 때, 선분 B C 의 길이는?\n\n① 10 센티미터 ② 12 센티미터 ③ 14 센티미터 ④ 16 센티미터",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십이번\">12.</sub><break time=\"400ms\"/> 그림과 같이 선분 A B 같다 선분 A C 인 이등변삼각형 ABC에서 각 <say-as interpret-as=\"characters\">A</say-as> 의 이등분선과 선분 B C 의 교점을 D라고 하자. 선분 B D 는 팔 센티미터 일 때, 선분 B C 의 길이는?\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 십 센티미터 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 십이 센티미터 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 십사 센티미터 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 십육 센티미터</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 9 span(s), ok: 9",
+      "(ssml) SUMMARY: 9 span(s), ok: 9"
+     ],
+     "formal": {
+      "text": "12. 그림과 같이 선분 A B 같다 선분 A C 인 이등변삼각형 ABC에서 각 A 의 이등분선과 선분 B C 의 교점을 D라고 하자. 선분 B D 는 8 센티미터 일 때, 선분 B C 의 길이는?\n\n① 10 센티미터 ② 12 센티미터 ③ 14 센티미터 ④ 16 센티미터",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십이번\">12.</sub><break time=\"400ms\"/> 그림과 같이 선분 A B 같다 선분 A C 인 이등변삼각형 ABC에서 각 <say-as interpret-as=\"characters\">A</say-as> 의 이등분선과 선분 B C 의 교점을 D라고 하자. 선분 B D 는 팔 센티미터 일 때, 선분 B C 의 길이는?\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 십 센티미터 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 십이 센티미터 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 십사 센티미터 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 십육 센티미터</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 9 span(s), ok: 9",
+       "(ssml) SUMMARY: 9 span(s), ok: 9"
+      ]
+     }
+    }
+   },
+   {
+    "label": "13",
+    "boxes": [
+     [
+      0.0751,
+      0.4552,
+      0.4449,
+      0.5943
+     ]
+    ],
+    "normalized": {
+     "text": "13. 그림에서 $\\triangle ABC \\sim \\triangle DEF$ 일 때, $\\overline{EF}$ 의 길이는?\n\n① $5\\mathrm{cm}$ ② $6\\mathrm{cm}$ ③ $7\\mathrm{cm}$ ④ $8\\mathrm{cm}$"
+    },
+    "speech": {
+     "text": "13. 그림에서 삼각형 A B C 와 삼각형 D E F 는 닮음 일 때, 선분 E F 의 길이는?\n\n① 5 센티미터 ② 6 센티미터 ③ 7 센티미터 ④ 8 센티미터",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십삼번\">13.</sub><break time=\"400ms\"/> 그림에서 삼각형 <say-as interpret-as=\"characters\">A</say-as> <say-as interpret-as=\"characters\">B</say-as> <say-as interpret-as=\"characters\">C</say-as> 와 삼각형 <say-as interpret-as=\"characters\">D</say-as> <say-as interpret-as=\"characters\">E</say-as> <say-as interpret-as=\"characters\">F</say-as> 는 닮음 일 때, 선분 E F 의 길이는?\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 오 센티미터 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 육 센티미터 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 칠 센티미터 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 팔 센티미터</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 6 span(s), ok: 6",
+      "(ssml) SUMMARY: 6 span(s), ok: 6"
+     ],
+     "formal": {
+      "text": "13. 그림에서 삼각형 A B C 와 삼각형 D E F 는 닮음 일 때, 선분 E F 의 길이는?\n\n① 5 센티미터 ② 6 센티미터 ③ 7 센티미터 ④ 8 센티미터",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십삼번\">13.</sub><break time=\"400ms\"/> 그림에서 삼각형 <say-as interpret-as=\"characters\">A</say-as> <say-as interpret-as=\"characters\">B</say-as> <say-as interpret-as=\"characters\">C</say-as> 와 삼각형 <say-as interpret-as=\"characters\">D</say-as> <say-as interpret-as=\"characters\">E</say-as> <say-as interpret-as=\"characters\">F</say-as> 는 닮음 일 때, 선분 E F 의 길이는?\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 오 센티미터 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 육 센티미터 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 칠 센티미터 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 팔 센티미터</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 6 span(s), ok: 6",
+       "(ssml) SUMMARY: 6 span(s), ok: 6"
+      ]
+     }
+    }
+   },
+   {
+    "label": "14",
+    "boxes": [
+     [
+      0.0756,
+      0.6303,
+      0.4879,
+      0.8144
+     ]
+    ],
+    "normalized": {
+     "text": "14. 다음은 어느 여행객이 준비한 상의 3 벌과 하의 2 벌이다.\n이 여행객이 상의와 하의를 각각 하나씩 입는 경우의 수는?\n\n① 6 ② 7 ③ 8 ④ 9\n\n\n\n상의, 빈칸, 빈칸, 빈칸\n\n하의\n\n"
+    },
+    "speech": {
+     "text": "14. 다음은 어느 여행객이 준비한 상의 3 벌과 하의 2 벌이다.\n이 여행객이 상의와 하의를 각각 하나씩 입는 경우의 수는?\n\n① 6 ② 7 ③ 8 ④ 9\n\n\n\n상의, 빈칸, 빈칸, 빈칸\n\n하의",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십사번\">14.</sub><break time=\"400ms\"/> 다음은 어느 여행객이 준비한 상의 3 벌과 하의 2 벌이다.\n이 여행객이 상의와 하의를 각각 하나씩 입는 경우의 수는?\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 육 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 칠 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 팔 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 구\n\n\n\n상의, 빈칸, 빈칸, 빈칸\n\n하의</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 0 span(s), ok: 0",
+      "(ssml) SUMMARY: 0 span(s), ok: 0"
+     ],
+     "formal": {
+      "text": "14. 다음은 어느 여행객이 준비한 상의 3 벌과 하의 2 벌이다.\n이 여행객이 상의와 하의를 각각 하나씩 입는 경우의 수는?\n\n① 6 ② 7 ③ 8 ④ 9\n\n\n\n상의, 빈칸, 빈칸, 빈칸\n\n하의",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십사번\">14.</sub><break time=\"400ms\"/> 다음은 어느 여행객이 준비한 상의 3 벌과 하의 2 벌이다.\n이 여행객이 상의와 하의를 각각 하나씩 입는 경우의 수는?\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 육 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 칠 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 팔 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 구\n\n\n\n상의, 빈칸, 빈칸, 빈칸\n\n하의</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 0 span(s), ok: 0",
+       "(ssml) SUMMARY: 0 span(s), ok: 0"
+      ]
+     }
+    }
+   },
+   {
+    "label": "15",
+    "boxes": [
+     [
+      0.0741,
+      0.8521,
+      0.4242,
+      0.8675
+     ]
+    ],
+    "normalized": {
+     "text": "15.  $\\sqrt{50} = \\sqrt{5^2 \\times 2} = a\\sqrt{2}$ 얼 때, 수 a의 값은?\n① 4 ② 5 ③ 6 ④ 7"
+    },
+    "speech": {
+     "text": "15. 루트 50 같다 루트 5 제곱 곱하기 2 같다 a 루트 2 얼 때, 수 a의 값은?\n① 4 ② 5 ③ 6 ④ 7",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십오번\">15.</sub><break time=\"400ms\"/> 루트 오십 <break time=\"250ms\"/> 같다 루트 오 <prosody rate=\"-15%\">제곱</prosody> 곱하기 이 <break time=\"250ms\"/> 같다 <say-as interpret-as=\"characters\">a</say-as> 루트 이 얼 때, 수 a의 값은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 사 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 오 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 육 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 칠</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 1 span(s), ok: 1",
+      "(ssml) SUMMARY: 1 span(s), ok: 1"
+     ],
+     "formal": {
+      "text": "15. 루트 50 같다 루트 5 제곱 곱하기 2 같다 a 루트 2 얼 때, 수 a의 값은?\n① 4 ② 5 ③ 6 ④ 7",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십오번\">15.</sub><break time=\"400ms\"/> 루트 오십 <break time=\"250ms\"/> 같다 루트 오 <prosody rate=\"-15%\">제곱</prosody> 곱하기 이 <break time=\"250ms\"/> 같다 <say-as interpret-as=\"characters\">a</say-as> 루트 이 얼 때, 수 a의 값은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 사 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 오 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 육 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 칠</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 1 span(s), ok: 1",
+       "(ssml) SUMMARY: 1 span(s), ok: 1"
+      ]
+     }
+    }
+   },
+   {
+    "label": "16",
+    "boxes": [
+     [
+      0.0741,
+      0.8675,
+      0.4242,
+      0.8908
+     ]
+    ],
+    "normalized": {
+     "text": "16.  $(x+2)(x+3)$을 전개한 식이  $x^2 + mx + 6$ 일 때,\n수 m의 값은?\n① 3 ② 4 ③ 5 ④ 6"
+    },
+    "speech": {
+     "text": "16. 괄호 열고 x 플러스 2 괄호 닫고 곱하기 괄호 열고 x 플러스 3 괄호 닫고 을 전개한 식이 x 제곱 플러스 m x 플러스 6 일 때,\n수 m의 값은?\n① 3 ② 4 ③ 5 ④ 6",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십육번\">16.</sub><break time=\"400ms\"/> 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 플러스 이 괄호 닫고 <break time=\"250ms\"/> 곱하기 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 플러스 삼 괄호 닫고 을 전개한 식이 <say-as interpret-as=\"characters\">x</say-as> <prosody rate=\"-15%\">제곱</prosody> 플러스 <say-as interpret-as=\"characters\">m</say-as> <say-as interpret-as=\"characters\">x</say-as> <break time=\"250ms\"/> 플러스 육 일 때,\n수 m의 값은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 삼 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 사 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 오 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 육</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 2 span(s), ok: 2",
+      "(ssml) SUMMARY: 2 span(s), ok: 2"
+     ],
+     "formal": {
+      "text": "16. 괄호 열고 x 더하기 2 괄호 닫고 곱하기 괄호 열고 x 더하기 3 괄호 닫고 을 전개한 식이 x 제곱 더하기 m x 더하기 6 일 때,\n수 m의 값은?\n① 3 ② 4 ③ 5 ④ 6",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십육번\">16.</sub><break time=\"400ms\"/> 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 더하기 이 괄호 닫고 <break time=\"250ms\"/> 곱하기 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 더하기 삼 괄호 닫고 을 전개한 식이 <say-as interpret-as=\"characters\">x</say-as> <prosody rate=\"-15%\">제곱</prosody> 더하기 <say-as interpret-as=\"characters\">m</say-as> <say-as interpret-as=\"characters\">x</say-as> <break time=\"250ms\"/> 더하기 육 일 때,\n수 m의 값은?\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 삼 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 사 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 오 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 육</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 2 span(s), ok: 2",
+       "(ssml) SUMMARY: 2 span(s), ok: 2"
+      ]
+     }
+    }
+   },
+   {
+    "label": "17",
+    "boxes": [
+     [
+      0.5111,
+      0.166,
+      0.922,
+      0.3143
+     ]
+    ],
+    "normalized": {
+     "text": "17. 이차함수 $y=(x-1)^2-1$의 그래프에 대한 설명으로 옳은 것은?\n\n① 위로 볼록이다.\n② 점 $(0,1)$을 지닌다.\n③ 직선 $x = -1$ 을 축으로 한다.\n④ 꼭짓점의 좌표는 $(1,-1)$이다."
+    },
+    "speech": {
+     "text": "17. 이차함수 y 는 괄호 열고 x 마이너스 1 괄호 닫고 제곱 마이너스 1 의 그래프에 대한 설명으로 옳은 것은?\n\n① 위로 볼록이다.\n② 점 괄호 열고 0, 1 괄호 닫고 을 지닌다.\n③ 직선 x 는 마이너스 1 을 축으로 한다.\n④ 꼭짓점의 좌표는 괄호 열고 1, 마이너스 1 괄호 닫고 이다.",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십칠번\">17.</sub><break time=\"400ms\"/> 이차함수 <break time=\"120ms\"/> <say-as interpret-as=\"characters\">y</say-as> 는 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 마이너스 일 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 마이너스 일 의 그래프에 대한 설명으로 옳은 것은?\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 위로 볼록이다.\n<break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 점 괄호 열고 영, 일 괄호 닫고 을 지닌다.\n<break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 직선 <say-as interpret-as=\"characters\">x</say-as> 는 마이너스 일 을 축으로 한다.\n<break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 꼭짓점의 좌표는 괄호 열고 일, 마이너스 일 괄호 닫고 이다.</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 4 span(s), ok: 4",
+      "(ssml) SUMMARY: 4 span(s), ok: 4"
+     ],
+     "formal": {
+      "text": "17. 이차함수 y 는 괄호 열고 x 빼기 1 괄호 닫고 제곱 빼기 1 의 그래프에 대한 설명으로 옳은 것은?\n\n① 위로 볼록이다.\n② 점 괄호 열고 0 콤마 1 괄호 닫고 을 지닌다.\n③ 직선 x 는 마이너스 1 을 축으로 한다.\n④ 꼭짓점의 좌표는 괄호 열고 1 콤마 마이너스 1 괄호 닫고 이다.",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십칠번\">17.</sub><break time=\"400ms\"/> 이차함수 <break time=\"120ms\"/> <say-as interpret-as=\"characters\">y</say-as> 는 <break time=\"250ms\"/> 괄호 열고 <break time=\"250ms\"/> <say-as interpret-as=\"characters\">x</say-as> 빼기 일 괄호 닫고 <break time=\"250ms\"/> <prosody rate=\"-15%\">제곱</prosody> 빼기 일 의 그래프에 대한 설명으로 옳은 것은?\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 위로 볼록이다.\n<break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 점 괄호 열고 영 콤마 일 괄호 닫고 을 지닌다.\n<break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 직선 <say-as interpret-as=\"characters\">x</say-as> 는 마이너스 일 을 축으로 한다.\n<break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 꼭짓점의 좌표는 괄호 열고 일 콤마 마이너스 일 괄호 닫고 이다.</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 4 span(s), ok: 4",
+       "(ssml) SUMMARY: 4 span(s), ok: 4"
+      ]
+     }
+    }
+   },
+   {
+    "label": "18",
+    "boxes": [
+     [
+      0.5121,
+      0.3561,
+      0.884,
+      0.5511
+     ]
+    ],
+    "normalized": {
+     "text": "18. 그림과 같은 직각삼각형 ABC에서  $\\overline{AB}=5$,  $\\overline{BC}=3$,  $\\overline{CA}=4$일 때,  $\\cos B$의 값은?\n\n①  $\\frac{3}{4}$ ②  $\\frac{3}{5}$ ③  $\\frac{4}{5}$ ④  $\\frac{5}{4}$"
+    },
+    "speech": {
+     "text": "18. 그림과 같은 직각삼각형 ABC에서 선분 A B 는 5 , 선분 B C 는 3 , 선분 C A 는 4 일 때, 코사인 B 의 값은?\n\n① 4 분의 3 ② 5 분의 3 ③ 5 분의 4 ④ 4 분의 5",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십팔번\">18.</sub><break time=\"400ms\"/> 그림과 같은 직각삼각형 ABC에서 선분 A B 는 오 , 선분 B C 는 삼 , 선분 C A 는 사 일 때, 코사인 <say-as interpret-as=\"characters\">B</say-as> 의 값은?\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 사 분의 삼 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 오 분의 삼 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 오 분의 사 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 사 분의 오</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 8 span(s), ok: 8",
+      "(ssml) SUMMARY: 8 span(s), ok: 8"
+     ],
+     "formal": {
+      "text": "18. 그림과 같은 직각삼각형 ABC에서 선분 A B 는 5 , 선분 B C 는 3 , 선분 C A 는 4 일 때, 코사인 B 의 값은?\n\n① 4 분의 3 ② 5 분의 3 ③ 5 분의 4 ④ 4 분의 5",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십팔번\">18.</sub><break time=\"400ms\"/> 그림과 같은 직각삼각형 ABC에서 선분 A B 는 오 , 선분 B C 는 삼 , 선분 C A 는 사 일 때, 코사인 <say-as interpret-as=\"characters\">B</say-as> 의 값은?\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/> 사 분의 삼 <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/> 오 분의 삼 <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/> 오 분의 사 <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/> 사 분의 오</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 8 span(s), ok: 8",
+       "(ssml) SUMMARY: 8 span(s), ok: 8"
+      ]
+     }
+    }
+   },
+   {
+    "label": "19",
+    "boxes": [
+     [
+      0.5111,
+      0.5888,
+      0.924,
+      0.7307
+     ]
+    ],
+    "normalized": {
+     "text": "19. 그림의 원 O에서 호 AB에 대한 원주각  $\\angle APB = 50°$ 일 때, 호 AB에 대한 중심각  $\\angle AOB$의 크기는?\n\n$$60°$$\n\n$$80°$$\n\n$$100°$$\n\n$$120°$$"
+    },
+    "speech": {
+     "text": "19. 그림의 원 O에서 호 AB에 대한 원주각 각 A P B 는 50 도 일 때, 호 AB에 대한 중심각 각 A O B 의 크기는?\n\n 60 도 \n\n 80 도 \n\n 100 도 \n\n 120 도",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십구번\">19.</sub><break time=\"400ms\"/> 그림의 원 O에서 호 AB에 대한 원주각 각 <say-as interpret-as=\"characters\">A</say-as> <say-as interpret-as=\"characters\">P</say-as> <say-as interpret-as=\"characters\">B</say-as> 는 오십 도 일 때, 호 AB에 대한 중심각 각 <say-as interpret-as=\"characters\">A</say-as> <say-as interpret-as=\"characters\">O</say-as> <say-as interpret-as=\"characters\">B</say-as> 의 크기는?\n\n 육십 도 \n\n 팔십 도 \n\n 백 도 \n\n 백이십 도</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 6 span(s), ok: 6",
+      "(ssml) SUMMARY: 6 span(s), ok: 6"
+     ],
+     "formal": {
+      "text": "19. 그림의 원 O에서 호 AB에 대한 원주각 각 A P B 는 50 도 일 때, 호 AB에 대한 중심각 각 A O B 의 크기는?\n\n 60 도 \n\n 80 도 \n\n 100 도 \n\n 120 도",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"십구번\">19.</sub><break time=\"400ms\"/> 그림의 원 O에서 호 AB에 대한 원주각 각 <say-as interpret-as=\"characters\">A</say-as> <say-as interpret-as=\"characters\">P</say-as> <say-as interpret-as=\"characters\">B</say-as> 는 오십 도 일 때, 호 AB에 대한 중심각 각 <say-as interpret-as=\"characters\">A</say-as> <say-as interpret-as=\"characters\">O</say-as> <say-as interpret-as=\"characters\">B</say-as> 의 크기는?\n\n 육십 도 \n\n 팔십 도 \n\n 백 도 \n\n 백이십 도</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 6 span(s), ok: 6",
+       "(ssml) SUMMARY: 6 span(s), ok: 6"
+      ]
+     }
+    }
+   },
+   {
+    "label": "20",
+    "boxes": [
+     [
+      0.5091,
+      0.7694,
+      0.9244,
+      0.8912
+     ]
+    ],
+    "normalized": {
+     "text": "20. 자료는 어느 소방서에서 최초 신고 시각부터 현장 도착\n시각까지의 소요 시간을 7차례 조사하여 나타낸 것이다.\n이 자료의 중앙값은?\n(단위: 분)\n\n\n\n빈칸, 7, 8, 4, 9, 15, 5, 3\n\n①, 4분, ②, 7분, ③, 8분, ④, 15분\n\n"
+    },
+    "speech": {
+     "text": "20. 자료는 어느 소방서에서 최초 신고 시각부터 현장 도착\n시각까지의 소요 시간을 7차례 조사하여 나타낸 것이다.\n이 자료의 중앙값은?\n(단위: 분)\n\n\n\n빈칸, 7, 8, 4, 9, 15, 5, 3\n\n①, 4분, ②, 7분, ③, 8분, ④, 15분",
+     "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"이십번\">20.</sub><break time=\"400ms\"/> 자료는 어느 소방서에서 최초 신고 시각부터 현장 도착\n시각까지의 소요 시간을 7차례 조사하여 나타낸 것이다.\n이 자료의 중앙값은?\n(단위: 분)\n\n\n\n빈칸, 7, 8, 4, 9, 15, 5, 3\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/>, 4분, <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/>, 7분, <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/>, 8분, <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/>, 15분</prosody></voice></speak>",
+     "strict_ok": true,
+     "summary": [
+      "SUMMARY: 0 span(s), ok: 0",
+      "(ssml) SUMMARY: 0 span(s), ok: 0"
+     ],
+     "formal": {
+      "text": "20. 자료는 어느 소방서에서 최초 신고 시각부터 현장 도착\n시각까지의 소요 시간을 7차례 조사하여 나타낸 것이다.\n이 자료의 중앙값은?\n(단위: 분)\n\n\n\n빈칸, 7, 8, 4, 9, 15, 5, 3\n\n①, 4분, ②, 7분, ③, 8분, ④, 15분",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"ko-KR\"><voice name=\"ko-KR-SunHiNeural\"><prosody rate=\"-15%\"><sub alias=\"이십번\">20.</sub><break time=\"400ms\"/> 자료는 어느 소방서에서 최초 신고 시각부터 현장 도착\n시각까지의 소요 시간을 7차례 조사하여 나타낸 것이다.\n이 자료의 중앙값은?\n(단위: 분)\n\n\n\n빈칸, 7, 8, 4, 9, 15, 5, 3\n\n<break time=\"500ms\"/><sub alias=\"일번\">①</sub><break time=\"250ms\"/>, 4분, <break time=\"500ms\"/><sub alias=\"이번\">②</sub><break time=\"250ms\"/>, 7분, <break time=\"500ms\"/><sub alias=\"삼번\">③</sub><break time=\"250ms\"/>, 8분, <break time=\"500ms\"/><sub alias=\"사번\">④</sub><break time=\"250ms\"/>, 15분</prosody></voice></speak>",
+      "strict_ok": true,
+      "summary": [
+       "SUMMARY: 0 span(s), ok: 0",
+       "(ssml) SUMMARY: 0 span(s), ok: 0"
+      ]
+     }
+    }
+   }
+  ],
+  "speech": {
+   "text": "11. 일차함수 y 는 x 플러스 1 의 그래프는 일차함수 y 는 x 의 그래프를 y 축의 방향으로 b 만큼 평행이동한 것이다. 수 b 의 값은?\n\n12. 그림과 같이 선분 A B 같다 선분 A C 인 이등변삼각형 ABC에서 각 A 의 이등분선과 선분 B C 의 교점을 D라고 하자. 선분 B D 는 8 센티미터 일 때, 선분 B C 의 길이는?\n\n① 10 센티미터 ② 12 센티미터 ③ 14 센티미터 ④ 16 센티미터\n\n13. 그림에서 삼각형 A B C 와 삼각형 D E F 는 닮음 일 때, 선분 E F 의 길이는?\n\n① 5 센티미터 ② 6 센티미터 ③ 7 센티미터 ④ 8 센티미터\n\n14. 다음은 어느 여행객이 준비한 상의 3 벌과 하의 2 벌이다.\n이 여행객이 상의와 하의를 각각 하나씩 입는 경우의 수는?\n\n① 6 ② 7 ③ 8 ④ 9\n\n\n\n상의, 빈칸, 빈칸, 빈칸\n\n하의\n\n15. 루트 50 같다 루트 5 제곱 곱하기 2 같다 a 루트 2 얼 때, 수 a의 값은?\n① 4 ② 5 ③ 6 ④ 7\n\n16. 괄호 열고 x 플러스 2 괄호 닫고 곱하기 괄호 열고 x 플러스 3 괄호 닫고 을 전개한 식이 x 제곱 플러스 m x 플러스 6 일 때,\n수 m의 값은?\n① 3 ② 4 ③ 5 ④ 6\n\n17. 이차함수 y 는 괄호 열고 x 마이너스 1 괄호 닫고 제곱 마이너스 1 의 그래프에 대한 설명으로 옳은 것은?\n\n① 위로 볼록이다.\n② 점 괄호 열고 0, 1 괄호 닫고 을 지닌다.\n③ 직선 x 는 마이너스 1 을 축으로 한다.\n④ 꼭짓점의 좌표는 괄호 열고 1, 마이너스 1 괄호 닫고 이다.\n\n18. 그림과 같은 직각삼각형 ABC에서 선분 A B 는 5 , 선분 B C 는 3 , 선분 C A 는 4 일 때, 코사인 B 의 값은?\n\n① 4 분의 3 ② 5 분의 3 ③ 5 분의 4 ④ 4 분의 5\n\n19. 그림의 원 O에서 호 AB에 대한 원주각 각 A P B 는 50 도 일 때, 호 AB에 대한 중심각 각 A O B 의 크기는?\n\n 60 도 \n\n 80 도 \n\n 100 도 \n\n 120 도\n\n20. 자료는 어느 소방서에서 최초 신고 시각부터 현장 도착\n시각까지의 소요 시간을 7차례 조사하여 나타낸 것이다.\n이 자료의 중앙값은?\n(단위: 분)\n\n\n\n빈칸, 7, 8, 4, 9, 15, 5, 3\n\n①, 4분, ②, 7분, ③, 8분, ④, 15분",
+   "ssml": null,
+   "strict_ok": true,
+   "summary": [
+    "[11] SUMMARY: 5 span(s), ok: 5",
+    "[11] (ssml) SUMMARY: 5 span(s), ok: 5",
+    "[12] SUMMARY: 9 span(s), ok: 9",
+    "[12] (ssml) SUMMARY: 9 span(s), ok: 9",
+    "[13] SUMMARY: 6 span(s), ok: 6",
+    "[13] (ssml) SUMMARY: 6 span(s), ok: 6",
+    "[14] SUMMARY: 0 span(s), ok: 0",
+    "[14] (ssml) SUMMARY: 0 span(s), ok: 0",
+    "[15] SUMMARY: 1 span(s), ok: 1",
+    "[15] (ssml) SUMMARY: 1 span(s), ok: 1",
+    "[16] SUMMARY: 2 span(s), ok: 2",
+    "[16] (ssml) SUMMARY: 2 span(s), ok: 2",
+    "[17] SUMMARY: 4 span(s), ok: 4",
+    "[17] (ssml) SUMMARY: 4 span(s), ok: 4",
+    "[18] SUMMARY: 8 span(s), ok: 8",
+    "[18] (ssml) SUMMARY: 8 span(s), ok: 8",
+    "[19] SUMMARY: 6 span(s), ok: 6",
+    "[19] (ssml) SUMMARY: 6 span(s), ok: 6",
+    "[20] SUMMARY: 0 span(s), ok: 0",
+    "[20] (ssml) SUMMARY: 0 span(s), ok: 0"
+   ],
+   "korean_present": true,
+   "formal": {
+    "text": "11. 일차함수 y 는 x 더하기 1 의 그래프는 일차함수 y 는 x 의 그래프를 y 축의 방향으로 b 만큼 평행이동한 것이다. 수 b 의 값은?\n\n12. 그림과 같이 선분 A B 같다 선분 A C 인 이등변삼각형 ABC에서 각 A 의 이등분선과 선분 B C 의 교점을 D라고 하자. 선분 B D 는 8 센티미터 일 때, 선분 B C 의 길이는?\n\n① 10 센티미터 ② 12 센티미터 ③ 14 센티미터 ④ 16 센티미터\n\n13. 그림에서 삼각형 A B C 와 삼각형 D E F 는 닮음 일 때, 선분 E F 의 길이는?\n\n① 5 센티미터 ② 6 센티미터 ③ 7 센티미터 ④ 8 센티미터\n\n14. 다음은 어느 여행객이 준비한 상의 3 벌과 하의 2 벌이다.\n이 여행객이 상의와 하의를 각각 하나씩 입는 경우의 수는?\n\n① 6 ② 7 ③ 8 ④ 9\n\n\n\n상의, 빈칸, 빈칸, 빈칸\n\n하의\n\n15. 루트 50 같다 루트 5 제곱 곱하기 2 같다 a 루트 2 얼 때, 수 a의 값은?\n① 4 ② 5 ③ 6 ④ 7\n\n16. 괄호 열고 x 더하기 2 괄호 닫고 곱하기 괄호 열고 x 더하기 3 괄호 닫고 을 전개한 식이 x 제곱 더하기 m x 더하기 6 일 때,\n수 m의 값은?\n① 3 ② 4 ③ 5 ④ 6\n\n17. 이차함수 y 는 괄호 열고 x 빼기 1 괄호 닫고 제곱 빼기 1 의 그래프에 대한 설명으로 옳은 것은?\n\n① 위로 볼록이다.\n② 점 괄호 열고 0 콤마 1 괄호 닫고 을 지닌다.\n③ 직선 x 는 마이너스 1 을 축으로 한다.\n④ 꼭짓점의 좌표는 괄호 열고 1 콤마 마이너스 1 괄호 닫고 이다.\n\n18. 그림과 같은 직각삼각형 ABC에서 선분 A B 는 5 , 선분 B C 는 3 , 선분 C A 는 4 일 때, 코사인 B 의 값은?\n\n① 4 분의 3 ② 5 분의 3 ③ 5 분의 4 ④ 4 분의 5\n\n19. 그림의 원 O에서 호 AB에 대한 원주각 각 A P B 는 50 도 일 때, 호 AB에 대한 중심각 각 A O B 의 크기는?\n\n 60 도 \n\n 80 도 \n\n 100 도 \n\n 120 도\n\n20. 자료는 어느 소방서에서 최초 신고 시각부터 현장 도착\n시각까지의 소요 시간을 7차례 조사하여 나타낸 것이다.\n이 자료의 중앙값은?\n(단위: 분)\n\n\n\n빈칸, 7, 8, 4, 9, 15, 5, 3\n\n①, 4분, ②, 7분, ③, 8분, ④, 15분",
+    "ssml": null,
+    "strict_ok": true,
+    "summary": []
+   }
+  }
+ },
+ "audio": {
+  "status": "ready",
+  "message": "음성이 준비되었습니다.",
+  "problems": [
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/b985d7e4e9c7fe948983b6b9/1"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/b985d7e4e9c7fe948983b6b9/2"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/b985d7e4e9c7fe948983b6b9/3"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/b985d7e4e9c7fe948983b6b9/4"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/b985d7e4e9c7fe948983b6b9/5"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/b985d7e4e9c7fe948983b6b9/6"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/b985d7e4e9c7fe948983b6b9/7"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/b985d7e4e9c7fe948983b6b9/8"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/b985d7e4e9c7fe948983b6b9/9"
+   },
+   {
+    "status": "ready",
+    "message": "음성이 준비되었습니다.",
+    "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/b985d7e4e9c7fe948983b6b9/10"
+   }
+  ],
+  "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run/audio/b985d7e4e9c7fe948983b6b9"
+ },
+ "timings_s": {
+  "ocr": 32.94,
+  "speech": 2.17,
+  "tts": 10.12
+ }
+}

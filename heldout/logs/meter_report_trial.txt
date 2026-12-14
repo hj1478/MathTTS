@@ -1,0 +1,52 @@
+# Pipeline cost and usage: run `heldout1`
+
+4,463 records. Prices: scripts/meter_prices.json (OpenAI checked 2026-11-26, Azure 2026-11-26, Modal 2026-11-26).
+
+## Route `modal-warm`
+
+2 document(s)/job(s), 0 page(s) read by OCR in this route.
+
+### Stages (measured)
+
+| stage | runs | wall s total | mean | p50 | p95 | CPU s | failed | hardware | GPU util (sampled) |
+|---|---|---|---|---|---|---|---|---|---|
+| ocr | 2 | 61.5 | 30.75 | 29.38 | 32.11 | 0.0 | 0 | Tesla T4 | 42% mean, 100% max |
+| normalize | 2 | 0.2 | 0.09 | 0.09 | 0.10 | 0.0 | 0 | Tesla T4 | - |
+| speech | 2 | 4.9 | 2.46 | 2.29 | 2.63 | 66.5 | 0 | Tesla T4 | - |
+| tts | 2 | 18.7 | 9.34 | 8.06 | 10.62 | 4.3 | 0 | Tesla T4 | - |
+
+### Azure TTS, per problem
+
+| units | Azure calls | retried | extra calls | failed | billable chars total (computed) | per unit mean | p50 | p95 | spoken chars mean | audio s total | audio s mean | latency mean / p95 s | cost/unit mean | p50 | p95 | total |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 20 | 20 | 0 | 0 | 0 | 12,014 | 601 | 504 | 1,184 | 117 | 561.1 | 28.1 | 2.50 / 3.80 | $0.0090 | $0.0076 | $0.0178 | $0.180 |
+
+### Cost
+
+|  | value | kind |
+|---|---|---|
+| Modal compute, whole pass | $0.046 | estimate |
+| Azure TTS, whole pass | $0.180 | priced from computed chars |
+| per page, incl. cold start and idle | $0.1133 | estimate |
+| per page, active only: mean / p50 / p95 | $0.0994 / $0.0884 / $0.1104 | estimate (compute spread evenly over pages + that page's Azure) |
+| per problem (20 problems on 2 pages) | $0.0113 | ALLOCATED: page cost / problems on the page set |
+| projected per 1M problems | $11,329 | allocated estimate x 1M, at this pass's cold/idle share |
+
+## Modal: active, cold-start and idle time
+
+#### modal-warm
+
+| jobs (pages) | done | worker containers | active s (jobs, measured) | cold start s (model load + warm-up call, measured) | idle s (measured) | client-seen s/job mean / p50 / p95 | est. active | est. cold start | est. idle | est. total |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2 | 2 | 1 | 88.1 | 21.4 | 115.9 | 48.04 / 45.04 / 51.04 | $0.019 | $0.005 | $0.023 | $0.046 |
+
+Estimates are worker-container seconds x list rates (T4 + 16 GiB memory + CPU cores; cores = measured CPU seconds / active seconds for jobs, 1 assumed while loading, 0.125 minimum while idle). Not in the estimate: container boot before the model load starts, the OCR child's CPU, the web container, the hourly cleanup job, volume storage.
+
+**Billed cost: not attached.** Pass --billing with the JSON of `modal billing report -r h --show-resources --json` for the run window.
+
+## Summary
+
+| route | pages | problems / TTS units | compute | Azure TTS | OpenAI | cost per problem or unit |
+|---|---|---|---|---|---|---|
+| modal-warm | 2 | 20 | $0.046 | $0.180 | - | $0.0113 |
+

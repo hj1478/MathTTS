@@ -34,7 +34,7 @@ WHY engine="transformers" MUST NOT BE ADDED
 
 INSTALL GOTCHA
   `pip install paddleocr` alone raises DependencyError at pipeline creation;
-  `pip install "paddlex[ocr]==3.7.2"` is also required (see pyproject.toml).
+  `pip install "paddlex[ocr]==3.8.0"` is also required (see pyproject.toml).
   Model weights (PP-DocLayoutV3 + PaddleOCR-VL) auto-download from HuggingFace
   to ~/.paddlex/official_models/ on first run — hundreds of MB.
 """
@@ -44,9 +44,10 @@ from pathlib import Path
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff", ".webp"}
 # Math-span grammar: single source of truth is normalize.SPAN (the $...$
 # convention is confirmed from real PaddleOCR-VL output — see module docstring).
-# sre-probe/speak.js keeps a JS copy of the inline rule; the shared fixtures in
+# pipeline/speech/speak.js keeps a JS copy of the inline rule; the shared fixtures in
 # fixtures/span_cases.json are checked by both test suites so the two
 # languages cannot silently drift apart.
+from pipeline import meter
 from pipeline.normalize import SPAN as LATEX
 HANGUL = re.compile(r"[가-힣ᄀ-ᇿ]")
 
@@ -71,11 +72,12 @@ def pipeline(device, photo_models=False):
         # Seal and chart models OFF: worksheets have none. The two page clean-up
         # models are only loaded here; each predict() call says whether they run
         # (run_image), and without them loaded a call cannot switch them on.
-        _pipeline = PaddleOCRVL(vl_rec_backend="native", device=device,
-                                use_doc_orientation_classify=photo_models,
-                                use_doc_unwarping=photo_models,
-                                use_seal_recognition=False,
-                                use_chart_recognition=False)
+        with meter.span("compute", "ocr_model_load", device=device, photo_models=photo_models):
+            _pipeline = PaddleOCRVL(vl_rec_backend="native", device=device,
+                                    use_doc_orientation_classify=photo_models,
+                                    use_doc_unwarping=photo_models,
+                                    use_seal_recognition=False,
+                                    use_chart_recognition=False)
         _photo_models = photo_models
     return _pipeline
 
@@ -112,17 +114,23 @@ def run_image(image, out_dir, device, photo=False):
     given is in doc_preprocessor_res.angle (backend/problems.py turns the boxes
     back; the flattening it cannot undo).
     """
-    out = Path(out_dir)
-    out.mkdir(parents=True, exist_ok=True)
-    text, md_path = "", ""
-    results = pipeline(device, photo_models=photo).predict(
-        str(image), use_doc_orientation_classify=photo, use_doc_unwarping=photo)
-    for res in results:  # iterable — may yield >1
-        res.save_to_markdown(save_path=str(out))
-        md_path = str(getattr(res, "save_path", "") or "")  # real path, set by the call
-        res.save_to_json(save_path=str(out))                # (also sets save_path -> ignore)
-        text += ("\n\n" if text else "") + markdown_of(res)
-    return text, md_path
+    # metering only (pipeline/meter.py): one record per image; model_loaded=False
+    # means this call's time includes loading the model
+    with meter.span("ocr", provider="paddleocr-vl", images=1, device=device, photo=photo,
+                    item=Path(image).name, image=str(image),
+                    model_loaded=_pipeline is not None) as m:
+        out = Path(out_dir)
+        out.mkdir(parents=True, exist_ok=True)
+        text, md_path = "", ""
+        results = pipeline(device, photo_models=photo).predict(
+            str(image), use_doc_orientation_classify=photo, use_doc_unwarping=photo)
+        for res in results:  # iterable — may yield >1
+            res.save_to_markdown(save_path=str(out))
+            md_path = str(getattr(res, "save_path", "") or "")  # real path, set by the call
+            res.save_to_json(save_path=str(out))                # (also sets save_path -> ignore)
+            text += ("\n\n" if text else "") + markdown_of(res)
+        m["chars_out"] = len(text)
+        return text, md_path
 
 
 def analyze(text):

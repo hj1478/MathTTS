@@ -2,7 +2,7 @@
 """Run the pipeline on ONE image and collect every stage's output (the Modal worker's job).
 
 Same stages, same order and same guards as run.py — this calls the stage code
-(ocr_vl.run_image, normalize.normalize_math, sre-probe/speak.js --strict,
+(ocr_vl.run_image, normalize.normalize_math, pipeline/speech/speak.js --strict,
 azure_tts.synth) and changes none of it. Where it differs from run.py, it is
 for running as a service rather than as a CLI:
 
@@ -14,9 +14,9 @@ for running as a service rather than as a CLI:
     halves what the Azure F0 quota pays for. It asks Azure for MP3 (24 kHz,
     48 kbit/s mono) instead of azure_tts's WAV: about 1/8 the size, so it can
     be served from the job store and downloads faster (docs/FINDINGS.md, 2026-10-19).
-  - Stage 3 runs the plain and SSML speak.js passes at the same time instead
-    of one after the other, each with only the clearspeak combo the stitched
-    output uses. They write different files. When the plain pass fails
+  - Stage 3 runs the plain and SSML speak.js passes in one node process
+    (speak.js --both) instead of one process after the other, with only the
+    clearspeak combo the stitched output uses. When the plain pass fails
     --strict, the SSML pass's output is discarded, so the result is the same
     as run.py's, where the SSML pass would never have run.
   - A stage-4 failure does not fail the job. The text stages are the result;
@@ -42,23 +42,26 @@ The CLI below loads the OCR model, so run it only on a machine sized for it
 """
 import argparse
 import json
+import re
 import subprocess
 import sys
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from backend import limits, problems
-from pipeline import normalize
+from pipeline import meter, normalize
 
 ROOT = Path(__file__).resolve().parent.parent
 
-SPEAK_JS = ROOT / "sre-probe" / "speak.js"
+SPEAK_JS = ROOT / "pipeline" / "speech" / "speak.js"
 VOICE = "ko-KR-SunHiNeural"      # run.py's default
 AUDIO_NAME = "audio.mp3"
 SPEAK_TIMEOUT_S = 120
 # A page of numbered problems: how many problems run speak.js at once (two node
-# processes each), and how many Azure calls run at once.
+# processes each: the casual reading and the formal one), and how many Azure
+# calls run at once.
 PARALLEL_PROBLEMS = 4
 PARALLEL_TTS = 3
 
@@ -89,35 +92,47 @@ class JobError(Exception):
         self.code, self.detail = code, detail
 
 
-def _speak(norm_path, out_dir, ssml, casual=True):
-    """sre-probe/speak.js as run.py calls it (--strict, --voice, --write), plus
+def _speak(norm_path, out_dir, casual=True):
+    """pipeline/speech/speak.js as run.py calls it (--strict, --voice, --write), plus
     --casual: math is read as a person says it ("A 1", "x 마이너스 1 분의 x 플러스
-    1", "3 이상"), not spelled out (sre-probe/casual.js). casual=False leaves
+    1", "3 이상"), not spelled out (pipeline/speech/casual.js). casual=False leaves
     --casual out, for the formal reading.
+
+    --both: the plain pass and the SSML pass in one process, which writes the
+    same .stitched.txt and .stitched.ssml as two runs would.
 
     Only the clearspeak combo: the stitched output uses the first combo, and
     the default second one (mathspeak) only fills speak.js's console table.
 
-    Returns (exit_code, SUMMARY lines). Exit 2 is the --strict failure: the
-    files were still written, but something stitched as salvage/placeholder.
+    Returns (exit_code, SUMMARY lines); the SSML pass's lines start "(ssml) ".
+    Exit 2 is the --strict failure, of either pass: the files were still
+    written, but something stitched as salvage/placeholder.
     """
     cmd = ["node", str(SPEAK_JS), "--strict", "--combos", "clearspeak/default",
-           "--voice", VOICE, "--write", str(out_dir)]
+           "--voice", VOICE, "--write", str(out_dir), "--both"]
     if casual:
         cmd.insert(3, "--casual")
-    if ssml:
-        cmd.append("--ssml")
     cmd.append(str(norm_path))
     try:
-        proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8",
-                              timeout=SPEAK_TIMEOUT_S)
+        # metering only (pipeline/meter.py): one record per node process
+        with meter.span("subprocess", item=Path(norm_path).name, both=True, casual=casual) as m:
+            proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8",
+                                  timeout=SPEAK_TIMEOUT_S)
+            m["exit"], m["ok"] = proc.returncode, proc.returncode in (0, 2)
     except subprocess.TimeoutExpired as e:
         raise JobError("speech_stage_failed", f"speak.js timed out after {SPEAK_TIMEOUT_S}s") from e
     if proc.returncode not in (0, 2):
         tail = (proc.stderr or proc.stdout).strip().splitlines()[-1:] or [""]
         raise JobError("speech_stage_failed", tail[0])
-    summary = [ln.strip() for ln in proc.stdout.splitlines() if ln.startswith("SUMMARY:")]
+    summary = [ln.strip() for ln in proc.stdout.splitlines()
+               if ln.startswith(("SUMMARY:", SSML_PASS + "SUMMARY:"))]
     return proc.returncode, summary
+
+
+SSML_PASS = "(ssml) "  # what speak.js --both puts before the SSML pass's SUMMARY lines
+# a SUMMARY line with nothing after its counts: no span was salvaged, replaced
+# by a placeholder or left as malformed SSML in that pass
+_CLEAN = re.compile(r"ok: \d+$")
 
 
 def _synthesize(ssml_text, audio_path):
@@ -154,19 +169,18 @@ def _speech(norm_path, stitch_dir, casual=True):
     ssml_path = stitch_dir / f"{base}.stitched.ssml"
     for p in (txt_path, ssml_path):
         p.unlink(missing_ok=True)
-    with ThreadPoolExecutor(2) as pool:  # both at once; see the module docstring
-        style = {} if casual else {"casual": False}
-        plain = pool.submit(_speak, norm_path, stitch_dir, ssml=False, **style)
-        with_ssml = pool.submit(_speak, norm_path, stitch_dir, ssml=True, **style)
-        code, summary = plain.result()
-        strict_ok = code == 0
-        if strict_ok:
-            ssml_code, ssml_summary = with_ssml.result()
-            strict_ok = ssml_code == 0 and ssml_path.exists()
-            summary += [f"(ssml) {s}" for s in ssml_summary]
-        else:  # run.py stops here on a --strict failure: no SSML pass, no SSML output
-            with_ssml.exception()  # wait for it; its result or error is discarded
-    if not strict_ok and code != 0:
+    style = {} if casual else {"casual": False}
+    code, summary = _speak(norm_path, stitch_dir, **style)  # both passes; see the module docstring
+    plain = [s for s in summary if not s.startswith(SSML_PASS)]
+    with_ssml = [s for s in summary if s.startswith(SSML_PASS)]
+    strict_ok = code == 0 and ssml_path.exists()
+    # One exit status covers both passes, so the SUMMARY lines say which one
+    # failed --strict. The plain pass did if its lines show it, or if the SSML
+    # pass's show nothing wrong.
+    if code != 0 and (not all(_CLEAN.search(s) for s in plain)
+                      or all(_CLEAN.search(s) for s in with_ssml)):
+        # run.py stops here on a --strict failure: no SSML pass, no SSML output
+        summary = plain
         ssml_path.unlink(missing_ok=True)
     if not txt_path.exists():
         raise JobError("speech_stage_failed", "speak.js wrote no text output")
@@ -217,7 +231,7 @@ def formal_audio(ssml):
     import tempfile
     if not ssml:
         return "skipped", "no formal SSML", None
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory() as tmp, meter.span("stage", "tts_formal"):
         path = Path(tmp) / AUDIO_NAME
         status, detail = _synthesize(ssml, path)
         return status, detail, path.read_bytes() if status == "ready" else None
@@ -235,11 +249,19 @@ def _synthesize_problems(items, workdir, crashed=None):
     """Stage 4 per problem -> [(audio status, detail)], in order. A problem whose
     speech failed --strict is skipped, as a whole page would be."""
     crashed = crashed or [False] * len(items)
+    # Azure said the quota is used up, twice (the retry in _synthesize covers a
+    # passing 429, which the same wording also reports): the rest are not sent.
+    quota = threading.Event()
     def one(i, p):
         sp = p["speech"]
         if not sp["strict_ok"] or not sp["ssml"]:
             return _no_audio(crashed[i - 1])
-        return _synthesize(sp["ssml"], Path(workdir) / problem_audio_name(i))
+        if quota.is_set():
+            return "quota_reached", "not sent: the quota was reached on an earlier problem"
+        status, detail = _synthesize(sp["ssml"], Path(workdir) / problem_audio_name(i))
+        if status == "quota_reached":
+            quota.set()
+        return status, detail
     with ThreadPoolExecutor(PARALLEL_TTS) as pool:
         return list(pool.map(one, range(1, len(items) + 1), items))
 
@@ -262,6 +284,7 @@ def _whole_page(problem_audio, workdir, audio_path):
                              if st != "ready")
 
 
+@meter.staged   # metering only: closes the stage open when this returns or raises
 def run_job(image, workdir, device, tts=True, on_stage=lambda stage: None, ocr=None,
             on_output=lambda key, value: None, photo=False):
     """image -> dict of every stage's output. Raises JobError if a text stage fails.
@@ -300,6 +323,7 @@ def run_job(image, workdir, device, tts=True, on_stage=lambda stage: None, ocr=N
 
     # --- stage 1: OCR ------------------------------------------------------
     on_stage("ocr")
+    meter.stage("ocr", gpu=device == "gpu")  # meter.stage lines: metering only
     t = time.monotonic()
     try:
         text, md_path = ocr(image, ocr_dir, device, photo=photo)
@@ -322,6 +346,7 @@ def run_job(image, workdir, device, tts=True, on_stage=lambda stage: None, ocr=N
 
     # --- stage 2: normalize ------------------------------------------------
     on_stage("normalize")
+    meter.stage("normalize")
     norm_text = normalize.normalize_math(ocr_text)
     norm_path = md.with_suffix(".norm.md")
     norm_path.write_text(norm_text, encoding="utf-8")
@@ -340,6 +365,7 @@ def run_job(image, workdir, device, tts=True, on_stage=lambda stage: None, ocr=N
     # client can play and highlight them one by one.
     parts = problems.split_dir(ocr_dir)
     on_stage("speech")
+    meter.stage("speech", problems=len(parts) or 1)
     t = time.monotonic()
     if parts:
         for i, part in enumerate(parts, 1):
@@ -402,6 +428,7 @@ def run_job(image, workdir, device, tts=True, on_stage=lambda stage: None, ocr=N
         audio_status, audio_detail = _whole_page(problem_audio, workdir, audio_path)
     elif parts:
         on_stage("tts")
+        meter.stage("tts")
         t = time.monotonic()
         problem_audio = _synthesize_problems(stages["problems"], workdir, crashed)
         audio_status, audio_detail = _whole_page(problem_audio, workdir, audio_path)
@@ -410,6 +437,7 @@ def run_job(image, workdir, device, tts=True, on_stage=lambda stage: None, ocr=N
         audio_status, audio_detail = "skipped", "speak.js --strict failed"
     else:
         on_stage("tts")
+        meter.stage("tts")
         t = time.monotonic()
         audio_status, audio_detail = _synthesize(stages["speech"]["ssml"], audio_path)
         timings["tts"] = round(time.monotonic() - t, 2)
