@@ -467,3 +467,77 @@ def test_ocr_misspellings_from_the_paddleocr_3_8_runs():
     assert n("명세인 것을 <보기>에서 꼬는 것은?") == "명제인 것을 <보기>에서 고른 것은?"
     # the real words stay where the phrase is not the misread one
     assert n("성적이 향상되었다") == "성적이 향상되었다" and n("바둑을 두었다") == "바둑을 두었다"
+
+
+# --- 2026-12-16: fixes from the judge's remaining flags on the 3.8.0 runs ---
+
+def test_mixed_number_with_a_space_before_its_fraction():
+    n = normalize_math
+    assert n("우유 2 $\\frac{3}{4}$$L$ 를") == "우유 $2\\frac{3}{4}$$L$ 를"
+    assert n("4. 5 $\\frac{1}{2}$ $- 3$ $\\frac{7}{8}$ 을") == "4. $5\\frac{1}{2}$ $- 3\\frac{7}{8}$ 을"
+    # a number that starts the line may be a problem number; a decimal is not a whole part
+    assert n("2 $\\frac{1}{2}$ 의 역수") == "2 $\\frac{1}{2}$ 의 역수"
+    assert n("값은 3.5 $\\frac{1}{2}$") == "값은 3.5 $\\frac{1}{2}$"
+
+
+def test_unit_in_brackets_after_a_number_is_not_a_product():
+    n = normalize_math
+    assert n("$2\\times 5 = 90(\\mathrm{cm})$이다") == "$2\\times 5 = 90\\mathrm{cm}$이다"
+    assert n("$(8+5)\\times2-4=22(\\text{그루})$의") == "$(8+5)\\times2-4=22\\text{그루}$의"
+    assert "90\\mathrm{cm}" in n("$\\times 5$ = 90(cm)이다.")
+    assert n("$f(\\text{거리})$") == "$f(\\text{거리})$"
+
+
+def test_angle_bracket_pairs_are_not_inequalities():
+    n = normalize_math
+    assert n("$<1, 2> = 1$") == "$\\langle 1, 2\\rangle = 1$"
+    assert n("$$<<a,3>,3>=4$$") == "$$\\langle \\langle a,3\\rangle ,3\\rangle =4$$"
+    assert n("$a<b, c>d$") == "$a<b, c>d$"
+
+
+def test_labels_the_ocr_put_inside_a_formula():
+    n = normalize_math
+    assert n("$ E:2+\\frac{3}{5}=\\frac{13}{5} $") == "E: $2+\\frac{3}{5}=\\frac{13}{5}$"
+    assert n("$A:B=2:3$") == "$A:B=2:3$"
+    assert n("$$ (2)\\sqrt{\\frac{3}{7}},\\sqrt{\\frac{5}{7}} $$") == "(2) $$\\sqrt{\\frac{3}{7}},\\sqrt{\\frac{5}{7}}$$"
+    assert n("$$(2)(x+1)=4$$") == "$$(2)(x+1)=4$$"
+
+
+def test_similarity_sign_written_as_a_tilde_operator():
+    n = normalize_math
+    assert n("△ABC ∼ △DEF 이고") == "$\\triangle ABC\\sim \\triangle DEF$ 이고"
+    assert n("□ABCD∼□EFGH 일 때") == "사각형 $ABCD$ 와 사각형 $EFGH$ 는 닮음 일 때"
+    assert n("1∼5까지") == "1∼5까지"
+
+
+def test_table_caption_row_and_dropped_marks():
+    n = normalize_math
+    table = ("<table><tr><td>(단위: 시간)</td><td></td><td></td></tr>"
+             "<tr><td>4</td><td>5</td><td>7</td></tr></table>")
+    assert n(table).split() == ["(단위:", "시간)", "4,", "5,", "7"]
+    blanks = "<table><tr><td>x</td><td></td><td></td></tr><tr><td>4</td><td>5</td><td>7</td></tr></table>"
+    assert "빈칸" in n(blanks)
+    assert "동그라미표" in n("옳은 것은 표, 틀린 것은 표를 하시오.")
+
+
+def test_two_formulas_in_columns_get_a_comma():
+    n = normalize_math
+    assert n("①  $2 \\times 3$  $2^3 \\times 3^2$") == "①  $2 \\times 3$, $2^3 \\times 3^2$"
+    assert n("$4a -$  $\\frac{2}{a}$ = 12") == "$4a -$  $\\frac{2}{a}$ = 12"
+    assert n("④  $(6 \\times a)$  $\\mathrm{cm}^2$") == "④  $(6 \\times a)$  $\\mathrm{cm}^2$"
+
+
+# --- 2026-12-17: fixes from the self-made test set ---
+
+def test_unit_in_brackets_with_a_space_before_it():
+    n = normalize_math
+    assert n("$2\\times 3 = 6 (\\mathrm{km})$") == "$2\\times 3 = 6\\mathrm{km}$"
+    assert n("$f(x) = 2 (x+1)$") == "$f(x) = 2 (x+1)$"
+
+
+def test_approximately_equal_and_arcs():
+    n = normalize_math
+    assert n("$\\sqrt{2} \\doteq 1.414$") == "$\\sqrt{2} \\approx 1.414$"
+    assert n("$\\sqrt{3} \\fallingdotseq 1.732$") == "$\\sqrt{3} \\approx 1.732$"
+    assert n("한 원에서 AB⌒ = 6 cm") == "한 원에서 $\\widehat{AB}$ = 6 cm"
+    assert n("$\\overset{\\frown}{AB}$") == "$\\widehat{AB}$"

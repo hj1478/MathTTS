@@ -542,6 +542,10 @@ function nestedSpecials(latex) {
 const TUPLE = /([([])\s*(-?\d+(?:\.\d+)?(?:\s*,\s*-?\d+(?:\.\d+)?)+)\s*([)\]])/g;
 const FENCE = { '(': ['괄호 열고', '괄호 닫고'], '[': ['대괄호 열고', '대괄호 닫고'] };
 const MATCHING = { '(': ')', '[': ']' };
+// SRE drops square brackets around a single number or letter too: [x] and
+// [2.7] + [-1.2] (가우스 기호, 2026-12-17) came out "x" and "2.7 더하기 마이너스
+// 1.2". Not the index of a root, \sqrt[3]{x}.
+const LONE_BRACKET = /(?<!\\sqrt\s*)\[\s*(-?)\s*(\d+(?:\.\d+)?|[A-Za-z])\s*\]/g;
 
 // SRE-ko renders a binary \perp with no particles at all — "l 수직이다 m" —
 // though it gets \parallel right ("l 은 m 과 평행하다"). The words have to
@@ -737,10 +741,13 @@ function splitFences(latex) {
     if (before.trim()) segs.push({ latex: before });
     segs.push({ text });
   };
-  for (const m of [...latex.matchAll(TUPLE), ...latex.matchAll(PERP)]
+  const lone = [...latex.matchAll(LONE_BRACKET)].map((m) => Object.assign(m, { lone: true }));
+  for (const m of [...latex.matchAll(TUPLE), ...latex.matchAll(PERP), ...lone]
                   .sort((a, b) => a.index - b.index)) {
     if (m.index < last) continue;                 // overlapping match already used
-    if (m[3] !== undefined) {                     // TUPLE
+    if (m.lone) {                                 // [x], [-1.2]
+      push(m.index, `대괄호 열고 ${m[1] ? '마이너스 ' : ''}${m[2]} 대괄호 닫고`);
+    } else if (m[3] !== undefined) {              // TUPLE
       if (m[3] !== MATCHING[m[1]]) continue;      // mismatched pair: leave it
       const [open, close] = FENCE[m[1]];
       const nums = m[2].split(',')
@@ -1229,6 +1236,12 @@ function fixMisreads(speech) {
     .replace(/코싸인/g, '코사인')              // textbook spelling (#20)
     .replace(/싸인/g, '사인')
     .replace(UNIT_POWER, '$2$1')
+    // "(6+a)cm²": a unit after a closing bracket is not a factor (2026-12-16)
+    .replace(/(괄호 닫고) 곱하기 (?=(?:세제곱|제곱)?(?:센티미터|밀리미터|킬로미터|미터|킬로그램|그램|밀리리터|리터)(?![가-힣]))/g, '$1 ')
+    // (a^3)^3 comes out "a 세제곱 세제곱", which is also how a^(3^3) would sound
+    .replace(/(제곱) (?=(?:세|네)?제곱(?![가-힣]))/g, '$1 의 ')
+    // \langle a, b \rangle, a pair in angle brackets
+    .replace(/구부러진 대괄호/g, '꺾쇠괄호')
     .replace(/(^|\s)콜론(?=\s|$)/g, '$1대')    // also a ':' rendered on its own
     // 은/는 after a Hangul word. SRE gets it right from a digit or a letter,
     // but after a symbol it speaks as a word (° → 도) it repeats whichever
