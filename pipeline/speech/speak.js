@@ -1218,7 +1218,12 @@ function keepFractionBrackets(latex, speech) {
     const said = new RegExp(`(?<![\\d.])${den}${GAP}분의${GAP}${num}(?=${GAP}(?:(?:세|네)?제곱(?![가-힣])|의${GAP}\\S))`, 'g');
     said.lastIndex = from;
     const m = said.exec(out);
-    if (!m || /괄호 열고(?:\s|<[^>]*>)*$/.test(out.slice(0, m.index))) continue;
+    if (!m) continue;
+    // already said only if the fraction is BETWEEN its own brackets: a "괄호
+    // 열고" before it may open something larger, such as a radicand that
+    // bracketRadicands put in (√((2/3)²) lost the fraction's brackets that way)
+    if (/괄호 열고(?:\s|<[^>]*>)*$/.test(out.slice(0, m.index))
+        && /^(?:\s|<[^>]*>)*괄호 닫고/.test(out.slice(m.index + m[0].length))) continue;
     const put = `괄호 열고 ${m[0]} 괄호 닫고`;
     out = out.slice(0, m.index) + put + out.slice(m.index + m[0].length);
     from = m.index + put.length;
