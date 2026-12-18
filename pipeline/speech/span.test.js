@@ -16,7 +16,7 @@ const fs = require('fs');
 const path = require('path');
 
 const { SPAN, checkWellFormed, splitRadicals, splitRepeating, splitSegments,
-        splitFences, splitChains, splitAbs, splitSpecials, endsWithJong,
+        splitFences, splitChains, splitAbs, splitSpecials, endsWithJong, bracketRadicands,
         fixMisreads } = require('./speak.js');
 
 const cases = JSON.parse(
@@ -95,6 +95,12 @@ test('fixMisreads puts the exponent first on units and reads a ratio as 대', ()
                      '괄호 열고 6 더하기 a 괄호 닫고 제곱센티미터');
   assert.strictEqual(fixMisreads('괄호 닫고 곱하기 x'), '괄호 닫고 곱하기 x');
   assert.strictEqual(fixMisreads('a 세제곱 세제곱'), 'a 세제곱 의 세제곱');
+  // 2026-12-18: brackets around a radicand with more than one piece
+  assert.strictEqual(bracketRadicands('\\sqrt{x-a}+5'), '\\sqrt{(x-a)}+5');
+  assert.strictEqual(bracketRadicands('\\sqrt{2}+\\sqrt{ab}'), '\\sqrt{2}+\\sqrt{ab}');
+  assert.strictEqual(bracketRadicands('\\sqrt{(x-1)}'), '\\sqrt{(x-1)}');
+  assert.strictEqual(bracketRadicands('\\sqrt[3]{x+1}'), '\\sqrt[3]{(x+1)}');
+  assert.strictEqual(bracketRadicands('\\sqrt{3+2\\sqrt{2}}'), '\\sqrt{(3+2\\sqrt{2})}');
   assert.strictEqual(fixMisreads('x 제곱 제곱근'), 'x 제곱 제곱근');
   assert.strictEqual(fixMisreads('구부러진 대괄호 열고 1 콤마 2 구부러진 대괄호 닫고'),
                      '꺾쇠괄호 열고 1 콤마 2 꺾쇠괄호 닫고');
@@ -285,7 +291,7 @@ test('speech: a leading minus is a sign, not 빼기', () => {
   assert.strictEqual(a, '마이너스 2 는 x 보다 작다 , x 는 3 보다 작다');
   assert.strictEqual(b, 'y 는 마이너스 x 빼기 1 의 절댓값 더하기 3');
   assert.strictEqual(c, '마이너스 영 점 삼 삼 반복');
-  assert.strictEqual(d, '루트 a 더하기 b 더하기 1');           // binary after an operand
+  assert.strictEqual(d, '루트 괄호 열고 a 더하기 b 괄호 닫고 더하기 1');           // binary after an operand
 });
 
 test('speech: chains keep their particles; |..| coefficients are spoken', () => {
@@ -299,8 +305,8 @@ test('speech: chains keep their particles; |..| coefficients are spoken', () => 
 
 test('speech (SSML): sign and 은/는 across a radical split', () => {
   const [a, b] = stitch(['A) $-\\sqrt{x+1}$', 'B) $\\sqrt{x+1}=3$'], '--ssml');
-  assert.strictEqual(a, 'A) 마이너스 루트 x 더하기 일');   // SSML spells the numbers
-  assert.strictEqual(b, 'B) 루트 x 더하기 일 은 삼');
+  assert.strictEqual(a, 'A) 마이너스 루트 괄호 열고 x 더하기 일 괄호 닫고');   // SSML spells the numbers
+  assert.strictEqual(b, 'B) 루트 괄호 열고 x 더하기 일 괄호 닫고 는 삼');
 });
 
 test('--both writes the same files as separate plain and --ssml runs', () => {
