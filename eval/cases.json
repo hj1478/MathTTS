@@ -776,5 +776,22 @@
     "must": [
       "루트 괄호 열고 x 빼기 a 괄호 닫고 더하기 5"
     ]
+  },
+  {
+    "id": "bracket-ending-in-a-digit-is-not-a-list-marker",
+    "input": "(x + 1)(x - 4) 를 전개하여 간단히 하시오.",
+    "must": [
+      "괄호 열고 x 더하기 1 괄호 닫고 곱하기 괄호 열고 x 빼기 4 괄호 닫고"
+    ]
+  },
+  {
+    "id": "answer-key-list-markers-still-prose",
+    "input": "-5 (2) -5",
+    "must": [
+      "(2)"
+    ],
+    "mustnot": [
+      "괄호 열고 2"
+    ]
   }
 ]

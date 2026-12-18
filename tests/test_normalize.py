@@ -571,3 +571,8 @@ def test_padding_columns_at_the_right_edge_are_not_blanks():
     blank = ("<table><tr><td>x</td><td>1</td><td>2</td></tr>"
              "<tr><td>y</td><td>3</td><td></td></tr><tr><td>z</td><td>5</td><td>6</td></tr></table>")
     assert "y, 3, 빈칸" in normalize_math(blank)
+
+
+def test_a_bracket_ending_in_a_digit_after_an_operator_is_not_a_list_marker():
+    assert normalize_math("(x + 1)(x - 4) 를") == "$(x + 1)(x - 4)$ 를"
+    assert normalize_math("-5 (2) -5") == "$-5$ (2) $-5$"           # a real marker still ejects

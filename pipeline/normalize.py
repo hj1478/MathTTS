@@ -239,7 +239,8 @@ _LIST_MARKER = re.compile(r"([(\[]\d{1,2}[)\]]|\d{1,2}\))(?:\s+|(?=[(\[])|$)")
 # (?<![,(]) on the preceding space: in a coordinate pair "(3, 4)" the "4)" is
 # the second element, not a marker — treating it as one split the pair and left
 # it unwrapped entirely, so no 순서쌍 in the corpus ever reached the speech stage
-_INNER_MARKER = re.compile(r"(^|(?<![,(])\s)([(\[]\d{1,2}[)\]]|\d{1,2}\))(?=\s|$)",
+# Nor after an operator: in "(x - 4)" the "4)" ends a bracket, it is no marker.
+_INNER_MARKER = re.compile(r"(^|(?<![,(+\-−×÷=*/<>±])\s)([(\[]\d{1,2}[)\]]|\d{1,2}\))(?=\s|$)",
                            re.MULTILINE)
 # fill-in-the-blank rendered as \boxed{..} -> box char + content ("네모 파이 m")
 _BOXED = re.compile(r"\\boxed\s*\{([^{}]*)\}")
