@@ -541,9 +541,15 @@ def _table_text(m):
     rows = _TROW.findall(m.group()) or [m.group()]
     # a cell that says 줄기 and nothing else: "줄기의 길이(cm)" heads another table
     stem_leaf = any(_TAG.sub(" ", c).strip() == "줄기" for c in _TCELL.findall(rows[0]))
+    grid = [[_TAG.sub(" ", c).strip().rstrip(",").strip() for c in _TCELL.findall(row)] for row in rows]
+    # Columns at the right edge that are empty in EVERY row are the grid's
+    # padding, not blanks: the OCR gives each row as many cells as the widest
+    # row ("7, 8, 4, 9, 15, 5, 3" in a 10-wide grid was read with three 빈칸).
+    # A column that is filled in any row keeps its empty cells as blanks.
+    width = max((j + 1 for cells in grid for j, c in enumerate(cells) if c), default=0)
     lines = []
     for i, row in enumerate(rows):
-        cells = [_TAG.sub(" ", c).strip().rstrip(",").strip() for c in _TCELL.findall(row)]
+        cells = grid[i][:width]
         # An empty cell between filled ones is information (a blank to fill in,
         # the days before the 1st on a calendar): it is said, as 빈칸. A row
         # with nothing in it at all is still dropped.

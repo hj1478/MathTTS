@@ -560,3 +560,14 @@ def test_a_list_label_read_as_seven():
     assert k("보기\n\n7. 2+3=5\n\n나. 10은 큰 수이다.\n\n다. 맛있다.\n\nㄹ. 합은 360°") == \
         "보기\n\nㄱ. 2+3=5\n\nㄴ. 10은 큰 수이다.\n\nㄷ. 맛있다.\n\nㄹ. 합은 360°"
     assert k("6. 옳은 것은?\n\n7. x의 값은?\n\n8. 두 수") == "6. 옳은 것은?\n\n7. x의 값은?\n\n8. 두 수"
+
+
+def test_padding_columns_at_the_right_edge_are_not_blanks():
+    padded = ("<table><tr><td>(단위: 분)</td><td></td><td></td><td></td></tr>"
+              "<tr><td>7</td><td>8</td><td></td><td></td></tr>"
+              "<tr><td>9</td><td>4</td><td></td><td></td></tr></table>")
+    assert "빈칸" not in normalize_math(padded)
+    # an empty cell in a column that is filled elsewhere is a blank to fill in
+    blank = ("<table><tr><td>x</td><td>1</td><td>2</td></tr>"
+             "<tr><td>y</td><td>3</td><td></td></tr><tr><td>z</td><td>5</td><td>6</td></tr></table>")
+    assert "y, 3, 빈칸" in normalize_math(blank)

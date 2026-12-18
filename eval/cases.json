@@ -728,5 +728,29 @@
     "mustnot": [
       "플러스 1"
     ]
+  },
+  {
+    "id": "table-padding-columns-not-blanks",
+    "input": "다음 자료의 중앙값은?\n<table><tr><td>(단위: 분)</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>7</td><td>8</td><td>4</td><td>9</td><td></td><td></td></tr><tr><td>① 4분</td><td>② 7분</td><td></td><td></td><td></td><td></td></tr></table>",
+    "must": [
+      "7, 8, 4, 9"
+    ],
+    "mustnot": [
+      "빈칸"
+    ]
+  },
+  {
+    "id": "table-blank-inside-is-still-said",
+    "input": "다음 표의 빈칸에 알맞은 수를 구하시오.\n<table><tr><td>x</td><td>1</td><td>2</td><td>3</td><td></td></tr><tr><td>y</td><td>4</td><td></td><td>12</td><td></td></tr><tr><td>z</td><td>5</td><td>6</td><td>7</td><td></td></tr></table>",
+    "must": [
+      "y, 4, 빈칸, 12"
+    ]
+  },
+  {
+    "id": "fill-in-box-still-said",
+    "input": "다음 식의 □ 안에 알맞은 수를 써넣어 보자. $x^2=\\square$",
+    "must": [
+      "x 제곱 같다 네모"
+    ]
   }
 ]
