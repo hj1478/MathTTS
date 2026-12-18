@@ -811,5 +811,39 @@
     "mustnot": [
       "괄호"
     ]
+  },
+  {
+    "id": "set-complement-is-not-a-power",
+    "input": "다음 중 옳은 것은? $(A \\cup B)^C = A^C \\cap B^C$",
+    "must": [
+      "A 의 여집합 교집합 B 의 여집합",
+      "괄호 닫고 의 여집합"
+    ],
+    "mustnot": [
+      "C 제곱",
+      "곱하기 의 여집합"
+    ]
+  },
+  {
+    "id": "set-complement-superscript-letter",
+    "input": "전체집합 U에 대하여 Aᶜ 를 구하시오.",
+    "must": [
+      "A 의 여집합"
+    ],
+    "mustnot": [
+      "c 제곱"
+    ]
+  },
+  {
+    "id": "letter-or-number-to-the-c-is-still-a-power",
+    "input": "$x^c$ 와 $2^c$ 와 $(x+1)^c$ 를 비교하시오.",
+    "must": [
+      "x 의 c 제곱",
+      "2 의 c 제곱",
+      "괄호 닫고 의 c 제곱"
+    ],
+    "mustnot": [
+      "여집합"
+    ]
   }
 ]

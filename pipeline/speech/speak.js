@@ -1138,6 +1138,15 @@ function checkWellFormed(xml) {
 // so its reading cannot be confused with the \tilde accent.
 const similarLatex = (latex) => latex.replace(/\\sim(?![A-Za-z])/g, '\\backsim ');
 
+// The complement of a set, Aᶜ (A^C, A^c), was read as a power, "A 의 C 제곱".
+// It is a complement when the base is a set: one capital letter on its own,
+// or a bracket holding ∪ or ∩, as in (A∪B)ᶜ. x^c, 2^c and A^2 stay powers.
+const COMPLEMENT = /(?<![A-Za-z\\])([A-Z])\s*\^\s*(?:\{\s*[Cc]\s*\}|[Cc](?![A-Za-z0-9]))/g;
+const SET_COMPLEMENT = /(\((?:[^()]*\\(?:cup|cap)(?![A-Za-z])[^()]*)\))\s*\^\s*(?:\{\s*[Cc]\s*\}|[Cc](?![A-Za-z0-9]))/g;
+const complementLatex = (latex) => latex
+  .replace(SET_COMPLEMENT, '$1\\text{ 의 여집합}')
+  .replace(COMPLEMENT, '$1\\text{ 의 여집합}');
+
 // \leqslant and \geqslant are \leq and \geq drawn with a slanted bar. SRE
 // reads the slanted ones with no particles even between two terms ("x 작거나
 // 같다 3"), and the chain rules above know only the short names, so they are
@@ -1312,6 +1321,8 @@ function fixMisreads(speech) {
     .replace(/(제곱) (?=(?:세|네)?제곱(?![가-힣]))/g, '$1 의 ')
     // \langle a, b \rangle, a pair in angle brackets
     .replace(/구부러진 대괄호/g, '꺾쇠괄호')
+    // (A∪B)ᶜ: SRE puts a 곱하기 between the bracket and complementLatex's words
+    .replace(/곱하기((?:\s|<[^>]*>)+)의 여집합/g, '$1의 여집합')
     .replace(/(^|\s)콜론(?=\s|$)/g, '$1대')    // also a ':' rendered on its own
     // 은/는 after a Hangul word. SRE gets it right from a digit or a letter,
     // but after a symbol it speaks as a word (° → 도) it repeats whichever
@@ -1400,7 +1411,7 @@ async function main() {
     const parts = splitSpans(text);
     for (const part of parts) {
       if (part.latex === undefined) continue;
-      part.latex = bracketRadicands(nestedSpecials(plainRelations(similarLatex(part.latex))));
+      part.latex = bracketRadicands(nestedSpecials(plainRelations(similarLatex(complementLatex(part.latex)))));
       if (casual) part.latex = casualLatex(part.latex);
     }
     return { file, parts };
@@ -1640,7 +1651,7 @@ async function main() {
 
 module.exports = { SPAN, checkWellFormed, splitRadicals, splitRepeating, splitSegments,
                    splitFences, splitChains, splitAbs, splitSpecials, endsWithJong,
-                   fixMisreads, joinTextWords, plainRelations, saysNothing, nestedSpecials, speakProblemLabels, capRate, slowDown, VOICE_CHANGE, figures, copulaWithItsWord, pauseBeforeY, degreeWithNumber, pauseBeforeLastLetter, slowPowers, pauseBeforePoweredLetter, closeBracketsTight, slowLetterDenominator, slowRepeat, slowTwo, keepRootTwo, keepFractionBrackets, splitFractions, pauseDenominator, speakMarks, sinoKorean, spellNumbers, bracketRadicands };
+                   fixMisreads, joinTextWords, plainRelations, saysNothing, nestedSpecials, speakProblemLabels, capRate, slowDown, VOICE_CHANGE, figures, copulaWithItsWord, pauseBeforeY, degreeWithNumber, pauseBeforeLastLetter, slowPowers, pauseBeforePoweredLetter, closeBracketsTight, slowLetterDenominator, slowRepeat, slowTwo, keepRootTwo, keepFractionBrackets, splitFractions, pauseDenominator, speakMarks, sinoKorean, spellNumbers, bracketRadicands, complementLatex };
 
 if (require.main === module) {
   main().catch((err) => {

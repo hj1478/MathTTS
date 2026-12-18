@@ -16,7 +16,7 @@ const fs = require('fs');
 const path = require('path');
 
 const { SPAN, checkWellFormed, splitRadicals, splitRepeating, splitSegments,
-        splitFences, splitChains, splitAbs, splitSpecials, endsWithJong, bracketRadicands,
+        splitFences, splitChains, splitAbs, splitSpecials, endsWithJong, bracketRadicands, complementLatex,
         fixMisreads } = require('./speak.js');
 
 const cases = JSON.parse(
@@ -97,6 +97,10 @@ test('fixMisreads puts the exponent first on units and reads a ratio as 대', ()
   assert.strictEqual(fixMisreads('a 세제곱 세제곱'), 'a 세제곱 의 세제곱');
   // 2026-12-18: brackets around a radicand with more than one piece
   assert.strictEqual(bracketRadicands('\\sqrt{x-a}+5'), '\\sqrt{(x-a)}+5');
+  // 2026-12-19: the complement of a set is not a power
+  assert.strictEqual(complementLatex('A^C\\cap B^{c}'), 'A\\text{ 의 여집합}\\cap B\\text{ 의 여집합}');
+  assert.strictEqual(complementLatex('(A\\cup B)^C'), '(A\\cup B)\\text{ 의 여집합}');
+  assert.strictEqual(complementLatex('x^c+2^c+(x+1)^c+A^2+AB^C'), 'x^c+2^c+(x+1)^c+A^2+AB^C');
   assert.strictEqual(bracketRadicands('\\sqrt{2}+\\sqrt{ab}'), '\\sqrt{2}+\\sqrt{ab}');
   assert.strictEqual(bracketRadicands('\\sqrt{(x-1)}'), '\\sqrt{(x-1)}');
   assert.strictEqual(bracketRadicands('\\sqrt[3]{x+1}'), '\\sqrt[3]{(x+1)}');
