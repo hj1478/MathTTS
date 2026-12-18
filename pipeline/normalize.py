@@ -373,9 +373,11 @@ _PAREN_UNIT = re.compile(
 # be relations: opening at the start of the span or after "=", "(", "," or
 # another "<", closing before the end, "=", ",", ")" or another ">".
 _ANGLE_PAIR = re.compile(r"(?:(?<=^)|(?<=[=(,<])|(?<=\\langle ))\s*<\s*([^<>=$]*?,[^<>=$]*?)\s*>(?=\s*(?:$|[=,)>]))")
-# "$E:2+\frac{3}{5}=\frac{13}{5}$": a point's name and a colon before an
-# equation is a label, not a ratio ("E 대 2"). A ratio has a second colon or no "=".
-_LETTER_LABEL = re.compile(r"\s*([A-Z])\s*:\s*(?=[^:]*=[^:]*$)")
+# "$E:2+\frac{3}{5}=\frac{13}{5}$", "p: x-3=0": one letter and a colon before an
+# equation is a label (a point's name, a condition's name), not a ratio ("E 대
+# 2", "p 대 x"). Only when that colon is the formula's only one and an "=" comes
+# after it: "a : b = 2 : 3" is a ratio.
+_LETTER_LABEL = re.compile(r"\s*([A-Za-z])\s*:\s*(?=[^:]*=[^:]*$)")
 # a part label at the start of a display formula, straight before a root or a
 # fraction: nobody writes the product (2)\sqrt{3}
 _LABEL_IN_DISPLAY = re.compile(r"\s*\((\d{1,2})\)\s*(?=-?\s*\\(?:sqrt|[dt]?frac)(?![A-Za-z]))")
@@ -773,6 +775,9 @@ def _wrap_bare(text, kept=()):
             core = core[mclose.end():]
         core, more = _split_trailing_close(core)   # a lead ejection can orphan
         tail = more + tail                         # a closer it used to match
+        if (ml := _LETTER_LABEL.match(core)) and _is_math(core[ml.end():]):
+            lead += f"{ml.group(1)}: "
+            core = core[ml.end():]
         if not core.strip():
             return run
         math = unmask(_latexify(core, literal_braces=True), "%s")
@@ -1023,6 +1028,8 @@ def normalize_math(text):
             # put inside the formula was read "2 곱하기 루트 ..."
             if (m := _LABEL_IN_DISPLAY.match(inner)):
                 lead, inner = f"{lead}({m.group(1)}) ", inner[m.end():]
+            elif (m := _LETTER_LABEL.match(inner)):
+                lead, inner = f"{lead}{m.group(1)}: ", inner[m.end():]
             out.append(lead + (f"$${_latexify(inner)}$$" if inner.strip() or not lead else ""))
         elif part.startswith(r"\begin"):
             out.append(f"$${_latexify(part)}$$")          # bare env -> $$..$$

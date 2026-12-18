@@ -845,5 +845,38 @@
     "mustnot": [
       "여집합"
     ]
+  },
+  {
+    "id": "condition-name-and-colon-is-a-label",
+    "input": "두 조건 ‘p: x−3=0’, ‘q: x$^{2}$−ax−3=0’에 대하여 q가 p이기 위한 필요조건이 되도록 하는 상수 a의 값은?",
+    "must": [
+      "p: x 빼기 3 은 0",
+      "q: x 제곱 빼기 a x 빼기 3 은 0"
+    ],
+    "mustnot": [
+      "p 대",
+      "q 대"
+    ]
+  },
+  {
+    "id": "ratio-with-two-colons-lowercase",
+    "input": "$a : b = 2 : 3$ 일 때",
+    "must": [
+      "a 대 b 는 2 대 3"
+    ]
+  },
+  {
+    "id": "ratio-with-two-colons-xy",
+    "input": "$x : y = 3 : 4$ 일 때",
+    "must": [
+      "x 대 y 는 3 대 4"
+    ]
+  },
+  {
+    "id": "ratio-with-two-colons-capitals",
+    "input": "$A : B = 1 : 2$ 일 때",
+    "must": [
+      "A 대 B 는 1 대 2"
+    ]
   }
 ]

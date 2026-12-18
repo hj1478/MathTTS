@@ -581,3 +581,9 @@ def test_a_bracket_ending_in_a_digit_after_an_operator_is_not_a_list_marker():
 def test_a_formula_that_is_only_an_exponent_joins_the_math_before_it():
     assert normalize_math("이차함수 y = -2(x - 1)$^{2}$ + 3 의 그래프") == "이차함수 $y = -2(x - 1)^2 + 3$ 의 그래프"
     assert normalize_math("변수$^{2}$ 를") == "변수$^2$ 를"            # not after a Korean word
+
+
+def test_one_letter_and_the_only_colon_before_an_equation_is_a_label():
+    assert normalize_math("‘p: x−3=0’") == "‘p: $x-3=0$’"
+    assert normalize_math("$q: x^2=4$") == "q: $x^2=4$"
+    assert normalize_math("$a : b = 2 : 3$") == "$a : b = 2 : 3$"        # two colons: a ratio
