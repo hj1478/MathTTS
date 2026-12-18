@@ -853,6 +853,54 @@ def _column_gaps(text):
     return "\n".join(lines)
 
 
+# Korean labels the OCR reads as something else (measured 2026-12-18 on every
+# page of the held-out, 58-page and self-made sets where they occur):
+#   ㉠ -> ⑦ (9 of 10) or \textcircled{7} in a formula, never ㉠;
+#   ㉡ -> ⑧ after a formula, ☺ in a sentence (4 of 4), once Ⓝ;
+#   ㉮ ㉯ (grading steps) -> ⑦ ⑧;  ㄱ in a 보기 list -> "7.". (ㄱ and ㄴ in a choice
+#   both came out ¬ once: not consistent, so not repaired.)
+# Choices stop at ⑤, so a circled ⑦ or above is a misread label: ⑦ ⑧ ⑨ … map in
+# order to ㉠ ㉡ ㉢ …, or to ㉮ ㉯ ㉰ … on a grading table (단계 / 채점) or after ◀.
+_CIRCLED_HIGH = re.compile(r"[⑦-⑳]|\\textcircled\s*\{\s*([7-9]|1\d)\s*\}")
+_CIRCLED_NUM = {ch: i for i, ch in enumerate("⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳")}
+_GRADING = re.compile(r"단계|채점|배점|◀")
+_LIST_LABEL = re.compile(r"^(\s*)(7|[가-하]|[ㄱ-ㅎ])\.(?=\s)")
+_JAMO_SEQ = "ㄱㄴㄷㄹㅁㅂㅅ"
+_SYLLABLE_OF = dict(zip("나다라마바사", "ㄴㄷㄹㅁㅂㅅ"))
+
+
+def _korean_labels(text):
+    if "⑥" not in text:                       # a page that really has a sixth choice: leave it
+        def circled(m):
+            n = _CIRCLED_NUM.get(m.group(0), None)
+            if n is None:
+                n = int(m.group(1)) - 7
+            near = text[max(0, m.start() - 400):m.start() + 60]
+            base = 0x326E if _GRADING.search(near) else 0x3260        # ㉮… or ㉠…
+            return chr(base + n) if n < 14 else m.group(0)
+        text = _CIRCLED_HIGH.sub(circled, text)
+    text = text.replace("☺", "㉡").replace("Ⓝ", "㉡")
+    # a 보기 list ㄱ. ㄴ. ㄷ. whose first label came out "7." and later ones as 나. 다.
+    lines = text.split("\n")
+    labels = [(i, m) for i, l in enumerate(lines) if (m := _LIST_LABEL.match(l))]
+    for k, (i, m) in enumerate(labels):
+        if m.group(2) != "7":
+            continue
+        nxt = labels[k + 1] if k + 1 < len(labels) else None
+        if not nxt or nxt[0] - i > 6 or nxt[1].group(2) not in ("ㄴ", "나"):
+            continue
+        want = 0
+        for j, mm in labels[k:]:
+            lab = mm.group(2)
+            if lab not in ("7", _JAMO_SEQ[want], {v: s for s, v in _SYLLABLE_OF.items()}.get(_JAMO_SEQ[want])):
+                break
+            lines[j] = mm.group(1) + _JAMO_SEQ[want] + "." + lines[j][mm.end():]
+            want += 1
+            if want == len(_JAMO_SEQ):
+                break
+    return "\n".join(lines)
+
+
 def _angle_pairs(inner):
     if "<" not in inner or "," not in inner:
         return inner
@@ -884,6 +932,7 @@ def normalize_math(text):
     for bad, good in _OCR_TYPOS:
         text = text.replace(bad, good)
     text = _PASSES.sub(r"\1지난다", text)
+    text = _korean_labels(text)
     text = _SIMILAR_TILDE.sub("∽", text)
     text = _SPLIT_POWER.sub(r"\1\2$", text)
     text = _PROSE_UNIT_POWER.sub(r"$\1\2^\3$", text)

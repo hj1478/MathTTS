@@ -341,7 +341,8 @@ def test_noise_span_is_dropped_but_not_the_prose_between_formulas(src, expected)
     (r"$$ \textcircled{1}\frac{3}{5} $$", r"① $$\frac{3}{5}$$"),
     (r"$\textcircled{2} x+1$ $\textcircled{3} x+2$", "② $x+1$ ③ $x+2$"),
     (r"$\textcircled{1}$", "① "),                       # no empty $$ left behind
-    (r"$\textcircled{7}$", r"$\textcircled{7}$"),       # as often ㉠ as ⑦
+    # choices stop at ⑤: every \textcircled{7} measured on 2026-12-18 was ㉠
+    (r"$\textcircled{7}$", "$㉠$"),
 ])
 def test_choice_mark_leaves_the_formula(src, expected):
     assert normalize_math(src) == expected
@@ -541,3 +542,21 @@ def test_approximately_equal_and_arcs():
     assert n("$\\sqrt{3} \\fallingdotseq 1.732$") == "$\\sqrt{3} \\approx 1.732$"
     assert n("한 원에서 AB⌒ = 6 cm") == "한 원에서 $\\widehat{AB}$ = 6 cm"
     assert n("$\\overset{\\frown}{AB}$") == "$\\widehat{AB}$"
+
+
+# --- 2026-12-18: Korean labels the OCR reads as circled numbers or digits ---
+
+def test_circled_numbers_from_seven_up_are_korean_labels():
+    from pipeline.normalize import _korean_labels as k
+    assert k("x=0.444⋯ ……⑦\n\n⑦의 양변에 10을 곱하면 ……⑧\n\n이때, ☺에서 ⑦을 빼면") == \
+        "x=0.444⋯ ……㉠\n\n㉠의 양변에 10을 곱하면 ……㉡\n\n이때, ㉡에서 ㉠을 빼면"
+    assert k("&2x+5y=9\\cdots\\textcircled{7}\\\\ &x-2y=0\\cdots\\textcircled{8}") == "&2x+5y=9\\cdots㉠\\\\ &x-2y=0\\cdots㉡"
+    assert k("<td>단계</td><td>채점 기준</td></tr><tr><td>⑦</td>") == "<td>단계</td><td>채점 기준</td></tr><tr><td>㉮</td>"
+    assert k("① 1 ② 2 ③ 3 ④ 4 ⑤ 5 ⑥ 6 ⑦ 7") == "① 1 ② 2 ③ 3 ④ 4 ⑤ 5 ⑥ 6 ⑦ 7"
+
+
+def test_a_list_label_read_as_seven():
+    from pipeline.normalize import _korean_labels as k
+    assert k("보기\n\n7. 2+3=5\n\n나. 10은 큰 수이다.\n\n다. 맛있다.\n\nㄹ. 합은 360°") == \
+        "보기\n\nㄱ. 2+3=5\n\nㄴ. 10은 큰 수이다.\n\nㄷ. 맛있다.\n\nㄹ. 합은 360°"
+    assert k("6. 옳은 것은?\n\n7. x의 값은?\n\n8. 두 수") == "6. 옳은 것은?\n\n7. x의 값은?\n\n8. 두 수"
