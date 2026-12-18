@@ -576,3 +576,8 @@ def test_padding_columns_at_the_right_edge_are_not_blanks():
 def test_a_bracket_ending_in_a_digit_after_an_operator_is_not_a_list_marker():
     assert normalize_math("(x + 1)(x - 4) 를") == "$(x + 1)(x - 4)$ 를"
     assert normalize_math("-5 (2) -5") == "$-5$ (2) $-5$"           # a real marker still ejects
+
+
+def test_a_formula_that_is_only_an_exponent_joins_the_math_before_it():
+    assert normalize_math("이차함수 y = -2(x - 1)$^{2}$ + 3 의 그래프") == "이차함수 $y = -2(x - 1)^2 + 3$ 의 그래프"
+    assert normalize_math("변수$^{2}$ 를") == "변수$^2$ 를"            # not after a Korean word

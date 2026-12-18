@@ -812,6 +812,12 @@ _CHOICE_IN_MATH = re.compile(r"\s*\\textcircled\s*\{\s*([1-5])\s*\}\s*")
 _SPLIT_POWER = re.compile(r"(\\mathrm\s*\{[^{}]+\})\s*\$\s*\$\s*(\^\s*(?:\{[23]\}|[23]))\s*\$")
 # "48 \, \mathrm{cm}^2": a thin space between a number and its unit made it a product
 _NUM_UNIT_GAP = re.compile(r"(\d)\s*(?:\\[,;: ]|~)+\s*(?=\\mathrm\s*\{|(?:cm|mm|km|m|kg|g|mL|L)(?![A-Za-z]))")
+# "(x − 1)$^{2}$ + 3": the OCR marked only the exponent as math, so the bracket
+# before it stayed prose and was never spoken. A formula that is nothing but a
+# superscript or subscript belongs to what comes right before it: it is joined
+# back on, and the run is then wrapped as math like any other. Only after a
+# digit, a Latin letter or a closing bracket, so a Korean word is never pulled in.
+_LONE_SCRIPT = re.compile(r"(?<=[0-9A-Za-z)\]])[ \t]*\$\s*([\^_])\s*(\{[^{}$]*\}|[0-9A-Za-z])\s*\$")
 # "38cm $ ^{2} $": the same cut, with the unit left outside as prose
 _PROSE_UNIT_POWER = re.compile(r"(?<![\w$])(\d+(?:\.\d+)?)\s*(cm|mm|km|m)\s*\$\s*\^\s*\{?\s*([23])\s*\}?\s*\$")
 # \boxed{\boxed{\boxed{\Box \boxed}}}: a blank the OCR drew as boxes in boxes
@@ -943,6 +949,7 @@ def normalize_math(text):
     text = _SIMILAR_TILDE.sub("∽", text)
     text = _SPLIT_POWER.sub(r"\1\2$", text)
     text = _PROSE_UNIT_POWER.sub(r"$\1\2^\3$", text)
+    text = _LONE_SCRIPT.sub(r"\1\2", text)
     text = _NUM_UNIT_GAP.sub(r"\1", text)
     if "\\boxed" in text:
         text = _unnest_boxes(text)

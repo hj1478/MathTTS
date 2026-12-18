@@ -793,5 +793,23 @@
     "mustnot": [
       "괄호 열고 2"
     ]
+  },
+  {
+    "id": "exponent-only-formula-joins-the-math-before-it",
+    "input": "이차함수 y = -2(x - 1)$^{2}$ + 3 의 그래프의 꼭짓점을 구하시오.",
+    "must": [
+      "괄호 열고 x 빼기 1 괄호 닫고 제곱 더하기 3"
+    ]
+  },
+  {
+    "id": "exponent-after-a-korean-word-stays-apart",
+    "input": "변수$^{2}$ 를 구하고, 수열의 합$^{2}$ 을 구하시오.",
+    "must": [
+      "변수 제곱",
+      "수열의 합 제곱"
+    ],
+    "mustnot": [
+      "괄호"
+    ]
   }
 ]
