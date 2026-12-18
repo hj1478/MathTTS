@@ -587,3 +587,9 @@ def test_one_letter_and_the_only_colon_before_an_equation_is_a_label():
     assert normalize_math("‘p: x−3=0’") == "‘p: $x-3=0$’"
     assert normalize_math("$q: x^2=4$") == "q: $x^2=4$"
     assert normalize_math("$a : b = 2 : 3$") == "$a : b = 2 : 3$"        # two colons: a ratio
+
+
+def test_a_unit_in_brackets_after_an_operand_is_not_an_argument():
+    assert normalize_math(r"$4\pi (\mathrm{cm}^2)$") == r"$4\pi \mathrm{cm}^2$"
+    assert normalize_math("$3x (m^3)$") == r"$3x \mathrm{m}^3$"
+    assert normalize_math("$f(m)+g(t)+h(s)+2(m+1)$") == "$f(m)+g(t)+h(s)+2(m+1)$"   # functions stay

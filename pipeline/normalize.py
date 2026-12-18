@@ -368,6 +368,16 @@ _MIXED_TWO_SPANS = re.compile(r"(?<=[^\d.,/^_{}])(\d+)\$ \$\s*(?=" + _NUM_FRAC +
 _PAREN_UNIT = re.compile(
     r"(?<=\d)\s*\(\s*(\\(?:mathrm|text)\s*\{\s*(?:cm|mm|km|m|kg|g|mL|L|[가-힣]{1,3})\s*\}"
     r"(?:\s*\^\s*(?:\{[23]\}|[23]))?)\s*\)")
+# The same after π, a letter or a closing bracket: "9/2 π (cm²)" was read "파이
+# 의 괄호 열고 제곱센티미터 괄호 닫고", the unit as the argument of a function. Only
+# for a unit of two or more letters, or a one-letter unit with an exponent: after
+# a letter, "(m)" or "(t)" is as likely f(m) or g(t), which must stay.
+_POW23 = r"\s*\^\s*(?:\{[23]\}|[23])"
+_PAREN_UNIT_AFTER_OPERAND = re.compile(
+    r"(?<=[A-Za-z)\]}])\s*\(\s*("
+    r"\\mathrm\s*\{\s*(?:cm|mm|km|kg|mg|mL|dL)\s*\}(?:" + _POW23 + r")?"
+    r"|\\mathrm\s*\{\s*(?:m|L)\s*\}" + _POW23 +
+    r"|(?<![A-Za-z\\])m" + _POW23 + r")\s*\)")
 # "<1, 2> = 1", "<<a, 3>, 3> = 4": a pair in angle brackets, defined on the page
 # as a notation, was read as two inequalities. Only where the brackets cannot
 # be relations: opening at the start of the span or after "=", "(", "," or
@@ -1046,7 +1056,9 @@ def normalize_math(text):
             out.append(_emit_inline(part[2:-2]))          # \(..\) -> $..$
         else:
             out.append(f"$${_latexify(part[2:-2])}$$")    # \[..\] -> $$..$$
-    return _column_gaps(_TEXT_MASK.sub(lambda m: masked[int(m.group(1))], "".join(out)))
+    out = _TEXT_MASK.sub(lambda m: masked[int(m.group(1))], "".join(out))
+    return _column_gaps(_PAREN_UNIT_AFTER_OPERAND.sub(
+        lambda m: " " + (re.sub(r"^m", r"\\mathrm{m}", m.group(1)) if m.group(1).startswith("m") else m.group(1)), out))
 
 
 # ------------------------------------------------------------------ CLI
