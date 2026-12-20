@@ -1,7 +1,7 @@
 {
  "made": "2026-12-13",
  "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run",
- "note": "code 6e8045b, PaddleOCR 3.8.0, T4, the run of 2026-12-13; rebuilt from heldout/logs/paddle38_heldout3_pipeline.log (seconds to done, scripts/meter_modal.py) and heldout/results/paddle380_6e8045b/pipeline (timings_s); first audio, waiting to start and the cold pass were not measured",
+ "note": "code 6e8045b, PaddleOCR 3.8.0, T4, the run of 2026-12-13; rebuilt from heldout/logs/paddle38_heldout3_pipeline.log (seconds to done, scripts/meter_modal.py) and heldout/results/paddle380_6e8045b/pipeline (timings_s); first audio, waiting to start and the cold pass were not measured; done and everything else were timed by another client, which a simulation (not a measurement) puts about 0.3 s later than scripts/page_timing.py times them",
  "poll_s": "0.5 after each answer",
  "rows": [
   {

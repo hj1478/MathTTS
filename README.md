@@ -360,12 +360,18 @@ first audio and for done, per stage, warm and cold, and counts what went wrong:
 ```sh
 python scripts/page_timing.py --url https://<workspace>--mathtts-meter.<region>.modal.run --save heldout/timing/NAME.json --note "code COMMIT, T4"
 modal app stop mathtts-meter
-python scripts/page_timing.py --show heldout/timing/NAME.json --against heldout/timing/baseline.json
+python scripts/page_timing.py --show heldout/timing/NAME.json --against heldout/timing/OTHER.json
 ```
 
-A run takes about an hour, and its clock stands still while the computer
-sleeps: keep the computer awake (on a Mac, `caffeinate -i python
-scripts/page_timing.py ...`). A job timed across a sleep is listed and left out.
+A run is 21 warm pages, 5 of them a second time (how far two timings of one
+page are apart is the smallest change the table can show; `--no-again` leaves
+it out) and the same 5 cold: 32 jobs and about 75 minutes, 40 of them waiting.
+Its clock stands still while the computer sleeps: keep the computer awake (on
+a Mac, `caffeinate -i python scripts/page_timing.py ...`). A job timed across
+a sleep is listed and left out. The run stops by itself at an upload answered
+429 and after 3 jobs in a row without a time to done or to first audio; the
+saved file names the pages it set out to time, and `--show FILE FILE` reads a
+cut-short run and the run that timed the rest as one.
 
 `heldout/timing/baseline.json` was rebuilt from a run that
 `scripts/meter_modal.py` timed (a new connection for every request, and 0.5 s
@@ -378,7 +384,8 @@ With `--answers work/metering/heldout3/NAME` the same jobs can be graded:
 `python scripts/grade_readings.py grade --run heldout3 --limit 21 --pipeline-route NAME/warm --grading judge-NAME`.
 With `--meter-run RUN` (a new name) they can be priced, before the app is
 stopped: `python scripts/meter_modal.py fetch --run RUN`, then
-`python scripts/meter_report.py --run RUN`.
+`python scripts/meter_report.py --run RUN`. The pages timed twice are route
+`modal-again` there, and their seconds are kept out of the warm pass's cost.
 
 Limits, all set at the top of `backend/modal_app.py` and `backend/limits.py`:
 5 MB uploads, image types only, 10 jobs per IP per hour, 2 concurrent GPU

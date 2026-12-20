@@ -1577,54 +1577,82 @@ A simulation of the two loops against the same job puts the old one about
 note for that reason, and the first run of this command, not `baseline.json`,
 is the "before" for done, first audio and everything else.
 
-Two reviews of the command before its first paid run found nineteen ways a run
-could mislead or be wasted. Each is changed and has a test.
+Three reviews of the command before its first paid run, each checked by a
+second reader who tried to refute it, found twenty-eight ways a run could
+mislead or be wasted. Each is changed and has a test.
 
 - What a run needs: `--save`, which does not replace a file, and `--note`, the
-  only trace of the code version in the saved file.
-- When it stops: at the first upload answered 429 (the production app's limit)
-  and when the first, unrecorded job comes back without audio.
+  only trace of the code version in the saved file. Before the first job it
+  checks that every file it writes can be written, that the `--cold-like` file
+  is there, and that no two images share a name.
+- When it stops: when the first, unrecorded job comes back without audio; at
+  the first upload answered 429 (the production app's limit; a run of more
+  than 10 jobs is refused unless the URL names the metering app); and after 3
+  jobs in a row that gave no time to done or to first audio. On a page whose
+  audio Azure refuses, the job is still "done", so without that last stop a
+  run whose quota ran out would upload and wait out the other 28 jobs. Stopped
+  by itself or by hand, it prints the table of what it measured and names the
+  app to stop.
 - What it lists: a warm job that waited 10 s or more to start, as a cold job
   that started within 10 s already was, both counted from the answer to the
   upload; a job during which this computer's clock stood still (the seconds
   come from a clock that stops while a laptop sleeps, and a run has 40 minutes
-  of waiting in it), which is also left out of the numbers.
-- Cold pages: the wait before one is 480 s, not 400 s, and at least 380 s,
+  of waiting in it), which is also left out of the numbers; a job whose end or
+  first audio was seen by a poll that came more than 2 s after the poll
+  before, which is left out of first audio, done and everything else (a poll
+  that hung for the old 60 s timeout would have put a minute on one page; it
+  is given up on after 10 s now).
+- Cold pages: the wait before one is 480 s, not 400 s, and at least 420 s,
   because the app took 332, 359, 361 and 367 s to have no container left in
-  the four saved runs; it is uploaded on a new connection. They are chosen by
-  name from a saved run (`--cold-like`, by default the baseline: five of its
-  exam pages that were done within 120 s), not from how this run's warm pass
-  went, so two runs time the same five and never the page that takes six
+  the four saved runs; it is uploaded on a new connection. The 10 s check sees
+  a worker that was still up but not a web container, so the cold table names
+  its quickest "upload answered" beside the same page's warm one. The pages
+  are chosen by name from a saved run (`--cold-like`, by default the baseline:
+  five of its exam pages that were done within 120 s), never from how this
+  run went, so two runs time the same five and not the page that takes six
   minutes.
 - Noise: those five pages are timed a second time on the warm worker, and the
   table says how far the two timings of a page were apart. A change smaller
   than that has not been shown.
-- Comparing (`--against`): both runs' numbers come from the pages done in both,
-  grouped by the other run's problem counts, with the pages left out named; a
-  second table gives the change page by page (median, range, how many pages got
-  lower); the other run's faults and the gap between its warm pages are
-  printed.
+- Comparing (`--against`): each pair of numbers comes from the pages that
+  finished in both runs and have that number in both, grouped by the other
+  run's problem counts, with the pages left out named; a second table gives
+  the change page by page (median, range, how many pages got lower); the other
+  run's faults and the gap between its warm pages are printed.
+- A run that was cut short: the saved file names the pages the run set out to
+  time, and a table made from it says how many were not timed and exits 1.
+  `--show` reads several files as one run, so a second run can supply the rest.
 - Smaller: a figure that comes from fewer pages than its group says so; a page
   whose audio Azure refused or failed is left out of first audio, done, tts
   and everything else; "waiting to start" is only set by a poll that saw the
-  job running; "upload answered" is a new row; `--show` reads several files as
-  one run; the run ends by naming the app to stop.
+  job running; "upload answered" is a new row; an answer that is not shaped
+  like a job's is a row, not a crash.
 
 Cost per page comes from the meter, as on 2026-11-26. `--meter-run RUN` writes
 the client's record of each job where `scripts/meter_report.py` reads it, so
 one paid pass gives the times and, after `scripts/meter_modal.py fetch`, the
 cost. The pass is built the way that entry's passes were: one unrecorded job,
-then the pages on one worker, then a worker of its own for each cold page.
+then the pages on one worker, then a worker of its own for each cold page. The
+five second timings run on the warm pass's worker. They are recorded as route
+`modal-again`, and `meter_report.py` now takes their seconds out of that
+worker's idle time; left in, a simulation put the warm pass's compute 17% up.
 
 **Changed as a result.** New: `scripts/page_timing.py`,
 `tests/test_page_timing.py`, `heldout/timing/baseline.json`.
 
 **Still open.**
-- Run it on the metering deployment: warm on the 21 pages, cold on 5.
+- Run it on the metering deployment: warm on the 21 pages, 5 of them a second
+  time, the same 5 cold. By the saved readings that is 214,002 Azure characters
+  ($3.21, of which the page that looped is 60,944) and about $0.5 of GPU.
 - What the 4 to 5 s outside the stages is. The row "waiting to start" will
   split it at the moment the worker takes the job.
 - Which Azure tier the key is on. The free tier takes 20 requests in 60 s and
   an exam page sends 9 to 11. In the run of 2026-12-13 two exam pages back to
   back put 20 requests inside 60 s eight times and 21 once, and all 141
-  problems have audio. Pages that take 20 s back to back would send about 30;
-  `--gap` spaces them, and both runs of a comparison need the same gap.
+  problems have audio. The free tier also ends at 500,000 characters a month,
+  and the pipeline runs of 2026-12-10, 12-12 and the two of 12-13 add up to
+  about 540,000 (151,626 + 89,632 + twice 149,500, the last two by the saved
+  readings), with no audio lost in the last one. Both point at the paid tier;
+  neither is a look at the Azure portal. Pages that take 20 s back to back
+  would send about 30 requests a minute; `--gap` spaces them, and both runs of
+  a comparison need the same gap.
