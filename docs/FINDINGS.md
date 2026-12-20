@@ -2528,3 +2528,39 @@ and the page's OCR about 58 s instead of 138 s.
   would halve the loop again but sits right on the largest problem (490).
 - The cap bounds the OCR's time only. A quarter of the loop is still about
   3,900 characters of speech for Azure to read: the next entry.
+
+## 2026-12-20 — The loop is read once: the looped page's billable characters go from 60,944 to 7,860
+
+**Question.** With the token cap, does the page that took 366 s come under a
+minute?
+
+**What I did.** Took the page's saved answer
+(`heldout/results/paddle380_6e8045b/pipeline/kice_2025_1_high_math_p01.json`)
+through stages 2 and 3 on this machine, before and after a change to
+`pipeline/normalize.py`, and ran the same change over every text in the
+repository.
+
+**What happened.**
+- The loop is two lines, `{x=−2}` and `{y=−1}`, written 289 times in problem 8:
+  15,735 characters of speech and 53,861 of the page's 60,944 billable
+  characters. Azure spent 216 s on them.
+- PaddleX has a guard (`truncate_repetitive_content`), but it drops a repeated
+  line only when one line makes up 80% of a block. Two lines taking turns pass.
+- A cap of 1,024 tokens leaves about a quarter of the loop, which is still
+  some 3,900 characters to read aloud.
+- `normalize_math` now starts by keeping one round of lines that come round
+  again: a unit of up to 8 lines, repeated 5 times or more over 10 lines or
+  more, blank lines not counted, with a last round the cap cut short. Problem 8
+  goes to 156 characters of speech and 777 billable; the page to 7,860. The
+  other nine problems' speech and SSML are byte-identical.
+- Of 753 texts (the OCR text and every problem of the four held-out runs, the
+  golden cases, the markdown files) only that page changes.
+
+**Result.** Measured for stages 2 and 3 on saved output. Not measured: the
+page's time on the deployment with the cap and this.
+
+**Changed as a result.** `pipeline/normalize.py` (`_read_a_loop_once`), tests
+in `tests/test_normalize.py`, one of which fails if any other saved page is cut.
+
+**Still open.** The page on the deployment. Ten identical lines in a row that a
+page really prints would be read once.
