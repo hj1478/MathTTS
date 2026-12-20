@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import argparse, re, sys, traceback
+import argparse, os, re, sys, traceback
 from pathlib import Path
 
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff", ".webp"}
@@ -7,9 +7,18 @@ from pipeline import meter
 from pipeline.normalize import SPAN as LATEX
 HANGUL = re.compile(r"[가-힣ᄀ-ᇿ]")
 MAX_NEW_TOKENS = 1024
+VL_MODEL = "PaddleOCR-VL-1.8-0.9B"
 
 _pipeline = None
 _photo_models = False
+
+
+def recognizer():
+    url = os.environ.get("MATHTTS_OCR_URL")
+    if not url:
+        return {"vl_rec_backend": "native"}
+    return {"vl_rec_backend": "vllm-server", "vl_rec_server_url": url,
+            "vl_rec_api_model_name": os.environ.get("MATHTTS_OCR_MODEL", VL_MODEL)}
 
 
 def pipeline(device, photo_models=False):
@@ -20,7 +29,7 @@ def pipeline(device, photo_models=False):
         from paddleocr import PaddleOCRVL
         # PaddleOCR loads the orientation and unwarping models only here; predict() can turn them off, not on.
         with meter.span("compute", "ocr_model_load", device=device, photo_models=photo_models):
-            _pipeline = PaddleOCRVL(vl_rec_backend="native", device=device,
+            _pipeline = PaddleOCRVL(**recognizer(), device=device,
                                     use_doc_orientation_classify=photo_models,
                                     use_doc_unwarping=photo_models,
                                     use_seal_recognition=False,

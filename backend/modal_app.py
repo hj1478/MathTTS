@@ -68,7 +68,7 @@ def _download_weights():
                 use_seal_recognition=False, use_chart_recognition=False)
 
 
-def pipeline_image(paddle="gpu"):
+def pipeline_image(paddle="gpu", extra=None):
     image = (
         modal.Image.debian_slim(python_version="3.11")
         .apt_install("curl", "ca-certificates", "gnupg", "libgl1", "libglib2.0-0",
@@ -99,7 +99,7 @@ def pipeline_image(paddle="gpu"):
                         "/root/pipeline/speech/package-lock.json", copy=True)
         .run_commands("cd /root/pipeline/speech && npm ci --omit=dev")
     )
-    return _with_pipeline_source(image)
+    return _with_pipeline_source(extra(image) if extra else image)
 
 
 def _with_pipeline_source(image):

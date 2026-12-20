@@ -192,6 +192,7 @@ def grade(a):
         if rec["ok"]:
             dest.write_text(json.dumps({"page": image.stem, "labels": key_map, "judge": a.judge,
                                         "returned": {r_: bool(got[r_]) for r_ in ROUTES},
+                                        "readings": got["pipeline"],
                                         "problems": result["problems"]},
                                        ensure_ascii=False, indent=1), encoding="utf-8")
             note = (f"{len(result['problems'])} problem(s)  in {rec['input_tokens']:,} / out "
