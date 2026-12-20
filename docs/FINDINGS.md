@@ -1562,8 +1562,8 @@ to done from `heldout/logs/paddle38_heldout3_pipeline.log` and each job's
 | tts | 3.7 | 216.4 | 3.3 | 216.4 |
 | everything else | 5.4 | 9.9 | 5.0 | 9.9 |
 
-"Everything else" is done minus the three stages. It is 4.1 to 5.1 s on the
-nine pages with 1 to 5 problems and 4.9 to 7.3 s on the exam pages (9.9 s on
+"Everything else" is done minus the three stages. It is 4.08 to 5.05 s on the
+nine pages with 1 to 5 problems and 4.85 to 7.33 s on the exam pages (9.90 s on
 the page that looped), so most of it is paid once per page, not per problem.
 
 **Result.** Rebuilt from a saved run; the command itself has not been run
@@ -1572,20 +1572,43 @@ audio nor the time a job waited to start, and it has no cold pass. Its seconds
 to done were measured by `scripts/meter_modal.py`, which opens a new connection
 for every request and sleeps 0.5 s after each answer; `page_timing.py` keeps one
 connection and polls every 0.5 s, so a run of it is not measured the same way.
-The table prints the compared run's note for that reason.
+A simulation of the two loops against the same job puts the old one about
+0.3 s later on done (not a measurement). The table prints the compared run's
+note for that reason, and the first run of this command, not `baseline.json`,
+is the "before" for done, first audio and everything else.
 
-A review of the command before its first paid run found ten ways a run could
-mislead or be wasted. Each is changed and has a test: a run needs `--save` and
-does not replace a file; it stops at the first upload answered 429 (the
-production app's limit) and when the first, unrecorded job comes back without
-audio; a warm job that waited 10 s or more to start is listed, as a cold job
-that started within 10 s already was, both counted from the answer to the
-upload; a figure that comes from fewer pages than its group says so; the wait
-before a cold page is 480 s, not 400 s, and at least 380 s, because the app
-took 332, 359, 361 and 367 s to have no container left in the four saved runs;
-a cold page is uploaded on a new connection; "waiting to start" is only set
-by a poll that saw the job running; "upload answered" is a new row; and the
-run ends by naming the app to stop.
+Two reviews of the command before its first paid run found nineteen ways a run
+could mislead or be wasted. Each is changed and has a test.
+
+- What a run needs: `--save`, which does not replace a file, and `--note`, the
+  only trace of the code version in the saved file.
+- When it stops: at the first upload answered 429 (the production app's limit)
+  and when the first, unrecorded job comes back without audio.
+- What it lists: a warm job that waited 10 s or more to start, as a cold job
+  that started within 10 s already was, both counted from the answer to the
+  upload; a job during which this computer's clock stood still (the seconds
+  come from a clock that stops while a laptop sleeps, and a run has 40 minutes
+  of waiting in it), which is also left out of the numbers.
+- Cold pages: the wait before one is 480 s, not 400 s, and at least 380 s,
+  because the app took 332, 359, 361 and 367 s to have no container left in
+  the four saved runs; it is uploaded on a new connection. They are chosen by
+  name from a saved run (`--cold-like`, by default the baseline: five of its
+  exam pages that were done within 120 s), not from how this run's warm pass
+  went, so two runs time the same five and never the page that takes six
+  minutes.
+- Noise: those five pages are timed a second time on the warm worker, and the
+  table says how far the two timings of a page were apart. A change smaller
+  than that has not been shown.
+- Comparing (`--against`): both runs' numbers come from the pages done in both,
+  grouped by the other run's problem counts, with the pages left out named; a
+  second table gives the change page by page (median, range, how many pages got
+  lower); the other run's faults and the gap between its warm pages are
+  printed.
+- Smaller: a figure that comes from fewer pages than its group says so; a page
+  whose audio Azure refused or failed is left out of first audio, done, tts
+  and everything else; "waiting to start" is only set by a poll that saw the
+  job running; "upload answered" is a new row; `--show` reads several files as
+  one run; the run ends by naming the app to stop.
 
 Cost per page comes from the meter, as on 2026-11-26. `--meter-run RUN` writes
 the client's record of each job where `scripts/meter_report.py` reads it, so
@@ -1600,5 +1623,8 @@ then the pages on one worker, then a worker of its own for each cold page.
 - Run it on the metering deployment: warm on the 21 pages, cold on 5.
 - What the 4 to 5 s outside the stages is. The row "waiting to start" will
   split it at the moment the worker takes the job.
-- Azure's free tier takes 20 requests in 60 s and an exam page sends 9 to 11.
-  Pages that take 20 s back to back go over it; `--gap` spaces them.
+- Which Azure tier the key is on. The free tier takes 20 requests in 60 s and
+  an exam page sends 9 to 11. In the run of 2026-12-13 two exam pages back to
+  back put 20 requests inside 60 s eight times and 21 once, and all 141
+  problems have audio. Pages that take 20 s back to back would send about 30;
+  `--gap` spaces them, and both runs of a comparison need the same gap.

@@ -358,15 +358,21 @@ stop it when the run is over). It prints the median and the worst page for
 first audio and for done, per stage, warm and cold, and counts what went wrong:
 
 ```sh
-python scripts/page_timing.py --url https://<workspace>--mathtts-meter.<region>.modal.run --save heldout/timing/NAME.json
+python scripts/page_timing.py --url https://<workspace>--mathtts-meter.<region>.modal.run --save heldout/timing/NAME.json --note "code COMMIT, T4"
 modal app stop mathtts-meter
 python scripts/page_timing.py --show heldout/timing/NAME.json --against heldout/timing/baseline.json
 ```
 
+A run takes about an hour, and its clock stands still while the computer
+sleeps: keep the computer awake (on a Mac, `caffeinate -i python
+scripts/page_timing.py ...`). A job timed across a sleep is listed and left out.
+
 `heldout/timing/baseline.json` was rebuilt from a run that
 `scripts/meter_modal.py` timed (a new connection for every request, and 0.5 s
 of sleep after each answer), so its seconds to done were not measured the way
-this command measures them. Compare two runs of this command where both exist.
+this command measures them; a simulation of the two loops puts the old one
+about 0.3 s later. Compare two runs of this command where both exist, and keep
+`baseline.json` for the three stage rows, which are the server's own seconds.
 
 With `--answers work/metering/heldout3/NAME` the same jobs can be graded:
 `python scripts/grade_readings.py grade --run heldout3 --limit 21 --pipeline-route NAME/warm --grading judge-NAME`.
