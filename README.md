@@ -79,7 +79,8 @@ turning LaTeX into *Korean* math speech, which only SRE attempts.
 Two files are investigation tools, not stages: `pipeline/speech/probe.js` (does SRE
 support Korean math speech at all, and in which domains/styles?) and
 `scripts/tts_probe.py` (is the resulting Korean speech intelligible by ear? A/B wavs).
-Their docstrings record what each one established.
+What each one established is in docs/FINDINGS.md, the two 2026-08 entries "SRE
+speaks Korean math" and "Is the Korean math speech intelligible by ear?".
 
 ## Results
 
@@ -183,8 +184,8 @@ out of the math, and `^{2}` is canonicalized to `^2`. This is the one place
 ```
 24. x 에 대한 일차부등식 3 곱하기 괄호 열고 x 빼기 k 괄호 닫고 는 2 x 더하기 5
 보다 작거나 같다 가 모든 음의 정수 x 에 대하여 성립하고, 자연수 x 에 대하여
-성립하지 않는다고 할 때, 상수 k 의 값의 범위는 p 작거나 같다 k 작다 q
-(p, q는 상수)이다. 이때 p 제곱 더하기 9 q 제곱 의 값을 구하시오.
+성립하지 않는다고 할 때, 상수 k 의 값의 범위는 p 는 k 보다 작거나 같다 , k 는 q
+보다 작다 (p, q는 상수)이다. 이때 p 제곱 더하기 9 q 제곱 의 값을 구하시오.
 ```
 
 With `--casual`, which the web service uses, the same problem reads:
@@ -200,10 +201,10 @@ arithmetic and the Korean inside it spelled out letter by letter.
 **4. Audio** — `python pipeline/tts_full.py` → `work/audio/question_1-full-plain.wav` and
 `-full-ssml.wav`, for A/B listening.
 
-One weakness is visible in the text above, and it is a known gap rather than a
-bug in this example: "p 작거나 같다 k 작다 q" carries no particles, and whether
-a chained relation is parseable by ear is exactly what `tts_probe.py` case 3
-exists to test.
+The chain $p\leq k<q$ is read as two statements, "p 는 k 보다 작거나 같다 , k 는 q
+보다 작다": `speak.js` cuts a chain into its pairs. SRE alone says "p 작거나
+같다 k 작다 q", with no particles, which is the reading `tts_probe.py` case 3
+exists to test by ear.
 
 ## Layout
 
@@ -399,9 +400,19 @@ covers the upload, quota and rate-limit helpers and the per-stage status
 (`backend/progress.py`) without Modal.
 
 The OCR checks behind those findings are a separate Modal app, `mathtts-diag`
-in `scripts/modal_diagnostics.py`, run with `modal run` and never deployed (its
-docstring lists the commands). The deployed `mathtts` app has only the worker,
-the web API and the hourly cleanup.
+in `scripts/modal_diagnostics.py`, run with `modal run` and never deployed. The
+deployed `mathtts` app has only the worker, the web API and the hourly cleanup.
+
+```bash
+modal run scripts/modal_diagnostics.py::selftest       # CPU only: hard kill of a fake hang
+modal run scripts/modal_diagnostics.py::fresh_test     # first OCR call in N fresh processes
+    --gpu T4|L4  --allocator naive_best_fit|default  --n 10
+modal run scripts/modal_diagnostics.py::output_check   # golden images: OCR text vs work/output/
+modal run scripts/modal_diagnostics.py::stack_check    # native state of a default-allocator hang
+modal run scripts/modal_diagnostics.py::cpu_check      # one image, device="cpu", no GPU
+modal run scripts/modal_diagnostics.py::warm_timing    # load, 1 first call, N warm calls
+    --gpu T4|L4  --n 5
+```
 
 Known OCR error: on a question image that is no longer in the repo (it was
 `kr question 2.png`; see git history) the model drops the braces in
@@ -412,7 +423,8 @@ output (it appears to have been edited by hand) and was never an OCR reference
 
 ## Limitations and what is unverified
 
-Deliberately not handled (see `normalize.py`'s docstring for the reasoning):
+Deliberately not handled (the reasoning is in docs/FINDINGS.md, 2026-08 "Why a
+heuristic, not a LaTeX parser"):
 a lone variable with no math signal stays unwrapped (`x의` stays `x의` — the
 alternative risks `A형` → `$A$형`); bare numbers and list numbering stay
 text; ambiguous digit ranges are accepted as a known edge.
@@ -504,6 +516,6 @@ Environment used: macOS arm64 (Apple Silicon), Python 3.11 venv, CPU-only
 >
 > - [x] Six months from now, reading this README, will you still know why math is
 >       normalized to `$...$` and why `engine="transformers"` must not be added?
->       (both are now recorded in `ocr_vl.py`'s module docstring — issue #3)
+>       (both are recorded in docs/FINDINGS.md, the two 2026-07 entries — issue #3)
 >
 > If any of these has no answer, that section is not finished.

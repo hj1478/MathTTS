@@ -1,25 +1,3 @@
-"""One-off diagnostics for the OCR stage, as their own Modal app ("mathtts-diag").
-
-Kept out of the production app (backend/modal_app.py: Worker, web, cleanup) so
-a deploy never ships them. Nothing here is deployed; each check runs with
-`modal run` and stops when it is done:
-
-    modal run scripts/modal_diagnostics.py::selftest       # CPU only: hard kill of a fake hang
-    modal run scripts/modal_diagnostics.py::fresh_test     # first OCR call in N fresh processes
-        --gpu T4|L4  --allocator naive_best_fit|default  --n 10
-    modal run scripts/modal_diagnostics.py::output_check   # golden images: OCR text vs work/output/
-    modal run scripts/modal_diagnostics.py::stack_check    # native state of a default-allocator hang
-    modal run scripts/modal_diagnostics.py::cpu_check      # one image, device="cpu", no GPU
-    modal run scripts/modal_diagnostics.py::warm_timing    # load, 1 first call, N warm calls
-        --gpu T4|L4  --n 5
-
-The images are the production ones (modal_app.pipeline_image), plus
-backend/modal_app.py itself so this module can import it in the container. All use the
-same OcrProcess as the worker. An OCR call still running after DIAG_HANG_S is
-killed with its process group (the child dumps its own stacks to the log just
-before), and the container is retired. retries=0 throughout. Background:
-docs/FINDINGS.md, 2026-10-16.
-"""
 import os
 import time
 from pathlib import Path
@@ -36,9 +14,8 @@ def _with_app_module(image):
     return image.add_local_file(REPO / "backend" / "modal_app.py", "/root/backend/modal_app.py")
 
 
-gpu_image = _with_app_module(worker_image)               # the worker's image
-cpu_image = _with_app_module(pipeline_image("cpu"))      # CPU paddle build, same versions
-# CPU only: checks the hard kill on Modal with a fake hanging child (no paddle)
+gpu_image = _with_app_module(worker_image)
+cpu_image = _with_app_module(pipeline_image("cpu"))
 selftest_image = _with_app_module(
     modal.Image.debian_slim(python_version="3.11")
     .add_local_file(REPO / "backend" / "ocr_proc.py", "/root/backend/ocr_proc.py")
@@ -63,8 +40,6 @@ def _nvidia_smi(query):
 
 
 def _first_call(i, image_bytes, ext, allocator):
-    """Load the model and make ONE OCR call in a fresh child process, as a fresh
-    worker would, then retire the container."""
     from backend.ocr_proc import OcrFailed, OcrProcess, OcrTimeout
 
     out = {"i": i, "container": os.environ.get("MODAL_TASK_ID"), "gpu": _nvidia_smi("name")}
@@ -73,7 +48,7 @@ def _first_call(i, image_bytes, ext, allocator):
     try:
         ocr.start(timeout=STARTUP_TIMEOUT_S - 30)
         out["load_s"] = round(time.monotonic() - t, 1)
-        out["child"] = ocr.info  # the allocator strategy paddle actually uses
+        out["child"] = ocr.info
         work = Path("/tmp/first_call")
         work.mkdir(parents=True, exist_ok=True)
         image = work / f"sample{ext}"
@@ -108,8 +83,6 @@ def first_call_l4(i, image_bytes, ext, allocator):
 
 
 def _warm_calls(image_bytes, ext, n):
-    """Load the model once, make one first call, then n warm calls on the same
-    image, as a warm worker would. Times are the worker's view (OcrProcess.run)."""
     from backend.ocr_proc import OcrProcess
 
     from backend.modal_app import OCR_ENV
@@ -148,11 +121,6 @@ def warm_calls_l4(image_bytes, ext, n):
 
 @app.function(image=gpu_image, gpu="T4", **DIAG_KW)
 def ocr_outputs_t4(images, allocator, attempts=3):
-    """OCR every image in one child process -> {name: markdown}, plus what happened.
-
-    The first call in a process can hang (docs/FINDINGS.md, 2026-10-16); then the
-    child is killed and a fresh one tried, up to `attempts` processes.
-    """
     from backend.ocr_proc import OcrFailed, OcrProcess, OcrTimeout
 
     log, outputs = [], {}
@@ -183,9 +151,7 @@ def ocr_outputs_t4(images, allocator, attempts=3):
 
 @app.function(image=cpu_image, cpu=8, **DIAG_KW)
 def ocr_cpu(image_bytes, name):
-    """The same pipeline and settings with device="cpu", in a CPU-only container.
-    The image has the CPU paddlepaddle build of the same version: the GPU build
-    cannot even be imported without the NVIDIA driver (libcuda.so.1)."""
+    """The GPU paddlepaddle build cannot be imported without the NVIDIA driver (libcuda.so.1)."""
     from backend.ocr_proc import OcrFailed, OcrProcess, OcrTimeout
 
     out = {"cpu_count": os.cpu_count()}
@@ -210,17 +176,13 @@ def ocr_cpu(image_bytes, name):
     return out
 
 
-STACK_AT_S = 25  # a first call takes ~7 s; still running at 25 s means hung
+STACK_AT_S = 25
 
 
 @app.function(gpu="T4", image=gpu_image, memory=16384, retries=0,
               startup_timeout=STARTUP_TIMEOUT_S, timeout=STARTUP_TIMEOUT_S + 6 * DIAG_HANG_S)
 def native_stack(image_bytes, ext, attempts=4):
-    """Default allocator: fresh OCR processes until one hangs, then what each
-    thread of the hung child is doing natively. ptrace is not permitted in a
-    Modal container (gdb: "ptrace: Operation not permitted", py-spy: permission
-    denied), so this reads /proc/<pid>/task/*/{stat,wchan,syscall} instead,
-    3 samples 2 s apart. x86_64 syscall 16 is ioctl. The 60 s kill still applies."""
+    """Modal containers do not permit ptrace (gdb and py-spy fail), so thread state comes from /proc."""
     import threading
     from backend.ocr_proc import OcrFailed, OcrProcess, OcrTimeout
 
@@ -283,7 +245,6 @@ def native_stack(image_bytes, ext, attempts=4):
 
 @app.function(image=selftest_image, retries=0, timeout=120)
 def hardkill_selftest(cutoff_s=5):
-    """Fake child that hangs, ignores SIGTERM and has a grandchild: is it gone at the cutoff?"""
     from backend.ocr_proc import OcrProcess, OcrTimeout
 
     ocr = OcrProcess(device="hang", child_module="tests.fake_ocr_child")
@@ -308,7 +269,6 @@ def hardkill_selftest(cutoff_s=5):
 
 @app.local_entrypoint()
 def cpu_check(image: str = str(REPO / "fixtures" / "question_1.png")):
-    """One image through OCR on CPU, printed next to the saved work/output/<stem>.md."""
     path = Path(image)
     r = ocr_cpu.remote(path.read_bytes(), path.name)
     saved = REPO / "work" / "output" / f"{path.stem}.md"
@@ -320,7 +280,6 @@ def cpu_check(image: str = str(REPO / "fixtures" / "question_1.png")):
 
 @app.local_entrypoint()
 def stack_check(report: str = ""):
-    """What the threads of a hung first call (default allocator) are doing natively."""
     import json
     r = native_stack.remote((REPO / "fixtures" / "question_1.png").read_bytes(), ".png")
     print("\n===== native stack of a hung first call (default allocator, T4) =====")
@@ -387,8 +346,6 @@ def fresh_test(gpu: str = "T4", allocator: str = "naive_best_fit", n: int = 10,
 
 @app.local_entrypoint()
 def output_check(allocator: str = "naive_best_fit", report: str = ""):
-    """Golden images on T4 with `allocator`, vs the saved work/output/<stem>.md and vs
-    the default allocator on the same GPU."""
     import difflib
     import json
     images = {name: (REPO / "fixtures" / name).read_bytes() for name in DIAG_IMAGES}

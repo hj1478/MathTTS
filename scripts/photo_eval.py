@@ -39,11 +39,11 @@ from pathlib import Path
 
 from pipeline.normalize import SPAN
 
-ROOT = Path(__file__).resolve().parent.parent  # the repo root
+ROOT = Path(__file__).resolve().parent.parent
 
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff", ".webp"}
-MAX_SIDE, JPEG_QUALITY = 2400, 90   # as the app's src/lib/image.ts (its own repository)
-CONFIGS = {  # name -> (orientation-classify, unwarping)
+MAX_SIDE, JPEG_QUALITY = 2400, 90
+CONFIGS = {
     "off": (False, False), "orient": (True, False),
     "unwarp": (False, True), "both": (True, True),
 }
@@ -52,9 +52,7 @@ _pipeline = None
 
 
 def pipeline(device):
-    """ocr_vl.pipeline() with the two clean-up models loaded as well; each call
-    to predict() then switches them on or off, so every config shares one
-    layout model and one recognizer."""
+    # PaddleOCR loads the two clean-up models only at construction; predict() can turn them off, not on.
     global _pipeline
     if _pipeline is None:
         from paddleocr import PaddleOCRVL
@@ -67,7 +65,6 @@ def pipeline(device):
 
 
 def read(image_bytes, suffix, config, device, cache_dir):
-    """OCR markdown of an image under a config, cached on disk."""
     key = hashlib.sha256(image_bytes).hexdigest()[:16]
     cached = cache_dir / f"{key}.{config}.md"
     if cached.exists():
@@ -84,7 +81,6 @@ def read(image_bytes, suffix, config, device, cache_dir):
 
 
 def as_uploaded(path):
-    """The bytes the app would upload for this photo."""
     from PIL import Image, ImageOps
     im = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
     if max(im.size) > MAX_SIDE:
@@ -95,14 +91,11 @@ def as_uploaded(path):
     return buf.getvalue()
 
 
-# ---- scoring ---------------------------------------------------------------
-
 def squash(s):
     return re.sub(r"\s+", "", s)
 
 
 def edits(a, b):
-    """Levenshtein distance."""
     if len(a) < len(b):
         a, b = b, a
     row = list(range(len(b) + 1))
@@ -118,7 +111,6 @@ def spans(text):
 
 
 def score(reading, ref):
-    """-> (CER, formulas matched, formulas in the reference)."""
     r = squash(ref)
     cer = edits(squash(reading), r) / max(len(r), 1)
     left, hit = spans(reading), 0
@@ -130,22 +122,18 @@ def score(reading, ref):
     return cer, hit, len(want)
 
 
-# ---- stand-in photos -------------------------------------------------------
-
 def synth(fixture, out_dir):
-    """Three made-up photos of a fixture -> their paths."""
     import cv2
     import numpy as np
     rng = np.random.default_rng(int(hashlib.sha256(fixture.name.encode()).hexdigest()[:8], 16))
     page = cv2.imread(str(fixture))
-    # a phone puts far more pixels on a problem than these screenshots have
     k = max(1.0, 1600 / max(page.shape[:2]))
     page = cv2.resize(page, None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC)
     page = cv2.copyMakeBorder(page, 60, 60, 60, 60, cv2.BORDER_CONSTANT, value=(255, 255, 255))
     h, w = page.shape[:2]
-    m = int(0.18 * max(h, w))                       # desk around the page
+    m = int(0.18 * max(h, w))
     H, W = h + 2 * m, w + 2 * m
-    desk = np.full((H, W, 3), (70, 95, 120), np.uint8)  # brown, BGR
+    desk = np.full((H, W, 3), (70, 95, 120), np.uint8)
 
     def on_desk(img, quad):
         src = np.float32([[0, 0], [w, 0], [w, h], [0, h]])
@@ -156,7 +144,7 @@ def synth(fixture, out_dir):
 
     def lens(img, shadow):
         f = img.astype(np.float32)
-        if shadow:  # darker toward one corner, as under a phone held over a desk
+        if shadow:
             yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
             f *= (1 - 0.45 * np.clip((xx / W + yy / H) / 2, 0, 1) ** 1.5)[..., None]
         f = cv2.GaussianBlur(f, (0, 0), 1.1)
@@ -166,7 +154,6 @@ def synth(fixture, out_dir):
     flat = [[m, m], [m + w, m], [m + w, m + h], [m, m + h]]
     tilt = [[m + 0.13 * w, m + 0.10 * h], [m + 0.90 * w, m - 0.02 * h],
             [m + 1.04 * w, m + 1.00 * h], [m - 0.06 * w, m + 0.92 * h]]
-    # a page lifting at the spine: each column slides vertically along a sine
     xs = np.arange(w, dtype=np.float32)
     lift = 0.07 * h * np.sin(np.pi * xs / w)
     mapx = np.tile(xs, (h, 1))
@@ -186,8 +173,6 @@ def synth(fixture, out_dir):
         paths.append(p)
     return paths
 
-
-# ---- run -------------------------------------------------------------------
 
 def images_in(folder):
     return sorted(p for p in Path(folder).iterdir()
@@ -225,7 +210,7 @@ def main():
     else:
         photos = images_in(a.photos)
 
-    def fixture_of(photo):  # longest fixture name the photo's name starts with
+    def fixture_of(photo):
         names = [n for n in fixtures if photo.stem.lower().startswith(n.lower())]
         return max(names, key=len) if names else None
 

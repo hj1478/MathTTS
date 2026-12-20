@@ -1,32 +1,4 @@
 #!/usr/bin/env python3
-"""Smoke-test the DEPLOYED MathTTS backend over HTTP.
-
-Sends HTTP requests only: it never imports the pipeline, so it is safe to run on
-any laptop. Needs `requests`.
-
-    python scripts/smoke_test.py https://<workspace>--mathtts.<region>.modal.run
-    python scripts/smoke_test.py <url> --image fixtures/page.png
-    python scripts/smoke_test.py <url> --repeat 2   # 1st = cold start, 2nd = warm
-    python scripts/smoke_test.py <url> --warmup-lead 20   # POST /warmup, wait 20 s, then upload
-
-Each run submits the image, polls until the job finishes, checks that every
-stage returned output, prints them, and downloads the MP3. While polling it
-checks that each stage's text appears before the job is done (GET /jobs returns
-outputs as they are ready) and reports when the OCR text and the spoken text
-first arrived. It also checks that a non-image upload is rejected with 415
-before any GPU work, which costs no rate-limit slot.
-
-Times are measured from the upload (POST /jobs), which is what the user waits
-for. With --warmup-lead, POST /warmup is sent that many seconds earlier, as an
-app would when it opens; without it, no warmup is sent, so a run with no worker
-up is a fully cold one.
-
-Each submitted job uses 1 of the 10 jobs/hour for your IP and one Azure
-synthesis. audio.status "quota_reached" is reported but is not a failure: the
-backend is designed to return the text stages when the Azure quota runs out.
-
-Exit code 0 means every check passed.
-"""
 import argparse
 import sys
 import time
@@ -35,8 +7,8 @@ from pathlib import Path
 import requests
 
 ROOT = Path(__file__).resolve().parent.parent
-POLL_S = 0.5  # what docs/API.md tells clients
-TIMEOUT_S = 900  # covers a cold image pull + model load + the job
+POLL_S = 0.5
+TIMEOUT_S = 900
 
 
 def fail(msg):
@@ -76,7 +48,7 @@ def run_once(base, image):
         now = time.monotonic() - t0
         if "stage_status" not in body:
             fail("GET /jobs: no stage_status")
-        if body["status"] != "done":  # early text: outputs show up before the job is done
+        if body["status"] != "done":
             for key in body.get("stages", {}):
                 first_seen.setdefault(key, now)
         state = (body["status"], body.get("stage"), tuple(body["stage_status"].values()))
@@ -96,7 +68,6 @@ def run_once(base, image):
         fail(f"job failed: {body.get('error')}")
     if set(body["stage_status"].values()) != {"done"}:
         fail(f"done job: stage_status {body['stage_status']}")
-    # polled every POLL_S, so a stage that finished just before the job did can be missed
     if "ocr" not in first_seen:
         fail("stages.ocr was not returned before the job finished (early text)")
     print(f"ok   early text: OCR text at {first_seen['ocr']:.1f}s, spoken text at "
