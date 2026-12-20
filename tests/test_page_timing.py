@@ -1,4 +1,5 @@
 import json
+import types
 from pathlib import Path
 
 import pytest
@@ -79,11 +80,16 @@ def test_a_page_is_timed_from_upload_to_running_to_done_to_its_first_mp3(tmp_pat
                       _done([_problem("ready", 1), _problem("ready", 2)])])
     row = _time(server, tmp_path)
     assert row["status"] == "done" and row["problems"] == 2
-    assert row["running_s"] == 0.7
+    assert row["posted_s"] == 0.1 and row["running_s"] == 0.7
     assert row["done_s"] == 1.7 and row["first_audio_s"] == 1.8
     assert server.downloads == [("http://x/audio/job1/1", 1.8)]
     assert row["stages_s"] == {"ocr": 1.0, "speech": 0.2, "tts": 0.3}
     assert row["problem_audio"] == ["ready", "ready"]
+
+
+def test_a_job_no_poll_saw_running_has_no_start_time(tmp_path):
+    row = _time(_Server([{"status": "queued"}, _done([_problem("ready", 1)])]), tmp_path)
+    assert row["status"] == "done" and row["running_s"] is None
 
 
 def test_a_refused_upload_is_a_row_not_a_crash(tmp_path):
@@ -109,9 +115,14 @@ def test_a_job_that_never_finishes_is_given_up_on(tmp_path, monkeypatch):
     assert row["status"] == "gave_up" and row["done_s"] is None
 
 
+class _Http:
+    def close(self):
+        pass
+
+
 def _row(page, done, problems=10, name="warm", **more):
     return {"pass": name, "page": page, "status": "done", "error": None, "problems": problems,
-            "first_audio_s": done + 0.5, "done_s": done, "running_s": 1.0,
+            "posted_s": 0.2, "first_audio_s": done + 0.5, "done_s": done, "running_s": 1.0,
             "stages_s": {"ocr": done - 5, "speech": 1.0, "tts": 2.0}, "audio": "ready",
             "problem_audio": ["ready"] * problems, **more}
 
@@ -132,10 +143,31 @@ def test_failed_jobs_are_counted_and_stay_out_of_the_times():
     assert page_timing.went_wrong(rows) == {"job failed (timeout)": 1, "problem without audio (skipped)": 2}
 
 
-def test_a_cold_job_that_started_at_once_is_listed():
-    rows = [_row("a", 40.0, name="cold"), {**_row("b", 70.0, name="cold"), "running_s": 31.0}]
-    assert list(page_timing.went_wrong(rows, cold=True).values()) == [1]
-    assert page_timing.went_wrong(rows) == {}
+def test_a_cold_job_that_started_at_once_is_listed_and_so_is_a_warm_one_that_waited():
+    rows = [_row("a", 40.0), {**_row("b", 70.0), "running_s": 31.0}]
+    assert page_timing.went_wrong(rows, cold=True) == {"cold job that started within 10 s (a worker was still up?)": 1}
+    assert page_timing.went_wrong(rows) == {"warm job that waited 10 s or more to start (a new worker?)": 1}
+
+
+def test_the_wait_to_start_is_counted_from_the_answer_to_the_upload():
+    slow_upload = [{**_row("a", 40.0), "posted_s": 12.0, "running_s": 13.0}]
+    assert page_timing.went_wrong(slow_upload) == {}
+    assert list(page_timing.went_wrong(slow_upload, cold=True).values()) == [1]
+
+
+def test_a_figure_from_fewer_pages_than_its_group_says_how_many():
+    rows = [_row("a", 40.0), _row("b", 50.0)]
+    assert "[" not in page_timing.render(rows)
+    rows[1]["first_audio_s"] = None
+    out = page_timing.render(rows)
+    assert "40.5 [1]" in out and "50.0 [1]" not in out
+    assert out.splitlines()[-1].startswith("[n]: ")
+
+
+def test_long_cells_stay_apart():
+    rows = [_row("a", 365.99), {**_row("b", 365.99), "first_audio_s": None}]
+    out = page_timing.render(rows, against=rows)
+    assert "  366.5 [1] (366.5)  366.5 [1] (366.5)" in out
 
 
 def test_cold_pages_are_spread_over_the_list():
@@ -155,11 +187,12 @@ def test_the_saved_baseline_gives_the_numbers_the_work_started_from():
     assert page_timing.went_wrong(rows) == {}
 
 
-def test_a_comparison_prints_the_other_run_in_brackets(capsys):
+def test_a_comparison_prints_the_other_run_in_brackets_and_says_which_run_it_is(capsys):
     baseline = str(ROOT / "heldout" / "timing" / "baseline.json")
     assert page_timing.main(["--show", baseline, "--against", baseline]) == 0
     out = capsys.readouterr().out
     assert "42.6 (42.6)" in out and "366.0 (366.0)" in out and "cold: not measured" in out
+    assert out.splitlines()[-1].startswith("(in brackets: the run it is compared against: code 6e8045b, ")
 
 
 def test_both_passes_save_answers_and_pick_cold_pages_from_the_long_ones(tmp_path, monkeypatch):
@@ -175,13 +208,83 @@ def test_both_passes_save_answers_and_pick_cold_pages_from_the_long_ones(tmp_pat
         del row["pass"]
         return row
     monkeypatch.setattr(page_timing, "time_page", fake)
-    slept = []
-    rows = page_timing.run_passes(None, "http://x", pages, ("warm", "cold"), 5, 400, tmp_path / "answers",
-                                  sleep=slept.append, say=lambda text: None)
+    rows = page_timing.run_passes(_Http(), "http://x", pages, ("warm", "cold"), 5, 400, tmp_path / "answers",
+                                  sleep=lambda s: None, say=lambda text: None)
     assert [(r["pass"], r["page"]) for r in rows] == [("warm", "a"), ("warm", "b"), ("warm", "c"),
                                                      ("cold", "a"), ("cold", "c")]
-    assert slept == [400, 400] and all("answer" not in r for r in rows)
+    assert all("answer" not in r for r in rows)
     assert json.loads((tmp_path / "answers" / "cold" / "jobs" / "c.json").read_text())["id"] == "c"
+
+
+def test_a_cold_page_is_uploaded_on_a_new_connection_after_the_wait(tmp_path, monkeypatch):
+    pages = [tmp_path / "a.png", tmp_path / "b.png"]
+    for page in pages:
+        page.write_bytes(b"png")
+    order = []
+
+    def fake(http, base, image, **_):
+        order.append(image.stem)
+        return {k: v for k, v in _row(image.stem, 40.0).items() if k != "pass"}
+    monkeypatch.setattr(page_timing, "time_page", fake)
+    said = []
+    page_timing.run_passes(types.SimpleNamespace(close=lambda: order.append("closed")), "http://x", pages,
+                           ("warm", "cold"), 5, 480, None, sleep=order.append, say=said.append)
+    assert order == [page_timing.PRIMER.stem, "a", "b", 480, "closed", "a", 480, "closed", "b"]
+    assert said[-1].endswith("modal app stop mathtts-meter")
+
+
+def test_the_app_the_run_says_to_stop_is_the_one_a_metering_deploy_makes():
+    source = (ROOT / "backend" / "modal_app.py").read_text(encoding="utf-8")
+    assert f'APP_NAME = "mathtts" if not METER else "{page_timing.METER_APP}"' in source
+
+
+def test_the_run_stops_at_the_first_upload_answered_429_and_keeps_what_it_measured(tmp_path, monkeypatch):
+    pages = [tmp_path / f"{name}.png" for name in ("a", "b", "c")]
+    for page in pages:
+        page.write_bytes(b"png")
+
+    def fake(http, base, image, **_):
+        row = {k: v for k, v in _row(image.stem, 40.0).items() if k != "pass"}
+        return {**row, "status": "refused", "error": "POST /jobs answered 429"} if image.stem == "b" else row
+    monkeypatch.setattr(page_timing, "time_page", fake)
+    kept = []
+    with pytest.raises(SystemExit) as stop:
+        page_timing.run_passes(_Http(), "http://x", pages, ("warm",), 0, 480, None, sleep=lambda s: None,
+                               say=lambda text: None, keep=lambda rows: kept.append([r["page"] for r in rows]))
+    assert "429" in str(stop.value) and kept == [["a"], ["a", "b"]]
+
+
+def test_an_upload_refused_for_another_reason_does_not_stop_the_run(tmp_path, monkeypatch):
+    pages = [tmp_path / f"{name}.png" for name in ("a", "b")]
+    for page in pages:
+        page.write_bytes(b"png")
+
+    def fake(http, base, image, **_):
+        row = {k: v for k, v in _row(image.stem, 40.0).items() if k != "pass"}
+        return {**row, "status": "refused", "error": "POST /jobs answered 413"} if image.stem == "a" else row
+    monkeypatch.setattr(page_timing, "time_page", fake)
+    rows = page_timing.run_passes(_Http(), "http://x", pages, ("warm",), 0, 480, None, sleep=lambda s: None,
+                                  say=lambda text: None)
+    assert [r["status"] for r in rows] == ["refused", "done"]
+
+
+@pytest.mark.parametrize("primer, said", [
+    ({"status": "failed", "error": "ocr_failed"}, "did not finish"),
+    ({"first_audio_s": None, "audio": "quota_reached"}, "without audio (quota_reached)"),
+])
+def test_a_first_job_that_fails_or_has_no_audio_stops_the_run_before_any_page(tmp_path, monkeypatch, primer, said):
+    page = tmp_path / "a.png"
+    page.write_bytes(b"png")
+    uploaded = []
+
+    def fake(http, base, image, **_):
+        uploaded.append(image.stem)
+        return {**{k: v for k, v in _row(image.stem, 40.0).items() if k != "pass"}, **primer}
+    monkeypatch.setattr(page_timing, "time_page", fake)
+    with pytest.raises(SystemExit) as stop:
+        page_timing.run_passes(_Http(), "http://x", [page], ("warm",), 0, 480, None, sleep=lambda s: None,
+                               say=lambda text: None)
+    assert said in str(stop.value) and uploaded == [page_timing.PRIMER.stem]
 
 
 def test_saved_answers_are_where_the_judge_reads_a_route(tmp_path, monkeypatch):
@@ -194,7 +297,7 @@ def test_saved_answers_are_where_the_judge_reads_a_route(tmp_path, monkeypatch):
         **{k: v for k, v in _row(image.stem, 40.0).items() if k != "pass"}, "answer": answer})
     monkeypatch.setattr(meter_run, "ROOT", tmp_path)
     monkeypatch.setattr(grade_readings, "ROOT", tmp_path)
-    page_timing.run_passes(None, "http://x", [page], ("warm",), 5, 400, meter_run.run_dir("heldout3") / "main",
+    page_timing.run_passes(_Http(), "http://x", [page], ("warm",), 5, 480, meter_run.run_dir("heldout3") / "main",
                            sleep=lambda s: None, say=lambda text: None)
     assert grade_readings.readings("heldout3", "p1", "main/warm")["pipeline"] == ["x 더하기 1"]
 
@@ -212,7 +315,7 @@ def test_a_gap_is_waited_before_each_warm_page_and_not_before_the_unrecorded_job
         del row["pass"]
         return row
     monkeypatch.setattr(page_timing, "time_page", fake)
-    page_timing.run_passes(None, "http://x", pages, ("warm",), 0, 400, None, sleep=order.append,
+    page_timing.run_passes(_Http(), "http://x", pages, ("warm",), 0, 480, None, sleep=order.append,
                            say=lambda text: None, gap=45)
     assert order == [page_timing.PRIMER.stem, 45, "a", 45, "b"]
 
@@ -227,17 +330,55 @@ def test_no_gap_means_no_waiting(tmp_path, monkeypatch):
         return row
     monkeypatch.setattr(page_timing, "time_page", fake)
     slept = []
-    page_timing.run_passes(None, "http://x", [page], ("warm",), 0, 400, None, sleep=slept.append,
+    page_timing.run_passes(_Http(), "http://x", [page], ("warm",), 0, 480, None, sleep=slept.append,
                            say=lambda text: None)
     assert slept == []
 
 
-def test_a_gap_as_long_as_the_worker_stays_up_is_refused(capsys):
+def test_a_gap_close_to_the_time_the_worker_stays_up_is_refused(tmp_path, capsys):
     from backend import modal_app
-    assert page_timing.WORKER_STAYS_UP_S == modal_app.SCALEDOWN_S
+    assert page_timing.MAX_GAP_S < page_timing.WORKER_STAYS_UP_S == modal_app.SCALEDOWN_S
+    run = ["--url", "http://x", "--save", str(tmp_path / "run.json")]
+    for gap in (page_timing.MAX_GAP_S + 1, -1):
+        with pytest.raises(SystemExit):
+            page_timing.main(run + ["--gap", str(gap)])
+        assert "starts cold" in capsys.readouterr().err
+
+
+def test_a_cold_wait_shorter_than_the_app_took_to_stop_is_refused(tmp_path, capsys):
+    assert page_timing.COLD_GAP_S > page_timing.COLD_GAP_MIN_S > 367
     with pytest.raises(SystemExit):
-        page_timing.main(["--url", "http://x", "--gap", str(page_timing.WORKER_STAYS_UP_S)])
-    assert "the next page starts cold" in capsys.readouterr().err
+        page_timing.main(["--url", "http://x", "--save", str(tmp_path / "run.json"),
+                          "--cold-gap", str(page_timing.COLD_GAP_MIN_S - 1)])
+    assert f"at least {page_timing.COLD_GAP_MIN_S} s" in capsys.readouterr().err
+
+
+def test_a_run_needs_a_file_to_save_to_and_does_not_replace_one(tmp_path, capsys):
+    with pytest.raises(SystemExit):
+        page_timing.main(["--url", "http://x"])
+    assert "--save" in capsys.readouterr().err
+    saved = tmp_path / "run.json"
+    saved.write_text("paid for")
+    with pytest.raises(SystemExit):
+        page_timing.main(["--url", "http://x", "--save", str(saved)])
+    assert "--overwrite" in capsys.readouterr().err and saved.read_text() == "paid for"
+
+
+def test_a_run_saves_what_it_was_told_and_what_it_measured(tmp_path, monkeypatch, capsys):
+    pages = tmp_path / "pages"
+    pages.mkdir()
+    (pages / "a.png").write_bytes(b"png")
+    monkeypatch.setattr(page_timing, "time_page", lambda http, base, image, **_: {
+        k: v for k, v in _row(image.stem, 40.0).items() if k != "pass"})
+    saved = tmp_path / "run.json"
+    saved.write_text("an earlier run")
+    assert page_timing.main(["--url", "http://x/", "--pages", str(pages), "--pass", "warm", "--save", str(saved),
+                             "--overwrite", "--note", "main", "--gap", "0.01", "--cold-gap", "500"]) == 0
+    run = json.loads(saved.read_text())
+    assert {k: v for k, v in run.items() if k not in ("made", "rows")} == {
+        "url": "http://x", "note": "main", "poll_s": 0.5, "gap_s": 0.01, "cold_gap_s": 500.0}
+    assert [(r["pass"], r["page"], r["done_s"]) for r in run["rows"]] == [("warm", "a", 40.0)]
+    assert capsys.readouterr().out.startswith("main\nwarm: 1 page(s)")
 
 
 def test_an_upload_that_gets_no_answer_is_a_row_not_a_crash(tmp_path):
@@ -265,7 +406,7 @@ def test_every_page_is_kept_as_soon_as_it_is_timed(tmp_path, monkeypatch):
         return row
     monkeypatch.setattr(page_timing, "time_page", fake)
     kept = []
-    page_timing.run_passes(None, "http://x", pages, ("warm", "cold"), 1, 400, None, sleep=lambda s: None,
+    page_timing.run_passes(_Http(), "http://x", pages, ("warm", "cold"), 1, 480, None, sleep=lambda s: None,
                            say=lambda text: None, keep=lambda rows: kept.append([r["page"] for r in rows]))
     assert kept == [["a"], ["a", "b"], ["a", "b", "c"], ["a", "b", "c", "b"]]
 

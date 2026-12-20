@@ -14,26 +14,35 @@ worst page, for pages with 9 or more problems and for all pages:
   ocr, speech, tts  the server's own seconds for each stage (timings_s)
   everything else   done minus those three: upload, queue, normalize, storing
                     the audio, the poll that notices
-  waiting to start  upload until the job is running; part of everything else,
-                    and on a cold pass it is the container start
+  upload answered   upload until POST /jobs answers; part of everything else,
+                    and on a cold pass it holds the web container's start
+  waiting to start  upload until a poll sees the job running; part of
+                    everything else, and on a cold pass it is the worker's start
 
 then what went wrong, counted. The median is the nearest-rank one (of an even
-count, the lower of the two middle pages). Exit status 1 if anything went wrong.
+count, the lower of the two middle pages). A number followed by [n] comes from
+n pages, fewer than the group has. Exit status 1 if anything went wrong.
 --save writes the file after every page, so a run that is cut short keeps what
 it measured.
 
-  warm   one job that is not recorded, then every page back to back, or
-         --gap seconds apart: Azure's free tier takes 20 requests a minute and
-         a page sends one per problem, so fast pages back to back lose audio
-         to it. Keep the gap under the 90 s the worker stays up.
+  warm   one job that is not recorded and has to come back with audio, then
+         every page back to back, or --gap seconds apart: Azure's free tier
+         takes 20 requests a minute and a page sends one per problem, so fast
+         pages back to back lose audio to it. The gap is at most 60 s: the
+         worker stops 90 s after its last job. A warm job that starts 10 s or
+         more after its upload was answered is listed.
   cold   a few pages (--cold-pages; spread over the 9+ problem pages of the warm
-         pass), each after --cold-gap seconds without a request: the worker
-         stops 90 s after its last job and the web container 300 s after its
-         last request. A cold job that starts within 10 s is listed.
+         pass), each after --cold-gap seconds without a request (480; at least
+         380): the worker stops 90 s after its last job and the web container
+         300 s after its last request, and in the saved runs the app took 332
+         to 367 s to have no container left. A cold job that starts within
+         10 s of its upload being answered is listed.
 
 Point it at the metering deployment (MATHTTS_METER=1 modal deploy
 backend/modal_app.py): the production app takes 10 jobs an hour from one
-address. Every job is billed: GPU seconds and Azure characters.
+address, and the run stops at the first upload answered 429. Every job is
+billed: GPU seconds and Azure characters. The metering app has no job limit,
+so stop it when the run is over: modal app stop mathtts-meter
 """
 import argparse
 import json
@@ -50,12 +59,16 @@ IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp"}
 POLL_S = 0.5
 JOB_TIMEOUT_S = 900
 MANY_PROBLEMS = 9
-COLD_GAP_S = 400
+COLD_GAP_S = 480
+COLD_GAP_MIN_S = 380
 WORKER_STAYS_UP_S = 90
+MAX_GAP_S = 60
 QUICK_START_S = 10
+METER_APP = "mathtts-meter"
 STAGES = ("ocr", "speech", "tts")
 ROWS = (("first_audio_s", "first audio"), ("done_s", "done"), ("ocr", "  ocr"), ("speech", "  speech"),
-        ("tts", "  tts"), ("other", "  everything else"), ("running_s", "waiting to start"))
+        ("tts", "  tts"), ("other", "  everything else"), ("posted_s", "upload answered"),
+        ("running_s", "waiting to start"))
 
 
 def first_audio_url(audio):
@@ -67,7 +80,7 @@ def first_audio_url(audio):
 
 def time_page(http, base, image, clock=time.monotonic, sleep=time.sleep):
     row = {"page": image.stem, "job": None, "status": None, "error": None, "problems": None,
-           "first_audio_s": None, "done_s": None, "running_s": None, "stages_s": {},
+           "posted_s": None, "first_audio_s": None, "done_s": None, "running_s": None, "stages_s": {},
            "audio": None, "problem_audio": [], "failed_polls": 0, "failed_downloads": 0}
     t0 = clock()
 
@@ -80,6 +93,7 @@ def time_page(http, base, image, clock=time.monotonic, sleep=time.sleep):
     except OSError as e:
         row.update(status="refused", error=f"POST /jobs got no answer: {type(e).__name__}")
         return row
+    row["posted_s"] = elapsed()
     if r.status_code != 202:
         row.update(status="refused", error=f"POST /jobs answered {r.status_code}")
         return row
@@ -96,7 +110,7 @@ def time_page(http, base, image, clock=time.monotonic, sleep=time.sleep):
             row["failed_polls"] += 1
         now = elapsed()
         final = body.get("status") in ("done", "failed")
-        if row["running_s"] is None and body.get("status") in ("running", "done", "failed"):
+        if row["running_s"] is None and body.get("status") == "running":
             row["running_s"] = now
         if final:
             row["done_s"] = now
@@ -126,7 +140,7 @@ def time_page(http, base, image, clock=time.monotonic, sleep=time.sleep):
 
 def measures(row):
     stages = row.get("stages_s") or {}
-    out = {"first_audio_s": row.get("first_audio_s"), "done_s": row.get("done_s"),
+    out = {"first_audio_s": row.get("first_audio_s"), "done_s": row.get("done_s"), "posted_s": row.get("posted_s"),
            "running_s": row.get("running_s"), **{s: stages.get(s) for s in STAGES}}
     out["other"] = (round(row["done_s"] - sum(stages.get(s) or 0 for s in STAGES), 2)
                     if row.get("done_s") is not None and stages else None)
@@ -176,17 +190,23 @@ def went_wrong(rows, cold=False):
                     count(f"problem without audio ({status})")
         count("poll that got no answer", r.get("failed_polls") or 0)
         count("audio download that failed", r.get("failed_downloads") or 0)
-        if cold and r.get("running_s") is not None and r["running_s"] < QUICK_START_S:
-            count(f"cold job that started within {QUICK_START_S} s (a container was still up?)")
+        if r.get("running_s") is not None:
+            quick = r["running_s"] - (r.get("posted_s") or 0) < QUICK_START_S
+            if cold and quick:
+                count(f"cold job that started within {QUICK_START_S} s (a worker was still up?)")
+            if not cold and not quick:
+                count(f"warm job that waited {QUICK_START_S} s or more to start (a new worker?)")
     return counts
 
 
-def cell(stat, key):
-    return "-" if stat is None else f"{stat[key]:.1f}"
+def cell(stat, key, pages=None):
+    if stat is None:
+        return "-"
+    return f"{stat[key]:.1f}" + (f" [{stat['pages']}]" if pages not in (None, stat["pages"]) else "")
 
 
-def render(rows, against=None, note=""):
-    lines = [note] if note else []
+def render(rows, against=None, note="", against_note=""):
+    lines, fewer = ([note] if note else []), False
     for name in ("warm", "cold"):
         mine = [r for r in rows if r["pass"] == name]
         theirs = [r for r in against or [] if r["pass"] == name]
@@ -194,26 +214,31 @@ def render(rows, against=None, note=""):
             lines.append(f"{name}: not measured")
             continue
         summary, before = summarize(mine), summarize(theirs) if theirs else None
+        table = []
+        for key, label in ROWS:
+            cells = []
+            for group in summary:
+                stat, pages = summary[group]["stats"].get(key), summary[group]["pages"]
+                was = before[group]["stats"].get(key) if before else None
+                fewer = fewer or bool(stat and stat["pages"] != pages)
+                cells += [cell(stat, which, pages) + (f" ({cell(was, which)})" if before else "")
+                          for which in ("median", "worst")]
+            table.append((label, cells))
+        width = max(17, 2 + max(len(text) for _, cells in table for text in cells))
         lines.append(f"{name}: {len(mine)} page(s)")
         heads = [f"{group} ({summary[group]['pages']})" for group in summary]
-        lines.append(f"  {'':18}" + "".join(f"{h:>34}" for h in heads))
-        lines.append(f"  {'':18}" + "".join(f"{'median':>17}{'worst':>17}" for _ in heads))
-        for key, label in ROWS:
-            out = f"  {label:18}"
-            for group in summary:
-                stat = summary[group]["stats"].get(key)
-                was = before[group]["stats"].get(key) if before else None
-                for which in ("median", "worst"):
-                    text = cell(stat, which) + (f" ({cell(was, which)})" if before else "")
-                    out += f"{text:>17}"
-            lines.append(out)
+        lines.append(f"  {'':18}" + "".join(f"{h:>{2 * width}}" for h in heads))
+        lines.append(f"  {'':18}" + "".join(f"{'median':>{width}}{'worst':>{width}}" for _ in heads))
+        lines += [f"  {label:18}" + "".join(f"{text:>{width}}" for text in cells) for label, cells in table]
         worst = summary["all pages"]["stats"].get("done_s")
         if worst:
             lines.append(f"  slowest page: {worst['worst_page']}")
         wrong = went_wrong(mine, cold=name == "cold")
         lines.append("  went wrong: " + (", ".join(f"{n} x {what}" for what, n in wrong.items()) or "nothing"))
+    if fewer:
+        lines.append("[n]: the figure comes from n pages, fewer than the group has")
     if against:
-        lines.append("(in brackets: the run it is compared against)")
+        lines.append("(in brackets: the run it is compared against" + (f": {against_note}" if against_note else "") + ")")
     return "\n".join(lines)
 
 
@@ -245,19 +270,26 @@ def run_passes(http, base, images, passes, cold_pages, cold_gap, answers, sleep=
             folder.mkdir(parents=True, exist_ok=True)
             (folder / f"{image.stem}.json").write_text(json.dumps(answer, ensure_ascii=False, indent=1),
                                                        encoding="utf-8")
-        return {"pass": name, **row}
+        rows.append({"pass": name, **row})
+        keep(rows)
+        if row["status"] == "refused" and str(row["error"]).endswith(" 429"):
+            sys.exit(f"stopped: POST /jobs answered 429 for {image.stem}. The production app takes 10 jobs an hour "
+                     f"from one address; the metering deployment ({METER_APP}) has no such limit.")
+        return row["status"] + (f" ({row['error']})" if row["error"] else "")
 
     if "warm" in passes:
         say("warm: one job first, not recorded ...")
         primer = time_page(http, base, PRIMER)
         if primer["status"] != "done":
             sys.exit(f"the first job did not finish: {primer['status']} ({primer['error']})")
+        if primer["first_audio_s"] is None:
+            sys.exit(f"the first job came back without audio ({primer['audio']}): "
+                     "does the deployment have its Azure secret, and quota left?")
         for i, image in enumerate(images, 1):
             if gap:
                 sleep(gap)
-            rows.append(one(image, "warm"))
-            keep(rows)
-            say(f"  warm {i}/{len(images)} {image.stem}: {rows[-1]['status']} in {rows[-1]['done_s']} s, "
+            how = one(image, "warm")
+            say(f"  warm {i}/{len(images)} {image.stem}: {how} in {rows[-1]['done_s']} s, "
                 f"first audio {rows[-1]['first_audio_s']} s")
     if "cold" in passes:
         many = {r["page"] for r in rows if r["status"] == "done" and r["problems"] >= MANY_PROBLEMS}
@@ -265,10 +297,11 @@ def run_passes(http, base, images, passes, cold_pages, cold_gap, answers, sleep=
         for i, image in enumerate(chosen, 1):
             say(f"  cold {i}/{len(chosen)} {image.stem}: {cold_gap} s without a request first ...")
             sleep(cold_gap)
-            rows.append(one(image, "cold"))
-            keep(rows)
-            say(f"  cold {i}/{len(chosen)} {image.stem}: {rows[-1]['status']} in {rows[-1]['done_s']} s, "
-                f"started after {rows[-1]['running_s']} s")
+            http.close()
+            how = one(image, "cold")
+            say(f"  cold {i}/{len(chosen)} {image.stem}: {how} in {rows[-1]['done_s']} s, "
+                f"upload answered after {rows[-1]['posted_s']} s, started after {rows[-1]['running_s']} s")
+    say(f"over. The metering app has no job limit: modal app stop {METER_APP}")
     return rows
 
 
@@ -289,7 +322,8 @@ def main(argv=None):
     ap.add_argument("--gap", type=float, default=0, help="seconds to wait before each warm page (default: none)")
     ap.add_argument("--cold-pages", type=int, default=5)
     ap.add_argument("--cold-gap", type=float, default=COLD_GAP_S)
-    ap.add_argument("--save", help="write every page's times to this JSON file")
+    ap.add_argument("--save", help="write every page's times to this JSON file; a run needs it")
+    ap.add_argument("--overwrite", action="store_true", help="let --save replace a file that is already there")
     ap.add_argument("--answers", help="keep every job's answer as FOLDER/<pass>/jobs/<page>.json; with FOLDER = "
                     "work/metering/RUN/NAME, scripts/grade_readings.py --run RUN --pipeline-route NAME/warm grades them")
     ap.add_argument("--note", default="", help="what was deployed; kept in the saved file")
@@ -298,23 +332,30 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if bool(a.url) == bool(a.show):
         ap.error("give --url to run, or --show FILE to print a saved run")
-    if not 0 <= a.gap < WORKER_STAYS_UP_S:
-        ap.error(f"--gap must be under the {WORKER_STAYS_UP_S} s the worker stays up, or the next page starts cold")
-    against = json.loads(Path(a.against).read_text(encoding="utf-8"))["rows"] if a.against else None
+    passes = ("warm", "cold") if a.passes == "both" else (a.passes,)
+    if a.url and not a.save:
+        ap.error("a run needs --save FILE: every job is billed and only the file keeps what was measured")
+    if a.url and Path(a.save).exists() and not a.overwrite:
+        ap.error(f"{a.save} is already there: give another name, or --overwrite")
+    if not 0 <= a.gap <= MAX_GAP_S:
+        ap.error(f"--gap is from 0 to {MAX_GAP_S} s: the worker stops {WORKER_STAYS_UP_S} s after its last job, "
+                 "and a page uploaded close to that starts cold")
+    if a.url and "cold" in passes and a.cold_gap < COLD_GAP_MIN_S:
+        ap.error(f"--cold-gap is at least {COLD_GAP_MIN_S} s: the app has taken up to 367 s to have no container left")
+    against = json.loads(Path(a.against).read_text(encoding="utf-8")) if a.against else {}
     if a.show:
         saved = json.loads(Path(a.show).read_text(encoding="utf-8"))
         rows, note = saved["rows"], saved.get("note") or ""
     else:
         import requests
         images = page_images(a.pages, a.limit)
-        passes = ("warm", "cold") if a.passes == "both" else (a.passes,)
         made = datetime.now(timezone.utc).isoformat(timespec="seconds")
         rows = run_passes(requests.Session(), a.url.rstrip("/"), images, passes, a.cold_pages, a.cold_gap, a.answers,
-                          gap=a.gap, keep=lambda rows: a.save and save(a.save, {
+                          gap=a.gap, keep=lambda rows: save(a.save, {
                               "made": made, "url": a.url.rstrip("/"), "note": a.note, "poll_s": POLL_S,
-                              "gap_s": a.gap, "rows": rows}))
+                              "gap_s": a.gap, "cold_gap_s": a.cold_gap, "rows": rows}))
         note = a.note
-    print(render(rows, against, note))
+    print(render(rows, against.get("rows"), note, against.get("note") or ""))
     return 1 if any(went_wrong([r for r in rows if r["pass"] == name], cold=name == "cold")
                     for name in ("warm", "cold")) else 0
 

@@ -1568,7 +1568,24 @@ the page that looped), so most of it is paid once per page, not per problem.
 
 **Result.** Rebuilt from a saved run; the command itself has not been run
 against a deployment. The saved run recorded neither the time to the first
-audio nor the time a job waited to start, and it has no cold pass.
+audio nor the time a job waited to start, and it has no cold pass. Its seconds
+to done were measured by `scripts/meter_modal.py`, which opens a new connection
+for every request and sleeps 0.5 s after each answer; `page_timing.py` keeps one
+connection and polls every 0.5 s, so a run of it is not measured the same way.
+The table prints the compared run's note for that reason.
+
+A review of the command before its first paid run found ten ways a run could
+mislead or be wasted. Each is changed and has a test: a run needs `--save` and
+does not replace a file; it stops at the first upload answered 429 (the
+production app's limit) and when the first, unrecorded job comes back without
+audio; a warm job that waited 10 s or more to start is listed, as a cold job
+that started within 10 s already was, both counted from the answer to the
+upload; a figure that comes from fewer pages than its group says so; the wait
+before a cold page is 480 s, not 400 s, and at least 380 s, because the app
+took 332, 359, 361 and 367 s to have no container left in the four saved runs;
+a cold page is uploaded on a new connection; "waiting to start" is only set
+by a poll that saw the job running; "upload answered" is a new row; and the
+run ends by naming the app to stop.
 
 **Changed as a result.** New: `scripts/page_timing.py`,
 `tests/test_page_timing.py`, `heldout/timing/baseline.json`.
