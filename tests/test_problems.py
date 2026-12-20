@@ -155,6 +155,40 @@ def test_problem_audio_and_page_audio(tmp_path, monkeypatch):
     assert (tmp_path / "audio.mp3").read_bytes() == b"MP3audio_1.mp3MP3audio_2.mp3"
 
 
+def test_each_problem_is_announced_once_with_its_audio_status_and_its_file(tmp_path, monkeypatch):
+    def fake(ssml, path):
+        path.write_bytes(b"MP3" + path.name.encode())
+        return "ready", ""
+    monkeypatch.setattr(job, "_synthesize", fake)
+    said = []
+
+    def on_audio(number, status):
+        mp3 = tmp_path / job.problem_audio_name(number)
+        said.append((number, status, mp3.read_bytes() if status == "ready" else None))
+    pa = job._synthesize_problems(_items(True, False, True), tmp_path, [False, True, False], on_audio)
+    assert [s for s, _ in pa] == ["ready", "failed", "ready"]
+    assert sorted(said) == [(1, "ready", b"MP3audio_1.mp3"), (2, "failed", None), (3, "ready", b"MP3audio_3.mp3")]
+
+
+def test_a_problem_is_announced_while_the_next_one_is_still_being_made(tmp_path, monkeypatch):
+    import threading
+    first_was_announced = threading.Event()
+
+    def fake(ssml, path):
+        if path.name == job.problem_audio_name(2):
+            assert first_was_announced.wait(5)
+        path.write_bytes(b"MP3")
+        return "ready", ""
+    monkeypatch.setattr(job, "_synthesize", fake)
+    said = []
+
+    def on_audio(number, status):
+        said.append(number)
+        first_was_announced.set()
+    assert job._synthesize_problems(_items(True, True), tmp_path, on_audio=on_audio) == [("ready", "")] * 2
+    assert said == [1, 2]
+
+
 def test_page_audio_status_when_a_problem_has_none(tmp_path, monkeypatch):
     monkeypatch.setattr(job, "_synthesize", lambda ssml, path: ("quota_reached", "429"))
     pa = job._synthesize_problems(_items(True, False), tmp_path)
@@ -199,7 +233,7 @@ def test_sub_items_written_differently_are_not_problems():
     assert "3) 다" in got[0]["text"] and "3번 학생" in got[0]["text"]
 
 
-def _fake_page(monkeypatch, tmp_path, speech, synth=None):
+def _fake_page(monkeypatch, tmp_path, speech, synth=None, **options):
     """run_job on a two-problem page with OCR and _speech faked."""
     def fake_ocr(img, out_dir, device, photo=False):
         out_dir = Path(out_dir)
@@ -218,7 +252,7 @@ def _fake_page(monkeypatch, tmp_path, speech, synth=None):
                         synth or (lambda ssml, path: (path.write_bytes(b"MP3"), ("ready", ""))[1]))
     stages = []
     r = job.run_job(Path("upload.jpg"), tmp_path, "cpu", tts=True, ocr=fake_ocr,
-                    on_stage=stages.append)
+                    on_stage=stages.append, **options)
     return r, stages
 
 
@@ -242,10 +276,24 @@ def test_one_crashed_problem_says_failed_not_unreadable_formula(tmp_path, monkey
 
 
 def test_no_readable_problem_does_not_start_tts(tmp_path, monkeypatch):
-    r, stages = _fake_page(monkeypatch, tmp_path, lambda n, s: ("x", None, False, []))
+    said = []
+    r, stages = _fake_page(monkeypatch, tmp_path, lambda n, s: ("x", None, False, []),
+                           on_audio=lambda *problem: said.append(problem))
     assert "tts" not in stages and "tts" not in r["timings_s"]
     assert [p["status"] for p in r["audio"]["problems"]] == ["skipped", "skipped"]
     assert r["audio"]["status"] == "skipped"
+    assert said == []
+
+
+def test_a_job_announces_every_problem_it_gives_audio_or_a_reason(tmp_path, monkeypatch):
+    def speech(norm_path, stitch_dir):
+        if norm_path.name == "problem1.norm.md":
+            raise job.JobError("speech_stage_failed", "speak.js exited 1")
+        return "y", "<speak/>", True, []
+    said = []
+    r, _ = _fake_page(monkeypatch, tmp_path, speech, on_audio=lambda *problem: said.append(problem))
+    assert sorted(said) == [(1, "failed"), (2, "ready")]
+    assert [p["status"] for p in r["audio"]["problems"]] == ["failed", "ready"]
 
 
 # --- the formal reading (speak.js without --casual), 2026-11-10 ----------------

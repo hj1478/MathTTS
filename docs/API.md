@@ -10,7 +10,9 @@ A typical client:
    worker is starting while the user picks a photo.
 2. `POST /jobs` with the photo.
 3. Poll `GET /jobs/{id}`. Show `stages.ocr.text` as soon as it appears, then
-   `stages.speech.text`; play the audio when `status` is `done`.
+   `stages.speech.text`; play the audio when `status` is `done`. On a page of
+   several problems, each problem can be played as soon as `audio_so_far` has
+   its URL, while the others are still being made.
 
 Base URL: the `web` endpoint that `modal deploy` prints. It may include a region
 segment:
@@ -161,7 +163,7 @@ entries:
 | `ocr` | `ocr` |
 | `normalize` | `normalized`, `math_spans` |
 | `speech` | `speech` (the spoken text, which can be shown while the audio is made) |
-| `tts` | none; `audio` appears with `status: "done"` |
+| `tts` | none; `audio` appears with `status: "done"`. On a page of several problems, `audio_so_far` fills in while `tts` runs (below) |
 
 `stage_status` always has all four keys, in pipeline order (`ocr`, `normalize`,
 `speech`, `tts`), each one of:
@@ -300,6 +302,18 @@ highlight and play them one at a time. Such a job also has
   so a "3)" sub-item inside a problem is not a new problem.
 - `audio.problems[i]` belongs to `stages.problems[i]`; its MP3 is
   `GET /audio/{id}/{i+1}`.
+- While `tts` runs (`status` is `running`), the job has `audio_so_far`: one
+  entry per problem, in the same order. An entry is `null` until that
+  problem's audio is finished, and then what `audio.problems[i]` will be:
+  `{ "status", "message", "url" }`. A `ready` entry's `url` can be played at
+  once. Problems finish out of order: several are made at once.
+  `audio_so_far` is gone once the job is `done`, when `audio.problems` has
+  every entry.
+
+  ```json
+  "status": "running", "stage": "tts",
+  "audio_so_far": [ { "status": "ready", "message": "…", "url": "…/audio/<id>/1" }, null, null ]
+  ```
 - The page's own `stages.speech.text` is the problems' texts joined, and its
   `ssml` is `null`. The page `audio` is every problem's MP3 back to back when
   all are `ready`; otherwise its status is the first of `quota_reached`,

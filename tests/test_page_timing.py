@@ -86,7 +86,29 @@ def _time(server, tmp_path, wall=None):
     ({"status": "failed", "problems": [_problem("failed", 1), _problem("quota_reached", 2)]}, None),
 ])
 def test_first_audio_is_the_first_problem_in_page_order_that_gets_audio(audio, url):
-    assert page_timing.first_audio_url(audio) == url
+    assert page_timing.first_audio_url({"status": "done", "audio": audio}) == url
+
+
+@pytest.mark.parametrize("so_far, url", [
+    (None, None),
+    ([None, None], None),
+    ([None, _problem("ready", 2)], None),
+    ([_problem("ready", 1), None], "http://x/audio/job1/1"),
+    ([_problem("skipped", 1), None], None),
+    ([_problem("skipped", 1), _problem("ready", 2)], "http://x/audio/job1/2"),
+])
+def test_while_the_job_runs_a_later_problem_is_not_played_ahead_of_one_still_being_made(so_far, url):
+    assert page_timing.first_audio_url({"status": "running", "audio_so_far": so_far}) == url
+
+
+def test_audio_offered_while_the_job_runs_is_timed_before_done(tmp_path):
+    running = {"status": "running", "stages": {}, "audio_so_far": [_problem("ready", 1), None]}
+    server = _Server([{"status": "queued"}, {"status": "running"}, running, running,
+                      _done([_problem("ready", 1), _problem("ready", 2)])])
+    row = _time(server, tmp_path)
+    assert row["status"] == "done" and row["problems"] == 2
+    assert row["first_audio_s"] == 1.3 and row["done_s"] == 2.2
+    assert server.downloads == [("http://x/audio/job1/1", 1.3)]
 
 
 def test_a_page_is_timed_from_upload_to_running_to_done_to_its_first_mp3(tmp_path):
