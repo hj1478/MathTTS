@@ -162,3 +162,37 @@ def test_run_still_prefers_the_dots_file_of_the_same_ocr(monkeypatch, tmp_path):
     (out / "q.dots.md").write_text("x=0.2̇4̇", encoding="utf-8")
     _run(monkeypatch, tmp_path, "--skip-ocr", "--skip-tts", "--dir", str(tmp_path))
     assert "dot" in (out / "q.norm.md").read_text(encoding="utf-8")
+
+
+LARGEST_REAL_PROBLEM_IN_TOKENS = 490
+
+
+class _Page:
+    markdown = {"markdown_texts": "1. 문제"}
+    save_path = ""
+
+    def save_to_markdown(self, save_path):
+        pass
+
+    def save_to_json(self, save_path):
+        pass
+
+
+def test_every_ocr_call_caps_what_one_block_may_write(monkeypatch, tmp_path):
+    from pipeline import ocr_vl
+    asked = []
+
+    class Loaded:
+        def predict(self, image, **options):
+            asked.append(options)
+            return [_Page()]
+    monkeypatch.setattr(ocr_vl, "pipeline", lambda device, photo_models=False: Loaded())
+    assert ocr_vl.run_image(tmp_path / "page.png", tmp_path / "out", "cpu")[0] == "1. 문제"
+    ocr_vl.run_image(tmp_path / "page.png", tmp_path / "out", "cpu", photo=True)
+    assert [o["max_new_tokens"] for o in asked] == [ocr_vl.MAX_NEW_TOKENS] * 2
+    assert [o["use_doc_unwarping"] for o in asked] == [False, True]
+
+
+def test_the_cap_is_at_least_twice_the_largest_real_problem():
+    from pipeline import ocr_vl
+    assert ocr_vl.MAX_NEW_TOKENS >= 2 * LARGEST_REAL_PROBLEM_IN_TOKENS

@@ -6,6 +6,7 @@ IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff", ".webp"}
 from pipeline import meter
 from pipeline.normalize import SPAN as LATEX
 HANGUL = re.compile(r"[가-힣ᄀ-ᇿ]")
+MAX_NEW_TOKENS = 1024
 
 _pipeline = None
 _photo_models = False
@@ -53,7 +54,8 @@ def run_image(image, out_dir, device, photo=False):
         out.mkdir(parents=True, exist_ok=True)
         text, md_path = "", ""
         results = pipeline(device, photo_models=photo).predict(
-            str(image), use_doc_orientation_classify=photo, use_doc_unwarping=photo)
+            str(image), use_doc_orientation_classify=photo, use_doc_unwarping=photo,
+            max_new_tokens=MAX_NEW_TOKENS)
         for res in results:
             res.save_to_markdown(save_path=str(out))
             md_path = str(getattr(res, "save_path", "") or "")

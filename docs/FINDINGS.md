@@ -2494,3 +2494,37 @@ that date; an item without one was read from the comment as it stood.
 - A run of four or more single lowercase letters in the speech is taken for
   text that was spelled out by mistake; capitals are left out of the detector
   because SRE reads the vertices of a figure as spaced capitals. (L47-48)
+
+## 2026-12-20 — One OCR block may write 1,024 tokens: the largest real problem is 490, the block that looped ran to the 4,096 default
+
+**Question.** `kice_2025_1_high_math_p01` took 366 s: 138 s of OCR and 216 s of
+Azure. What limit stops a block that repeats itself without cutting a real one?
+
+**What I did.** Read PaddleX 3.8.0 for what the native backend passes to
+`generate`, and counted, with the model's own tokenizer, every paragraph and
+every whole problem of the 84 saved job answers
+(`heldout/tools/block_tokens.py`).
+
+**What happened.**
+- The native backend ignores `repetition_penalty` and honors `max_new_tokens`;
+  its default is 4,096.
+- The largest paragraph is 209 tokens (an 822-character table). The
+  2,142-character table is 76 tokens: the model writes one tag per cell and
+  PaddleX adds the HTML afterwards. The largest whole problem is 490 tokens.
+  The problem that looped is 4,097.
+
+**Result.** Counted on saved output, not measured on a GPU. `pipeline/ocr_vl.py`
+passes `max_new_tokens=1024`, twice the largest problem. An estimate for the
+page: its neighbours with 10 problems take about 31 s of OCR, so the loop cost
+about 107 s for 4,097 tokens, 26 ms a token; 1,024 tokens would be about 27 s
+and the page's OCR about 58 s instead of 138 s.
+
+**Changed as a result.** `pipeline/ocr_vl.py` (`MAX_NEW_TOKENS`),
+`heldout/tools/block_tokens.py`, tests in `tests/test_pipeline_tools.py`.
+
+**Still open.**
+- The page's OCR time with the cap, on the T4.
+- If the estimate holds, the cap alone leaves the page over 60 s. 512 tokens
+  would halve the loop again but sits right on the largest problem (490).
+- The cap bounds the OCR's time only. A quarter of the loop is still about
+  3,900 characters of speech for Azure to read: the next entry.
