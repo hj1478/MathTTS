@@ -45,13 +45,21 @@ class JobError(Exception):
 
 
 def _speak(norm_path, out_dir, casual=True):
+    proc = _node(_speak_command([norm_path], out_dir, casual), norm_path, casual)
+    return proc.returncode, [ln.strip() for ln in proc.stdout.splitlines() if ln.startswith(_SUMMARY)]
+
+
+def _speak_command(norm_paths, out_dir, casual):
     cmd = ["node", str(SPEAK_JS), "--strict", "--combos", "clearspeak/default",
            "--voice", VOICE, "--write", str(out_dir), "--both"]
     if casual:
         cmd.insert(3, "--casual")
-    cmd.append(str(norm_path))
+    return cmd + [str(p) for p in norm_paths]
+
+
+def _node(cmd, first_path, casual, files=1):
     try:
-        with meter.span("subprocess", item=Path(norm_path).name, both=True, casual=casual) as m:
+        with meter.span("subprocess", item=Path(first_path).name, both=True, casual=casual, files=files) as m:
             proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8",
                                   timeout=SPEAK_TIMEOUT_S)
             m["exit"], m["ok"] = proc.returncode, proc.returncode in (0, 2)
@@ -60,12 +68,29 @@ def _speak(norm_path, out_dir, casual=True):
     if proc.returncode not in (0, 2):
         tail = (proc.stderr or proc.stdout).strip().splitlines()[-1:] or [""]
         raise JobError("speech_stage_failed", tail[0])
-    summary = [ln.strip() for ln in proc.stdout.splitlines()
-               if ln.startswith(("SUMMARY:", SSML_PASS + "SUMMARY:"))]
-    return proc.returncode, summary
+    return proc
+
+
+def _speak_many(norm_paths, out_dir, casual=True):
+    proc = _node(_speak_command(norm_paths, out_dir, casual), norm_paths[0], casual, len(norm_paths))
+    passes = {str(p): [] for p in norm_paths}
+    lines = None
+    for ln in proc.stdout.splitlines():
+        if ln in passes:
+            lines = []
+            passes[ln].append(lines)
+        elif lines is not None and ln.startswith(_SUMMARY):
+            lines.append(ln.strip())
+    told = {}
+    for path in norm_paths:
+        mine = passes[str(path)]
+        strict_failed = proc.returncode != 0 and not all(p and _CLEAN.search(p[-1]) for p in mine)
+        told[path] = (2 if strict_failed else 0, [ln for p in mine for ln in p])
+    return told
 
 
 SSML_PASS = "(ssml) "
+_SUMMARY = ("SUMMARY:", SSML_PASS + "SUMMARY:")
 _CLEAN = re.compile(r"ok: \d+$")
 
 
@@ -95,13 +120,23 @@ def _synthesize(ssml_text, audio_path):
 
 
 def _speech(norm_path, stitch_dir, casual=True):
-    base = norm_path.name.removesuffix(".norm.md")
-    txt_path = stitch_dir / f"{base}.stitched.txt"
-    ssml_path = stitch_dir / f"{base}.stitched.ssml"
-    for p in (txt_path, ssml_path):
-        p.unlink(missing_ok=True)
+    _forget_stitched(norm_path, stitch_dir)
     style = {} if casual else {"casual": False}
-    code, summary = _speak(norm_path, stitch_dir, **style)
+    return _stitched(norm_path, stitch_dir, *_speak(norm_path, stitch_dir, **style))
+
+
+def _stitched_paths(norm_path, stitch_dir):
+    base = norm_path.name.removesuffix(".norm.md")
+    return stitch_dir / f"{base}.stitched.txt", stitch_dir / f"{base}.stitched.ssml"
+
+
+def _forget_stitched(norm_path, stitch_dir):
+    for p in _stitched_paths(norm_path, stitch_dir):
+        p.unlink(missing_ok=True)
+
+
+def _stitched(norm_path, stitch_dir, code, summary):
+    txt_path, ssml_path = _stitched_paths(norm_path, stitch_dir)
     plain = [s for s in summary if not s.startswith(SSML_PASS)]
     with_ssml = [s for s in summary if s.startswith(SSML_PASS)]
     strict_ok = code == 0 and ssml_path.exists()
@@ -116,13 +151,45 @@ def _speech(norm_path, stitch_dir, casual=True):
     return spoken, ssml, strict_ok, summary
 
 
+def _speech_many(norm_paths, stitch_dir, casual=True):
+    survivable = JobError if casual else Exception
+    style = {} if casual else {"casual": False}
+
+    def alone(path):
+        try:
+            return _speech(path, stitch_dir, **style)
+        except survivable as e:
+            return e
+
+    def from_shared_run(path):
+        try:
+            return _stitched(path, stitch_dir, *told[path])
+        except survivable as e:
+            return e
+
+    for path in norm_paths:
+        _forget_stitched(path, stitch_dir)
+    try:
+        told = _speak_many(norm_paths, stitch_dir, **style)
+    except survivable:
+        with ThreadPoolExecutor(PARALLEL_PROBLEMS) as pool:
+            return list(pool.map(alone, norm_paths))
+    return [from_shared_run(path) for path in norm_paths]
+
+
 def _formal_speech(norm_path, formal_dir):
     try:
-        text, ssml, strict_ok, summary = _speech(norm_path, formal_dir, casual=False)
+        return _formal_entry(norm_path, _speech(norm_path, formal_dir, casual=False))
     except Exception as e:
-        print(f"[speech] no formal reading for {norm_path.name}: {type(e).__name__}: {e}",
+        return _formal_entry(norm_path, e)
+
+
+def _formal_entry(norm_path, reading):
+    if isinstance(reading, Exception):
+        print(f"[speech] no formal reading for {norm_path.name}: {type(reading).__name__}: {reading}",
               file=sys.stderr)
         return None
+    text, ssml, strict_ok, summary = reading
     if not text:
         return None
     return {"text": text, "ssml": ssml, "strict_ok": strict_ok, "summary": summary}
@@ -249,18 +316,19 @@ def run_job(image, workdir, device, tts=True, on_stage=lambda stage: None, ocr=N
             part["normalized"] = normalize.normalize_math(part["text"])
             part["norm_path"] = ocr_dir / f"problem{i}.norm.md"
             part["norm_path"].write_text(part["normalized"], encoding="utf-8")
-        def speak_part(part):
-            try:
-                return _both_readings(part["norm_path"], stitch_dir, formal_dir), None
-            except JobError as e:
-                return (("", None, False, [f"speech_stage_failed: {e.detail}"]), None), e
-        with ThreadPoolExecutor(PARALLEL_PROBLEMS) as pool:
-            results = list(pool.map(speak_part, parts))
-        errors = [e for _, e in results if e is not None]
+        paths = [part["norm_path"] for part in parts]
+        with ThreadPoolExecutor(1) as pool:
+            formal_readings = pool.submit(_speech_many, paths, formal_dir, False)
+            readings = _speech_many(paths, stitch_dir)
+            formal_readings = formal_readings.result()
+        errors = [r for r in readings if isinstance(r, JobError)]
         if len(errors) == len(parts):
             raise errors[0]
-        spoken_parts = [r for r, _ in results]
-        crashed = [e is not None for _, e in results]
+        crashed = [isinstance(r, JobError) for r in readings]
+        spoken_parts = [
+            (("", None, False, [f"speech_stage_failed: {r.detail}"]), None) if isinstance(r, JobError)
+            else (r, _formal_entry(path, formal))
+            for path, r, formal in zip(paths, readings, formal_readings)]
         stages["problems"] = [{
             "label": part["label"],
             "boxes": part["boxes"],

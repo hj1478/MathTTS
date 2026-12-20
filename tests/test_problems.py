@@ -210,6 +210,9 @@ def _fake_page(monkeypatch, tmp_path, speech, synth=None):
         md = out_dir / "upload.md"
         md.write_text("1. 가 $x$\n\n2. 나 $y$", encoding="utf-8")
         return md.read_text(encoding="utf-8"), str(md)
+    def shared_process_crashes(norm_paths, out_dir, casual=True):
+        raise job.JobError("speech_stage_failed", "speak.js exited 1")
+    monkeypatch.setattr(job, "_speak_many", shared_process_crashes)
     monkeypatch.setattr(job, "_speech", speech)
     monkeypatch.setattr(job, "_synthesize",
                         synth or (lambda ssml, path: (path.write_bytes(b"MP3"), ("ready", ""))[1]))
