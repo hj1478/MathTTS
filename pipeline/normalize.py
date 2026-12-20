@@ -239,7 +239,8 @@ _LIST_MARKER = re.compile(r"([(\[]\d{1,2}[)\]]|\d{1,2}\))(?:\s+|(?=[(\[])|$)")
 # (?<![,(]) on the preceding space: in a coordinate pair "(3, 4)" the "4)" is
 # the second element, not a marker — treating it as one split the pair and left
 # it unwrapped entirely, so no 순서쌍 in the corpus ever reached the speech stage
-_INNER_MARKER = re.compile(r"(^|(?<![,(])\s)([(\[]\d{1,2}[)\]]|\d{1,2}\))(?=\s|$)",
+# Nor after an operator: in "(x - 4)" the "4)" ends a bracket, it is no marker.
+_INNER_MARKER = re.compile(r"(^|(?<![,(+\-−×÷=*/<>±])\s)([(\[]\d{1,2}[)\]]|\d{1,2}\))(?=\s|$)",
                            re.MULTILINE)
 # fill-in-the-blank rendered as \boxed{..} -> box char + content ("네모 파이 m")
 _BOXED = re.compile(r"\\boxed\s*\{([^{}]*)\}")
@@ -278,7 +279,12 @@ _OCR_TYPOS = [("절맞았이", "절댓값이"), ("절맞았어", "절댓값이")
               ("바둑둑", "바둑돌"), ("바둑을 사용하여", "바둑돌을 사용하여"),
               ("모듈을 만들", "모둠을 만들"), ("각 모듈에", "각 모둠에"), ("개의 모듈을", "개의 모둠을"),
               ("향상 자연수", "항상 자연수"), ("명세인 것을", "명제인 것을"),
-              ("에서 꼬는 것은", "에서 고른 것은")]
+              ("에서 꼬는 것은", "에서 고른 것은"),
+               # 2026-12-16: the ○ and × of "○표, ×표" are dropped by the OCR, leaving
+               # "옳은 것은 표, 틀린 것은 표". Written as words: a bare ○ is not spoken,
+               # and × would be read as a times sign.
+               ("옳은 것은 표, 틀린 것은 표", "옳은 것은 동그라미표, 틀린 것은 가위표"),
+               ("옳은 것에는 표, 옳지 않은 것에는 표", "옳은 것에는 동그라미표, 옳지 않은 것에는 가위표")]
 # \overrightarrow{AB} is 반직선 AB, but the OCR writes it for a 선분 too (the bar
 # over AB). A ray has no length: when one is set equal to something or stands
 # in a ratio, anywhere in the text, every one in that text is a segment.
@@ -350,6 +356,55 @@ _BARE_FRAC = re.compile(r"(\d*)\\[dt]?frac\s*" + _FRAC_ARG + r"\s*" + _FRAC_ARG)
 _FRAC_MASK = re.compile("\x01(\\d+)\x01")
 # mixed number with the integer OUTSIDE the span ("2$\frac{1}{3}$") -> move it in
 _MIXED_SPAN = re.compile(r"(\d+)\$\s*(?=\\frac)")
+# the same with a space, and only before a span that is one numeric fraction:
+# "우유 2 $\frac{3}{4}$" was read "2 4 분의 3", heard as 3/24. Not at the start
+# of a line, where the integer may be a problem number printed without a dot.
+_NUM_FRAC = r"\\[dt]?frac\s*\{\s*\d+\s*\}\s*\{\s*\d+\s*\}\s*\$"
+_MIXED_GAP = re.compile(r"(?<=[^\s\d,/$\\^_{}][ \t])(\d+) \$\s*(?=" + _NUM_FRAC + ")")
+# ... and with the integer ending the span before: "$- 3$ $\frac{7}{8}$"
+_MIXED_TWO_SPANS = re.compile(r"(?<=[^\d.,/^_{}])(\d+)\$ \$\s*(?=" + _NUM_FRAC + ")")
+# "=90(\mathrm{cm})", "=22(\text{그루})": a unit in brackets after a number was
+# read as a product, "90 곱하기 괄호 열고 센티미터 괄호 닫고". The brackets go.
+_PAREN_UNIT = re.compile(
+    r"(?<=\d)\s*\(\s*(\\(?:mathrm|text)\s*\{\s*(?:cm|mm|km|m|kg|g|mL|L|[가-힣]{1,3})\s*\}"
+    r"(?:\s*\^\s*(?:\{[23]\}|[23]))?)\s*\)")
+# The same after π, a letter or a closing bracket: "9/2 π (cm²)" was read "파이
+# 의 괄호 열고 제곱센티미터 괄호 닫고", the unit as the argument of a function. Only
+# for a unit of two or more letters, or a one-letter unit with an exponent: after
+# a letter, "(m)" or "(t)" is as likely f(m) or g(t), which must stay.
+_POW23 = r"\s*\^\s*(?:\{[23]\}|[23])"
+_PAREN_UNIT_AFTER_OPERAND = re.compile(
+    r"(?<=[A-Za-z)\]}])\s*\(\s*("
+    r"\\mathrm\s*\{\s*(?:cm|mm|km|kg|mg|mL|dL)\s*\}(?:" + _POW23 + r")?"
+    r"|\\mathrm\s*\{\s*(?:m|L)\s*\}" + _POW23 +
+    r"|(?<![A-Za-z\\])m" + _POW23 + r")\s*\)")
+# "<1, 2> = 1", "<<a, 3>, 3> = 4": a pair in angle brackets, defined on the page
+# as a notation, was read as two inequalities. Only where the brackets cannot
+# be relations: opening at the start of the span or after "=", "(", "," or
+# another "<", closing before the end, "=", ",", ")" or another ">".
+_ANGLE_PAIR = re.compile(r"(?:(?<=^)|(?<=[=(,<])|(?<=\\langle ))\s*<\s*([^<>=$]*?,[^<>=$]*?)\s*>(?=\s*(?:$|[=,)>]))")
+# "$E:2+\frac{3}{5}=\frac{13}{5}$", "p: x-3=0": one letter and a colon before an
+# equation is a label (a point's name, a condition's name), not a ratio ("E 대
+# 2", "p 대 x"). Only when that colon is the formula's only one and an "=" comes
+# after it: "a : b = 2 : 3" is a ratio.
+_LETTER_LABEL = re.compile(r"\s*([A-Za-z])\s*:\s*(?=[^:]*=[^:]*$)")
+# a part label at the start of a display formula, straight before a root or a
+# fraction: nobody writes the product (2)\sqrt{3}
+_LABEL_IN_DISPLAY = re.compile(r"\s*\((\d{1,2})\)\s*(?=-?\s*\\(?:sqrt|[dt]?frac)(?![A-Za-z]))")
+# The OCR writes the 닮음 sign between two figures as ∼ (U+223C) as often as ∽
+# (U+223D). Only ∽ is known to the symbol table; the other was left unspoken.
+_SIMILAR_TILDE = re.compile(r"(?<=[A-Z'])\s*∼\s*(?=(?:삼각형|사각형|△|□)?\s*[A-Z]{2,}(?!'))")
+# □ABCD∽□EFGH: the □ has become the word 사각형 by then, so the sign no longer
+# sits inside one formula. Said the way the triangle form is read.
+_QUAD_SIMILAR = re.compile(r"사각형 ([A-Z]{4})\s*∽\s*사각형 ([A-Z]{4})(?![A-Za-z])")
+# ≒ (약, approximately) arrives as \doteq or \fallingdotseq, which SRE reads as
+# "한계에 접근하다" (approaches a limit). \approx is read "거의 같다".
+_DOTEQ = re.compile(r"\\(?:doteq|fallingdotseq|risingdotseq)(?![A-Za-z])\s*")
+# an arc: "AB⌒" (the OCR puts the mark after the letters) or \overset{\frown}{AB}
+_ARC_PROSE = re.compile(r"(?<![A-Za-z])([A-Z]{2})\s*[⌒⌢]")
+_ARC_OVERSET = re.compile(r"\\overset\s*\{\s*\\frown\s*\}\s*\{([^{}]*)\}")
+# the same unit in brackets when it is still bare OCR text: "= 90(cm)이다"
+_PAREN_UNIT_BARE = re.compile(r"(?<=\d) ?\((cm|mm|km|m|kg|g|mL|ml|L)([²³]?)\)")
 # Hangul as a math operand (\sqrt{분산}, \frac{공배수}{n}) -> wrap in \text{} so
 # the span survives the no-Hangul rule (the \text masking handles the rest).
 # Second \frac arg first: after arg 1 gains \text{}, its braces would break \1.
@@ -499,9 +554,15 @@ def _table_text(m):
     rows = _TROW.findall(m.group()) or [m.group()]
     # a cell that says 줄기 and nothing else: "줄기의 길이(cm)" heads another table
     stem_leaf = any(_TAG.sub(" ", c).strip() == "줄기" for c in _TCELL.findall(rows[0]))
+    grid = [[_TAG.sub(" ", c).strip().rstrip(",").strip() for c in _TCELL.findall(row)] for row in rows]
+    # Columns at the right edge that are empty in EVERY row are the grid's
+    # padding, not blanks: the OCR gives each row as many cells as the widest
+    # row ("7, 8, 4, 9, 15, 5, 3" in a 10-wide grid was read with three 빈칸).
+    # A column that is filled in any row keeps its empty cells as blanks.
+    width = max((j + 1 for cells in grid for j, c in enumerate(cells) if c), default=0)
     lines = []
     for i, row in enumerate(rows):
-        cells = [_TAG.sub(" ", c).strip().rstrip(",").strip() for c in _TCELL.findall(row)]
+        cells = grid[i][:width]
         # An empty cell between filled ones is information (a blank to fill in,
         # the days before the 1st on a calendar): it is said, as 빈칸. A row
         # with nothing in it at all is still dropped.
@@ -515,6 +576,11 @@ def _table_text(m):
                 cells.pop()
         if i == 0 and len(cells) > 1 and not cells[0] and all(cells[1:]):
             cells.pop(0)
+        # A first row with one filled cell and the rest empty is a caption over
+        # the table ("(단위: 시간)"), not a row of blanks to fill in.
+        if (i == 0 and len(rows) > 1 and len(cells) > 1 and not any(cells[1:])
+                and (cells[0].startswith("(") or "단위" in cells[0])):
+            cells = cells[:1]
         cells = [c or "빈칸" for c in cells] if any(cells) else []
         if not cells:                            # malformed row: no cell tags
             bare = _WS.sub(" ", _TAG.sub(" ", row)).strip()
@@ -719,6 +785,9 @@ def _wrap_bare(text, kept=()):
             core = core[mclose.end():]
         core, more = _split_trailing_close(core)   # a lead ejection can orphan
         tail = more + tail                         # a closer it used to match
+        if (ml := _LETTER_LABEL.match(core)) and _is_math(core[ml.end():]):
+            lead += f"{ml.group(1)}: "
+            core = core[ml.end():]
         if not core.strip():
             return run
         math = unmask(_latexify(core, literal_braces=True), "%s")
@@ -758,6 +827,12 @@ _CHOICE_IN_MATH = re.compile(r"\s*\\textcircled\s*\{\s*([1-5])\s*\}\s*")
 _SPLIT_POWER = re.compile(r"(\\mathrm\s*\{[^{}]+\})\s*\$\s*\$\s*(\^\s*(?:\{[23]\}|[23]))\s*\$")
 # "48 \, \mathrm{cm}^2": a thin space between a number and its unit made it a product
 _NUM_UNIT_GAP = re.compile(r"(\d)\s*(?:\\[,;: ]|~)+\s*(?=\\mathrm\s*\{|(?:cm|mm|km|m|kg|g|mL|L)(?![A-Za-z]))")
+# "(x − 1)$^{2}$ + 3": the OCR marked only the exponent as math, so the bracket
+# before it stayed prose and was never spoken. A formula that is nothing but a
+# superscript or subscript belongs to what comes right before it: it is joined
+# back on, and the run is then wrapped as math like any other. Only after a
+# digit, a Latin letter or a closing bracket, so a Korean word is never pulled in.
+_LONE_SCRIPT = re.compile(r"(?<=[0-9A-Za-z)\]])[ \t]*\$\s*([\^_])\s*(\{[^{}$]*\}|[0-9A-Za-z])\s*\$")
 # "38cm $ ^{2} $": the same cut, with the unit left outside as prose
 _PROSE_UNIT_POWER = re.compile(r"(?<![\w$])(\d+(?:\.\d+)?)\s*(cm|mm|km|m)\s*\$\s*\^\s*\{?\s*([23])\s*\}?\s*\$")
 # \boxed{\boxed{\boxed{\Box \boxed}}}: a blank the OCR drew as boxes in boxes
@@ -777,6 +852,91 @@ def _unnest_boxes(text):
         if not n:
             break
     return text
+
+
+# Two complete formulas on one line with a wide gap and nothing else between
+# them are two columns ("① $2 \times 3$  $2^3 \times 3^2$", a 최대공약수 and a
+# 최소공배수): read with no break they were heard as one product. A comma goes
+# between. Not when the first ends in an operator or the second starts with
+# one, a unit or a command: those are one formula the OCR cut in two.
+_INLINE_SPAN = re.compile(r"(\$[^$\n]+\$)")
+_SPAN_COMPLETE_END = re.compile(r"(?:[0-9A-Za-z)}]|\\Box)\s*\$$")
+_SPAN_PLAIN_START = re.compile(r"\$\s*[0-9A-Za-z(]")
+
+
+def _column_gaps(text):
+    if "$  " not in text and "$\t" not in text:
+        return text
+    lines = text.split("\n")
+    for k, line in enumerate(lines):
+        if "$$" in line:
+            continue
+        parts = _INLINE_SPAN.split(line)
+        for i in range(1, len(parts) - 2, 2):
+            gap = parts[i + 1]
+            if (len(gap) >= 2 and not gap.strip() and _SPAN_COMPLETE_END.search(parts[i])
+                    and _SPAN_PLAIN_START.match(parts[i + 2])):
+                parts[i + 1] = ", "
+        lines[k] = "".join(parts)
+    return "\n".join(lines)
+
+
+# Korean labels the OCR reads as something else (measured 2026-12-18 on every
+# page of the held-out, 58-page and self-made sets where they occur):
+#   ㉠ -> ⑦ (9 of 10) or \textcircled{7} in a formula, never ㉠;
+#   ㉡ -> ⑧ after a formula, ☺ in a sentence (4 of 4), once Ⓝ;
+#   ㉮ ㉯ (grading steps) -> ⑦ ⑧;  ㄱ in a 보기 list -> "7.". (ㄱ and ㄴ in a choice
+#   both came out ¬ once: not consistent, so not repaired.)
+# Choices stop at ⑤, so a circled ⑦ or above is a misread label: ⑦ ⑧ ⑨ … map in
+# order to ㉠ ㉡ ㉢ …, or to ㉮ ㉯ ㉰ … on a grading table (단계 / 채점) or after ◀.
+_CIRCLED_HIGH = re.compile(r"[⑦-⑳]|\\textcircled\s*\{\s*([7-9]|1\d)\s*\}")
+_CIRCLED_NUM = {ch: i for i, ch in enumerate("⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳")}
+_GRADING = re.compile(r"단계|채점|배점|◀")
+_LIST_LABEL = re.compile(r"^(\s*)(7|[가-하]|[ㄱ-ㅎ])\.(?=\s)")
+_JAMO_SEQ = "ㄱㄴㄷㄹㅁㅂㅅ"
+_SYLLABLE_OF = dict(zip("나다라마바사", "ㄴㄷㄹㅁㅂㅅ"))
+
+
+def _korean_labels(text):
+    if "⑥" not in text:                       # a page that really has a sixth choice: leave it
+        def circled(m):
+            n = _CIRCLED_NUM.get(m.group(0), None)
+            if n is None:
+                n = int(m.group(1)) - 7
+            near = text[max(0, m.start() - 400):m.start() + 60]
+            base = 0x326E if _GRADING.search(near) else 0x3260        # ㉮… or ㉠…
+            return chr(base + n) if n < 14 else m.group(0)
+        text = _CIRCLED_HIGH.sub(circled, text)
+    text = text.replace("☺", "㉡").replace("Ⓝ", "㉡")
+    # a 보기 list ㄱ. ㄴ. ㄷ. whose first label came out "7." and later ones as 나. 다.
+    lines = text.split("\n")
+    labels = [(i, m) for i, l in enumerate(lines) if (m := _LIST_LABEL.match(l))]
+    for k, (i, m) in enumerate(labels):
+        if m.group(2) != "7":
+            continue
+        nxt = labels[k + 1] if k + 1 < len(labels) else None
+        if not nxt or nxt[0] - i > 6 or nxt[1].group(2) not in ("ㄴ", "나"):
+            continue
+        want = 0
+        for j, mm in labels[k:]:
+            lab = mm.group(2)
+            if lab not in ("7", _JAMO_SEQ[want], {v: s for s, v in _SYLLABLE_OF.items()}.get(_JAMO_SEQ[want])):
+                break
+            lines[j] = mm.group(1) + _JAMO_SEQ[want] + "." + lines[j][mm.end():]
+            want += 1
+            if want == len(_JAMO_SEQ):
+                break
+    return "\n".join(lines)
+
+
+def _angle_pairs(inner):
+    if "<" not in inner or "," not in inner:
+        return inner
+    for _ in range(4):                    # nested: <<a, 3>, 3>
+        inner, n = _ANGLE_PAIR.subn(lambda m: "\\langle " + m.group(1) + "\\rangle ", inner)
+        if not n:
+            break
+    return inner
 
 
 def _eject_choice(inner):
@@ -800,8 +960,11 @@ def normalize_math(text):
     for bad, good in _OCR_TYPOS:
         text = text.replace(bad, good)
     text = _PASSES.sub(r"\1지난다", text)
+    text = _korean_labels(text)
+    text = _SIMILAR_TILDE.sub("∽", text)
     text = _SPLIT_POWER.sub(r"\1\2$", text)
     text = _PROSE_UNIT_POWER.sub(r"$\1\2^\3$", text)
+    text = _LONE_SCRIPT.sub(r"\1\2", text)
     text = _NUM_UNIT_GAP.sub(r"\1", text)
     if "\\boxed" in text:
         text = _unnest_boxes(text)
@@ -817,9 +980,17 @@ def normalize_math(text):
     text = _DOLLAR_ENV.sub(r"\1", text)   # "$ \begin..\end $" -> bare env
     text = _BOXED.sub(r"□\1", text)       # \boxed{..} -> fill-in-blank box
     text = _QUAD.sub("사각형 ", text)      # □ABCD -> 사각형 ABCD (not a blank)
+    text = _QUAD_SIMILAR.sub(r"사각형 $\1$ 와 사각형 $\2$ 는 닮음", text)
     text = _REMAINDER.sub(r"\1\\text{몫 }\2\\text{ 나머지 }\3", text)   # 13÷4=3⋯1
     text = text.replace("⋯", "…")         # leftover sequence ellipses -> prose
     text = _MIXED_SPAN.sub(r"$\1", text)  # 2$\frac{1}{3}$ -> $2\frac{1}{3}$
+    text = _MIXED_TWO_SPANS.sub(r"\1", text)
+    text = _MIXED_GAP.sub(r"$\1", text)
+    text = _PAREN_UNIT.sub(r"\1", text)
+    text = _PAREN_UNIT_BARE.sub(r"\1\2", text)
+    text = _DOTEQ.sub(r"\\approx ", text)
+    text = _ARC_OVERSET.sub(r"\\widehat{\1}", text)
+    text = _ARC_PROSE.sub(r"$\\widehat{\1}$", text)
     text = _HANGUL_ARG2.sub(r"\1{\\text{\2}}", text)
     text = _HANGUL_ARG1.sub(r"\1{\\text{\2}}", text)
 
@@ -862,12 +1033,20 @@ def normalize_math(text):
         elif part.startswith("$") and noise(part):
             out.append(" ")                               # an icon read as a formula
         elif part.startswith("$$"):
-            lead, inner = _eject_choice(part[2:-2])
+            lead, inner = _eject_choice(_angle_pairs(part[2:-2]))
+            # "$$(2)\sqrt{\frac{3}{7}},\sqrt{\frac{5}{7}}$$": a part label the OCR
+            # put inside the formula was read "2 곱하기 루트 ..."
+            if (m := _LABEL_IN_DISPLAY.match(inner)):
+                lead, inner = f"{lead}({m.group(1)}) ", inner[m.end():]
+            elif (m := _LETTER_LABEL.match(inner)):
+                lead, inner = f"{lead}{m.group(1)}: ", inner[m.end():]
             out.append(lead + (f"$${_latexify(inner)}$$" if inner.strip() or not lead else ""))
         elif part.startswith(r"\begin"):
             out.append(f"$${_latexify(part)}$$")          # bare env -> $$..$$
         elif part.startswith("$"):
-            lead, inner = _eject_choice(part[1:-1])
+            lead, inner = _eject_choice(_angle_pairs(part[1:-1]))
+            if (m := _LETTER_LABEL.match(inner)):
+                lead, inner = f"{lead}{m.group(1)}: ", inner[m.end():]
             if (_GRADE_RANGE.fullmatch(inner.strip())
                     and _ends_hangul(out[-1] if out else "")):
                 out.append(inner.strip())         # "조$1-2$" label, not math
@@ -877,7 +1056,9 @@ def normalize_math(text):
             out.append(_emit_inline(part[2:-2]))          # \(..\) -> $..$
         else:
             out.append(f"$${_latexify(part[2:-2])}$$")    # \[..\] -> $$..$$
-    return _TEXT_MASK.sub(lambda m: masked[int(m.group(1))], "".join(out))
+    out = _TEXT_MASK.sub(lambda m: masked[int(m.group(1))], "".join(out))
+    return _column_gaps(_PAREN_UNIT_AFTER_OPERAND.sub(
+        lambda m: " " + (re.sub(r"^m", r"\\mathrm{m}", m.group(1)) if m.group(1).startswith("m") else m.group(1)), out))
 
 
 # ------------------------------------------------------------------ CLI

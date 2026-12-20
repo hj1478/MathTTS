@@ -30,11 +30,12 @@ def main():
     ap.add_argument("--run", required=True)
     ap.add_argument("--route", required=True, help="where to write, e.g. replay-before")
     ap.add_argument("--only", help="only pages whose name contains this")
+    ap.add_argument("--ocr", default="ocr", help="folder of saved OCR under the run (default ocr)")
     a = ap.parse_args()
     base = ROOT / "work" / "metering" / a.run
     out = base / a.route / "jobs"
     out.mkdir(parents=True, exist_ok=True)
-    pages = sorted(p for p in (base / "ocr").iterdir() if p.is_dir() and (not a.only or a.only in p.name))
+    pages = sorted(p for p in (base / a.ocr).iterdir() if p.is_dir() and (not a.only or a.only in p.name))
     failed = 0
     for i, page in enumerate(pages, 1):
         def saved_ocr(image, ocr_dir, device, photo=False, page=page):

@@ -16,7 +16,7 @@ const fs = require('fs');
 const path = require('path');
 
 const { SPAN, checkWellFormed, splitRadicals, splitRepeating, splitSegments,
-        splitFences, splitChains, splitAbs, splitSpecials, endsWithJong,
+        splitFences, splitChains, splitAbs, splitSpecials, endsWithJong, bracketRadicands, complementLatex,
         fixMisreads } = require('./speak.js');
 
 const cases = JSON.parse(
@@ -89,6 +89,25 @@ test('splitRepeating keeps surrounding latex and plain decimals', () => {
 test('fixMisreads puts the exponent first on units and reads a ratio as 대', () => {
   assert.strictEqual(fixMisreads('36 파이 센티미터 제곱'), '36 파이 제곱센티미터');
   assert.strictEqual(fixMisreads('8 센티미터 세제곱'), '8 세제곱센티미터');
+  // 2026-12-16: a unit after a closing bracket is not a factor; a power of a
+  // power says 의; a pair in angle brackets
+  assert.strictEqual(fixMisreads('괄호 열고 6 더하기 a 괄호 닫고 곱하기 센티미터 제곱'),
+                     '괄호 열고 6 더하기 a 괄호 닫고 제곱센티미터');
+  assert.strictEqual(fixMisreads('괄호 닫고 곱하기 x'), '괄호 닫고 곱하기 x');
+  assert.strictEqual(fixMisreads('a 세제곱 세제곱'), 'a 세제곱 의 세제곱');
+  // 2026-12-18: brackets around a radicand with more than one piece
+  assert.strictEqual(bracketRadicands('\\sqrt{x-a}+5'), '\\sqrt{(x-a)}+5');
+  // 2026-12-19: the complement of a set is not a power
+  assert.strictEqual(complementLatex('A^C\\cap B^{c}'), 'A\\text{ 의 여집합}\\cap B\\text{ 의 여집합}');
+  assert.strictEqual(complementLatex('(A\\cup B)^C'), '(A\\cup B)\\text{ 의 여집합}');
+  assert.strictEqual(complementLatex('x^c+2^c+(x+1)^c+A^2+AB^C'), 'x^c+2^c+(x+1)^c+A^2+AB^C');
+  assert.strictEqual(bracketRadicands('\\sqrt{2}+\\sqrt{ab}'), '\\sqrt{2}+\\sqrt{ab}');
+  assert.strictEqual(bracketRadicands('\\sqrt{(x-1)}'), '\\sqrt{(x-1)}');
+  assert.strictEqual(bracketRadicands('\\sqrt[3]{x+1}'), '\\sqrt[3]{(x+1)}');
+  assert.strictEqual(bracketRadicands('\\sqrt{3+2\\sqrt{2}}'), '\\sqrt{(3+2\\sqrt{2})}');
+  assert.strictEqual(fixMisreads('x 제곱 제곱근'), 'x 제곱 제곱근');
+  assert.strictEqual(fixMisreads('구부러진 대괄호 열고 1 콤마 2 구부러진 대괄호 닫고'),
+                     '꺾쇠괄호 열고 1 콤마 2 꺾쇠괄호 닫고');
   assert.strictEqual(fixMisreads('5 킬로미터 제곱'), '5 제곱킬로미터');
   assert.strictEqual(fixMisreads('3 콜론 4'), '3 대 4');
   assert.strictEqual(fixMisreads('3 콜론 4 콜론 5'), '3 대 4 대 5');   // chains
@@ -148,6 +167,10 @@ test('only ∽ (\\sim, read via \\backsim) becomes 닮음이다, never the \\til
 
 test('splitFences speaks a numeric tuple/interval and orders ⊥ with particles', () => {
   assert.deepStrictEqual(splitFences('(3,4)'), [{ text: '괄호 열고 3 콤마 4 괄호 닫고' }]);
+  // 가우스 기호: SRE drops brackets around one number or letter (2026-12-17)
+  assert.deepStrictEqual(splitFences('[-1.2]'), [{ text: '대괄호 열고 마이너스 1.2 대괄호 닫고' }]);
+  assert.deepStrictEqual(splitFences('[x]+1'), [{ text: '대괄호 열고 x 대괄호 닫고' }, { latex: '+1' }]);
+  assert.deepStrictEqual(splitFences('\\sqrt[3]{x}'), [{ latex: '\\sqrt[3]{x}' }]);
   assert.deepStrictEqual(splitFences('(-2, 5)'),
     [{ text: '괄호 열고 마이너스 2 콤마 5 괄호 닫고' }]);
   assert.deepStrictEqual(splitFences('[3,4]'), [{ text: '대괄호 열고 3 콤마 4 대괄호 닫고' }]);
@@ -272,7 +295,7 @@ test('speech: a leading minus is a sign, not 빼기', () => {
   assert.strictEqual(a, '마이너스 2 는 x 보다 작다 , x 는 3 보다 작다');
   assert.strictEqual(b, 'y 는 마이너스 x 빼기 1 의 절댓값 더하기 3');
   assert.strictEqual(c, '마이너스 영 점 삼 삼 반복');
-  assert.strictEqual(d, '루트 a 더하기 b 더하기 1');           // binary after an operand
+  assert.strictEqual(d, '루트 괄호 열고 a 더하기 b 괄호 닫고 더하기 1');           // binary after an operand
 });
 
 test('speech: chains keep their particles; |..| coefficients are spoken', () => {
@@ -286,8 +309,8 @@ test('speech: chains keep their particles; |..| coefficients are spoken', () => 
 
 test('speech (SSML): sign and 은/는 across a radical split', () => {
   const [a, b] = stitch(['A) $-\\sqrt{x+1}$', 'B) $\\sqrt{x+1}=3$'], '--ssml');
-  assert.strictEqual(a, 'A) 마이너스 루트 x 더하기 일');   // SSML spells the numbers
-  assert.strictEqual(b, 'B) 루트 x 더하기 일 은 삼');
+  assert.strictEqual(a, 'A) 마이너스 루트 괄호 열고 x 더하기 일 괄호 닫고');   // SSML spells the numbers
+  assert.strictEqual(b, 'B) 루트 괄호 열고 x 더하기 일 괄호 닫고 는 삼');
 });
 
 test('--both writes the same files as separate plain and --ssml runs', () => {

@@ -542,6 +542,10 @@ function nestedSpecials(latex) {
 const TUPLE = /([([])\s*(-?\d+(?:\.\d+)?(?:\s*,\s*-?\d+(?:\.\d+)?)+)\s*([)\]])/g;
 const FENCE = { '(': ['괄호 열고', '괄호 닫고'], '[': ['대괄호 열고', '대괄호 닫고'] };
 const MATCHING = { '(': ')', '[': ']' };
+// SRE drops square brackets around a single number or letter too: [x] and
+// [2.7] + [-1.2] (가우스 기호, 2026-12-17) came out "x" and "2.7 더하기 마이너스
+// 1.2". Not the index of a root, \sqrt[3]{x}.
+const LONE_BRACKET = /(?<!\\sqrt\s*)\[\s*(-?)\s*(\d+(?:\.\d+)?|[A-Za-z])\s*\]/g;
 
 // SRE-ko renders a binary \perp with no particles at all — "l 수직이다 m" —
 // though it gets \parallel right ("l 은 m 과 평행하다"). The words have to
@@ -737,10 +741,13 @@ function splitFences(latex) {
     if (before.trim()) segs.push({ latex: before });
     segs.push({ text });
   };
-  for (const m of [...latex.matchAll(TUPLE), ...latex.matchAll(PERP)]
+  const lone = [...latex.matchAll(LONE_BRACKET)].map((m) => Object.assign(m, { lone: true }));
+  for (const m of [...latex.matchAll(TUPLE), ...latex.matchAll(PERP), ...lone]
                   .sort((a, b) => a.index - b.index)) {
     if (m.index < last) continue;                 // overlapping match already used
-    if (m[3] !== undefined) {                     // TUPLE
+    if (m.lone) {                                 // [x], [-1.2]
+      push(m.index, `대괄호 열고 ${m[1] ? '마이너스 ' : ''}${m[2]} 대괄호 닫고`);
+    } else if (m[3] !== undefined) {              // TUPLE
       if (m[3] !== MATCHING[m[1]]) continue;      // mismatched pair: leave it
       const [open, close] = FENCE[m[1]];
       const nums = m[2].split(',')
@@ -1131,11 +1138,64 @@ function checkWellFormed(xml) {
 // so its reading cannot be confused with the \tilde accent.
 const similarLatex = (latex) => latex.replace(/\\sim(?![A-Za-z])/g, '\\backsim ');
 
+// The complement of a set, Aᶜ (A^C, A^c), was read as a power, "A 의 C 제곱".
+// It is a complement when the base is a set: one capital letter on its own,
+// or a bracket holding ∪ or ∩, as in (A∪B)ᶜ. x^c, 2^c and A^2 stay powers.
+const COMPLEMENT = /(?<![A-Za-z\\])([A-Z])\s*\^\s*(?:\{\s*[Cc]\s*\}|[Cc](?![A-Za-z0-9]))/g;
+const SET_COMPLEMENT = /(\((?:[^()]*\\(?:cup|cap)(?![A-Za-z])[^()]*)\))\s*\^\s*(?:\{\s*[Cc]\s*\}|[Cc](?![A-Za-z0-9]))/g;
+const complementLatex = (latex) => latex
+  .replace(SET_COMPLEMENT, '$1\\text{ 의 여집합}')
+  .replace(COMPLEMENT, '$1\\text{ 의 여집합}');
+
 // \leqslant and \geqslant are \leq and \geq drawn with a slanted bar. SRE
 // reads the slanted ones with no particles even between two terms ("x 작거나
 // 같다 3"), and the chain rules above know only the short names, so they are
 // given the short name before anything else looks at the span.
 const plainRelations = (latex) => latex.replace(/\\(leq|geq)slant(?![A-Za-z])/g, '\\$1 ');
+
+// A root says where it starts ("루트") but nothing says where it ends: √(x−a)+5
+// and √(x−a+5) were the same words, and the pause at the end is lost on anyone
+// reading the text. Asked 2026-12-18: say brackets around any radicand that has
+// more than one piece in it (COMPLEX_RADICAND: an operator, a power, a
+// fraction, a root), "루트 괄호 열고 x 빼기 a 괄호 닫고". √2 and √ab stay as they
+// are; a radicand already in brackets is left alone.
+function bracketRadicands(latex) {
+  let out = '';
+  let i = 0;
+  while (i < latex.length) {
+    if (latex.startsWith('\\sqrt', i) && !/[a-zA-Z]/.test(latex[i + 5] ?? '')) {
+      let j = i + 5;
+      let index = '';
+      while (latex[j] === ' ') j++;
+      if (latex[j] === '[') {                       // \sqrt[3]{…}
+        const close = latex.indexOf(']', j);
+        if (close < 0) { out += latex[i++]; continue; }
+        index = latex.slice(j, close + 1);
+        j = close + 1;
+        while (latex[j] === ' ') j++;
+      }
+      if (latex[j] === '{') {
+        let depth = 1;
+        let k = j + 1;
+        while (k < latex.length && depth) {
+          if (latex[k] === '{') depth++;
+          else if (latex[k] === '}') depth--;
+          k++;
+        }
+        if (!depth) {
+          const inner = bracketRadicands(latex.slice(j + 1, k - 1));
+          const wrapped = /^\s*(?:\\left)?\(.*(?:\\right)?\)\s*$/s.test(inner) && parenBalanced(inner.trim().slice(1, -1));
+          const body = COMPLEX_RADICAND.test(inner) && !wrapped ? `(${inner})` : inner;
+          out += `\\sqrt${index}{${body}}`;
+          i = k;
+          continue;
+        }
+      }
+    }
+    out += latex[i++];
+  }
+  return out;
+}
 
 const UNIT_POWER = /(센티미터|밀리미터|킬로미터|미터) (세제곱|제곱)/g;
 
@@ -1167,8 +1227,34 @@ function keepFractionBrackets(latex, speech) {
     const said = new RegExp(`(?<![\\d.])${den}${GAP}분의${GAP}${num}(?=${GAP}(?:(?:세|네)?제곱(?![가-힣])|의${GAP}\\S))`, 'g');
     said.lastIndex = from;
     const m = said.exec(out);
-    if (!m || /괄호 열고(?:\s|<[^>]*>)*$/.test(out.slice(0, m.index))) continue;
+    if (!m) continue;
+    // already said only if the fraction is BETWEEN its own brackets: a "괄호
+    // 열고" before it may open something larger, such as a radicand that
+    // bracketRadicands put in (√((2/3)²) lost the fraction's brackets that way)
+    if (/괄호 열고(?:\s|<[^>]*>)*$/.test(out.slice(0, m.index))
+        && /^(?:\s|<[^>]*>)*괄호 닫고/.test(out.slice(m.index + m[0].length))) continue;
     const put = `괄호 열고 ${m[0]} 괄호 닫고`;
+    out = out.slice(0, m.index) + put + out.slice(m.index + m[0].length);
+    from = m.index + put.length;
+  }
+  return out;
+}
+
+// The same drop under a root, where bracketRadicands put the brackets in:
+// √(3/7) came out "루트 7 분의 3", which is also 3/√7. A fraction of numbers or
+// single letters right under a root gets its brackets said.
+const ROOT_FRACTION = /\\sqrt(?:\[[^\]]*\])?\s*\{\s*\(\s*\\[dt]?frac\s*\{\s*([0-9.]+|[A-Za-z])\s*\}\s*\{\s*([0-9.]+|[A-Za-z])\s*\}\s*\)\s*\}/g;
+function keepRootFractionBrackets(latex, speech) {
+  let out = speech;
+  let from = 0;
+  const GAP = '(?:\\s|<[^>]*>)+';
+  const tok = (t) => (/[A-Za-z]/.test(t) ? `(?:<say-as[^>]*>)?${t}(?:</say-as>)?` : t.replace('.', '\\.'));
+  for (const [, num, den] of latex.matchAll(ROOT_FRACTION)) {
+    const said = new RegExp(`(제곱근|루트)(${GAP})(${tok(den)}${GAP}분의${GAP}${tok(num)})(?![\\d.])`, 'g');
+    said.lastIndex = from;
+    const m = said.exec(out);
+    if (!m) continue;
+    const put = `${m[1]}${m[2]}괄호 열고 ${m[3]} 괄호 닫고`;
     out = out.slice(0, m.index) + put + out.slice(m.index + m[0].length);
     from = m.index + put.length;
   }
@@ -1229,6 +1315,14 @@ function fixMisreads(speech) {
     .replace(/코싸인/g, '코사인')              // textbook spelling (#20)
     .replace(/싸인/g, '사인')
     .replace(UNIT_POWER, '$2$1')
+    // "(6+a)cm²": a unit after a closing bracket is not a factor (2026-12-16)
+    .replace(/(괄호 닫고) 곱하기 (?=(?:세제곱|제곱)?(?:센티미터|밀리미터|킬로미터|미터|킬로그램|그램|밀리리터|리터)(?![가-힣]))/g, '$1 ')
+    // (a^3)^3 comes out "a 세제곱 세제곱", which is also how a^(3^3) would sound
+    .replace(/(제곱) (?=(?:세|네)?제곱(?![가-힣]))/g, '$1 의 ')
+    // \langle a, b \rangle, a pair in angle brackets
+    .replace(/구부러진 대괄호/g, '꺾쇠괄호')
+    // (A∪B)ᶜ: SRE puts a 곱하기 between the bracket and complementLatex's words
+    .replace(/곱하기((?:\s|<[^>]*>)+)의 여집합/g, '$1의 여집합')
     .replace(/(^|\s)콜론(?=\s|$)/g, '$1대')    // also a ':' rendered on its own
     // 은/는 after a Hangul word. SRE gets it right from a digit or a letter,
     // but after a symbol it speaks as a word (° → 도) it repeats whichever
@@ -1317,7 +1411,7 @@ async function main() {
     const parts = splitSpans(text);
     for (const part of parts) {
       if (part.latex === undefined) continue;
-      part.latex = nestedSpecials(plainRelations(similarLatex(part.latex)));
+      part.latex = bracketRadicands(nestedSpecials(plainRelations(similarLatex(complementLatex(part.latex)))));
       if (casual) part.latex = casualLatex(part.latex);
     }
     return { file, parts };
@@ -1377,7 +1471,7 @@ async function main() {
           // the \text words are put back together first: the 은/는 fix in
           // fixMisreads takes a 는 standing alone for a particle, and "남 는"
           // (남는, said a syllable at a time) came out "남 은"
-          speech.get(latex).set(key, keepFractionBrackets(latex, fixMisreads(joinTextWords(latex, sre.toSpeech(conv.mathml)))));
+          speech.get(latex).set(key, keepRootFractionBrackets(latex, keepFractionBrackets(latex, fixMisreads(joinTextWords(latex, sre.toSpeech(conv.mathml))))));
         } catch (err) {
           speech.get(latex).set(key, { error: String(err) });
         }
@@ -1557,7 +1651,7 @@ async function main() {
 
 module.exports = { SPAN, checkWellFormed, splitRadicals, splitRepeating, splitSegments,
                    splitFences, splitChains, splitAbs, splitSpecials, endsWithJong,
-                   fixMisreads, joinTextWords, plainRelations, saysNothing, nestedSpecials, speakProblemLabels, capRate, slowDown, VOICE_CHANGE, figures, copulaWithItsWord, pauseBeforeY, degreeWithNumber, pauseBeforeLastLetter, slowPowers, pauseBeforePoweredLetter, closeBracketsTight, slowLetterDenominator, slowRepeat, slowTwo, keepRootTwo, keepFractionBrackets, splitFractions, pauseDenominator, speakMarks, sinoKorean, spellNumbers };
+                   fixMisreads, joinTextWords, plainRelations, saysNothing, nestedSpecials, speakProblemLabels, capRate, slowDown, VOICE_CHANGE, figures, copulaWithItsWord, pauseBeforeY, degreeWithNumber, pauseBeforeLastLetter, slowPowers, pauseBeforePoweredLetter, closeBracketsTight, slowLetterDenominator, slowRepeat, slowTwo, keepRootTwo, keepFractionBrackets, splitFractions, pauseDenominator, speakMarks, sinoKorean, spellNumbers, bracketRadicands, complementLatex };
 
 if (require.main === module) {
   main().catch((err) => {
