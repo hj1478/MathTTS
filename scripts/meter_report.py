@@ -32,13 +32,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PRICES = json.loads((ROOT / "scripts" / "meter_prices.json").read_text(encoding="utf-8"))
 TIMED_TWICE = "modal-again"
-MODAL_MEMORY_GIB = 16     # backend/modal_app.py Worker(memory=16384)
-SCALEDOWN_S = 90          # backend/modal_app.py SCALEDOWN_S
+MODAL_MEMORY_GIB = 16
+SCALEDOWN_S = 90
 
 
-# --- small helpers -----------------------------------------------------------------
 def pct(values, q):
-    """Nearest-rank percentile."""
     v = sorted(values)
     return v[min(len(v) - 1, max(0, math.ceil(q / 100 * len(v)) - 1))] if v else None
 
@@ -79,10 +77,7 @@ def load(run):
     return recs
 
 
-# --- prices ------------------------------------------------------------------------
 def llm_cost(r):
-    """One LLM attempt priced from its own usage counts. None when the model has no
-    price in the config or the response carried no usage (a failed request)."""
     price = PRICES["openai"].get(r.get("model"))
     if price is None or r.get("input_tokens") is None:
         return None
@@ -105,10 +100,7 @@ def modal_second(cpu_cores):
             + max(cpu_cores, 0.125) * m["cpu_per_core_second"])
 
 
-# --- sections ----------------------------------------------------------------------
 def retries(calls, key):
-    """Calls grouped by what they were for -> (units, units that needed >1 call,
-    extra calls, units whose last call failed)."""
     groups = defaultdict(list)
     for r in sorted(calls, key=lambda r: r["ts"]):
         groups[key(r)].append(r)
@@ -217,7 +209,6 @@ def section_modal(recs, billing):
         twice = [worker_jobs[j]["wall_s"] for j, r in jobs.items()
                  if r["route"] == TIMED_TWICE and j in worker_jobs and worker_jobs[j]["task"] in tasks]
         load = sum(starts[t]["load_s"] for t in tasks if t in starts)
-        # a container's life as its records show it: model-load start -> its stop record
         life = sum(stops[t]["ts"] - (starts[t]["ts"] - starts[t]["load_s"]) for t in tasks
                    if t in starts and t in stops)
         open_tasks = [t for t in tasks if t not in stops]
@@ -282,7 +273,6 @@ def main():
     recs = load(a.run)
     if not recs:
         sys.exit(f"no records under work/metering/{a.run}/")
-    # the workers do not know which pass a job belongs to: take it from the client record
     route_of = {r["problem"]: r["route"] for r in recs if r["kind"] == "client_job" and r.get("job")}
     for r in recs:
         if r["route"] == "modal" and r["problem"] in route_of:
@@ -322,7 +312,6 @@ def main():
         if ftts:
             out += ["### Azure TTS, formal reading: a separate cost per listener request, "
                     "not part of a job", "", ftts, ""]
-        # ---- cost per unit
         azure_total = t["cost"]["sum"] if t else 0.0
         if route in modal_est:
             m = modal_est[route]

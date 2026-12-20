@@ -42,15 +42,15 @@ sys.path.insert(0, str(ROOT))
 
 APP = "mathtts-meter"
 VOLUME = "mathtts-meter-data"
-POLL_S = 0.5           # what docs/API.md tells clients
-JOB_TIMEOUT_S = 900    # a cold image pull + model load + the job
+POLL_S = 0.5
+JOB_TIMEOUT_S = 900
 MODAL = str(Path(sys.executable).parent / "modal")
 
 
 def pages(run):
     base = ROOT / "work" / "metering" / run
-    out = sorted(base.glob("pages/*/*.png"))                    # meter_run.py render
-    out = out or sorted(base.glob("local-default/*/pages/*.png"))  # meter_run.py local
+    out = sorted(base.glob("pages/*/*.png"))
+    out = out or sorted(base.glob("local-default/*/pages/*.png"))
     if not out:
         sys.exit(f"no page images for run {run}: run `scripts/meter_run.py render --run {run}` first")
     out += [ROOT / "fixtures" / "page.png", ROOT / "fixtures" / "question_1.png"]
@@ -58,7 +58,6 @@ def pages(run):
 
 
 def containers():
-    """Running containers of the metering app (web and worker alike)."""
     apps = json.loads(subprocess.run([MODAL, "app", "list", "--json"], capture_output=True,
                                      text=True, check=True).stdout)
     app_id = next((a.get("App ID") or a.get("app_id") for a in apps
@@ -72,7 +71,6 @@ def containers():
 
 
 def wait_for_zero():
-    """Block until the app has no running container. Returns seconds waited."""
     t = time.monotonic()
     while True:
         if not containers():
@@ -94,7 +92,7 @@ def run_job(base, image, meter, route, record=True):
     while time.monotonic() - t0 < JOB_TIMEOUT_S:
         try:
             r = requests.get(f"{base}/jobs/{job_id}", timeout=60)
-        except requests.ConnectionError:   # one dropped poll must not end a 58-page pass
+        except requests.ConnectionError:
             time.sleep(POLL_S)
             continue
         polls += 1
@@ -109,13 +107,13 @@ def run_job(base, image, meter, route, record=True):
         time.sleep(POLL_S)
     total = round(time.monotonic() - t0, 2)
     audio = body.get("audio") or {}
-    if record and body:  # the job's own answer (every stage's text), kept for grading the readings
+    if record and body:
         jobs = ROOT / "work" / "metering" / os.environ["MATHTTS_METER_RUN"] / route / "jobs"
         jobs.mkdir(parents=True, exist_ok=True)
         (jobs / f"{image.stem}.json").write_text(json.dumps(body, ensure_ascii=False, indent=1),
                                                  encoding="utf-8")
     mp3_bytes = None
-    if audio.get("status") == "ready":  # a client downloads it; that request is part of the cost
+    if audio.get("status") == "ready":
         mp3_bytes = len(requests.get(audio["url"], timeout=60).content)
     if record:
         os.environ["MATHTTS_METER_PROBLEM"] = job_id
@@ -141,7 +139,7 @@ def run(a):
     todo = pages(a.run)
     if a.limit:
         todo = todo[:a.limit]
-    if a.resume:  # only the pages an interrupted pass left without a saved job
+    if a.resume:
         todo = [p for p in todo if not (out / route / "jobs" / f"{p.stem}.json").exists()]
     print(f"[meter] {route}: {len(todo)} page(s) -> {base}", flush=True)
     meter.record("pass", "start", pages=len(todo), url=base)

@@ -1,43 +1,4 @@
 #!/usr/bin/env python3
-"""Drop-folder eval: PDFs/images in ./inbox -> full pipeline -> LLM-judged speech.
-
-Put any worksheet PDF (or image) into ./inbox and run this script. Each input
-goes through the real pipeline, then two reviewers go over the spoken output:
-
-  1. PaddleOCR-VL (ocr_vl.py)   each page  -> work/runs/<name>/<name>_<p>.md
-  2. dot_check.restore (text-only LLM)     -> <name>_<p>.dots.md when it
-     restored 순환소수 dots OCR dropped     (skipped with --no-llm / --no-dots)
-  3. normalize.normalize_math              -> <name>_<p>.norm.md
-  4. pipeline/speech/speak.js --write            -> <name>_<p>.stitched.txt  (speech)
-  5. review of the speech:
-       - deterministic lint detectors from tts_eval.py (free, no API), and
-       - an OpenAI judge that reads OCR markdown + stitched speech side by
-         side and flags places a listening student would be misled.
-
-Findings land in:
-  work/runs/<name>/review.json    machine-readable (all pages, lint + judge)
-  work/runs/<name>/review.md      human summary
-  eval/suggested_cases.json  judge-proposed golden cases. Review them, move the
-                             good ones into eval/cases.json (add "known": <why>
-                             when documenting a struggle instead of fixing it).
-
-.env keys (same loader as pipeline/azure_tts.py; real env wins):
-  OPENAI_API_KEY    required for the judge
-  OPENAI_MODEL      default gpt-4o
-  OPENAI_BASE_URL   default https://api.openai.com/v1
-
-Usage:
-  python scripts/inbox_eval.py                  # process work/inbox/, lint + judge
-  python scripts/inbox_eval.py --no-llm         # pipeline + lint only, no API calls
-  python scripts/inbox_eval.py --no-dots        # keep the judge, skip dot restoration
-  python scripts/inbox_eval.py --force          # redo reviews (cached OCR is reused)
-  python scripts/inbox_eval.py --force-ocr      # redo everything including OCR
-  python scripts/inbox_eval.py --stitched DIR [--source DIR]
-                                        # judge existing *.stitched.txt (no OCR);
-                                        # --source pairs <name>.norm.md as ground truth
-A finished input (work/runs/<name>/review.json exists) is skipped unless --force.
-Exit code 1 if any error-level lint or judge finding was produced.
-"""
 import argparse
 import json
 import re
@@ -51,16 +12,14 @@ from pipeline import dot_check, normalize
 from pipeline.llm import chat_json, openai_cfg
 from tts_eval import lint_text
 
-ROOT = Path(__file__).resolve().parent.parent  # the repo root
+ROOT = Path(__file__).resolve().parent.parent
 
 INBOX = ROOT / "work" / "inbox"
 RUNS = ROOT / "work" / "runs"
 SUGGESTED = ROOT / "eval" / "suggested_cases.json"
 CASES = ROOT / "eval" / "cases.json"
 INPUT_EXTS = {".pdf", ".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff", ".webp"}
-MAX_CHARS = 15000  # per side sent to the judge; pages are normally way below this
-
-# ------------------------------------------------------------ pipeline stages
+MAX_CHARS = 15000
 
 
 def safe_stem(path):
@@ -68,15 +27,12 @@ def safe_stem(path):
 
 
 def page_key(p):
-    """Sort <name>_<n>.md|<name>_<n> by page NUMBER. ocr_pages writes the index
-    unpadded, so plain sorted() puts _10 before _2 from ten pages on."""
     m = re.search(r"_(\d+)$", Path(p).stem)
     return (int(m.group(1)) if m else -1, str(p))
 
 
 def ocr_pages(path, run_dir):
-    """OCR one input (a PDF yields one result per page) -> ordered .md files."""
-    from pipeline import ocr_vl  # heavy import + lazy model load stay out of --stitched mode
+    from pipeline import ocr_vl
     run_dir.mkdir(parents=True, exist_ok=True)
     device = ocr_vl.auto_device()
     print(f"  [ocr] {path.name} (device={device} — CPU is tens of sec/page)")
@@ -91,12 +47,8 @@ def ocr_pages(path, run_dir):
 
 
 def restore_dots(cfg, md, text):
-    """Text-only LLM pass over one OCR page: put back 순환소수 dots the OCR
-    dropped (see dot_check.py). Returns the text to normalize; when it changed,
-    the patched page is also saved as <stem>.dots.md so the judge and a human
-    can see exactly what the pass did."""
     dots = md.parent / (md.stem + ".dots.md")
-    dots.unlink(missing_ok=True)  # never let a stale patch from a past run linger
+    dots.unlink(missing_ok=True)
     if cfg is None or not dot_check.needs_check(text):
         return text
     patched, notes, err = dot_check.restore(cfg, text, md.stem)
@@ -110,7 +62,6 @@ def restore_dots(cfg, md, text):
 
 
 def stitch(md_files, out_dir, dots_cfg=None):
-    """normalize each page .md and run speak.js once -> {page_stem: speech}."""
     norm_files = []
     for md in md_files:
         text = restore_dots(dots_cfg, md, md.read_text(encoding="utf-8"))
@@ -119,9 +70,9 @@ def stitch(md_files, out_dir, dots_cfg=None):
         norm_files.append(norm)
     cmd = ["node", str(ROOT / "pipeline" / "speech" / "speak.js"), "--write", str(out_dir),
            *map(str, norm_files)]
-    for attempt in (1, 2):  # empty-stderr nonzero exits = killed under memory
-        proc = subprocess.run(cmd, capture_output=True, text=True)  # pressure;
-        if proc.returncode == 0:                                    # retry once
+    for attempt in (1, 2):  # the OS can kill node under memory pressure: a nonzero exit with empty stderr
+        proc = subprocess.run(cmd, capture_output=True, text=True)
+        if proc.returncode == 0:
             break
         detail = (f"exit {proc.returncode}; stderr: "
                   f"{proc.stderr.strip() or '(empty — likely killed by the OS)'}")
@@ -132,8 +83,6 @@ def stitch(md_files, out_dir, dots_cfg=None):
     return {md.stem: (out_dir / f"{md.stem}.stitched.txt").read_text(encoding="utf-8")
             for md in md_files}
 
-
-# ------------------------------------------------------------ OpenAI judge
 
 JUDGE_SYSTEM = """\
 You review a Korean math-worksheet text-to-speech pipeline for blind/low-vision \
@@ -204,7 +153,6 @@ def clip(text, label):
 
 
 def judge_page(cfg, source, speech, tag):
-    """Ask the judge about one page. Returns (findings, error_string)."""
     user = (f"SOURCE (OCR markdown):\n{clip(source, 'source') if source else '(not available)'}\n\n"
             f"SPEECH (will be read aloud):\n{clip(speech, 'speech')}")
     data, err = chat_json(cfg, JUDGE_SYSTEM, user, tag)
@@ -214,15 +162,13 @@ def judge_page(cfg, source, speech, tag):
 
 
 def valid_findings(items, speech):
-    """Keep only well-formed findings; drop fabricated quotes (they track
-    hallucinated findings almost perfectly); fix severity."""
     out = []
     for f in items if isinstance(items, list) else []:
         if not isinstance(f, dict) or not f.get("explanation"):
             continue
         quote = str(f.get("speech_quote", ""))
         if quote and quote not in speech:
-            continue  # judge "quoted" text the speech doesn't contain
+            continue
         f = {"category": str(f.get("category", "other")),
              "severity": f.get("severity") if f.get("severity") in ("error", "warn") else "warn",
              "speech_quote": quote,
@@ -238,8 +184,6 @@ def valid_findings(items, speech):
     return out
 
 
-# ------------------------------------------------------------ reports
-
 def known_inputs():
     inputs = set()
     for path in (CASES, SUGGESTED):
@@ -253,7 +197,6 @@ def known_inputs():
 
 
 def save_suggestions(pages, provenance):
-    """Append judge-proposed cases to eval/suggested_cases.json (dedup by input)."""
     seen = known_inputs()
     fresh = []
     for page in pages:
@@ -304,11 +247,7 @@ def count(pages, kind, sev):
     return sum(1 for p in pages for f in p["judge"] if f["severity"] == sev)
 
 
-# ------------------------------------------------------------ drivers
-
 def review_pages(cfg, page_texts, sources, run_dir, name):
-    """Lint + (optionally) judge each page; write reports; return pages list.
-    Judge calls are network-bound, so pages go out 4 at a time."""
     pages = []
     judged = {}
     if cfg:
@@ -342,7 +281,7 @@ def review_pages(cfg, page_texts, sources, run_dir, name):
 
 
 def release_ocr():
-    """Drop the multi-GB VL model before spawning node — it starved speak.js."""
+    # the PaddleOCR-VL model holds several GB of memory, which can starve the node process spawned next
     import gc
     mod = sys.modules.get("pipeline.ocr_vl")
     if mod is not None:
@@ -358,7 +297,6 @@ def process_inbox(cfg, force, force_ocr=False, no_dots=False):
         print(f"work/inbox/ is empty — drop PDFs or images into {INBOX} and rerun.")
         return 0
 
-    # Phase 1: OCR every input (model stays loaded across files, loaded at most once).
     todo = []
     for path in inputs:
         name = safe_stem(path)
@@ -380,13 +318,10 @@ def process_inbox(cfg, force, force_ocr=False, no_dots=False):
             print("  no pages produced — skipping")
     release_ocr()
 
-    # Phase 2: normalize + stitch + lint + judge, with the model gone.
     total_err = 0
     for name, run_dir, mds in todo:
         print(f"== review {name} ==")
         page_texts = stitch(mds, run_dir, dots_cfg=None if no_dots else cfg)
-        # the judge should see the page as the pipeline consumed it — dots
-        # restored — or it would flag the restored speech as wrong-math
         sources = {}
         for md in mds:
             dots = md.parent / (md.stem + ".dots.md")
@@ -434,7 +369,7 @@ def main():
                     help="with --stitched: dir holding matching <name>.norm.md")
     a = ap.parse_args()
 
-    if a.gentle:  # must happen before paddle is imported (ocr_pages does that)
+    if a.gentle:  # OpenMP reads OMP_NUM_THREADS once, as early as the import of paddle
         os.environ.setdefault("OMP_NUM_THREADS", str(max(1, (os.cpu_count() or 4) // 2)))
         os.nice(10)
 

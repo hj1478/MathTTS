@@ -1,30 +1,10 @@
 #!/usr/bin/env python3
-"""Azure Neural TTS validation probe — is SRE's Korean math speech INTELLIGIBLE?
-
-Speaks known-ambiguous SRE Korean outputs to .wav files for A/B listening.
-NOT a pipeline: no SRE integration, no splicing. Just string -> Azure TTS -> wav.
-
-For each test string, two files:
-  (a) plain text, no SSML                      -> the baseline
-  (b) SSML with <break time="300ms"/> pauses    -> does a pause fix the grouping?
-For the control sentence, (b) is the SAME text wrapped in SSML with no break,
-which isolates whether SSML wrapping itself changes prosody.
-
-Credentials and synthesis: pipeline/azure_tts.py (AZURE_SPEECH_KEY and an
-endpoint or region, from the environment or the repo's .env).
-
-Usage:
-  python scripts/tts_probe.py                          # all cases -> ./work/audio/
-  python scripts/tts_probe.py --voice ko-KR-InJoonNeural --break-ms 400 --out ./work/audio
-"""
 import argparse
 import sys
 from pathlib import Path
 
 from pipeline.azure_tts import make_config, synth
 
-# {br} marks where the disambiguation pause goes in the SSML (b) version.
-# (id, slug, plain_text, ssml_body_with_{br}, what_to_listen_for)
 TESTS = [
     ("1", "fraction",
      "2 분의 x 더하기 1",
@@ -40,7 +20,7 @@ TESTS = [
      "SRE's weak spot: is the terse relation chain parseable at all by ear?"),
     ("4", "control",
      "다음 방정식을 구하시오",
-     "다음 방정식을 구하시오",   # no break: isolates SSML-wrapper prosody effect
+     "다음 방정식을 구하시오",
      "Clean prose baseline — both versions should sound identical and natural."),
 ]
 
@@ -71,7 +51,7 @@ def main():
             path = out / f"{num}{tag}-{slug}-{'plain' if tag == 'a' else 'ssml'}.wav"
             try:
                 ok, detail = synth(cfg, path, **kwargs)
-            except Exception as e:  # one failure must not kill the batch
+            except Exception as e:
                 ok, detail = False, f"{type(e).__name__}: {e}"
             failures += not ok
             print(f"  [{'ok' if ok else 'FAIL':>4}] {path.name:<28} {detail}")

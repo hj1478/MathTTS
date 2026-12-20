@@ -1656,3 +1656,841 @@ worker's idle time; left in, a simulation put the warm pass's compute 17% up.
   neither is a look at the Azure portal. Pages that take 20 s back to back
   would send about 30 requests a minute; `--gap` spaces them, and both runs of
   a comparison need the same gap.
+
+## 2026-12-20 — What was written only in comments: 154 measurements, observations and known limits are now in this log, and 90 comments were false or out of date
+
+**Question.** Which measurements, and which observations of how Azure, SRE,
+temml, PaddleOCR and Modal behave, exist only in comments and docstrings? Which
+comments are no longer true?
+
+**What I did.** Read every comment and docstring of the 34 program files
+(`backend/`, `pipeline/`, the three files in `pipeline/speech/`, `scripts/`) at
+commit 6924075 and sorted each into: restates the code, tells the history of a
+change, a measurement or an observation of an outside system, the reason for a
+choice, a rule the code has to keep. Each measurement and observation was
+looked for in `README.md`, `docs/`, `eval/` and `heldout/`. What was found
+nowhere else is listed at the end of this entry. What could be run again was
+run again on 2026-12-20: the readings with SRE 5.0.0-rc.4 and temml 0.13.3, the
+claims about Python with Python. The paddlex 3.7.2 and 3.8.0 wheels were read,
+not run (no GPU here). The Azure Speech SDK 1.50.0 was run against a stand-in
+on localhost, not against Azure. A second reader then went through every
+removed line of each group of files against the lists; `speak.js` was read in
+three parts and then once more as a whole. The rules that were stated only in a
+comment got tests, and each test was shown to fail when its rule is broken in a
+scratch copy of the program.
+
+**What happened.**
+
+- In the 17 files of `backend/` and `pipeline/` (without `probe.js`), comments
+  and docstrings were 125,653 of 304,195 characters, 41.3%. They are now 8,864
+  of 181,967, 4.9%. In the 12 of them that the Modal images hold they went from
+  115,038 of 273,110 (42.1%) to 8,513 of 161,593 (5.3%). Over all 34 files they
+  went from 163,089 characters to 21,666.
+- 154 items were only in comments: 32 measurements, 105 observations of an
+  outside system, 4 version checks and 13 known limits.
+- 90 comments were false or out of date. The ones most likely to mislead:
+  - `speak.js` said a root over more than one term is read in a second voice.
+    `VOICE_CHANGE` has been false since 2026-11-25, and since a4dd290
+    (2026-12-18) such a root is read with its brackets said.
+  - `speak.js` said SRE drops the brackets of a tuple of numbers. It is temml:
+    it takes `3,4` with no space for one number, and SRE drops brackets around
+    a single number. `(3, 4)` keeps them.
+  - `speak.js` said `normalize.py` wraps every metric unit in `\mathrm{}`. It
+    wraps cm, mm, km, kg, mL and ml. `3 m^2` stays as it is and is read "3 m
+    제곱".
+  - `ocr_vl.py` quoted, as verbatim model output, a line that the entry of
+    2026-10-16 found had been edited by hand.
+  - `ocr_vl.py` said `engine="transformers"` crashes because the layout model
+    is paddle-only. paddlex 3.7.2 and 3.8.0 both carry a transformers predictor
+    for the layout models. `engine=` is still handed to every sub-model. It was
+    not run again, so whether it still crashes is not known; the entry of
+    2026-07 stands as the warning.
+  - `ocr_vl.py` named PP-DocLayoutV3. The pinned 3.8.0 loads PP-DocLayoutV4
+    with PaddleOCR-VL-1.8.
+  - `normalize.py` said Unicode has no superscript q and no subscript n. Both
+    exist (U+107A5, U+2099); the tables in the file just do not hold them.
+  - `normalize.py` said `14:00` would be read "14 콜론 00". `speak.js` has read a
+    colon between two operands as 대 since the repository's first commit
+    (2026-10-16), the commit the comment came in.
+  - `meter.py` listed the places that write a record "and no others". Five more
+    do.
+- The second readers found 1 removed line that no list held, 13 items whose
+  entry left out part of what the comment said, and 7 items marked as recorded
+  elsewhere that were not. All are in the lists now. 11 of the lines that were
+  kept said something wrong and are corrected, and 2 removed lines were put
+  back.
+- 166 rules were stated only in a comment. 162 have a test now; the other 4 are
+  listed under "Still open".
+- Eight scripts print the first paragraph of their module docstring as
+  `--help`. Those docstrings are unchanged byte for byte: 11,511 characters, of
+  which 684 are printed.
+
+**Result.** Verified: `python scripts/same_program.py BASE`, with BASE the
+commit this change was made on (a2cce09, which is 6924075 plus the page-timing
+script), reports the same program for each of the 33 files that changed. For
+Python that means equal syntax trees once docstrings are set aside, for
+JavaScript equal trees from Node's own parser. `pytest` (852 passed, 2 skipped)
+and `node --test` (158 tests) pass. Stages 2 and 3 give the same normalized
+text, the same readings and the same SSML as before for the saved OCR text of
+the 21 held-out pages (282 readings). Not verified: the items in the list that
+say so, and nothing was run on a GPU, on Modal or against Azure. Two kept lines
+in `speak.js` could not be checked: that Azure rejects a `<voice>` inside a
+`<voice>` (only a paid call would show it, and the code under the line is idle
+while `VOICE_CHANGE` is false), and that the OCR runs two answers together
+inside a chain of relations (no stored OCR text has such a chain).
+
+**Changed as a result.** Comments and docstrings are deleted, except: 110
+single lines where an outside system forces what the code does (Azure, SRE,
+temml, PaddleOCR, Modal; also the OpenAI and Claude APIs, Python, Node, Debian,
+OpenMP, the PDF and MP3 formats and the operating system), three of them
+one-line docstrings; the eight `--help` docstrings; the docstring of
+`_download_weights` in `backend/modal_app.py`, because Modal builds the weights
+layer from that function's source text and a change to it would rebuild the
+layer; six `# noqa: E402`; and the `#!` first lines. The rules are tests now:
+352 cases in five files under `tests/` (`test_backend_rules.py`,
+`test_modal_app_rules.py`, `test_pipeline_rules.py`, `test_normalize_rules.py`,
+`test_script_rules.py`) and 37 tests in `pipeline/speech/speak_rules.test.js`
+and `casual_rules.test.js`; about 1,130 breakages of the program were tried
+against them. `tests/test_normalize_steps.py` (35 cases) covers the steps of
+`normalize.py` that could be deleted with no test failing and that only a
+comment had guarded. The reasons for a choice that were only in comments (79)
+and every false or out-of-date comment are in
+`docs/findings/comments_2026-12-20.md`. `README.md` pointed at five removed
+docstrings: four pointers lead to this log now, and the list of
+`modal run scripts/modal_diagnostics.py::…` commands moved from the fifth into
+the README itself. Its worked example showed a chain of relations read without
+particles and shows today's reading. `scripts/same_program.py` is new.
+
+**Still open.**
+
+- Rules without a test, and why: `MAX_SIDE` and `JPEG_QUALITY` in
+  `scripts/photo_eval.py` have to equal what the app does before an upload, and
+  the app is in another repository; `fixture_of` in the same script is a
+  function inside `main()`, and a wrong match changes only that probe's own
+  table; the epoch seconds that `_trace` prints in `backend/modal_app.py` are a
+  log format read by hand; running `_UNIT_DIGIT` before `_SUP_UNBRACE` in
+  `normalize.py` only leaves a space inside the formula, and the text and SSML
+  stay the same.
+- Faults seen while checking and left alone, because this change may not alter
+  what the program does. Each was run on 2026-12-20:
+  - `speak.js`, `splitAbs()`: the last letter of a command before an absolute
+    value is taken for a coefficient. `a \neq |x-1|` is read "a 는 곱하기 x 빼기 1 의
+    절댓값 과 같지 않다" and `2 \times |x-1|` "2 곱하기 곱하기 x 빼기 1 의 절댓값"; the same after
+    `\div`, `\pm` and `\cdot`.
+  - `speak.js`: the rule that takes 곱하기 out between a closing bracket and a
+    unit works in the text only. For `(6+a)\mathrm{cm}^2` the text is "… 괄호 닫고
+    제곱센티미터" and the SSML, which is what is heard, still says "… 괄호 닫고 곱하기
+    제곱센티미터", because a pause stands between the two words there.
+  - `speak.js`: `(\frac{12}{3})^2` is read "3 분의 12 제곱" and `(\frac{3}{10})^2`
+    "10 분의 3 제곱", the same words as a power of the numerator alone. SRE drops
+    the brackets for a numerator of 1 to 19 over a denominator of 1 to 10; the
+    rule that says them again takes one digit over one digit.
+  - `speak.js`: a chain of relations that ends in a repeating decimal is not
+    cut into its pairs. `-1 \leqslant x \leqslant 0.\dot{3}` is read "마이너스 1
+    작거나 같다 x 작거나 같다 영 점 삼 삼 반복"; with 3 at the end it is "마이너스 1 은 x 보다 작거나 같다
+    , x 는 3 보다 작거나 같다".
+  - `speak.js`: `endsWithJong('1000000000000')` is true although 일조 ends
+    without a 받침.
+  - `speak.js`, code that can do nothing today: `--alt-voice` and the two
+    `replaceAll` calls that write sibling voices, while `VOICE_CHANGE` is
+    false; the check for `<merror>`, because temml 0.13.3 throws or writes
+    `<span class="temml-error">` and never that tag; in `keepFractionBrackets`
+    the skip for a fraction that "opens and closes" a bracket; the
+    single-letter alternatives of `ROOT_FRACTION`.
+  - `normalize.py` writes 와 and 는 for similar quadrilaterals whatever the last
+    letter of the name is. `□ABCL∽□EFGN` is read "사각형 A B C L 와 사각형 E F G N 는
+    닮음", while `△ABL∽△DEN` is read "삼각형 A B L 과 삼각형 D E N 은 닮음".
+  - `normalize.py`: `□ABCD≡□EFGH` is read "사각형 A B C D 합동이다 사각형 EFGH".
+  - `normalize.py`: inside dollar signs, a bracketed number before a bracket
+    that holds a command of four or more letters is taken for a list marker.
+    `$(1)(\sqrt{3}+1)$` becomes `(1) $(\sqrt{3}+1)$`; `$(2)(x+1)$` and
+    `$(1)(\pi+1)$` stay products.
+  - `normalize.py` puts a comma between two formulas that stand two or more
+    spaces apart, but not when the first ends in an operator. An operator
+    written as a command is missed: `$x \times$` and `$3$` two spaces apart
+    become `$x \times$, $3$`, read "x 곱하기 , 3"; the same for `\div`, `\leq` and
+    `\cdot`. After `$x =$` no comma is put.
+  - `normalize.py`: a row of dots that stands with other text is read dot by
+    dot. "답은 ······ 3이다" is read "답은 닷 닷 닷 닷 닷 닷 3 이다".
+  - `normalize.py`: "값은 `$1-2$` 이다" loses its dollar signs, so the subtraction
+    reaches the voice as the characters "1-2".
+  - `normalize.py`: `$\lcm(4, 6)$` is read "(4, 6)"; `\operatorname{lcm}` is
+    read 최소공배수.
+  - `normalize.py`: the rule that drops a formula with hanja or U+FFFD in it
+    drops four formulas in the stored PaddleOCR 3.7.0 text of the held-out
+    pages. Three are real formulas in which the OCR wrote a blank or Hangul as
+    hanja (`textbook_202237_p17` and two on `_p18`); the fourth (`_p20`,
+    U+FFFD) is an icon. `tests/test_normalize.py` asserts the drop on `_p17`.
+    The 3.8.0 text has no hanja in a formula.
+  - `normalize.py`: a blank drawn as more than 13 boxes inside one another
+    comes out as two blanks. The deepest in the stored text is 8.
+  - `pipeline/dot_check.py`: `\ldots` after a decimal does not count as a sign
+    of repetition, while `\cdots` and `...` do. A page whose only sign is
+    `$ x=0.444\ldots $` is not sent to the check. PaddleOCR 3.8.0 writes that
+    on `kice_2025_2_middle_math_p01`, which is sent only because it also holds
+    the word 순환.
+  - `backend/modal_app.py`: when the worker's call ends with an `OSError` or a
+    Modal gRPC error, `call_ended()` reads it as "status unknown", and a job
+    still marked queued stays queued until the 24-hour cleanup. Reproduced with
+    the test fixture and a fake call, not on Modal.
+  - `pipeline/azure_tts.py` and `scripts/question_audio.py` treat a file of 44
+    bytes or fewer as no audio. The SDK's WAV header is 46 bytes and the file
+    it leaves without audio is empty, so the check works, but 44 is not the
+    header's size.
+  - `scripts/meter_run.py`: `direct` waits 2 s after its second failed try as
+    well, which the service does not. `SCALEDOWN_S` in
+    `scripts/meter_report.py` is used nowhere; a test now ties it to the
+    worker's window.
+- Not run again: `engine="transformers"` on the pinned versions; whether
+  `pip install paddleocr` alone still raises DependencyError with 3.8.0;
+  anything about the Azure voice.
+- Out of date in the documents and not touched here:
+  - `README.md`: the golden-suite counts (66 cases, 60 pass, 6 known; today 98,
+    94 and 4).
+  - `README.md` line 404 says the deployed app has only the worker, the web API
+    and the hourly cleanup; `formal_tts` is a fourth function. `docs/API.md`
+    lines 51-52 say no OCR runs on a warmup; a worker that starts, also when
+    `/warmup` starts it, runs one OCR call.
+  - This file: the entry of 2026-10-19 on `volume.commit()` and on the two
+    `speak.js` passes; the entry of 2026-08 on the retry in
+    `dot_reading_probe.py`, which has none; the entry of 2026-11-25 on a root's
+    end being unmarked, which predates a4dd290 (also `eval/problems.md` line
+    81); the line on `A^c` read "A 의 c 제곱", fixed on 2026-12-18; the lines on
+    SRE dropping the brackets of "a fraction of two single digits", where SRE's
+    range is 1 to 19 over 1 to 10 (the ✅ on `eval/problems.md` line 73 holds
+    for single digits only).
+  - `eval/problems.md` line 37 and `eval/topics.md` line 50 say ∽ is read 물결표;
+    it is read 닮음 today. `eval/topics.md` line 60 spells 싸인 and 코싸인, which are
+    read 사인 and 코사인.
+  - The module docstring of `scripts/photo_eval.py` says both page clean-up
+    models are off. It is kept because the script prints its first line.
+- The guidance blocks in `README.md` and at the top of this file, the dated
+  entries above (2026-07 on `engine=`, 2026-08 on the heuristic, the note of
+  2026-11-29 in the entry of 2026-11-25 on where its figures were written down)
+  and the worksheets for issues 12, 15 and 17 still send the reader to comments
+  and docstrings of `ocr_vl.py`, `normalize.py`, `speak.js`, `probe.js`,
+  `tts_probe.py`, `dot_check.py`, `dot_eval.py` and `run.py`. Those are gone;
+  `git show 6924075:<path>` prints them.
+
+### Only in comments until 2026-12-20
+
+Line numbers are those of commit 6924075. An item with a date was measured on
+that date; an item without one was read from the comment as it stood.
+
+#### `pipeline/ocr_vl.py`
+
+- PaddleOCRVL's engine= argument accepts five values: paddle, `paddle_static`,
+  `paddle_dynamic`, transformers and onnxruntime (paddleocr 3.7.0). (L25-33;
+  2026-07)
+- `pip install paddleocr` alone raises DependencyError when the pipeline is
+  created; paddlex[ocr] has to be installed as well. Seen with paddleocr 3.7.0
+  and paddlex 3.7.2; not tried again with 3.8.0. (L35-37; 2026-07)
+- With paddleocr 3.7.0 the layout model (PP-DocLayoutV3) and the PaddleOCR-VL
+  weights download by themselves from HuggingFace to
+  `~/.paddlex/official_models/` on the first run, hundreds of MB. The pinned
+  3.8.0 uses PaddleOCR-VL-1.8 with PP-DocLayoutV4. (L38-39; 2026-07)
+- PaddleOCR-VL loads the orientation classifier and the unwarping model only
+  when the pipeline is built; each predict() call says whether they run, and a
+  call cannot switch them on when they were not loaded. (L72-74)
+- PaddleX's `save_to_markdown()` sets `res.save_path` to the file it wrote, so
+  the path of the saved markdown is read back from the result and no file name
+  is assumed. (L104-107, 129)
+- With the photo clean-up on, the boxes in the saved JSON are in the cleaned-up
+  page's coordinates and the quarter turn the page was given is in
+  `doc_preprocessor_res.angle`; backend/problems.py turns the boxes back, but
+  the flattening cannot be undone. (L109-115)
+- PaddleOCRVL.predict() returns an iterable that can yield more than one result
+  for one input; `run_image()` joins their markdown. (L127)
+
+#### `pipeline/normalize.py`
+
+- SRE reads two bracketed numbers side by side, '(3) (2)', as the product '3
+  곱하기 2', so digit-only list markers are moved out of the math; with no space
+  before real math, '(2)(x+1)' stays a product. (L22-24)
+- SRE says "빈 칸" for an empty first row, an empty middle row, a last row that
+  holds only "&", a leading "&", a trailing "&" and "&&", so the OCR's "&&",
+  empty rows and empty leading cells are removed, and an environment left with
+  one unaligned row is unwrapped. A bare `\\` before `\end`, the usual empty
+  last row, is not spoken at all in cases, aligned, array and pmatrix, because
+  temml drops that row (temml 0.13.3, SRE 5.0.0-rc.4, ko, clearspeak). (L42-43,
+  205-206, 471-474; 2026-12-20)
+- SRE reads `\vec{a}` as 'a 오른쪽 화살표', the words it also uses for the arrow of x
+  `\to` …, so it is rewritten to `\text{벡터}a`; `\overrightarrow{AB}` is left
+  alone as 반직선 AB. (L53-54, 305-307)
+- An orphan bracket whose partner Hangul split off ('그래프(초3-4)') must be moved
+  out before the math test, or it counts as the parentheses signal and a grade
+  label is read '초 3 빼기 4 괄호 닫고'. (L55-57, 750-754)
+- SRE (ko) reads ∠ 각, raw ° 도, ≡ 합동이다, ⊥ 수직이다, ∥ 평행하다, but ∽ 물결표, → 오른쪽 화살표,
+  `^\circ` as function composition and `\cong` 거의 같다 (its words for ≈); hence ≅
+  maps to `\equiv` and ° stays raw. (L101-108)
+- SRE (ko) reads `\Box` as 흰색 정사각형; speak.js rewrites that to 네모 after SRE.
+  (L113-114)
+- HTML the OCR puts around figures and tables, left in, is wrapped as math and
+  spelled letter by letter; only known structural tags are removed so prose
+  like `<m, n>=k` is untouched. (L146-151)
+- The OCR can cut a table off mid-way, leaving table tags that never close;
+  only the tags are dropped so the cell text survives. (L153-154)
+- SRE reads a `\quad-spaced` condition after a blank box, `\Box \quad (a<0)`,
+  as a multiplication ('네모 곱하기 괄호 열고 a...'). (L190-191)
+- A one-row array is unwrapped together with its column spec, or the spec is
+  read as math ('r 빼기 4 콤마 ...'); a multi-row array keeps both because temml
+  fails without the spec. (L212-215)
+- PaddleOCR-VL corrupted 절댓값 (with its particle) on every KMA and 단원평가 sheet
+  seen so far; the corrupted forms are not Korean a worksheet prints, so
+  whole-word replacement is safe. (L255-257)
+- 핀 근, 헌근 and 점선의 점점 are replaced wherever they occur because none of them is
+  Korean and each stood in a problem about roots or tangents on the held-out
+  exam pages. The stored 3.7.0 text has each once
+  (`kice_2026_1_middle_math_p02` "핀 근이", `kice_2026_2_high_math_p01` "헌근이",
+  `kice_2026_2_middle_math_p02` "점선의 점점"); the 3.8.0 text of the same 21 pages
+  has none. (L259-260; 2026-12-13)
+- In the PaddleOCR 3.8.0 runs 절댓값이 came out as 절망없이 and 절맞이, 바둑돌 as 바둑둑, 모둠 as
+  모듈, 항상 as 향상, 고른 as 꼬는; real words are replaced only inside the phrase they
+  were misread in. (L274-277; 2026-12-14)
+- The OCR drops the ○ and × of '○표, ×표'; they are put back as the words 동그라미표
+  and 가위표, since a bare ○ is not spoken and × would be read as a times sign.
+  (L283-285; 2026-12-16)
+- The OCR adds markdown heading and bold marks that are not on the page, and
+  the voice reads each '#' aloud ('샵 샵 조건'). (L295-296)
+- The OCR can stop mid-way and leave a `\begin{cases}` or `\end{cases}` that
+  never closes; the tag is taken out of prose so its name is not read.
+  (L335-336)
+- A bare `\sqrt{..}` in prose must be kept whole before the command table turns
+  `\sqrt` into √; otherwise its braces become literal and are spoken as 중괄호.
+  (L338-339)
+- A mixed number with a space and the integer outside the span
+  (`우유 2 $\frac{3}{4}$`) was read '2 4 분의 3' and heard as 3/24; the integer
+  moves into the span, except at the start of a line, where it may be a problem
+  number. (L359-361)
+- SRE reads a unit in brackets after a number (`=90(\mathrm{cm})`,
+  `=22(\text{그루})`) as a product, '90 곱하기 괄호 열고 센티미터 괄호 닫고'; the brackets are
+  removed. (L366-367)
+- After π, a letter or a closing bracket a bracketed unit is read as a
+  function's argument; its brackets go only for a unit of two or more letters
+  or a one-letter unit with an exponent, since '(m)' or '(t)' may be f(m) or
+  g(t). (L371-374)
+- One letter and a colon before an equation is a label but was read as a ratio
+  ('E 대 2', 'p 대 x'); it moves out only when that colon is the formula's only
+  one and an '=' follows, so 'a : b = 2 : 3' stays a ratio. (L386-389)
+- A part label the OCR put inside a display formula was read '2 곱하기 루트 ...'; it
+  moves out when it stands straight before a root or a fraction. (L391-392,
+  1037-1038)
+- The OCR writes the 닮음 sign between two figures as ∼ (U+223C) as often as ∽
+  (U+223D); only ∽ is in the symbol table, so ∼ was left unspoken. (L394-395)
+- ≒ arrives from the OCR as `\doteq` or `\fallingdotseq`; SRE reads `\doteq` as
+  '한계에 접근하다', so it is rewritten to `\approx`, read '거의 같다'. (L400-401)
+- The OCR writes an arc as 'AB⌒', the mark after the letters, or as
+  `\overset{\frown}{AB}`; both become `\widehat{AB}`. (L403)
+- A run with a lowercase word of four or more letters is English prose, not
+  math; wrapped, SRE spells it letter by letter. (L453-455)
+- Math symbols left unwrapped inside an English-prose run (√ ± × ÷ ≤ ≥ π ∠ ° ²
+  ³) are silently dropped by the TTS voice, so they are written as Korean
+  words. (L457-458)
+- '[3,4]' used not to count as math, so its brackets were silent, while '(3,4)'
+  at least reached the speech stage; '[' now counts as a math signal like '('.
+  (L538-539)
+- The OCR sometimes emits a table row, or a whole table, without `<td>`/`<th>`
+  tags; its text is kept, since the cells are problem data. (L548-553)
+- The OCR gives every table row as many cells as the widest row, so '7, 8, 4,
+  9, 15, 5, 3' in a 10-wide grid was read with three 빈칸; right-edge columns
+  empty in every row are padding. (L558-561)
+- A first table row with one filled cell and the rest empty is a caption over
+  the table, such as '(단위: 시간)', not blanks to fill in. (L579-580)
+- The OCR sometimes takes a problem number into the math (`$5. (3x+4)$`), where
+  SRE reads it '5 마침표 곱하기'. (L666-668)
+- A choice mark the OCR pulled into a formula is moved out only for 1-5 at the
+  very start of a span, because `\textcircled{7}` elsewhere is as often ㉠ as ⑦.
+  (L821-824)
+- The OCR sometimes marks only the exponent as math, `(x − 1)$^{2}$ + 3`, so
+  the bracket before it stayed prose and was never spoken; a script-only
+  formula is joined to what stands right before it. (L830-834)
+- A formula with Chinese characters or U+FFFD in it is taken for an icon or
+  decoration the OCR tried to read and is dropped, on the ground that Korean
+  math worksheets print no hanja inside formulas; it is looked for only inside
+  a span. In the stored PaddleOCR 3.7.0 text of the 21 held-out pages 4
+  formulas have hanja or U+FFFD and only one is an icon
+  `(textbook_202237_p20)`. The other three are real display formulas in which
+  the OCR wrote a blank or Hangul as hanja (one on `textbook_202237_p17`, two
+  on `textbook_202237_p18`), and the rule drops each of them whole;
+  `tests/test_normalize.py` asserts the drop on p17. The 3.8.0 text of the same
+  pages has no hanja in any formula. (L840-845; 2026-12-20)
+- Two complete formulas on one line with only a wide gap between are two
+  columns; read with no break they were heard as one product, so a comma goes
+  between, unless the first ends in an operator or the second starts with one,
+  a unit or a command. (L857-861)
+- On every page of the held-out, 58-page and self-made sets where they occur
+  the OCR read ㉠ as ⑦ (9 of 10) or `\textcircled{7}`, ㉡ as ⑧, ☺ (4 of 4 in a
+  sentence) or once Ⓝ, ㉮ ㉯ as ⑦ ⑧, and ㄱ. in a 보기 list as '7.' with 나. 다. after
+  it. (L884-891, 911; 2026-12-18)
+- Prose can begin with `$` or with a `\begin` that never closes; told from a
+  span by how it starts, it was read as a span and took the rest of the page
+  into the formula, so parts are told apart by position. (L1017-1019)
+
+#### `pipeline/speech/speak.js`
+
+- SRE wraps an implied product such as 3x or ab in `<prosody rate="+25%">`, and
+  on the Azure voice answer choices made only of such terms were heard to fly
+  by (2026-11-10); that is why capRate() unwraps any prosody that speeds up.
+  (L150-154; 2026-11-10)
+- On the Azure voice "① 1" is exactly as long as "1" and "①" alone produces no
+  audio at all (measured 2026-11-10), so the labels of answer choices were
+  never heard. (L169-174; 2026-11-10)
+- Of the one-character units the Azure voice is silent on ㎖, reads ㎠ and ㎤ in
+  English, and reads ㎡ and ㎥ in Korean (measured 2026-11-11). (L221-223;
+  2026-11-11)
+- With a pause after the power the recognizer got 5 of 10, and the time from
+  the power word to the next word was 455 ms plain, 575 ms at 25% slower, 705
+  ms at 40% slower and 896 ms with the pause; slowed, 제곱 keeps the ㅂ that the
+  pause loses. (L282-297; 2026-11-25)
+- For (-2/3) the recognizer heard 일 for the 2 after 의; said slower, the 2 is
+  recognized as 이 in both places tried ("삼 분의 이", "x 의 이 제곱"), while a pause
+  between 의 and the 2 left 의 mumbled ("삼 분 이"). (L301-307; 2026-11-25)
+- The comment above the closing-bracket rule gave the drop of the word before a
+  pause as 4 to 9 dB. The entry of 2026-11-25 says 6–9 dB and its table runs
+  from −5.8 to −8.9 dB; nothing records where the 4 came from. (L311-316;
+  2026-11-25)
+- The lone b before 분의 in (3a²/b)³ lasted 234 ms and was not recognized; 25%
+  slower it lasts 312 ms and is heard as b, 40% slower it came back as "d", and
+  a pause after it lowered it by 5.7 dB. (L329-333; 2026-11-25)
+- A letter the sentence goes on from ("상수 a 의 값") measured at full level,
+  unlike the r before a comma (16 ms after 길이가 and 7.6 dB down; -2.4 dB with a
+  pause before it; slowing it did nothing). (L343-348; 2026-11-25)
+- SRE puts a pause in front of the 는/은 it says for "=" after a longer left side
+  ("삼 분의 y ‖ 는 이"), which left "는 이" between two pauses with its 2 at -11.8 dB.
+  (L358-362; 2026-11-25)
+- After a syllable with no 받침 the Azure voice swallows the glide of 와이, so the
+  y of "이차함수 y 는 …" was recognized as "i" ("수와이" -> "수아이"); a slight pause
+  before the letter brings it back. (L366-370; 2026-11-25)
+- In the "사 사" of 0.4̇ the second syllable took 156 ms of the pair's 391 ms;
+  with a comma or a pause between the two, the second dropped 10 to 16 dB and
+  the recognizer lost 반복. (L377-381; 2026-11-25)
+- Before a pause "루트 이" is recognized as "루트의" or just "루트" ((√5-√2) came back
+  as "루트 오 마이너스 루트 괄호 닫고"); a very short pause between 루트 and the 2 keeps the
+  number, and with no pause after it the 2 is heard. (L385-388; 2026-11-25)
+- SRE (ko, clearspeak) reads `\overline{AB}` as "A B 윗줄": it names the bar and
+  never says 선분, which happened 21 times in the corpus of the time (issue #20,
+  the list marked with a cross); the span is cut before SRE rather than fixed
+  in SRE's words afterwards because 선분 has to come first and in SSML the
+  letters sit inside `<say-as>` tags. (L478-483)
+- A 선분 or a repeating decimal inside a fraction, a root or a power cannot be
+  cut out of the span, because the pieces around it (`\frac{` and `}{2}`) are
+  not formulas; before the fix such a span fell back to the uncut reading ("C D
+  윗줄 분의 A B 윗줄", "2 분의 0 마침표 3 위의 점"), and now the words are written into the
+  LaTeX as `\text` and SRE reads them in place ("분모가 선분 C D 이고 분자가 선분 A B 인
+  분수"). (L509-514)
+- The corpus of the time had 50 real coordinate pairs and one problem whose
+  whole point is telling a 자릿점 (thousands) comma from a 순서쌍 comma; in SRE's
+  clearspeak reading (locale ko) "(3,4)", "[3,4]" and a bare "3,4" all came out
+  "3 콤마 4" while "(a,b)" kept its brackets, so the brackets of a numeric tuple
+  are said by speak.js to make it consistent with the symbolic one. (L534,
+  536-541)
+- SRE's clearspeak (locale ko) drops square brackets around a single number or
+  letter: [x] came out "x" and [2.7] + [-1.2], the 가우스 기호 of a worksheet, "2.7
+  더하기 마이너스 1.2" (2026-12-17); the index of a root, `\sqrt[3]{x}`, is not such a
+  bracket. (L545-547; 2026-12-17)
+- SRE's clearspeak (locale ko) reads `\perp` between two letters with no
+  particles, "l 수직이다 m", though `\parallel` comes out right ("l 은 m 과 평행하다");
+  the particle follows the 받침 of the letter's Korean name, so l, m, n and r
+  take 은/과 while x, s and f take 는/와, which SRE's own readings confirm ("x 는 3
+  보다", "s 는 3 보다", "f 는 3 보다", "r 은 3"), and an earlier version of the list
+  wrongly had f, s and x. (L550-558)
+- In the chain pattern a term is a letter or number, a fraction, a root, a
+  Greek letter or an absolute value, with an optional superscript and with
+  braces nested at most one level deep; without the lookbehind a match could
+  start inside a term and slice `x^2` into `x^` and "2". (L591-595)
+- The OCR ran two answers together into one span, `c \leq 3 4-2 \leq d`; "3
+  4-2" is not one operand, so such a span is not cut as a chain. (L631)
+- When only the first relations of a longer chain were taken, the rest
+  (`\leq r`) was left as a piece of its own and SRE's clearspeak read it as a
+  clause with no subject; the pattern therefore takes every link of a chain.
+  (L682-683)
+- temml rejects `p\leqk`, a relation command run into the letter after it, as
+  an unknown command, so the pieces of a chain are joined with spaces. (L690)
+- With the marker moved, `3 < |x-1|` was spoken "3 은 보다 작다 x 빼기 1 의 절댓값": SRE's
+  clearspeak closes a relation inside the piece it is given, so right after a
+  relation the absolute value keeps SRE's own reading, "3 은 절댓값 x 빼기 1 보다 작다".
+  (L708-711)
+- SRE (locale ko, either rule set) reads a piece that ends in a sign minus
+  ("y=-" before `|x-1|`, a lone "-" before `0.\dot{3}` or a root) with a
+  dangling "빼기"; the sign belongs to what follows, so speak.js says it as a
+  word of its own, 마이너스. (L769-771)
+- SRE's clearspeak (locale ko) reads a relation left alone between two cut-out
+  pieces without particles ("=" alone is "같다", ">" alone "크다"), so
+  `\overline{AB}=\overline{AC}` was "선분 A B 같다 선분 A C" and `|a-b|=|b-a|` "a 빼기
+  b 의 절댓값 같다 b 빼기 a 의 절댓값" (found in the 2026-12 review; the first is in the
+  held-out readings), and a piece that ends in an inequality strands its verb
+  ("x>" is "x 는 보다 크다"; `\leq 2` before a 선분 is "는 2 보다 작거나 같다 선분 C D");
+  speak.js now says 은/는 where the sign is and the verb after the right-hand
+  side, picks the particle from the 받침 of what was said before, and leaves
+  "x=", "=2" and ">2" at the start of a piece to SRE. (L804-815, 823; 2026-12)
+- SRE reads `\Box` and `\square` as "흰색 정사각형"; fixMisreads says 네모.
+  (L1114-1136)
+- SRE says a squared or cubed unit unit-first ("9 센티미터 제곱" for
+  `9\mathrm{cm}^2`); fixMisreads turns 센티미터, 밀리미터, 킬로미터 and 미터 around.
+  (L1114-1136)
+- SRE reads `\triangle` as "흰색 상향 삼각형", the Unicode name of the character;
+  fixMisreads says 삼각형. (L1114-1136)
+- SRE writes sin and cos as 싸인 and 코싸인; fixMisreads respells them 사인 and 코사인,
+  as textbooks do. (L1114-1136)
+- Every "콜론" SRE says becomes 대, so a colon that is not a ratio (set-builder
+  notation, the name of a condition) is read as a ratio unless an earlier step
+  takes it out. (L1114-1136)
+- Two of the notations that fixMisreads() rewrites were on the ❌ list (not
+  conveyed at all) of the 60-notation sweep of issue #20: △, which SRE reads by
+  its Unicode name "흰색 상향 삼각형" (rewritten to 삼각형), and ∽, which it reads "역
+  물결표" (rewritten to 닮음이다). The ∽ rewrite rests on an assumption: in this
+  pipeline ∽ only ever means 닮음. The sweep's table is in the issue, not in the
+  repository; README.md gives its counts (43 read correctly, 9 awkwardly, 4 not
+  conveyed). (L1124-1126)
+- SRE's clearspeak reads x `\leqslant` 3 as "x 작거나 같다 3", with no particles,
+  where x `\leq` 3 is "x 는 3 보다 작거나 같다"; speak.js renames `\leqslant` and
+  `\geqslant` to `\leq` and `\geq`. (L1150-1153)
+- SRE 5.0.0-rc.4 (ko, clearspeak) drops the brackets around `\frac{n}{d}` for
+  exactly n = 1..19 over d = 1..10, under a power and right under a root alike;
+  mathspeak never does. (L1216-1218; 2026-12-20)
+- (12/3)² and (3/10)² still lose their brackets in the text and in the SSML:
+  SRE drops them up to 19 over 10, the rule covers one digit over one digit.
+  (L1216-1218; 2026-12-20)
+- Once radicands were said in brackets, √((2/3)²) lost the brackets of its
+  fraction: the bracket that opens the radicand was taken for the fraction's
+  own. (L1231-1233)
+- SRE also drops the brackets that bracketRadicands puts around a fraction of
+  numbers right under a root, so √(3/7) came out "루트 7 분의 3", the casual
+  reading of 3/√7. (L1243-1245)
+- The relation word is moved to the end only in a span with exactly one
+  relation between two figures; a span that also has a comma, an equation or a
+  second relation keeps SRE's order. (L1266-1271; 2026-11-25)
+- In SSML SRE puts a break after the 의 it says between F, G and H, so a rule
+  that allowed only spaces there fixed the text and left the audio saying "삼각형
+  F 의 G H" and "네모 F 의 G 의 H I". (L1289-1292; 2026-12)
+- Until the review of 2026-12-13 the vertex rule also removed the 의 of a
+  function written with brackets, so P(A) was read "P A"; SRE says "F 의 G" for
+  FG and for F(G) alike, so the brackets are looked for in the LaTeX.
+  (L1295-1298; 2026-12)
+- SRE says 곱하기 between a closing bracket and a unit, "괄호 닫고 곱하기 센티미터 제곱" for
+  (6+a)cm²; fixMisreads takes it out of the text. (L1318; 2026-12-16)
+- SRE reads a power of a power with nothing between the two, "a 세제곱 세제곱" for
+  `(a^3)^3`; fixMisreads puts 의 between them. (L1320)
+- SRE reads `\langle` and `\rangle` as "구부러진 대괄호 열고" and "닫고"; fixMisreads says
+  꺾쇠괄호. (L1322)
+- SRE picks 은/는 correctly after a digit or a letter, but after any symbol it
+  says as a word (도, 팩토리얼) it repeats the particle it said last. (L1327-1330;
+  2026-11-11)
+- A span SRE says nothing for, such as `$\quad$`, comes back as an empty string
+  in plain mode and as a bare `<speak><prosody>` envelope in SSML mode, so
+  before saysNothing it failed --strict in the plain pass and passed silently
+  in the SSML pass. (L1359-1362)
+- Without throwOnError temml writes a parse error into its output instead of
+  throwing, and SRE reads the message aloud. (L1439-1441)
+- With fixMisreads run before joinTextWords, `\text{남는}` (which SRE says "남 는")
+  came out "남 은": the 은/는 rule took the lone 는 for a particle. (L1471-1473)
+- SRE reads the sign that opens a piece given to it alone as unary ("+1" is
+  "플러스 1", "-1" "마이너스 1"), so a piece cut off after an operand has it turned
+  back into 더하기 or 빼기. (L1531-1534)
+- For a piece that starts with "=" SRE cannot see the word before it and says
+  는, or 은 when 은 was the particle it said last, which gave "… 의 절댓값 는 5";
+  renderSpan picks the particle from the 받침 of what was said before.
+  (L1539-1541)
+- Azure rejected SSML with a `<voice>` inside a `<voice>`, with an error that
+  read "[voice] should not contain [voice]", so the second voice is written as
+  sibling `<voice>` elements. (L1549-1551, 1600-1601)
+- backend/job.py gives the last line of speak.js's stderr as the reason of
+  `speech_stage_failed`, and that line used to be the `}` that closes Node's
+  print-out of the error object. (L1658-1661)
+
+#### `pipeline/speech/casual.js`
+
+- SRE's clearspeak reads `x_1` as "x 아래첨자 1" and the group `x{1}` as "x 1",
+  heard as one name ("엑스 일"); a simple subscript under a power is rewritten too
+  (`x_{1}^{2}` -> `x{1}^{2}`, "x 1 제곱"); a{1}`is read "a 1 피트" (feet), so a_1`
+  keeps 아래첨자. In mathspeak `x_1` is already "x 1", `x{1}` is "x 기준 1" and
+  `a{1}'` is "a 1 프라임" (SRE 5.0.0-rc.4). (L22-27; 2026-12-20)
+- In clearspeak SRE has already picked 과 or 와 by the 받침 of the word before 같지
+  않다 ("x 는 0 과 같지 않다", "x 는 2 와 같지 않다"), so the rewrite takes 이 from 과 and 가
+  from 와 without working the 받침 out again. mathspeak says "x 같지 않다 0", with
+  neither (SRE 5.0.0-rc.4). (L89; 2026-12-20)
+- In SRE's SSML (clearspeak) a single letter is wrapped in
+  `<say-as interpret-as="character">`, and that opening tag contains a space,
+  so the base of `\log_a` cannot be matched with `\S+`. The first 로그 rule
+  (1b321d5, 2026-11-07) used `\S+` and did not match in the SSML pass; 047afc0
+  (2026-11-10) added the `<say-as>` alternative. (L92-93)
+
+#### `pipeline/speech/probe.js`
+
+- `sre -c ko --opt` prints a column-aligned table, locale `|` modality `|`
+  domain `|` style, in which a continuation row leaves its leading cells empty;
+  the parser therefore carries the last locale, modality and domain forward.
+  (L36-45)
+- temml.renderToString returns one self-contained `<math>` element. The xml
+  option only adds the xmlns attribute, and SRE's speech is the same with and
+  without it (35 expressions, plain and SSML, SRE 5.0.0-rc.4). (L76;
+  2026-12-20)
+- For locale ko, SRE sets up mathspeak without an error when asked for the
+  domain default or emacspeak, although `sre -c ko --opt` lists both, so 5 of
+  the 9 (domain, style) rows the probe prints are mathspeak readings. (L172;
+  2026-12-20)
+
+#### `pipeline/azure_tts.py`
+
+- Checked against the Azure Speech SDK 1.50.0 docs in 2026-07: key + region
+  auth is still supported though the docs prefer endpoint auth;
+  ko-KR-SunHiNeural and ko-KR-InJoonNeural are current and HD variants exist;
+  `speak_ssml_async()` / `speak_text_async()` are the calls; success is
+  ResultReason.SynthesizingAudioCompleted and failure details are on
+  `.cancellation_details`. (L6-12; 2026-07)
+- Also measured in the review of this change, with
+  azure-cognitiveservices-speech 1.50.0 on Linux against a stand-in on
+  localhost (not Azure): a file already at the output path is emptied when the
+  synthesizer is built; a refused connection gives Canceled and a 0-byte file;
+  an endpoint with a trailing slash is fine, but a path pasted after the host
+  is requested as given (/sts/v1.0/issuetoken went out unchanged), which is
+  what the cut in `make_config()` guards against. (L89; 2026-12-20)
+- The Azure Speech SDK can report SynthesizingAudioCompleted when no audio
+  arrived, and the file it leaves is then empty (0 bytes). When audio does
+  arrive the WAV header it writes is 46 bytes, so the `size <= 44` check
+  catches the empty file only. Measured with azure-cognitiveservices-speech
+  1.50.0 on Linux against a stand-in for the service on localhost, not against
+  Azure. (L89; 2026-12-20)
+
+#### `pipeline/tts_full.py`
+
+- The voice inside a .ssml file's `<voice>` tag is fixed when speak.js writes
+  the file (speak.js --voice); `tts_full.py` --voice changes only the
+  plain-text versions. (L12-13)
+
+#### `pipeline/run.py`
+
+- The loaded PaddleOCR-VL model holds several GB of memory and, left loaded,
+  starves the node process (speak.js) that stage 3 starts;
+  `scripts/inbox_eval.py` drops the model for the same reason. (L135-136)
+
+#### `pipeline/meter.py`
+
+- Azure returns no billable-character count per request, so it is computed from
+  the text sent by Azure's published rule: every character counts (letters,
+  punctuation, spaces, tabs, other white space, all SSML markup) except the
+  `<speak>` and `<voice>` tags, and each Han ideograph counts as two while
+  Hangul counts as one. (L30-33, 302, 307-316; 2026-11-26 (the date in
+  `scripts/meter_prices.json`, which the comment points to))
+- The CPU seconds on a stage record cover this process and only those child
+  processes that have already finished; a child still running when the stage
+  closes is not counted. (L146)
+
+#### `pipeline/llm.py`
+
+- OpenAI 500 responses often need a few seconds to clear, so the second and
+  third attempt wait 10 s and 15 s. (L42-43)
+
+#### `pipeline/dot_check.py`
+
+- The LLM does not quote LaTeX from the page verbatim: it adds or drops `$` and
+  spaces, doubles backslashes, or writes `\(..\)` where the page has `$..$`.
+  Evidence is therefore compared after LaTeX delimiter pairs, white space, `$`
+  and backslashes are taken out of both sides. (L62-65)
+- Only the first 15000 characters of a page are sent to the model; worksheet
+  pages are normally far shorter, and a number past the cut would not be
+  checked. (L83)
+
+#### `backend/modal_app.py`
+
+- The Modal parameter names this file uses were checked against Modal Python
+  SDK 1.6.2 in 2026-10; four of them replaced older names. (L34-37; 2026-10
+  (stated in the comment))
+- Modal imports this file on the deploying machine and inside the weights build
+  step, where backend/ and pipeline/ are not in the image yet, so project,
+  model and FastAPI imports have to stay inside the functions that use them.
+  (L52-54)
+- Modal rebuilds the `run_function` layer that bakes the OCR weights when its
+  gpu= argument changes, so the build GPU is fixed at T4 independently of the
+  worker's GPU. (L118-119)
+- The image installs Node 22 from NodeSource because the nodejs package of the
+  Debian release under `modal.Image.debian_slim` was too old for the stage-3
+  packages. (L160)
+- The CUDA build paddlepaddle-gpu 3.3.1 is installed from Paddle's own package
+  index (https://www.paddlepaddle.org.cn/packages/stable/cu126/), the same
+  version as the CPU pin in pyproject.toml. (L165-166)
+- A middleware added before CORSMiddleware runs inside it, so the 500 it
+  produces still carries the CORS headers; without that a browser reports a
+  CORS failure instead of the error body. (L526-528)
+- FunctionCall.get(timeout=0) raises the builtin TimeoutError while the call
+  has no output yet, raises the call's outcome (FunctionTimeoutError,
+  InternalFailure, RemoteError, OutputExpiredError or the function's own
+  exception) once it has ended, and a GRPCError (modal's NotFoundError and
+  others derive from it), modal's ConnectionError, ClientClosed or OSError when
+  Modal cannot be reached. (L677-678, 708, 713-714)
+- int() raises ValueError on a digit string longer than 4300 digits (Python's
+  integer string conversion limit), which made GET `/audio/{id}/{n}` a 500
+  instead of a 404 before the 4-digit cap. (L719-721)
+- The formal-audio endpoint updates the job record by read-then-write, so two
+  simultaneous requests for two problems can lose one 'formal' entry while its
+  MP3 stays stored; the next request mends the record without a second Azure
+  call. (L768-771, 787-789)
+
+#### `backend/job.py`
+
+- The web service never runs stage 1.5 (the repeating-decimal dot check): it
+  needs an OpenAI key and the service has none. A repeating decimal whose dots
+  the OCR dropped is therefore read as a terminating one. (L32-33)
+- speak.js --both returns one exit status for the plain pass and the SSML pass:
+  2 when --strict failed in either, with both files still written. Which pass
+  failed is read from the SUMMARY lines (the SSML pass's start "(ssml) "): the
+  plain pass failed if its lines show it, or if the SSML pass's show nothing
+  wrong. The entry of 2026-10-19 still describes two node processes, each with
+  its own exit status. (L107-109, 133-134, 177-179)
+- Azure reports a passing request-rate limit (429) in the same words as a
+  used-up quota. The one retry two seconds later gets past the first kind, so
+  only a problem that fails twice counts as `quota_reached`, and after it the
+  page's other problems are not sent. (L252-253)
+- The MP3 bytes Azure returns can be joined by writing them back to back; the
+  result is one MP3. Checked on the 126 MP3 files under experiments/: 60,080
+  frames, all MPEG-2 Layer III at 48 kbit/s, 24 kHz, mono; no ID3v2 or ID3v1
+  tag and no Xing, Info or VBRI frame; every file ends on a frame boundary; two
+  files joined parse as 397 + 386 = 783 frames. Those files were written from
+  `result.audio_data`. The service's files are written by the Speech SDK itself
+  (AudioOutputConfig(filename=...)); the repository holds no MP3 made by the
+  service and no joined audio.mp3, so neither was checked. (L274-275)
+
+#### `backend/ocr_proc.py`
+
+- A child stuck in the GPU driver can still be there 10 s after SIGKILL;
+  OcrProcess then counts it as gone (alive() is False), so that the worker
+  retires the container instead of sending it more jobs. (L48-49)
+
+#### `backend/problems.py`
+
+- PaddleOCR-VL saves its layout result as `<stem>`_res.json next to the
+  markdown: the page's width and height in pixels and `parsing_res_list`, one
+  entry per block with `block_label`, `block_bbox` [x0, y0, x1, y1] in pixels,
+  `block_order` and `block_content`. backend/problems.py splits the page from
+  this file. (L3-10)
+- A problem number on a line of its own may be followed by a row of up to six
+  marks before the problem's text starts on the next line ("4 ☀☀☀"): the marks
+  are a textbook's difficulty stars. heldout/POSTFIX.md has the pass and the
+  example, not what the marks are. (L58-59)
+- A block at the top of a column, above the first problem that starts there, is
+  the rest of the problem that began in the column before. That problem has no
+  box of its own up there because what continues there may be a figure, or
+  nothing the OCR kept. (L152-154)
+- PaddleOCR-VL returns some text blocks with empty content; they are dropped so
+  that their boxes do not stretch a problem's highlight. (L224)
+- PaddleOCR-VL gives no `block_order` to figures, tables, captions and
+  footnotes; such blocks are placed in a problem by their position on the page.
+  (L231)
+- PaddleOCR-VL writes a figure block's content as HTML markup
+  (`<div><img ...>`); it is left out of the problem's text, while a table's
+  HTML is kept for normalize.py to turn into cell text. (L305-308)
+- For a camera photo PaddleOCR reports `doc_preprocessor_res.angle`, the
+  degrees it turned the page counter-clockwise (0, 90, 180, 270; -1 when the
+  orientation was not looked at), and its block boxes are on the turned page;
+  problems.py turns them back onto the uploaded photo. The unwarping after the
+  turn is not undone, so on a curled page a box can sit a little off.
+  (L327-333)
+
+#### `backend/limits.py`
+
+- Pillow's own guard against a decompression bomb starts only at about 89
+  megapixels; uploads are refused above 40 megapixels so that a crafted image
+  never reaches the GPU worker. (L14-15)
+- The worker saves an upload as upload`<ext>` and PaddleOCR picks its reader
+  from that suffix, so the extension `limits.sniff_image` returns must be one
+  PaddleOCR reads; HEIC and AVIF are not among them. (L18-19, 43)
+- How Azure words an exhausted quota in the Speech SDK's error details is not
+  documented and has never been observed in this project; only '429' / 'Too
+  many requests' has been seen, so `quota_reached` is detected by a loose match
+  on 429, 'too many requests' or 'quota'. (L68-72)
+
+#### `scripts/direct_claude.py`
+
+- A Claude call that fails after returning usage is billed, except a refusal
+  before any output outside the categories bio, `frontier_llm` and
+  `reasoning_extraction`, which returns token counts but is not billed
+  (documentation read 2026-12-20). (L168; 2026-12-20)
+
+#### `scripts/dot_eval.py`
+
+- `eval/dot_cases_extra.json` is a second labelled suite for the dot-restore
+  pass: 15 cases, 7 that expect dots and 8 that expect none, none marked known.
+  (L19-20; 2026-11-25 (commit 9f35bd0, which last changed the lines; the
+  comment has no date))
+
+#### `scripts/inbox_eval.py`
+
+- A page's OCR text and its speech are normally far shorter than 15,000
+  characters, the most the judge is sent of each. (L61)
+- Given a PDF path, PaddleOCR-VL's predict() yields one result per page, in
+  page order; `inbox_eval` hands it the PDF itself instead of rendering the
+  pages first. (L78)
+- speak.js runs that ended with a nonzero exit code and an empty stderr were
+  node being killed by the operating system under memory pressure; the same
+  command is run once more. (L122-124)
+- A judge finding whose `speech_quote` does not occur literally in the speech
+  was almost always a hallucinated finding, which is why such findings are
+  dropped. (L216-218, 225)
+- With the PaddleOCR-VL model (several GB) still loaded in the Python process,
+  the node process that runs speak.js was starved of memory, so the model is
+  dropped first. (L345)
+- `OMP_NUM_THREADS` limits Paddle's CPU threads only if it is set before paddle
+  is imported; --gentle therefore sets it at the start of main(), before
+  `ocr_pages()` imports paddle through `ocr_vl.auto_device()`. (L437)
+
+#### `scripts/meter_report.py`
+
+- The Modal estimate takes a worker container's life from the start of its
+  model load (the start record's time minus `load_s`) to its stop record, so
+  container boot before the model load is not in the estimate. (L217-219)
+
+#### `scripts/meter_run.py`
+
+- The Azure Speech SDK does not create the parent folder of the audio file it
+  is told to write, so the caller has to create the folder first. (L176-177)
+
+#### `scripts/modal_diagnostics.py`
+
+- In the diagnostics app `backend/modal_app.py` is an imported module and not
+  the app's own file, so it has to be added to each image by hand for
+  `from backend.modal_app import ...` to work inside the container. (L16-17)
+- The model-load, first-call and warm-call times of `warm_timing` (the T4 / L4
+  table of 2026-10-19) are clocked inside the worker around OcrProcess.start
+  and OcrProcess.run, not at the client. (L111-112)
+
+#### `scripts/photo_eval.py`
+
+- Before upload the app shrinks a photo to 2400 px on its long side and saves
+  it as JPEG at quality 90 (its src/lib/image.ts); `photo_eval` copies those
+  two values by hand. (L45; 2026-11-25 (commit c937ea2, which last changed the
+  line; the comment has no date))
+- PaddleOCR-VL loads the orientation classifier and the unwarping model only
+  when the pipeline is built, and each predict() call can switch them off; the
+  four configs (off, orient, unwarp, both) are therefore read by one loaded
+  pipeline, with one layout model and one recognizer. (L55-57; 2026-11-21
+  (commit 76732f5, which added the lines; the comment has no date))
+- The fixtures are small screenshots and a phone photo of the same problem has
+  far more pixels, so --synth enlarges each fixture to at least 1600 px on its
+  long side. (L141; 2026-11-21 (commit 76732f5, which added the line; the
+  comment has no date))
+
+#### `scripts/question_audio.py`
+
+- PaddleOCR-VL sometimes writes a run of emoji into a page header that is not
+  on the page; one page had 📊 seventy times and gave more than ten minutes of
+  audio. (L37-38)
+- fixtures/page.png is an English page ("A Short Note on Integrals": two
+  paragraphs around one formula), not a question, which is why
+  `question_audio.py` makes no wav for a markdown file whose name starts with
+  "page". README and the 2026-11-26 entry say only that its formula does not
+  parse. (L80; 2026-12-20)
+- The same question number can occur more than once in the OCR text of one
+  page, for example in the columns of an answer key; without a suffix the later
+  wav would overwrite the earlier one. (L98-99)
+
+#### `scripts/smoke_test.py`
+
+- Because the smoke test polls every 0.5 s plus the round trip, a stage whose
+  output appears just before the job finishes may never be seen before 'done',
+  which is why only the OCR text is required to arrive early. (L99)
+
+#### `scripts/tts_eval.py`
+
+- A run of four or more single lowercase letters in the speech is taken for
+  text that was spelled out by mistake; capitals are left out of the detector
+  because SRE reads the vertices of a figure as spaced capitals. (L47-48)
