@@ -370,6 +370,9 @@ this command measures them. Compare two runs of this command where both exist.
 
 With `--answers work/metering/heldout3/NAME` the same jobs can be graded:
 `python scripts/grade_readings.py grade --run heldout3 --limit 21 --pipeline-route NAME/warm --grading judge-NAME`.
+With `--meter-run RUN` (a new name) they can be priced, before the app is
+stopped: `python scripts/meter_modal.py fetch --run RUN`, then
+`python scripts/meter_report.py --run RUN`.
 
 Limits, all set at the top of `backend/modal_app.py` and `backend/limits.py`:
 5 MB uploads, image types only, 10 jobs per IP per hour, 2 concurrent GPU

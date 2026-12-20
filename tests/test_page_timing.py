@@ -226,11 +226,9 @@ def test_a_cold_page_is_uploaded_on_a_new_connection_after_the_wait(tmp_path, mo
         order.append(image.stem)
         return {k: v for k, v in _row(image.stem, 40.0).items() if k != "pass"}
     monkeypatch.setattr(page_timing, "time_page", fake)
-    said = []
     page_timing.run_passes(types.SimpleNamespace(close=lambda: order.append("closed")), "http://x", pages,
-                           ("warm", "cold"), 5, 480, None, sleep=order.append, say=said.append)
+                           ("warm", "cold"), 5, 480, None, sleep=order.append, say=lambda text: None)
     assert order == [page_timing.PRIMER.stem, "a", "b", 480, "closed", "a", 480, "closed", "b"]
-    assert said[-1].endswith("modal app stop mathtts-meter")
 
 
 def test_the_app_the_run_says_to_stop_is_the_one_a_metering_deploy_makes():
@@ -378,7 +376,50 @@ def test_a_run_saves_what_it_was_told_and_what_it_measured(tmp_path, monkeypatch
     assert {k: v for k, v in run.items() if k not in ("made", "rows")} == {
         "url": "http://x", "note": "main", "poll_s": 0.5, "gap_s": 0.01, "cold_gap_s": 500.0}
     assert [(r["pass"], r["page"], r["done_s"]) for r in run["rows"]] == [("warm", "a", 40.0)]
-    assert capsys.readouterr().out.startswith("main\nwarm: 1 page(s)")
+    shown = capsys.readouterr()
+    assert shown.out.startswith("main\nwarm: 1 page(s)")
+    assert shown.err.rstrip().endswith("modal app stop mathtts-meter")
+    assert not (tmp_path / "work").exists()
+
+
+def test_the_cost_report_can_price_a_pass_from_the_records_a_run_leaves(tmp_path, monkeypatch, capsys):
+    from scripts import meter_report
+    pages = tmp_path / "pages"
+    pages.mkdir()
+    (pages / "a.png").write_bytes(b"png")
+    monkeypatch.setattr(page_timing, "ROOT", tmp_path)
+    monkeypatch.setattr(page_timing, "time_page", lambda http, base, image, **_: {
+        **{k: v for k, v in _row(image.stem, 40.0).items() if k != "pass"}, "job": f"job-{image.stem}"})
+    waited = []
+    monkeypatch.setattr(page_timing.time, "sleep", waited.append)
+    run = ["--url", "http://x", "--pages", str(pages), "--pass", "warm", "--save", str(tmp_path / "run.json"),
+           "--meter-run", "t1"]
+    assert page_timing.main(run) == 0
+    assert waited == [120]
+    assert capsys.readouterr().err.rstrip().endswith("modal app stop mathtts-meter")
+    records = [json.loads(line) for line in (tmp_path / "work/metering/t1/records.jsonl").read_text().splitlines()]
+    assert [(r["kind"], r["route"], r["problem"], r["wall_s"], r["ok"]) for r in records] == [
+        ("client_job", "modal-warm", "job-a", 40.0, True)]
+    worker = {"route": "modal", "problem": None, "task": "ta"}
+    priced = meter_report.section_modal(records + [
+        {**worker, "ts": 10.0, "kind": "container", "stage": "start", "load_s": 5.0},
+        {**worker, "ts": 50.0, "kind": "job", "stage": "job", "problem": "job-a", "wall_s": 38.0, "ok": True},
+        {**worker, "ts": 140.0, "kind": "container", "stage": "stop"}], None)[1]["modal-warm"]
+    assert (priced["jobs"], priced["problems"], priced["active_s"], priced["idle_s"]) == (1, 10, 38.0, 92.0)
+    with pytest.raises(SystemExit):
+        page_timing.main(run + ["--overwrite"])
+    assert "--meter-run a new name" in capsys.readouterr().err
+
+
+def test_a_saved_run_can_leave_the_cost_records_later_and_a_job_never_accepted_has_none(tmp_path, monkeypatch):
+    monkeypatch.setattr(page_timing, "ROOT", tmp_path)
+    rows = [{**_row("a", 40.0), "job": "j1"}, {**_row("b", 300.0, name="cold"), "job": "j2"},
+            {**_row("c", 1.0), "job": None, "status": "refused"}]
+    saved = tmp_path / "run.json"
+    saved.write_text(json.dumps({"rows": rows}))
+    page_timing.main(["--show", str(saved), "--meter-run", "later"])
+    records = [json.loads(line) for line in (tmp_path / "work/metering/later/records.jsonl").read_text().splitlines()]
+    assert [(r["route"], r["job"], r["item"]) for r in records] == [("modal-warm", "j1", "a"), ("modal-cold", "j2", "b")]
 
 
 def test_an_upload_that_gets_no_answer_is_a_row_not_a_crash(tmp_path):

@@ -25,6 +25,13 @@ n pages, fewer than the group has. Exit status 1 if anything went wrong.
 --save writes the file after every page, so a run that is cut short keeps what
 it measured.
 
+--meter-run RUN also writes work/metering/RUN/records.jsonl, the client's
+record of each job that scripts/meter_report.py prices a pass from (routes
+modal-warm and modal-cold), and waits 120 s at the end so the last worker's
+idle time is in the workers' records. Then, for cost per page:
+    python scripts/meter_modal.py fetch --run RUN
+    python scripts/meter_report.py --run RUN
+
   warm   one job that is not recorded and has to come back with audio, then
          every page back to back, or --gap seconds apart: Azure's free tier
          takes 20 requests a minute and a page sends one per problem, so fast
@@ -65,6 +72,7 @@ WORKER_STAYS_UP_S = 90
 MAX_GAP_S = 60
 QUICK_START_S = 10
 METER_APP = "mathtts-meter"
+METER_TAIL_S = 120
 STAGES = ("ocr", "speech", "tts")
 ROWS = (("first_audio_s", "first audio"), ("done_s", "done"), ("ocr", "  ocr"), ("speech", "  speech"),
         ("tts", "  tts"), ("other", "  everything else"), ("posted_s", "upload answered"),
@@ -301,15 +309,27 @@ def run_passes(http, base, images, passes, cold_pages, cold_gap, answers, sleep=
             how = one(image, "cold")
             say(f"  cold {i}/{len(chosen)} {image.stem}: {how} in {rows[-1]['done_s']} s, "
                 f"upload answered after {rows[-1]['posted_s']} s, started after {rows[-1]['running_s']} s")
-    say(f"over. The metering app has no job limit: modal app stop {METER_APP}")
     return rows
 
 
-def save(path, run):
+def meter_records(rows, run, now):
+    return [{"ts": now, "run": run, "route": f"modal-{r['pass']}", "problem": r["job"], "stage": "job",
+             "kind": "client_job", "item": r["page"], "job": r["job"], "ok": r["status"] == "done",
+             "status": r["status"], "error": r["error"], "wall_s": r["done_s"], "timings_s": r["stages_s"],
+             "audio": r["audio"], "problems": r["problems"], "problem_audio": r["problem_audio"]}
+            for r in rows if r.get("job")]
+
+
+def meter_file(run):
+    return ROOT / "work" / "metering" / run / "records.jsonl"
+
+
+def save(path, run, lines=False):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     part = path.with_name(path.name + ".part")
-    part.write_text(json.dumps(run, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    part.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in run) if lines
+                    else json.dumps(run, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     part.replace(path)
 
 
@@ -326,6 +346,8 @@ def main(argv=None):
     ap.add_argument("--overwrite", action="store_true", help="let --save replace a file that is already there")
     ap.add_argument("--answers", help="keep every job's answer as FOLDER/<pass>/jobs/<page>.json; with FOLDER = "
                     "work/metering/RUN/NAME, scripts/grade_readings.py --run RUN --pipeline-route NAME/warm grades them")
+    ap.add_argument("--meter-run", metavar="RUN", help="also write work/metering/RUN/records.jsonl for "
+                    "scripts/meter_report.py; RUN must be new")
     ap.add_argument("--note", default="", help="what was deployed; kept in the saved file")
     ap.add_argument("--show", help="print a saved file's table instead of running")
     ap.add_argument("--against", help="a saved file to print beside the numbers")
@@ -342,6 +364,8 @@ def main(argv=None):
                  "and a page uploaded close to that starts cold")
     if a.url and "cold" in passes and a.cold_gap < COLD_GAP_MIN_S:
         ap.error(f"--cold-gap is at least {COLD_GAP_MIN_S} s: the app has taken up to 367 s to have no container left")
+    if a.meter_run and meter_file(a.meter_run).exists():
+        ap.error(f"{meter_file(a.meter_run)} is already there: give --meter-run a new name")
     against = json.loads(Path(a.against).read_text(encoding="utf-8")) if a.against else {}
     if a.show:
         saved = json.loads(Path(a.show).read_text(encoding="utf-8"))
@@ -350,11 +374,22 @@ def main(argv=None):
         import requests
         images = page_images(a.pages, a.limit)
         made = datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+        def keep(rows):
+            save(a.save, {"made": made, "url": a.url.rstrip("/"), "note": a.note, "poll_s": POLL_S,
+                          "gap_s": a.gap, "cold_gap_s": a.cold_gap, "rows": rows})
+            if a.meter_run:
+                save(meter_file(a.meter_run), meter_records(rows, a.meter_run, time.time()), lines=True)
         rows = run_passes(requests.Session(), a.url.rstrip("/"), images, passes, a.cold_pages, a.cold_gap, a.answers,
-                          gap=a.gap, keep=lambda rows: save(a.save, {
-                              "made": made, "url": a.url.rstrip("/"), "note": a.note, "poll_s": POLL_S,
-                              "gap_s": a.gap, "cold_gap_s": a.cold_gap, "rows": rows}))
+                          gap=a.gap, keep=keep)
         note = a.note
+        if a.meter_run:
+            print(f"waiting {METER_TAIL_S} s for the last worker to stop: its idle time is part of the cost ...",
+                  file=sys.stderr, flush=True)
+            time.sleep(METER_TAIL_S)
+        print(f"over. The metering app has no job limit: modal app stop {METER_APP}", file=sys.stderr, flush=True)
+    if a.show and a.meter_run:
+        save(meter_file(a.meter_run), meter_records(rows, a.meter_run, time.time()), lines=True)
     print(render(rows, against.get("rows"), note, against.get("note") or ""))
     return 1 if any(went_wrong([r for r in rows if r["pass"] == name], cold=name == "cold")
                     for name in ("warm", "cold")) else 0

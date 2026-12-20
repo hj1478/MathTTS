@@ -1587,6 +1587,12 @@ a cold page is uploaded on a new connection; "waiting to start" is only set
 by a poll that saw the job running; "upload answered" is a new row; and the
 run ends by naming the app to stop.
 
+Cost per page comes from the meter, as on 2026-11-26. `--meter-run RUN` writes
+the client's record of each job where `scripts/meter_report.py` reads it, so
+one paid pass gives the times and, after `scripts/meter_modal.py fetch`, the
+cost. The pass is built the way that entry's passes were: one unrecorded job,
+then the pages on one worker, then a worker of its own for each cold page.
+
 **Changed as a result.** New: `scripts/page_timing.py`,
 `tests/test_page_timing.py`, `heldout/timing/baseline.json`.
 
