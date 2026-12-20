@@ -1535,3 +1535,47 @@ other pages keep their round-3 verdicts.
   verdicts. Two pipeline problems also lost "correct" on unchanged or
   typo-only readings (`kma_21_p04` #11, `소인수분해_p07` #7). So about ±3 of
   any of these numbers is the judge, not the readings.
+
+## 2026-12-20 — A baseline for page time from the saved run: the median exam page is done at 42.6 s, the worst at 366 s; first audio and cold starts are still unmeasured
+
+**Question.** How long does a student wait for a page, and which stage is it
+spent in?
+
+**What I did.** Wrote `scripts/page_timing.py`. It uploads each page as a
+client does, polls every 0.5 s, downloads the first problem's MP3 as soon as
+the job offers it, and prints the median and the worst page for first audio and
+for done, per stage, warm and cold, with what went wrong counted. This session
+had no page images and no credentials, so the baseline was rebuilt from what
+the run of 2026-12-13 left behind (code 6e8045b, PaddleOCR 3.8.0, T4): seconds
+to done from `heldout/logs/paddle38_heldout3_pipeline.log` and each job's
+`timings_s` from `heldout/results/paddle380_6e8045b/pipeline/`. It is saved as
+`heldout/timing/baseline.json`:
+`python scripts/page_timing.py --show heldout/timing/baseline.json`.
+
+**What happened.** 21 pages, warm, seconds:
+
+| | 9+ problems (12 pages): median | worst | all 21 pages: median | worst |
+|---|---|---|---|---|
+| done | 42.6 | 366.0 | 39.0 | 366.0 |
+| ocr | 30.6 | 137.8 | 29.5 | 137.8 |
+| speech | 1.6 | 1.9 | 1.5 | 1.9 |
+| tts | 3.7 | 216.4 | 3.3 | 216.4 |
+| everything else | 5.4 | 9.9 | 5.0 | 9.9 |
+
+"Everything else" is done minus the three stages. It is 4.1 to 5.1 s on the
+nine pages with 1 to 5 problems and 4.9 to 7.3 s on the exam pages (9.9 s on
+the page that looped), so most of it is paid once per page, not per problem.
+
+**Result.** Rebuilt from a saved run; the command itself has not been run
+against a deployment. The saved run recorded neither the time to the first
+audio nor the time a job waited to start, and it has no cold pass.
+
+**Changed as a result.** New: `scripts/page_timing.py`,
+`tests/test_page_timing.py`, `heldout/timing/baseline.json`.
+
+**Still open.**
+- Run it on the metering deployment: warm on the 21 pages, cold on 5.
+- What the 4 to 5 s outside the stages is. The row "waiting to start" will
+  split it at the moment the worker takes the job.
+- Azure's free tier takes 20 requests in 60 s and an exam page sends 9 to 11.
+  Pages that take 20 s back to back go over it; `--gap` spaces them.

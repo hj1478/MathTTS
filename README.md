@@ -352,6 +352,16 @@ python scripts/smoke_test.py https://<workspace>--mathtts.<region>.modal.run --r
 python scripts/smoke_test.py https://<workspace>--mathtts.<region>.modal.run --warmup-lead 20   # /warmup 20 s before the upload
 ```
 
+**Page timing** against the metering deployment (`MATHTTS_METER=1 modal deploy
+backend/modal_app.py`; every job is billed). It prints the median and the worst
+page for first audio and for done, per stage, warm and cold, and counts what
+went wrong:
+
+```sh
+python scripts/page_timing.py --url https://<workspace>--mathtts-meter.<region>.modal.run --save heldout/timing/NAME.json
+python scripts/page_timing.py --show heldout/timing/NAME.json --against heldout/timing/baseline.json
+```
+
 Limits, all set at the top of `backend/modal_app.py` and `backend/limits.py`:
 5 MB uploads, image types only, 10 jobs per IP per hour, 2 concurrent GPU
 workers, a 90 s idle scale-down, and 24 h retention for uploads, audio and job
