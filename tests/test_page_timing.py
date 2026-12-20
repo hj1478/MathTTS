@@ -181,7 +181,22 @@ def test_both_passes_save_answers_and_pick_cold_pages_from_the_long_ones(tmp_pat
     assert [(r["pass"], r["page"]) for r in rows] == [("warm", "a"), ("warm", "b"), ("warm", "c"),
                                                      ("cold", "a"), ("cold", "c")]
     assert slept == [400, 400] and all("answer" not in r for r in rows)
-    assert json.loads((tmp_path / "answers" / "cold" / "c.json").read_text())["id"] == "c"
+    assert json.loads((tmp_path / "answers" / "cold" / "jobs" / "c.json").read_text())["id"] == "c"
+
+
+def test_saved_answers_are_where_the_judge_reads_a_route(tmp_path, monkeypatch):
+    from scripts import grade_readings
+    meter_run = grade_readings.meter_run
+    page = tmp_path / "p1.png"
+    page.write_bytes(b"png")
+    answer = {"status": "done", "stages": {"speech": {"text": "x 더하기 1", "strict_ok": True}}}
+    monkeypatch.setattr(page_timing, "time_page", lambda http, base, image, **_: {
+        **{k: v for k, v in _row(image.stem, 40.0).items() if k != "pass"}, "answer": answer})
+    monkeypatch.setattr(meter_run, "ROOT", tmp_path)
+    monkeypatch.setattr(grade_readings, "ROOT", tmp_path)
+    page_timing.run_passes(None, "http://x", [page], ("warm",), 5, 400, meter_run.run_dir("heldout3") / "main",
+                           sleep=lambda s: None, say=lambda text: None)
+    assert grade_readings.readings("heldout3", "p1", "main/warm")["pipeline"] == ["x 더하기 1"]
 
 
 def test_a_gap_is_waited_before_each_warm_page_and_not_before_the_unrecorded_job(tmp_path, monkeypatch):

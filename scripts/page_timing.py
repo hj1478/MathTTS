@@ -241,7 +241,7 @@ def run_passes(http, base, images, passes, cold_pages, cold_gap, answers, sleep=
         row = time_page(http, base, image)
         answer = row.pop("answer", None)
         if answers and answer:
-            folder = Path(answers) / name
+            folder = Path(answers) / name / "jobs"
             folder.mkdir(parents=True, exist_ok=True)
             (folder / f"{image.stem}.json").write_text(json.dumps(answer, ensure_ascii=False, indent=1),
                                                        encoding="utf-8")
@@ -290,7 +290,8 @@ def main(argv=None):
     ap.add_argument("--cold-pages", type=int, default=5)
     ap.add_argument("--cold-gap", type=float, default=COLD_GAP_S)
     ap.add_argument("--save", help="write every page's times to this JSON file")
-    ap.add_argument("--answers", help="write every job's answer under this folder (for scripts/grade_readings.py)")
+    ap.add_argument("--answers", help="keep every job's answer as FOLDER/<pass>/jobs/<page>.json; with FOLDER = "
+                    "work/metering/RUN/NAME, scripts/grade_readings.py --run RUN --pipeline-route NAME/warm grades them")
     ap.add_argument("--note", default="", help="what was deployed; kept in the saved file")
     ap.add_argument("--show", help="print a saved file's table instead of running")
     ap.add_argument("--against", help="a saved file to print beside the numbers")

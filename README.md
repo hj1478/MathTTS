@@ -362,6 +362,9 @@ python scripts/page_timing.py --url https://<workspace>--mathtts-meter.<region>.
 python scripts/page_timing.py --show heldout/timing/NAME.json --against heldout/timing/baseline.json
 ```
 
+With `--answers work/metering/heldout3/NAME` the same jobs can be graded:
+`python scripts/grade_readings.py grade --run heldout3 --limit 21 --pipeline-route NAME/warm --grading judge-NAME`.
+
 Limits, all set at the top of `backend/modal_app.py` and `backend/limits.py`:
 5 MB uploads, image types only, 10 jobs per IP per hour, 2 concurrent GPU
 workers, a 90 s idle scale-down, and 24 h retention for uploads, audio and job
