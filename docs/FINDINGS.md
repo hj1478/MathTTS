@@ -3045,9 +3045,11 @@ The judge:
   the judge's notes, is in `flags.csv`.
 
 Cost. The judge: $2.66, $2.64 and $2.36, $7.66 in all. The cold pages:
-Modal's bill for their hour was not in when this was written. From the rows,
-the 15 containers were up for about 2,100 s between them, 30 s of idling
-each included, which is about $0.6 at list prices.
+Modal billed $0.71 for their hour ($0.25 for the A10, $0.25 for the L4,
+$0.09 for the T4, $0.10 for memory and $0.03 for CPU), which is $0.048 a
+cold page, 30 s of idling each included. The estimate put to the user
+beforehand was $0.50. With the warm pages before ($0.68), the three GPU
+routes have cost $1.40.
 
 **Result.**
 
