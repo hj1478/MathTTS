@@ -1,0 +1,36 @@
+﻿page,problem,route,verdict,judge's note,figure,checked by eye
+kice_2024_2_middle_math_p01,2,haiku,ambiguous,"Page has 0 > (-3)^2; the brackets are only written, so '음의 3의 제곱' is heard and could be -(3^2) or (-3)^2.",
+kice_2024_2_middle_math_p01,3,haiku,ambiguous,"Choice ① is (6+a)/2 on the page; the brackets are not spoken, so '2분의 6 더하기 a' could be 6/2 + a.",figure
+kice_2024_2_middle_math_p01,9,haiku,ambiguous,"Page has (2x^3)^2; the brackets are not spoken, so '2x 세제곱의 제곱' could be 2(x^3)^2 or (2x^3)^2.",
+kice_2024_2_middle_math_p01,11,pipeline,extra,"The choices are number-line figures, but invented table-like text ('총 줄 수 2 1행: x 빈 칸…') is read for ① and ②.",figure
+kice_2024_2_middle_math_p02,12,pipeline,wrong,"The page has both x+y=3 and 3x-y=1 inside the brace; the reading closes the brace after x+y=3 and puts 3x-y=1 later, in the middle of the sentence.",figure
+kice_2024_2_middle_math_p02,16,haiku,ambiguous,"The page has (x-2)(x+5)=0; the reading only says where brackets close, never where they open, so the grouping is unclear.",
+kice_2024_2_middle_math_p02,17,haiku,ambiguous,The page has y=(x-2)²; '엑스 마이너스 이의 제곱' could also be heard as x-2².,figure
+kice_2025_1_high_math_p02,12,haiku,wrong,"The page has a<5, but 'a 미만 5인' was heard, which says 5 is less than a.",figure
+kice_2025_1_high_math_p02,13,haiku,ambiguous,"The page has (x-2)²+(y-1)²=1 and similar choices, but 'x 빼기 2 괄호 제곱' never says where each bracket opens, so what is squared is unclear.",figure
+kice_2025_2_middle_math_p01,5,opus,extra,"The reading states the coordinates of point A (−2, −3) from the graph, which gives away the answer.",figure
+kice_2025_2_middle_math_p01,6,pipeline,wrong,"Choice ④ is 50° on the page but was read as 450 degrees, with the choice number dropped.",figure
+kice_2025_2_middle_math_p01,8,pipeline,wrong,"Page says subtract ㉠ from ㉡ giving □x=4; heard '㉠에서 ㉠을' and a garbled 'x 는 4 분의 x', with the □x=4 line lost and the blank in the question not read.",
+kice_2025_2_middle_math_p01,8,haiku,wrong,"Page has x = 4/□ (4 over blank); heard '4 분의 빈칸', which is blank over 4.",
+kice_2025_2_middle_math_p02,15,haiku,ambiguous,"The page has √(5²×2) with the root covering the whole product, but the reading does not say where the root ends, so it could be √(5²)×2.",
+kice_2025_2_middle_math_p02,15,opus,ambiguous,"The page has √(5²×2) with the root covering the whole product, but the reading does not say where the root ends, so it could be √(5²)×2.",
+kice_2025_2_middle_math_p02,17,haiku,ambiguous,"The page has y=(x−1)²−1, but '엑스 빼기 1의 제곱 빼기 1' is read without brackets and could be heard as x−1²−1.",figure
+kice_2025_2_middle_math_p02,20,pipeline,missing,"The page gives the data 7, 8, 4, 9, 15, 5, 3 and four answer choices, but neither the data nor the choices were read.",
+kice_2026_1_middle_math_p01,8,pipeline,ambiguous,"The page has repeating dots over both 1 and 3 in 0.13, but only '0.13' was heard, so the listener cannot tell which digits repeat.",
+kice_2026_1_middle_math_p02,15,opus,ambiguous,"The page has √(3×6) and √(3²×2), but the reading does not say where each root ends, so it could be heard as √3×6 or (√3)²×2.",
+kice_2026_1_middle_math_p02,15,haiku,ambiguous,"The page has √(3×6) and √(3²×2), but the reading does not say where each root ends, so it could be heard as √3×6 or (√3)²×2.",
+kice_2026_2_high_math_p01,7,haiku,ambiguous,"The page has y=(x-1)²-2, but '엑스 마이너스 1의 제곱 마이너스 2' does not say whether the square applies to (x-1) or only to 1.",figure
+kice_2026_2_high_math_p02,18,haiku,ambiguous,"The page has y=√(x−a)+5, but '루트 엑스 마이너스 에이 플러스 오' does not say where the root ends.",figure
+kice_2026_2_high_math_p02,18,opus,ambiguous,"The page has y=√(x−a)+5, but '루트 엑스 마이너스 에이 플러스 오' does not say where the root ends.",figure
+kice_2026_2_high_math_p02,20,pipeline,wrong,"The page's first sport label is 축구, but the reading gives the garbled '夸子' instead.",figure
+kice_2026_2_middle_math_p01,1,pipeline,missing,"The page has the full problem on factorising 20 with four choices, but only the fragment '2 22' was heard.",figure
+kice_2026_2_middle_math_p01,10,haiku,wrong,"Choice ① on the page shades everything to the left of 2 with an arrow, but it was heard as shaded from 0 to 2.",figure
+kice_2026_2_middle_math_p02,15,haiku,wrong,"The page has √18 = √(3²×2) = a√2, but the reading says the middle term is additionally multiplied by root 2.",
+kice_2026_2_middle_math_p02,15,opus,ambiguous,"The page has √(3²×2), but '루트 삼의 제곱 곱하기 이' does not say where the root ends, so it could be √(3²)×2.",
+kice_2026_2_middle_math_p02,16,haiku,ambiguous,"The page has (x+3)²=0, but '엑스 더하기 삼의 제곱' has no bracket and could be heard as x+3².",
+textbook_202237_p14,2,pipeline,missing,"The page has the equation x²=□ to fill in, but the reading stops after the instruction sentence and never reads it.",figure
+textbook_202237_p16,5,pipeline,wrong,"The page says 'O X 퀴즈' but the reading says '쿼쿼를 푸시오', so the listener does not hear that it is a true/false quiz.",figure
+textbook_202237_p17,6,opus,ambiguous,"The page has √((-17)²) and √(0.3²), but the reading does not say where each root ends, so (4) could be heard as (√(-17))²; in (2) '루트 삼 분의 이' could also be 2/√3.",
+textbook_202237_p17,6,haiku,ambiguous,"The page has √((-17)²) and √(0.3²), but '루트 괄호 열고 마이너스 십칠, 괄호 닫고 제곱' does not say whether the square is inside the root.",
+textbook_202237_p17,7,opus,ambiguous,"The page has √((-3)²) and √((-1/3)²) with the square inside the root, but the reading does not say where the root ends, so (√(-3))² could be heard.",
+textbook_202237_p17,7,haiku,ambiguous,"The page has √((-3)²), √((-1/3)²) and √((2/3)²) with the square inside the root, but the reading does not say where each root ends.",

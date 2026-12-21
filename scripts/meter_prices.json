@@ -10,6 +10,15 @@
       "source": "https://developers.openai.com/api/docs/pricing",
       "checked": "2026-11-26",
       "notes": "Reasoning tokens are billed as output tokens and are already inside the response's completion_tokens. The page does not say which snapshot the alias gpt-4o serves; each record keeps the model name the API returned (model_served)."
+    },
+    "gpt-6-luna": {
+      "input_per_1m_tokens": 0.10,
+      "cached_input_per_1m_tokens": 0.01,
+      "output_per_1m_tokens": 0.50,
+      "tier": "Standard, requests up to 272,000 input tokens (not Batch, not Flex, not Fast)",
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "checked": "2026-12-20",
+      "notes": "Used by experiments/ocr_routes (one request per text block of a page). The vision guide's image-token tables do not name gpt-6-luna, so what an image costs has to be read from the usage block of a real request."
     }
   },
 
@@ -38,12 +47,13 @@
   },
 
   "modal": {
-    "gpu_per_second": {"T4": 0.000164},
+    "gpu_per_second": {"T4": 0.000150, "L4": 0.000206, "A10": 0.000275},
     "cpu_per_core_second": 0.0000131,
     "memory_per_gib_second": 0.00000222,
     "source": "https://modal.com/pricing",
-    "checked": "2026-11-26",
-    "cross_check": "`modal billing rates` on 2026-11-26: T4 $0.59/hour, CPU $0.0473/core/hour, memory $0.008/GiB/hour.",
+    "checked": "2026-12-20",
+    "cross_check": "`modal billing rates` on 2026-11-26: T4 $0.59/hour, CPU $0.0473/core/hour, memory $0.008/GiB/hour. Not repeated on 2026-12-20.",
+    "earlier": "T4 was $0.000164 per second when checked on 2026-11-26; the costs in docs/FINDINGS.md of 2026-11-26 used that rate. Modal's own older pages give L4 $0.000222 and A10 $0.000306.",
     "notes": "A core is a physical core (2 vCPU). Minimum 0.125 cores and 128 MiB per container. No region is pinned in backend/modal_app.py, so the 1.15-1.75x region multiplier is assumed not to apply. Free monthly credits ($30 Starter) are not subtracted. These rates are only for the wall-time ESTIMATE; the billed figure comes from `modal billing report`."
   }
 }
