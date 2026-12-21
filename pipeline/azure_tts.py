@@ -1,22 +1,3 @@
-"""Azure Neural TTS client: credentials, a SpeechConfig, and one checked synthesis.
-
-Stage 4 (tts_full.py), the web backend (backend/job.py) and the listening
-scripts all synthesize through this module.
-
-Verified against Azure Speech SDK 1.50.0 docs (2026-07):
-  - auth: SpeechConfig(subscription=key, region=...) still supported; MS docs now
-    prefer endpoint auth, so AZURE_SPEECH_ENDPOINT is honored when set
-  - voices: ko-KR-SunHiNeural / ko-KR-InJoonNeural both current; HD variants
-    exist (e.g. "ko-KR-SunHi:DragonHDLatestNeural")
-  - SSML: speak_ssml_async(); plain: speak_text_async(); success is
-    ResultReason.SynthesizingAudioCompleted, failure details on .cancellation_details
-
-Env (required, never hardcoded). Read from the process environment, else from
-the .env file in the repo root (KEY=VALUE lines; real env always wins):
-  AZURE_SPEECH_KEY                       resource key
-  AZURE_SPEECH_ENDPOINT                  e.g. https://<resource>.cognitiveservices.azure.com
-  AZURE_SPEECH_REGION                    alternative to endpoint, e.g. koreacentral
-"""
 import os
 import sys
 from pathlib import Path
@@ -26,8 +7,7 @@ from pipeline import meter
 
 
 def load_dotenv():
-    """Tiny .env loader (no dependency): KEY=VALUE lines, # comments, real env wins."""
-    env_file = Path(__file__).resolve().parent.parent / ".env"  # the repo root
+    env_file = Path(__file__).resolve().parent.parent / ".env"
     if not env_file.exists():
         return
     for line in env_file.read_text(encoding="utf-8").splitlines():
@@ -56,7 +36,6 @@ def make_config(voice):
             "currently blank there). Keys are never hardcoded."
         )
     if endpoint:
-        # normalize to scheme://host (tolerates trailing slash or a pasted path)
         p = urlparse(endpoint)
         cfg = speechsdk.SpeechConfig(subscription=key, endpoint=f"{p.scheme}://{p.netloc}")
     else:
@@ -68,8 +47,6 @@ def make_config(voice):
 
 
 def synth(cfg, path, text=None, ssml=None):
-    """Synthesize one utterance to path. Returns (ok, detail)."""
-    # metering only (pipeline/meter.py): one record per Azure call, failed ones included
     with meter.span("tts", provider="azure_tts", voice=cfg.speech_synthesis_voice_name,
                     item=Path(path).name) as m:
         meter.tts_request(m, text, ssml)
@@ -86,7 +63,7 @@ def _synth(cfg, path, text, ssml, m):
     if result.reason == speechsdk.ResultReason.SynthesizingAudioCompleted:
         m["audio_s"] = result.audio_duration.total_seconds()
         size = path.stat().st_size if path.exists() else 0
-        if size <= 44:  # nothing beyond a bare WAV header = silent failure
+        if size <= 44:  # the Azure SDK reports success even when no audio arrives; the file is then empty
             return False, f"reported success but file is empty ({size} B)"
         return True, f"{size:,} B"
     if result.reason == speechsdk.ResultReason.Canceled:

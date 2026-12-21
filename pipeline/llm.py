@@ -1,9 +1,4 @@
 #!/usr/bin/env python3
-"""Shared OpenAI chat plumbing for the eval scripts (inbox judge, dot_check).
-
-One JSON-mode chat call with retries; config comes from .env / environment
-(same keys as inbox_eval.py documents: OPENAI_API_KEY / _MODEL / _BASE_URL).
-"""
 import json
 import os
 import sys
@@ -28,10 +23,6 @@ def openai_cfg(model_flag=None):
 
 
 def chat_json(cfg, system, user, tag, temperature=None):
-    """One JSON-object chat completion. Returns (parsed dict, "") on success,
-    (None, error_string) after 3 failed attempts (5xx/429/malformed JSON), or
-    at once on any other status: a wrong key or a bad request fails the same
-    way every time, and waiting 25 s per page does not change it."""
     body = {"model": cfg["model"],
             "response_format": {"type": "json_object"},
             "messages": [{"role": "system", "content": system},
@@ -39,10 +30,9 @@ def chat_json(cfg, system, user, tag, temperature=None):
     if temperature is not None:
         body["temperature"] = temperature
     last = ""
-    for attempt in range(1, 4):  # transient 5xx/429/malformed JSON; back off,
-        if attempt > 1:          # OpenAI 500s often need a few seconds to clear
+    for attempt in range(1, 4):
+        if attempt > 1:  # OpenAI 500s often need a few seconds to clear
             time.sleep(5 * attempt)
-        # metering only (pipeline/meter.py): one record per attempt, ok until proven
         with meter.span("llm", ok=False, provider="openai", model=cfg["model"],
                         item=tag, attempt=attempt) as m:
             try:

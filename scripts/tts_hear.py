@@ -31,7 +31,7 @@ import azure.cognitiveservices.speech as sdk
 from pipeline import normalize
 from pipeline.azure_tts import make_config
 
-ROOT = Path(__file__).resolve().parent.parent  # the repo root
+ROOT = Path(__file__).resolve().parent.parent
 
 VOICE = "ko-KR-SunHiNeural"
 ENVELOPE = ('<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="ko-KR">'
@@ -39,7 +39,6 @@ ENVELOPE = ('<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xm
 
 
 def hear(body):
-    """SSML body -> the words Azure's recognizer hears in Azure's own audio."""
     cfg = make_config(VOICE)
     cfg.set_speech_synthesis_output_format(sdk.SpeechSynthesisOutputFormat.Riff16Khz16BitMonoPcm)
     r = sdk.SpeechSynthesizer(speech_config=cfg, audio_config=None).speak_ssml_async(ENVELOPE % body).get()

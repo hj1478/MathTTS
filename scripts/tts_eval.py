@@ -1,27 +1,4 @@
 #!/usr/bin/env python3
-"""Automated eval for the OCR -> normalize -> SRE-ko TTS-text pipeline.
-
-Two layers, no listening required (the pipeline is deterministic text -> text):
-
-1. GOLDEN CASES (eval/cases.json): each case is a raw OCR-style snippet fed
-   through normalize.py + pipeline/speech/speak.js; the stitched Korean speech is
-   checked against `must` / `mustnot` substrings.
-     - a failing case is a regression;
-     - a case marked "known": <reason> is an expected failure — it documents a
-       struggle the pipeline has today. If it starts passing, the run says
-       FIXED so the flag can be removed.
-
-2. LINT (--lint DIR ...): signature detectors for failure classes that need no
-   golden answer, run over any stitched output (including real worksheets):
-   spelled-out HTML/LaTeX residue, silent math symbols, "빈 칸" cells,
-   letter-by-letter spellouts, known SRE misreads, unbalanced spoken brackets.
-
-Usage:
-  python scripts/tts_eval.py                          # cases + lint work/stitched/
-  python scripts/tts_eval.py --cases eval/cases.json  # cases only
-  python scripts/tts_eval.py --lint work/stitched     # lint only
-Exit code 1 on any unexpected case failure or error-level lint finding.
-"""
 import json
 import re
 import subprocess
@@ -31,21 +8,16 @@ from pathlib import Path
 
 from pipeline import normalize
 
-ROOT = Path(__file__).resolve().parent.parent  # the repo root
-
-# ------------------------------------------------------------ lint detectors
+ROOT = Path(__file__).resolve().parent.parent
 
 DETECTORS = [
-    # (name, severity, pattern) — pattern searched in the stitched speech text
     ("unsupported-math", "error", re.compile(r"지원되지 않는 수식")),
     ("latex-residue", "error", re.compile(r"\\[A-Za-z]{2,}|백슬래시|\$")),
     ("html-residue", "error", re.compile(r"<[a-z]+\b|style=|border=|width=", re.I)),
-    # math symbols surviving into speech text = they were never verbalized
     ("silent-symbol", "error",
      re.compile("[∠△≡∽⊥∥≦≧≤≥×÷±√∈∉∑∏∫π°⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ₀₁₂₃⋯−]")),
     ("empty-cell", "error", re.compile(r"빈 칸")),
-    # runs of spaced single lowercase letters ("t e x t") — spelled-out garbage.
-    # Uppercase is excluded: vertex lists like "삼각형 A B C" are legitimate.
+    # SRE reads the vertices of a figure as spaced capitals: "삼각형 A B C".
     ("letter-spellout", "error", re.compile(r"(?:\b[a-z] ){3,}[a-z]\b")),
     ("sre-misread", "error",
      re.compile(r"합성 함수|논리곱|boldmath|흰색 정사각형|마침표 곱하기")),
@@ -57,7 +29,6 @@ BRACKET_PAIRS = [("괄호 열고", "괄호 닫고"),
 
 
 def lint_text(text):
-    """Return [(name, severity, evidence)] findings for one stitched text."""
     findings = []
     for name, severity, pat in DETECTORS:
         m = pat.search(text)
@@ -73,11 +44,7 @@ def lint_text(text):
     return findings
 
 
-# ------------------------------------------------------------ golden cases
-
-
 def stitch(named_inputs):
-    """normalize each (name, text) and run speak.js once; return {name: speech}."""
     tmp = Path(tempfile.mkdtemp(prefix="ttseval-"))
     files = []
     for name, text in named_inputs:
@@ -109,7 +76,7 @@ def run_cases(cases_path):
             n_pass += 1
             status = "PASS "
         elif ok and known:
-            status = "FIXED"      # expected failure now passes -> drop the flag
+            status = "FIXED"
         elif known:
             n_known += 1
             status = "KNOWN"

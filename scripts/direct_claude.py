@@ -107,8 +107,6 @@ def read(a):
         t0 = time.monotonic()
         problems = []
         try:
-            # No refusal fallback on purpose: a call silently served by another
-            # model would be priced as this one. A refusal is recorded as a failure.
             r = client.messages.create(
                 model=a.model, max_tokens=16000, system=system,
                 output_config={"format": {"type": "json_schema", "schema": SCHEMA}},
@@ -165,7 +163,7 @@ def report(a):
         if not price or not ok:
             rows.append(f"{route}: {len(ok)}/{len(rr)} calls ok, not priced")
             continue
-        # failed calls are billed too when they returned usage
+        # the API bills a failed call too when it returns usage (except some refusals before any output)
         tin = sum(r.get("input_tokens") or 0 for r in rr)
         tout = sum(r.get("output_tokens") or 0 for r in rr)
         llm = tin / 1e6 * price["input_per_1m_tokens"] + tout / 1e6 * price["output_per_1m_tokens"]

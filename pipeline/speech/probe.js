@@ -1,17 +1,3 @@
-/**
- * Capability probe: can speech-rule-engine (SRE) produce usable KOREAN speech for math?
- *
- * Pipeline under test:  LaTeX --temml--> MathML --SRE--> Korean speech string
- *
- * Run:  node probe.js
- *
- * Verified against speech-rule-engine 5.0.0-rc.4:
- *   - setupEngine(options) returns a Promise -> must be awaited (async engine setup)
- *   - toSpeech(mathmlString) is then synchronous
- *   - available (locale, domain, style) combos are enumerated by the CLI `sre --opt`,
- *     which only lists LOADED locales, hence we invoke it with `-c ko`.
- */
-
 'use strict';
 
 const { execFileSync } = require('child_process');
@@ -24,32 +10,21 @@ const EXPRESSIONS = [
   'p \\leq k < q',
   'p^2 + 9q^2',
   '\\frac{x+1}{2}',
-  '\\frac{\\frac{a}{b}}{c+1}', // nested fraction — the stress case
+  '\\frac{\\frac{a}{b}}{c+1}',
   '\\sqrt{x^2 + 1}',
 ];
 
 const HR = '='.repeat(78);
 const hr = '-'.repeat(78);
 
-/* ---------------------------------------------------------------- STEP 1 */
-
-/**
- * Parse the `sre -c ko --opt` table and return, for locale "ko" and
- * modality "speech", a map domain -> [styles...].
- *
- * The table format is column-aligned:
- *   locale | modality | domain     | style
- *   ko     | speech   | clearspeak | AbsoluteValue_Auto, ...
- *          |          |            | Bar_Auto, ...            (continuation)
- *          |          | mathspeak  | brief, default, sbrief
- */
+// sre --opt lists only the locales that are loaded; -c ko loads Korean.
 function probeKoreanCapabilities() {
   const sreBin = path.join(__dirname, 'node_modules', '.bin', 'sre');
   const out = execFileSync(process.execPath, [sreBin, '-c', 'ko', '--opt'], {
     encoding: 'utf8',
   });
 
-  const domains = {}; // domain -> Set(styles)
+  const domains = {};
   let curLocale = '';
   let curModality = '';
   let curDomain = '';
@@ -70,23 +45,15 @@ function probeKoreanCapabilities() {
   return domains;
 }
 
-/* ---------------------------------------------------------------- STEP 2 */
-
 function latexToMathML(latex) {
-  // temml emits a self-contained <math> element; xml:true gives well-formed XML
   return temml.renderToString(latex, { xml: true });
 }
 
-/* ---------------------------------------------------------------- STEP 3 */
-
 async function speak(mathml, locale, domain, style) {
-  // setupEngine returns a promise; toSpeech is only reliable after it resolves
   await sre.setupEngine({ locale, domain, style, modality: 'speech', markup: 'none' });
   await sre.engineReady();
   return sre.toSpeech(mathml);
 }
-
-/* ------------------------------------------------------------------ main */
 
 async function main() {
   console.log(HR);
@@ -114,7 +81,6 @@ async function main() {
   console.log('  (Fraction_Over, Roots_RootEnd, ...), not distinct named styles;');
   console.log('  the probe below runs clearspeak with style "default" (= all Auto).');
 
-  // Build the combos we will actually generate speech for.
   const combos = [];
   if (hasMathspeak) {
     for (const style of ['default', 'brief', 'sbrief']) {
@@ -127,14 +93,12 @@ async function main() {
   }
   if (koDomains.emacspeak) combos.push({ domain: 'emacspeak', style: 'default' });
 
-  /* -------- STEP 2: LaTeX -> MathML -------- */
-
   console.log();
   console.log(HR);
   console.log('STEP 2 — LaTeX -> MathML  (via temml, eyeball for fidelity)');
   console.log(HR);
 
-  const converted = []; // {latex, mathml | error}
+  const converted = [];
   for (const latex of EXPRESSIONS) {
     console.log();
     console.log(`LaTeX:  ${latex}`);
@@ -148,16 +112,12 @@ async function main() {
     }
   }
 
-  /* -------- STEP 3: Korean speech per combo -------- */
-
   console.log();
   console.log(HR);
   console.log('STEP 3 — Korean speech per (domain, style)');
   console.log(HR);
 
-  // Generate combo-outer / expression-inner (setupEngine is engine-global),
-  // but collect results so we can PRINT grouped per expression.
-  const results = new Map(); // latex -> [{domain, style, speech | error}]
+  const results = new Map();
   for (const { latex } of converted) results.set(latex, []);
 
   for (const { domain, style } of combos) {
@@ -169,7 +129,7 @@ async function main() {
       }
       try {
         const speech = await speak(item.mathml, 'ko', domain, style);
-        // Sanity check: did the engine actually apply what we asked for?
+        // SRE sets up mathspeak, without an error, when asked for the ko domain "default" or "emacspeak".
         const setup = sre.engineSetup();
         const applied =
           setup.domain === domain && setup.style.toLowerCase() === style.toLowerCase()
@@ -197,8 +157,6 @@ async function main() {
       }
     }
   }
-
-  /* -------- summary -------- */
 
   console.log();
   console.log(HR);

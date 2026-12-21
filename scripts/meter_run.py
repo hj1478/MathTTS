@@ -65,8 +65,6 @@ def safe(name):
 
 
 def sample():
-    """The documents to run: every PDF and image in work/inbox/ and fixtures/,
-    a file with the same bytes as an earlier one counted once."""
     docs, seen, dropped = [], {}, []
     for d in SAMPLE_DIRS:
         for p in sorted(d.iterdir()):
@@ -101,16 +99,13 @@ def meter_env(run, route, problem=None):
     return env
 
 
-# --- render: stage 0 only, for the Modal route ----------------------------------
 def render(a):
-    """PDF pages -> work/metering/<run>/pages/<document>/*.png. No OCR, no model:
-    the only thing this machine does before scripts/meter_modal.py takes over."""
     from pipeline import pdf_to_images
     docs, _ = sample()
     total = 0
     for doc in docs:
         if doc.suffix.lower() != ".pdf":
-            continue   # an image is sent to Modal as it is
+            continue
         out = run_dir(a.run) / "pages" / safe(doc.stem)
         done = sorted(out.glob("*.png"))
         if len(done) != page_count(doc):
@@ -119,7 +114,6 @@ def render(a):
     print(f"[meter] run {a.run}: {total} page(s) under {run_dir(a.run) / 'pages'}")
 
 
-# --- local: pipeline/run.py per document ----------------------------------------
 def local(a):
     route = a.route or ("local-dots" if a.dots else "local-default")
     docs, _ = sample()
@@ -134,9 +128,9 @@ def local(a):
         cmd = [sys.executable, str(ROOT / "pipeline" / "run.py"),
                "--output", d / "output", "--stitched", d / "stitched",
                "--audio", d / "audio", "--pages", d / "pages"]
-        if a.phase == "tts":      # stage 4 only, on what --phase text left behind
+        if a.phase == "tts":
             cmd += ["--skip-ocr", "--skip-normalize", "--skip-speak"]
-        elif a.reuse_ocr:         # stage 1's markdown from another route of this run
+        elif a.reuse_ocr:
             src = run_dir(a.run) / a.reuse_ocr / name / "output"
             (d / "output").mkdir(parents=True, exist_ok=True)
             for md in src.glob("*.md"):
@@ -148,7 +142,7 @@ def local(a):
         if a.dots and a.phase != "tts":
             cmd += ["--dots"]
         if a.phase == "tts" or a.reuse_ocr:
-            cmd += ["--dir", d / "pages"]   # run.py wants an input; --skip-ocr never reads it
+            cmd += ["--dir", d / "pages"]
         else:
             cmd += [doc]
         t = time.monotonic()
@@ -165,7 +159,6 @@ def local(a):
           + (f"; failed: {', '.join(failed)}" if failed else ""))
 
 
-# --- stage34: the 30 problems through the service's stage 3 and 4 ---------------
 def stage34(a):
     os.environ.update(meter_env(a.run, a.route or "stage34-30problems"))
     from backend import job
@@ -173,7 +166,7 @@ def stage34(a):
 
     lines = [l.strip() for l in PROBLEMS_30.read_text(encoding="utf-8").splitlines() if l.strip()]
     base = run_dir(a.run) / (a.route or "stage34-30problems")
-    for sub in ("norm", "audio"):   # Azure does not create the folder it writes into
+    for sub in ("norm", "audio"):
         (base / sub).mkdir(parents=True, exist_ok=True)
     print(f"[meter] run {a.run}  {len(lines)} problem(s)  phase {a.phase}")
     for i, line in enumerate(lines, 1):
@@ -194,14 +187,12 @@ def stage34(a):
                 note = f"speech failed: {e}"
             meter.stage(None)
         if a.phase != "text":
-            # what job.run_job does for one problem: its casual SSML, one Azure call
             if ssml_path.exists():
                 meter.stage("tts", problem=pid)
                 status, _ = job._synthesize(ssml_path.read_text(encoding="utf-8").strip(),
                                             base / "audio" / f"{pid}.mp3")
                 meter.stage(None)
                 note += f" casual {status}"
-            # POST /jobs/{id}/formal-audio: the formal reading, only when asked for
             if formal_path.exists():
                 meter.set_tags(problem=pid)
                 status, _, _ = job.formal_audio(formal_path.read_text(encoding="utf-8").strip())
@@ -209,7 +200,6 @@ def stage34(a):
         print(f"  {pid} {note}", flush=True)
 
 
-# --- direct: page image -> vision LLM -> Azure ----------------------------------
 DIRECT_SYSTEM = (
     "You read Korean school math worksheets aloud for a listener who cannot see the page. "
     "You are given one page image. Return a JSON object {\"problems\": [\"...\", ...]} with one "
@@ -276,7 +266,7 @@ def direct(a):
                 if out.exists():
                     ok += 1
                     continue
-                for attempt in (1, 2):   # the service's one retry (backend/job.py _synthesize)
+                for attempt in (1, 2):
                     try:
                         good, _ = synth(tts, out, text=reading)
                     except Exception:

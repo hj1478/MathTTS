@@ -1,20 +1,4 @@
 #!/usr/bin/env python3
-"""Speak WHOLE Korean math problems (prose + math) through Azure Neural TTS.
-
-Input: stitched files produced by  pipeline/speech/speak.js --write ../stitched
-  *.stitched.txt   plain stitched text (SRE markup:none)   -> speak_text_async
-  *.stitched.ssml  Azure-enveloped SSML (SRE markup:ssml,  -> speak_ssml_async
-                   structural <break>s, <say-as> character, prosody rate)
-
-Output: ./work/audio/<name>-full-plain.wav and <name>-full-ssml.wav for A/B listening.
-Uses azure_tts.py for .env loading, SpeechConfig, and verified synthesis.
-
-Note: the voice INSIDE a .ssml file's <voice> tag was fixed when speak.js wrote
-it (its --voice flag); --voice here only affects the plain versions.
-
-Usage:  python pipeline/tts_full.py [--stitched ./stitched] [--out ./audio]
-                                    [--only NAME ...]
-"""
 import argparse
 import sys
 from pathlib import Path
@@ -23,8 +7,6 @@ from pipeline.azure_tts import make_config, synth
 
 
 def stitched_files(folder, only=None):
-    """The *.stitched.* files to speak; with `only`, just those page names
-    (<name>.stitched.txt / .ssml)."""
     files = sorted(Path(folder).glob("*.stitched.*"))
     if only is not None:
         names = set(only)
@@ -57,10 +39,10 @@ def main():
         path = out / f"{base}-full-{kind}.wav"
         content = f.read_text(encoding="utf-8").strip()
         kwargs = {"ssml": content} if kind == "ssml" else {"text": content}
-        for attempt in (1, 2):  # transient Azure errors happen ("Codec decoding
-            try:                # is not started within 2s") — one retry fixes them
+        for attempt in (1, 2):  # Azure intermittently fails with "Codec decoding is not started within 2s"
+            try:
                 ok, detail = synth(cfg, path, **kwargs)
-            except Exception as e:  # one failure must not kill the batch
+            except Exception as e:
                 ok, detail = False, f"{type(e).__name__}: {e}"
             if ok:
                 break

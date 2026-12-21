@@ -1,34 +1,4 @@
 #!/usr/bin/env python3
-"""Accuracy eval for the 순환소수 dot-restore pass (dot_check.py).
-
-Measures, per NUMBER (not per page): recall — truly repeating decimals that end
-up dotted — and precision — added dots that are right (right number AND right
-순환마디; 0.24̇ for 0.2̇4̇ is a placement error). The two are not symmetric: a
-miss just reproduces the pre-dot_check status quo, while a false dot actively
-corrupts a correct number, so false positives are the failures to watch.
-
-1. CASES (default; eval/dot_cases.json): labeled OCR-style snippets are run
-   through dot_check.restore; the corrections it actually APPLIED (dotted
-   numbers in output minus input) are compared with the case's "expect" list
-   [{number, period}]. The negatives ("expect": []) are the point of the
-   suite — pages engineered to tempt the model into guessing. A case with
-   "known": <why> is an expected failure documenting a current limitation
-   (prints FIXED when it starts passing, like tts_eval.py).
-   Costs one temperature-0 API call per non-gated case — run on demand after a
-   prompt/model change, not in per-commit CI.
-   eval/dot_cases_extra.json is a second set in the same format (7 positive,
-   8 negative), run with --cases; it has no "known" marks yet.
-
-2. SCORE (--score PATH ...): end-to-end detection rate against ground truth.
-   PATH is a page image (OCR'd first — tens of sec/page on CPU) or an
-   already-OCR'd .md; the sidecar '<PATH>.expect_dots' holds the truth as read
-   off the PRINTED page: one "number:period" line per dotted decimal
-   (e.g. "0.24:24"), or the single word "none". Both stages are scored — dots
-   present in the raw OCR text (OCR alone) and after dot_check (OCR+LLM) —
-   and the recall delta between them is the pass's real detection-rate gain.
-
-Exit 1 on any unexpected case failure, or any FP/FN in --score.
-"""
 import argparse
 import json
 import re
@@ -38,7 +8,7 @@ from pathlib import Path
 from pipeline import dot_check
 from pipeline.llm import openai_cfg
 
-ROOT = Path(__file__).resolve().parent.parent  # the repo root
+ROOT = Path(__file__).resolve().parent.parent
 
 DOT = dot_check._DOT
 _LATEX_DOT = re.compile(r"\\dot\{([0-9])\}")
@@ -46,10 +16,6 @@ _DOTTED_TOKEN = re.compile(rf"[0-9]+\.(?:[0-9]{DOT}?)+")
 
 
 def dotted_numbers(text):
-    """All dotted decimals in text -> {(plain_number, period)}. Reads both the
-    combining-dot form (0.2̇4̇ — raw OCR / dot_check output) and \\dot{2}
-    (normalized LaTeX). Period = digits from the first dotted digit through the
-    last one, per the printed first+last-of-마디 convention."""
     text = _LATEX_DOT.sub(rf"\g<1>{DOT}", text)
     out = set()
     for tok in _DOTTED_TOKEN.finditer(text):
@@ -69,8 +35,6 @@ def dotted_numbers(text):
 def fmt(pairs):
     return ", ".join(f"{n}:{p}" for n, p in sorted(pairs)) or "(none)"
 
-
-# ------------------------------------------------------------ cases mode
 
 def run_cases(cfg, path):
     cases = json.loads(Path(path).read_text(encoding="utf-8"))
@@ -93,7 +57,7 @@ def run_cases(cfg, path):
             print(f"          expected {fmt(expect)}  |  applied {fmt(applied)}")
             if known:
                 print(f"          known: {known}")
-        if not known:  # documented limitations stay out of the headline numbers
+        if not known:
             n_pass += ok
             n_fail += not ok
             tp += len(expect & applied)
@@ -107,8 +71,6 @@ def run_cases(cfg, path):
           f"failure(s); numbers: precision {prec}, recall {rec}")
     return n_fail
 
-
-# ------------------------------------------------------------ score mode
 
 def load_truth(path):
     side = Path(str(path) + ".expect_dots")
@@ -133,7 +95,7 @@ def run_score(cfg, paths):
         if p.suffix.lower() == ".md":
             text = p.read_text(encoding="utf-8")
         else:
-            from pipeline import ocr_vl  # heavy — imported only when an image needs OCR
+            from pipeline import ocr_vl
             text, _ = ocr_vl.run_image(p, ROOT / "work" / "output", ocr_vl.auto_device())
         stage2 = stage1 = dotted_numbers(text)
         if dot_check.needs_check(text):

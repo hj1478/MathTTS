@@ -1,0 +1,542 @@
+{
+ "made": "2026-12-13",
+ "url": "https://joshuayoomin--mathtts-meter.us-east.modal.run",
+ "note": "code 6e8045b, PaddleOCR 3.8.0, T4, the run of 2026-12-13; rebuilt from heldout/logs/paddle38_heldout3_pipeline.log (seconds to done, scripts/meter_modal.py) and heldout/results/paddle380_6e8045b/pipeline (timings_s); first audio, waiting to start and the cold pass were not measured; done and everything else were timed by another client, which a simulation (not a measurement) puts about 0.3 s later than scripts/page_timing.py times them",
+ "poll_s": "0.5 after each answer",
+ "rows": [
+  {
+   "pass": "warm",
+   "page": "kice_2024_2_middle_math_p01",
+   "job": "01d4c34c3482fa46583fd3be",
+   "status": "done",
+   "error": null,
+   "problems": 11,
+   "first_audio_s": null,
+   "done_s": 46.19,
+   "running_s": null,
+   "stages_s": {
+    "ocr": 34.88,
+    "speech": 1.78,
+    "tts": 4.44
+   },
+   "audio": "ready",
+   "problem_audio": [
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready"
+   ]
+  },
+  {
+   "pass": "warm",
+   "page": "kice_2024_2_middle_math_p02",
+   "job": "f1bfaf920a41ba7497ea94f9",
+   "status": "done",
+   "error": null,
+   "problems": 9,
+   "first_audio_s": null,
+   "done_s": 40.29,
+   "running_s": null,
+   "stages_s": {
+    "ocr": 29.7,
+    "speech": 1.46,
+    "tts": 3.74
+   },
+   "audio": "ready",
+   "problem_audio": [
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready"
+   ]
+  },
+  {
+   "pass": "warm",
+   "page": "kice_2025_1_high_math_p01",
+   "job": "aaf80343684abca9e261d678",
+   "status": "done",
+   "error": null,
+   "problems": 10,
+   "first_audio_s": null,
+   "done_s": 365.99,
+   "running_s": null,
+   "stages_s": {
+    "ocr": 137.78,
+    "speech": 1.91,
+    "tts": 216.4
+   },
+   "audio": "ready",
+   "problem_audio": [
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready"
+   ]
+  },
+  {
+   "pass": "warm",
+   "page": "kice_2025_1_high_math_p02",
+   "job": "15298a01ca2646e06312bc5c",
+   "status": "done",
+   "error": null,
+   "problems": 10,
+   "first_audio_s": null,
+   "done_s": 43.29,
+   "running_s": null,
+   "stages_s": {
+    "ocr": 31.37,
+    "speech": 1.64,
+    "tts": 3.75
+   },
+   "audio": "ready",
+   "problem_audio": [
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready"
+   ]
+  },
+  {
+   "pass": "warm",
+   "page": "kice_2025_2_middle_math_p01",
+   "job": "d9a1a8fab2f95b0699489340",
+   "status": "done",
+   "error": null,
+   "problems": 10,
+   "first_audio_s": null,
+   "done_s": 49.52,
+   "running_s": null,
+   "stages_s": {
+    "ocr": 38.92,
+    "speech": 1.75,
+    "tts": 3.56
+   },
+   "audio": "ready",
+   "problem_audio": [
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready"
+   ]
+  },
+  {
+   "pass": "warm",
+   "page": "kice_2025_2_middle_math_p02",
+   "job": "226361e3689d5fcb116342b7",
+   "status": "done",
+   "error": null,
+   "problems": 10,
+   "first_audio_s": null,
+   "done_s": 42.28,
+   "running_s": null,
+   "stages_s": {
+    "ocr": 30.58,
+    "speech": 1.62,
+    "tts": 4.18
+   },
+   "audio": "ready",
+   "problem_audio": [
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready"
+   ]
+  },
+  {
+   "pass": "warm",
+   "page": "kice_2026_1_middle_math_p01",
+   "job": "6216c8c059103c2b55244a4d",
+   "status": "done",
+   "error": null,
+   "problems": 10,
+   "first_audio_s": null,
+   "done_s": 42.62,
+   "running_s": null,
+   "stages_s": {
+    "ocr": 30.07,
+    "speech": 1.63,
+    "tts": 3.59
+   },
+   "audio": "ready",
+   "problem_audio": [
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready"
+   ]
+  },
+  {
+   "pass": "warm",
+   "page": "kice_2026_1_middle_math_p02",
+   "job": "84cda3cee618640c0358c2e4",
+   "status": "done",
+   "error": null,
+   "problems": 10,
+   "first_audio_s": null,
+   "done_s": 43.17,
+   "running_s": null,
+   "stages_s": {
+    "ocr": 31.85,
+    "speech": 1.63,
+    "tts": 4.16
+   },
+   "audio": "ready",
+   "problem_audio": [
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready"
+   ]
+  },
+  {
+   "pass": "warm",
+   "page": "kice_2026_2_high_math_p01",
+   "job": "ff706cf03b1968cd20f78462",
+   "status": "done",
+   "error": null,
+   "problems": 11,
+   "first_audio_s": null,
+   "done_s": 41.66,
+   "running_s": null,
+   "stages_s": {
+    "ocr": 30.45,
+    "speech": 1.74,
+    "tts": 4.35
+   },
+   "audio": "ready",
+   "problem_audio": [
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready"
+   ]
+  },
+  {
+   "pass": "warm",
+   "page": "kice_2026_2_high_math_p02",
+   "job": "78f7ba18dbb05f1dbd78a1c6",
+   "status": "done",
+   "error": null,
+   "problems": 9,
+   "first_audio_s": null,
+   "done_s": 39.05,
+   "running_s": null,
+   "stages_s": {
+    "ocr": 29.46,
+    "speech": 1.42,
+    "tts": 3.32
+   },
+   "audio": "ready",
+   "problem_audio": [
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready"
+   ]
+  },
+  {
+   "pass": "warm",
+   "page": "kice_2026_2_middle_math_p01",
+   "job": "5741ad018076e51beb10b538",
+   "status": "done",
+   "error": null,
+   "problems": 11,
+   "first_audio_s": null,
+   "done_s": 43.73,
+   "running_s": null,
+   "stages_s": {
+    "ocr": 32.2,
+    "speech": 1.6,
+    "tts": 3.36
+   },
+   "audio": "ready",
+   "problem_audio": [
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready"
+   ]
+  },
+  {
+   "pass": "warm",
+   "page": "kice_2026_2_middle_math_p02",
+   "job": "b2be83e72d21b7d3f9bee2b1",
+   "status": "done",
+   "error": null,
+   "problems": 9,
+   "first_audio_s": null,
+   "done_s": 36.38,
+   "running_s": null,
+   "stages_s": {
+    "ocr": 26.69,
+    "speech": 1.49,
+    "tts": 3.24
+   },
+   "audio": "ready",
+   "problem_audio": [
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready"
+   ]
+  },
+  {
+   "pass": "warm",
+   "page": "textbook_202237_p12",
+   "job": "586542a065257c44e8c9a6e8",
+   "status": "done",
+   "error": null,
+   "problems": 5,
+   "first_audio_s": null,
+   "done_s": 31.8,
+   "running_s": null,
+   "stages_s": {
+    "ocr": 23.61,
+    "speech": 0.93,
+    "tts": 2.79
+   },
+   "audio": "ready",
+   "problem_audio": [
+    "ready",
+    "ready",
+    "ready",
+    "ready",
+    "ready"
+   ]
+  },
+  {
+   "pass": "warm",
+   "page": "textbook_202237_p13",
+   "job": "8f1f1e39b347fe346257ae6f",
+   "status": "done",
+   "error": null,
+   "problems": 1,
+   "first_audio_s": null,
+   "done_s": 17.28,
+   "running_s": null,
+   "stages_s": {
+    "ocr": 11.0,
+    "speech": 0.39,
+    "tts": 0.84
+   },
+   "audio": "ready",
+   "problem_audio": []
+  },
+  {
+   "pass": "warm",
+   "page": "textbook_202237_p14",
+   "job": "4b8272ef2a6fa9e3d0c632bc",
+   "status": "done",
+   "error": null,
+   "problems": 1,
+   "first_audio_s": null,
+   "done_s": 27.48,
+   "running_s": null,
+   "stages_s": {
+    "ocr": 20.76,
+    "speech": 0.59,
+    "tts": 1.23
+   },
+   "audio": "ready",
+   "problem_audio": []
+  },
+  {
+   "pass": "warm",
+   "page": "textbook_202237_p15",
+   "job": "b9a363a6d20191d3e217feef",
+   "status": "done",
+   "error": null,
+   "problems": 2,
+   "first_audio_s": null,
+   "done_s": 30.61,
+   "running_s": null,
+   "stages_s": {
+    "ocr": 24.45,
+    "speech": 0.56,
+    "tts": 1.4
+   },
+   "audio": "ready",
+   "problem_audio": [
+    "ready",
+    "ready"
+   ]
+  },
+  {
+   "pass": "warm",
+   "page": "textbook_202237_p16",
+   "job": "2ba10b10a51951aa345599f2",
+   "status": "done",
+   "error": null,
+   "problems": 3,
+   "first_audio_s": null,
+   "done_s": 28.69,
+   "running_s": null,
+   "stages_s": {
+    "ocr": 21.59,
+    "speech": 0.58,
+    "tts": 1.59
+   },
+   "audio": "ready",
+   "problem_audio": [
+    "ready",
+    "ready",
+    "ready"
+   ]
+  },
+  {
+   "pass": "warm",
+   "page": "textbook_202237_p17",
+   "job": "d7f71a720ddba12b218fee7e",
+   "status": "done",
+   "error": null,
+   "problems": 2,
+   "first_audio_s": null,
+   "done_s": 34.66,
+   "running_s": null,
+   "stages_s": {
+    "ocr": 27.97,
+    "speech": 0.77,
+    "tts": 1.24
+   },
+   "audio": "ready",
+   "problem_audio": [
+    "ready",
+    "ready"
+   ]
+  },
+  {
+   "pass": "warm",
+   "page": "textbook_202237_p18",
+   "job": "3a56ae93f4b0d3aeabb84ece",
+   "status": "done",
+   "error": null,
+   "problems": 3,
+   "first_audio_s": null,
+   "done_s": 29.29,
+   "running_s": null,
+   "stages_s": {
+    "ocr": 22.91,
+    "speech": 0.59,
+    "tts": 1.14
+   },
+   "audio": "ready",
+   "problem_audio": [
+    "ready",
+    "ready",
+    "ready"
+   ]
+  },
+  {
+   "pass": "warm",
+   "page": "textbook_202237_p19",
+   "job": "bf6e59adcf5fd210daeef06d",
+   "status": "done",
+   "error": null,
+   "problems": 1,
+   "first_audio_s": null,
+   "done_s": 28.39,
+   "running_s": null,
+   "stages_s": {
+    "ocr": 22.21,
+    "speech": 0.64,
+    "tts": 1.26
+   },
+   "audio": "ready",
+   "problem_audio": []
+  },
+  {
+   "pass": "warm",
+   "page": "textbook_202237_p20",
+   "job": "0465fb6b2ee6ae24819c80cb",
+   "status": "done",
+   "error": null,
+   "problems": 3,
+   "first_audio_s": null,
+   "done_s": 28.48,
+   "running_s": null,
+   "stages_s": {
+    "ocr": 22.65,
+    "speech": 0.64,
+    "tts": 1.11
+   },
+   "audio": "ready",
+   "problem_audio": [
+    "ready",
+    "ready",
+    "ready"
+   ]
+  }
+ ]
+}

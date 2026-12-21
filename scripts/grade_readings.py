@@ -99,14 +99,11 @@ def grading_dir(a):
 
 
 def readings(run, stem, pipeline_route="modal-warm"):
-    """{route: [str, ...]} for one page, or None for a route with nothing to grade."""
     out = {}
     job = meter_run.run_dir(run) / pipeline_route / "jobs" / f"{stem}.json"
     out["pipeline"] = None
     if job.exists():
         stages = json.loads(job.read_text(encoding="utf-8")).get("stages") or {}
-        # A problem (or page) whose speech failed --strict gets no audio from the
-        # service, so the listener hears nothing of it: it is shown as not read.
         def heard(speech, label=""):
             speech = speech or {}
             text = (speech.get("text") or "").strip()
@@ -146,7 +143,7 @@ def grade(a):
             print(f"  {i:>2}/{len(todo)} {image.name}  already graded", flush=True)
             continue
         got = readings(a.run, image.stem, a.pipeline_route)
-        if got["pipeline"] is None:   # the pipeline's pass has not reached this page: nothing to compare
+        if got["pipeline"] is None:
             print(f"  {i:>2}/{len(todo)} {image.name}  skipped: no pipeline job saved", flush=True)
             continue
         key_map = labels(image.stem)
