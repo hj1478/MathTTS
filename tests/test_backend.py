@@ -8,7 +8,7 @@ import time
 
 import pytest
 
-from backend import job, limits, progress
+from backend import limits, progress
 
 PIL = pytest.importorskip("PIL.Image")
 
@@ -236,7 +236,6 @@ def api(monkeypatch):
     from backend import modal_app
     store = _FakeDict()
     monkeypatch.setattr(modal_app, "store", store)
-    monkeypatch.setattr(_FakeWorker, "real", modal_app.Worker, raising=False)
     monkeypatch.setattr(modal_app, "Worker", _FakeWorker)
     monkeypatch.setattr(_FakeWorker, "spawn_error", None)
     monkeypatch.setattr(_FakeWorker, "spawned", [])
@@ -562,127 +561,3 @@ def test_cleanup_reads_each_job_record_once_and_dates_folders_by_it(monkeypatch,
     assert sorted(p.name for p in tmp_path.iterdir()) == ["fresh", "new"]
     assert set(store.d) == {"job:new"}
     assert read.count("job:old") == 1 and read.count("job:new") == 1
-
-
-def _work(modal_app, monkeypatch, tmp_path, run_job):
-    import types
-
-    monkeypatch.setattr(job, "run_job", run_job)
-    monkeypatch.setattr(modal_app, "_job_dir", lambda job_id: tmp_path)
-    modal_app.store.d["job:abc123"] = {"status": "queued", "stage": None, "created": time.time()}
-    worker = types.SimpleNamespace(ocr=types.SimpleNamespace(alive=lambda: True, kill=lambda: None))
-    return _FakeWorker.real._get_user_cls()._run(worker, "abc123", b"image", ".png", False)
-
-
-def _poll_until(client, wanted, tries=500):
-    for _ in range(tries):
-        body = client.get("/jobs/abc123").json()
-        if wanted(body):
-            return body
-        time.sleep(0.01)
-    raise AssertionError(f"never seen: {body}")
-
-
-def _texts(on_output, on_stage, problems=0):
-    speech = {"text": "가", "ssml": "<speak/>", "strict_ok": True, "summary": []}
-    stages = {"ocr": {"text": "가"}, "normalized": {"text": "가"}, "math_spans": []}
-    if problems:
-        stages["problems"] = [{"label": str(n), "speech": speech} for n in range(1, problems + 1)]
-    stages["speech"] = {**speech, "ssml": None} if problems else speech
-    for key, value in stages.items():
-        on_output(key, value)
-    on_stage("tts")
-    return stages
-
-
-def _two_problems(workdir, on_stage, on_output, on_audio, between=lambda: None, second="ready"):
-    stages = _texts(on_output, on_stage, problems=2)
-    (workdir / job.problem_audio_name(1)).write_bytes(b"one")
-    on_audio(1, "ready")
-    between()
-    (workdir / job.problem_audio_name(2)).write_bytes(b"two")
-    on_audio(2, second)
-    made = {"status": "ready", "message": "m", "_detail": ""}
-    if second == "ready":
-        (workdir / job.AUDIO_NAME).write_bytes(b"onetwo")
-    return {"stages": stages, "timings_s": {"tts": 0.1},
-            "audio": {**made, "status": second, "problems": [dict(made), {**made, "status": second}]}}
-
-
-def test_a_problems_audio_can_be_played_while_the_next_one_is_still_being_made(api, monkeypatch, tmp_path):
-    client, store, modal_app = api
-    puts, while_running = [], {}
-    put = store.put.f
-    store.put = _Aio(lambda k, v, **kw: (puts.append((k, [e and e["status"] for e in v.get("audio_so_far") or []])),
-                                         put(k, v, **kw))[1])
-
-    def between():
-        body = _poll_until(client, lambda body: body.get("audio_so_far"))
-        while_running.update(body=body, mp3=client.get(body["audio_so_far"][0]["url"]).content,
-                             second=client.get("/audio/abc123/2").status_code)
-
-    def run_job(image, workdir, device, ocr, on_stage, on_output, photo, on_audio):
-        return _two_problems(workdir, on_stage, on_output, on_audio, between)
-    assert _work(modal_app, monkeypatch, tmp_path, run_job) is True
-    body = while_running["body"]
-    assert body["status"] == "running" and body["stage"] == "tts" and "audio" not in body
-    assert body["audio_so_far"] == [
-        {"status": "ready", "message": job.AUDIO_MESSAGES["ready"], "url": "http://testserver/audio/abc123/1"}, None]
-    assert while_running["mp3"] == b"one" and while_running["second"] == 404
-    done = client.get("/jobs/abc123").json()
-    assert done["status"] == "done" and "audio_so_far" not in done
-    assert done["audio"]["problems"][0]["url"] == body["audio_so_far"][0]["url"]
-    assert client.get(done["audio"]["problems"][1]["url"]).content == b"two"
-    assert client.get(done["audio"]["url"]).content == b"onetwo"
-    assert "audio_so_far" not in store.d["job:abc123"]
-    stored = [k for k, _ in puts if k.startswith("audio:")]
-    assert stored == ["audio:abc123:1", "audio:abc123:2", "audio:abc123"]
-    assert puts.index(("audio:abc123:1", [])) < puts.index(("job:abc123", ["ready", None]))
-
-
-def test_a_problem_without_audio_is_told_with_its_reason_and_no_url(api, monkeypatch, tmp_path):
-    client, store, modal_app = api
-    seen = {}
-
-    def run_job(image, workdir, device, ocr, on_stage, on_output, photo, on_audio):
-        def finished():
-            seen["body"] = _poll_until(client, lambda body: None not in (body.get("audio_so_far") or [None]))
-        on_audio_then_look = lambda n, status: (on_audio(n, status), finished() if n == 2 else None)
-        return _two_problems(workdir, on_stage, on_output, on_audio_then_look, second="skipped")
-    assert _work(modal_app, monkeypatch, tmp_path, run_job) is True
-    assert seen["body"]["audio_so_far"][1] == {
-        "status": "skipped", "url": None, "message": job.AUDIO_MESSAGES["skipped"]}
-    assert "audio:abc123:2" not in store.d and "audio:abc123" not in store.d
-    assert client.get("/jobs/abc123").json()["audio"]["problems"][1]["url"] is None
-
-
-def test_audio_that_cannot_be_stored_fails_the_job_instead_of_leaving_it_running(api, monkeypatch, tmp_path):
-    client, store, modal_app = api
-    put = store.put.f
-
-    def broken(k, v, **kw):
-        if k == "audio:abc123:2":
-            raise RuntimeError("Dict unavailable")
-        return put(k, v, **kw)
-    store.put = _Aio(broken)
-
-    def run_job(image, workdir, device, ocr, on_stage, on_output, photo, on_audio):
-        return _two_problems(workdir, on_stage, on_output, on_audio)
-    assert _work(modal_app, monkeypatch, tmp_path, run_job) is False
-    body = client.get("/jobs/abc123").json()
-    assert body["status"] == "failed" and body["error"]["code"] == "internal_error"
-    assert "audio_so_far" not in body and "audio" not in body
-
-
-def test_a_page_read_as_one_piece_has_no_audio_so_far(api, monkeypatch, tmp_path):
-    client, store, modal_app = api
-    seen = {}
-
-    def run_job(image, workdir, device, ocr, on_stage, on_output, photo, on_audio):
-        stages = _texts(on_output, on_stage)
-        seen["body"] = _poll_until(client, lambda body: body.get("stage") == "tts")
-        (workdir / job.AUDIO_NAME).write_bytes(b"page")
-        return {"stages": stages, "timings_s": {}, "audio": {"status": "ready", "message": "m", "_detail": ""}}
-    assert _work(modal_app, monkeypatch, tmp_path, run_job) is True
-    assert "audio_so_far" not in seen["body"]
-    assert client.get(client.get("/jobs/abc123").json()["audio"]["url"]).content == b"page"

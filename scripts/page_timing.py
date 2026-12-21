@@ -124,12 +124,9 @@ NOT_AZURES_WORK = ("quota_reached", "failed")
 WARM_PASSES = ("warm", "again")
 
 
-def first_audio_url(body):
-    audio = body.get("audio") or {}
-    for entry in audio.get("problems") or body.get("audio_so_far") or [audio]:
-        if not entry or not entry.get("status"):
-            return None
-        if entry["status"] == "ready":
+def first_audio_url(audio):
+    for entry in (audio or {}).get("problems") or [audio or {}]:
+        if entry.get("status") == "ready":
             return entry.get("url")
     return None
 
@@ -187,7 +184,7 @@ def read_job(http, base, row, elapsed, asleep, clock, sleep):
             row["running_s"] = now
         if final:
             row.update(done_s=now, asleep_s=asleep())
-        url = first_audio_url(body) if row["first_audio_s"] is None else None
+        url = first_audio_url(body.get("audio")) if row["first_audio_s"] is None else None
         if final or url:
             row["poll_gap_s"] = max(row["poll_gap_s"] or 0.0, gap)
         if url:
