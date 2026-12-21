@@ -38,7 +38,9 @@ NOTES = """\
   without audio. load is the part the worker spent loading models, starting its server and making its first OCR
   call. Every route is picked the same pages cold, and a page it has no warm page saved for is not sent; one
   that has a cold start for fewer of them than another is named under the table. Pages that found a warm
-  container are not counted.
+  container are not counted. A container restored from a memory snapshot cannot time its own restore: for it,
+  load is every second the cold start added. A cold start that loaded in full and made the snapshot is named
+  under the table and left out, unless the route has no restored one.
 - $ per page, warm: an estimate from list prices (scripts/meter_prices.json). The page's seconds on the route's
   hardware, the seconds it would wait there for Azure, Azure at the billable characters of the SSML it produced,
   and vendor tokens. No audio was made in these runs.
@@ -111,8 +113,18 @@ def page_cost(row, spec, prices, azure_s=lambda chars: 0.0):
             + tokens_cost(row.get("usage"), spec, prices))
 
 
-def cold_start_cost(row, spec, prices):
-    return ((row.get("load_s") or {}).get("total", 0) * per_second(spec, prices, ASSUMED_CORES)
+def made_its_snapshot(row):
+    made_in = (row.get("load_s") or {}).get("snapshot_made_in")
+    return made_in is not None and made_in == row.get("container")
+
+
+def load_seconds(row, warm):
+    load = row.get("load_s") or {}
+    return max(row["wall_s"] - warm["wall_s"], 0.0) if "snapshot_made_at" in load else load.get("total", 0)
+
+
+def cold_start_cost(row, spec, prices, load_s):
+    return (load_s * per_second(spec, prices, ASSUMED_CORES)
             + PRODUCTION_SCALEDOWN_S * per_second(spec, prices, IDLE_CORES)
             + tokens_cost(row.get("load_usage"), spec, prices))
 
@@ -168,8 +180,11 @@ def summarize(route, rows, baseline_rows, baseline_chars, prices, judged, only=N
     wanted = meant if wanted is None else set(wanted)
     read = {r["page"]: r for r in sent if r.get("ok")}
     warm = {page: r for page, r in read.items() if only is None or page in only}
-    cold = [r for r in rows if r["pass"] == "cold" and r.get("ok") and r.get("first_on_container")
-            and r["page"] in read]
+    started = [r for r in rows if r["pass"] == "cold" and r.get("ok") and r.get("first_on_container")
+               and r["page"] in read]
+    made = [r for r in started if made_its_snapshot(r)]
+    cold = [r for r in started if not made_its_snapshot(r)] or started
+    loads = [load_seconds(r, read[r["page"]]) for r in cold]
     exam_warm = [r for r in warm.values() if r["page"] in exam]
     beyond = {page for page, r in warm.items() if (r.get("azure_chars") or 0) > BEYOND_THE_LINE * fitted_up_to}
     done = {page: estimated_done(r, rest[page in exam], azure_s) for page, r in warm.items()
@@ -196,10 +211,13 @@ def summarize(route, rows, baseline_rows, baseline_chars, prices, judged, only=N
         "cold_pages": len(cold),
         "cold_read": sorted({r["page"] for r in cold}),
         "cold_adds_s": median([r["wall_s"] - read[r["page"]]["wall_s"] for r in cold]) if cold else None,
-        "cold_load_s": median([(r.get("load_s") or {}).get("total", 0) for r in cold]) if cold else None,
+        "cold_load_s": median(loads) if cold else None,
+        "made_snapshot": [r["wall_s"] - read[r["page"]]["wall_s"] for r in made],
+        "restored": len(started) - len(made),
         "warm_cost": (sum(page_cost(r, spec, prices, azure_s) for r in warm.values()) / len(warm)
                       if warm else None),
-        "cold_adds_cost": sum(cold_start_cost(r, spec, prices) for r in cold) / len(cold) if cold else None,
+        "cold_adds_cost": (sum(cold_start_cost(r, spec, prices, load) for r, load in zip(cold, loads)) / len(cold)
+                           if cold else None),
         "correct": judged and judged["counts"]["pipeline"].get("correct", 0),
         "problems": judged and judged["problems"],
         "judged_pages": judged and judged.get("pages"),
@@ -263,6 +281,11 @@ def under_the_table(summaries, never_read=(), no_count=()):
     lines += [f"- {s['route']} has no cold start for {', '.join(sorted(any_cold - set(s['cold_read'])))}, which "
               "another route in the table has: the cold start columns are not over the same pages"
               for s in summaries if any_cold - set(s["cold_read"])]
+    lines += [f"- {s['route']}: {len(s['made_snapshot'])} cold start(s) loaded in full and made the snapshot, adding "
+              f"{', '.join(f'{adds:.1f}' for adds in s['made_snapshot'])} s: "
+              + ("left out of the cold start columns, which are of restored containers" if s["restored"]
+                 else "no container was restored, so the cold start columns are of these")
+              for s in summaries if s["made_snapshot"]]
     lines += [f"- {route}: no count is shown, because {why}" for route, why in no_count]
     lines += [f"- {s['route']}: no done s (est.) for {', '.join(s['beyond_the_line'])}: "
               "more Azure characters than the line was fitted to" for s in summaries if s["beyond_the_line"]]

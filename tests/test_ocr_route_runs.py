@@ -16,8 +16,8 @@ from experiments.ocr_routes import routes, run, table, worker
 
 OCR_ENV = {"FLAGS_allocator_strategy": "naive_best_fit"}
 PRICES = {
-    "modal": {"gpu_per_second": {"T4": 0.000150, "L4": 0.000206}, "cpu_per_core_second": 0.0000131,
-              "memory_per_gib_second": 0.00000222},
+    "modal": {"gpu_per_second": {"T4": 0.000150, "L4": 0.000206, "A10": 0.000275},
+              "cpu_per_core_second": 0.0000131, "memory_per_gib_second": 0.00000222},
     "azure_tts": {"neural_per_1m_billable_chars": 15.0},
     "anthropic": {"claude-haiku-5-5": {"input_per_1m_tokens": 0.10, "output_per_1m_tokens": 0.50}},
     "openai": {"gpt-6-luna": {"input_per_1m_tokens": 0.10, "output_per_1m_tokens": 0.50}},
@@ -402,13 +402,16 @@ def test_a_snapshotted_route_puts_its_server_to_sleep_after_loading_and_wakes_it
     told = []
     route = _snapshotted("vllm-a10-snap", child, monkeypatch, told)
     loaded = dict(route.load_s)
+    monkeypatch.setenv("MODAL_TASK_ID", "ta-made")
     route.sleep(now=lambda: 1000.0)
     assert told == [("http://127.0.0.1:8118/sleep?level=1", 60)]
     assert child.made[0].calls[-1][0] == "run" and route.usable()
+    monkeypatch.setenv("MODAL_TASK_ID", "ta-restored")
     ticks = iter([0.0, 2.5])
     route.wake(clock=lambda: next(ticks), now=lambda: 1900.0)
     assert told[1:] == [("http://127.0.0.1:8118/wake_up", 120)]
-    assert route.load_s == {"snapshot_made_at": 1000, "snapshot_age": 900.0, "total": 2.5, "before_snapshot": loaded}
+    assert route.load_s == {"snapshot_made_at": 1000, "snapshot_made_in": "ta-made", "snapshot_age": 900.0,
+                            "total": 2.5, "before_snapshot": loaded}
     assert len(child.made) == 1 and child.made[0].calls[-1][0] == "run" and route.usable()
 
 
@@ -1575,7 +1578,7 @@ def test_a_page_also_pays_for_the_seconds_its_worker_would_wait_for_azure():
 def test_a_cold_start_adds_the_load_the_ninety_seconds_a_worker_idles_and_the_first_calls_tokens():
     row = _row("exam_p01", 9.0, name="cold", load_usage={"input_tokens": 1000, "output_tokens": 100})
     second = 4 * 0.00000222 + 4 * 0.0000131
-    assert table.cold_start_cost(row, routes.ROUTES["luna-cpu"], PRICES) == pytest.approx(
+    assert table.cold_start_cost(row, routes.ROUTES["luna-cpu"], PRICES, 40.0) == pytest.approx(
         40 * second + 90 * second + (1000 * 0.10 + 100 * 0.50) / 1e6)
 
 
@@ -1592,6 +1595,49 @@ def test_what_a_cold_start_adds_is_the_same_page_cold_minus_warm_and_does_not_de
         40 * (0.000206 + 16 * 0.00000222 + 0.0000131) + 90 * (0.000206 + 16 * 0.00000222 + 0.125 * 0.0000131))
     assert f"| 87.0 (40.0), 1 | ${s['warm_cost']:.4f} | ${s['cold_adds_cost']:.4f} |" in table.render([s])
     assert s["warm_cost"] != pytest.approx(s["cold_adds_cost"], abs=0.00005)
+
+
+def _from_a_snapshot(page, wall_s, container, **more):
+    return _row(page, 6.0, name="cold", wall_s=wall_s, container=container,
+                load_s={"snapshot_made_at": 1000, "snapshot_made_in": "ta-made", "snapshot_age": 600.0, "total": 0.1,
+                        "before_snapshot": {"total": 97.4}}, **more)
+
+
+def _snapshot_lines(summary):
+    return [line for line in table.under_the_table([summary]).splitlines() if "snapshot" in line]
+
+
+def test_a_container_restored_from_a_snapshot_counts_every_second_its_cold_start_added_as_load():
+    rows = [_row("exam_p01", 6.0), _row("exam_p02", 7.0),
+            _from_a_snapshot("exam_p01", 15.0, "ta-2"), _from_a_snapshot("exam_p02", 14.0, "ta-3")]
+    s = table.summarize("vllm-a10-snap", rows, BASELINE, BASELINE_CHARS, PRICES, None)
+    assert (s["cold_pages"], s["cold_adds_s"], s["cold_load_s"]) == (2, pytest.approx(5.0), pytest.approx(5.0))
+    second = 0.000275 + 16 * 0.00000222
+    assert s["cold_adds_cost"] == pytest.approx((7.0 + 5.0) / 2 * (second + 0.0000131)
+                                                + 90 * (second + 0.125 * 0.0000131))
+    assert (s["made_snapshot"], s["restored"]) == ([], 2)
+    assert _snapshot_lines(s) == []
+    faster_cold = [_row("exam_p01", 6.0), _from_a_snapshot("exam_p01", 7.5, "ta-2")]
+    assert table.summarize("vllm-a10-snap", faster_cold, BASELINE, BASELINE_CHARS, PRICES, None)["cold_load_s"] == 0.0
+
+
+def test_a_cold_start_that_made_the_snapshot_is_named_and_left_out_of_what_a_restore_adds():
+    warm = [_row("exam_p01", 6.0), _row("exam_p02", 7.0)]
+    made, restored = _from_a_snapshot("exam_p02", 114.0, "ta-made"), _from_a_snapshot("exam_p01", 15.0, "ta-2")
+    s = table.summarize("vllm-a10-snap", warm + [made, restored], BASELINE, BASELINE_CHARS, PRICES, None)
+    assert (s["cold_pages"], s["cold_read"], s["cold_adds_s"]) == (1, ["exam_p01"], pytest.approx(7.0))
+    assert (s["made_snapshot"], s["restored"]) == ([pytest.approx(105.0)], 1)
+    assert _snapshot_lines(s) == [
+        "- vllm-a10-snap: 1 cold start(s) loaded in full and made the snapshot, adding 105.0 s: "
+        "left out of the cold start columns, which are of restored containers"]
+    alone = table.summarize("vllm-a10-snap", warm + [made], BASELINE, BASELINE_CHARS, PRICES, None)
+    assert (alone["cold_pages"], alone["cold_adds_s"], alone["cold_load_s"]) == (
+        1, pytest.approx(105.0), pytest.approx(105.0))
+    assert _snapshot_lines(alone) == [
+        "- vllm-a10-snap: 1 cold start(s) loaded in full and made the snapshot, adding 105.0 s: "
+        "no container was restored, so the cold start columns are of these"]
+    unknown = {**restored, "container": None, "load_s": {**restored["load_s"], "snapshot_made_in": None}}
+    assert table.summarize("vllm-a10-snap", warm + [unknown], BASELINE, BASELINE_CHARS, PRICES, None)["restored"] == 1
 
 
 def _cold_lines(reads):

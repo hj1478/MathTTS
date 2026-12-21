@@ -59,9 +59,11 @@ modal app stop mathtts-ocr-routes --yes
   with its layout models on the GPU, are both inside the snapshot. The first container after a deploy loads
   in full, as `vllm-a10` does, and Modal takes the snapshot when its server has gone to sleep; a later
   container is restored from it. A row's `load_s` says which snapshot its container came from
-  (`snapshot_made_at`, the second the server went to sleep), how old that snapshot was (`snapshot_age`) and
-  how long waking the server took (`total`); the load that went into the snapshot is under
-  `before_snapshot`.
+  (`snapshot_made_at`, the second the server went to sleep, and `snapshot_made_in`, the container that made
+  it), how old that snapshot was (`snapshot_age`) and how long waking the server took (`total`); the load
+  that went into the snapshot is under `before_snapshot`. A restored container cannot time its own restore,
+  so the table takes every second its cold start added as load. A cold start that made the snapshot loaded
+  in full: the table names it under itself and leaves it out of the cold start columns.
 - `run` reads the pages in `heldout/pages` (`--pages` for another folder). Per route it writes
   `work/metering/RUN/ROUTE/jobs/<page>.json`, which is what the judge reads, and `timing.json`, both after
   every page. A page a route could not read is saved as nothing read, so the judge counts its problems against

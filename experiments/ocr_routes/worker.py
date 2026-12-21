@@ -87,7 +87,7 @@ class Route:
     def __init__(self, name, kind, gpu=None, vendor=None, model=None, snapshot=None, **_):
         self.name, self.kind, self.vendor, self.model, self.snapshot = name, kind, vendor, model, snapshot
         self.device = "gpu" if gpu else "cpu"
-        self.server = self.usage = self.ocr = self.load_usage = self.asleep_at = None
+        self.server = self.usage = self.ocr = self.load_usage = self.asleep_at = self.asleep_in = None
         self.load_s = {}
         self.pages = 0
 
@@ -117,14 +117,14 @@ class Route:
 
     def sleep(self, now=time.time):
         tell(f"http://127.0.0.1:{SERVER_PORT}/sleep?level=1", SLEEP_S)
-        self.asleep_at = now()
+        self.asleep_at, self.asleep_in = now(), os.environ.get("MODAL_TASK_ID")
 
     def wake(self, clock=time.monotonic, now=time.time):
         started = clock()
         age = round(now() - self.asleep_at, 1)
         tell(f"http://127.0.0.1:{SERVER_PORT}/wake_up", WAKE_S)
-        self.load_s = {"snapshot_made_at": round(self.asleep_at), "snapshot_age": age,
-                       "total": round(clock() - started, 1), "before_snapshot": self.load_s}
+        self.load_s = {"snapshot_made_at": round(self.asleep_at), "snapshot_made_in": self.asleep_in,
+                       "snapshot_age": age, "total": round(clock() - started, 1), "before_snapshot": self.load_s}
 
     def _ocr(self, image, out_dir, device, photo=False):
         return self.ocr.run(image, out_dir, timeout=OCR_CUTOFF_S, photo=photo)
