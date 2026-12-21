@@ -71,18 +71,20 @@ def options_for(route):
         options["cpu"] = spec["cores"]
     if spec.get("vendor"):
         options["secrets"] = [modal.Secret.from_name(f"mathtts-ocr-{spec['vendor']}")]
+    if spec.get("snapshot"):
+        options.update(enable_memory_snapshot=True, experimental_options={"enable_gpu_snapshot": True})
     return options
 
 
-class _Route:
-    route = None
+def _loaded(route):
+    from experiments.ocr_routes.worker import Route
+    worker = Route(route, **ROUTES[route])
+    worker.load(REPO / WARMUP_IMAGE, OCR_ENV, LOAD_S, FIRST_CALL_S)
+    return worker
 
-    @modal.enter()
-    def load(self):
-        from experiments.ocr_routes.worker import Route
-        self.worker = Route(self.route, **ROUTES[self.route])
-        self.worker.load(REPO / WARMUP_IMAGE, OCR_ENV, LOAD_S, FIRST_CALL_S)
-        print(f"[{self.route}] ready: {self.worker.load_s}", flush=True)
+
+class _Served:
+    route = None
 
     @modal.exit()
     def unload(self):
@@ -95,6 +97,26 @@ class _Route:
         finally:
             if not self.worker.usable():
                 _retire_container()
+
+
+class _Route(_Served):
+    @modal.enter()
+    def load(self):
+        self.worker = _loaded(self.route)
+        print(f"[{self.route}] ready: {self.worker.load_s}", flush=True)
+
+
+class _SnapshotRoute(_Served):
+    @modal.enter(snap=True)
+    def load_and_sleep(self):
+        self.worker = _loaded(self.route)
+        self.worker.sleep()
+        print(f"[{self.route}] asleep for its snapshot: {self.worker.load_s}", flush=True)
+
+    @modal.enter(snap=False)
+    def wake(self):
+        self.worker.wake()
+        print(f"[{self.route}] ready: {self.worker.load_s}", flush=True)
 
 
 def _deploy(route, cls):
@@ -117,6 +139,14 @@ class VllmA10(_Route):
     route = "vllm-a10"
 
 
+class VllmA10Snap(_SnapshotRoute):
+    route = "vllm-a10-snap"
+
+
+class VllmA10SnapServer(_SnapshotRoute):
+    route = "vllm-a10-snapsrv"
+
+
 class HaikuCpu(_Route):
     route = "haiku-cpu"
 
@@ -133,6 +163,8 @@ NativeT4 = _deploy("native-t4", NativeT4)
 VllmT4 = _deploy("vllm-t4", VllmT4)
 VllmL4 = _deploy("vllm-l4", VllmL4)
 VllmA10 = _deploy("vllm-a10", VllmA10)
+VllmA10Snap = _deploy("vllm-a10-snap", VllmA10Snap)
+VllmA10SnapServer = _deploy("vllm-a10-snapsrv", VllmA10SnapServer)
 HaikuCpu = _deploy("haiku-cpu", HaikuCpu)
 HaikuT4 = _deploy("haiku-t4", HaikuT4)
 LunaCpu = _deploy("luna-cpu", LunaCpu)

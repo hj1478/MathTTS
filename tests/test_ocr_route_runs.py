@@ -1,9 +1,11 @@
 import json
 import os
+import socket
 import sys
 import threading
 import time
 import types
+import urllib.error
 from concurrent.futures import wait
 from pathlib import Path
 
@@ -314,6 +316,112 @@ def test_closing_a_route_stops_its_ocr_child_and_its_server(child, monkeypatch):
     assert stopped == [(4242, worker.signal.SIGTERM), ("waited", 10)]
 
 
+def test_a_server_that_will_be_snapshotted_is_started_so_that_it_can_be_put_to_sleep(tmp_path, monkeypatch):
+    monkeypatch.setattr(worker, "SERVER_SETTINGS", tmp_path / "ocr-server.yaml")
+    monkeypatch.setenv("KEPT_FROM_THE_CONTAINER", "yes")
+    started = []
+    worker.start_server(sleeps=True, popen=lambda argv, **options: started.append((argv, options)))
+    argv, options = started[0]
+    assert argv[:9] == ["/opt/vllm/bin/paddlex_genai_server", "--model_name", "PaddleOCR-VL-1.8-0.9B",
+                        "--backend", "vllm", "--host", "127.0.0.1", "--port", "8118"]
+    assert argv[9:] == ["--backend_config", str(tmp_path / "ocr-server.yaml")]
+    assert (tmp_path / "ocr-server.yaml").read_text(encoding="utf-8") == "enable-sleep-mode: true\n"
+    assert options["start_new_session"] is True
+    assert options["env"]["VLLM_SERVER_DEV_MODE"] == "1" and options["env"]["TORCHINDUCTOR_COMPILE_THREADS"] == "1"
+    assert options["env"]["KEPT_FROM_THE_CONTAINER"] == "yes"
+
+
+def test_the_server_is_told_by_a_post_and_a_refusal_is_an_error():
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+    asked = []
+
+    class Told(BaseHTTPRequestHandler):
+        def do_POST(self):
+            asked.append((self.command, self.path, self.headers.get("Content-Length")))
+            self.send_response(200 if self.path.startswith("/sleep") else 404)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+
+        def log_message(self, *args):
+            pass
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Told)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        base = f"http://127.0.0.1:{server.server_address[1]}"
+        assert worker.tell(f"{base}/sleep?level=1", 5) == 200
+        with pytest.raises(urllib.error.HTTPError):
+            worker.tell(f"{base}/wake_up", 5)
+    finally:
+        server.shutdown()
+    assert asked == [("POST", "/sleep?level=1", "0"), ("POST", "/wake_up", "0")]
+
+
+def test_a_server_that_does_not_answer_is_not_waited_for_longer_than_asked():
+    listening = socket.socket()
+    listening.bind(("127.0.0.1", 0))
+    listening.listen(1)
+    began = time.monotonic()
+    try:
+        with pytest.raises((TimeoutError, urllib.error.URLError)):
+            worker.tell(f"http://127.0.0.1:{listening.getsockname()[1]}/sleep?level=1", 0.3)
+    finally:
+        listening.close()
+    assert time.monotonic() - began < 5
+
+
+def _snapshotted(name, child, monkeypatch, told):
+    started = []
+    monkeypatch.setattr(worker, "start_server", lambda sleeps=False: started.append(sleeps) or _Server())
+    monkeypatch.setattr(worker, "wait_until_ready", lambda *a: None)
+    monkeypatch.setattr(worker, "tell", lambda url, timeout: told.append((url, timeout)))
+    route = _loaded(name, monkeypatch)
+    assert started == [True]
+    return route
+
+
+def test_a_snapshotted_route_puts_its_server_to_sleep_after_loading_and_wakes_it_after_the_restore(
+        child, monkeypatch):
+    told = []
+    route = _snapshotted("vllm-a10-snap", child, monkeypatch, told)
+    loaded = dict(route.load_s)
+    route.sleep(now=lambda: 1000.0)
+    assert told == [("http://127.0.0.1:8118/sleep?level=1", 60)]
+    assert child.made[0].calls[-1][0] == "run" and route.usable()
+    ticks = iter([0.0, 2.5, 2.6])
+    route.wake(clock=lambda: next(ticks), now=lambda: 1900.0)
+    assert told[1:] == [("http://127.0.0.1:8118/wake_up", 120)]
+    assert route.load_s == {"snapshot_made_at": 1000, "snapshot_age": 900.0, "wake": 2.5, "total": 2.6,
+                            "before_snapshot": loaded}
+    assert len(child.made) == 1 and route.usable()
+
+
+def test_a_route_whose_snapshot_holds_only_the_server_loads_its_ocr_child_again_after_the_restore(
+        child, monkeypatch):
+    told = []
+    route = _snapshotted("vllm-a10-snapsrv", child, monkeypatch, told)
+    first = child.made[0]
+    route.sleep(now=lambda: 1000.0)
+    assert first.calls[-1] == ("close",) and told == [("http://127.0.0.1:8118/sleep?level=1", 60)]
+    assert not route.usable()
+    ticks = iter([0.0, 2.0, 11.0, 11.5])
+    route.wake(clock=lambda: next(ticks), now=lambda: 1003.0)
+    second = child.made[1]
+    assert second is not first and second.env == first.env and second.device == "gpu"
+    assert second.calls == [("start", 240)]
+    assert {k: v for k, v in route.load_s.items() if k != "before_snapshot"} == {
+        "snapshot_made_at": 1000, "snapshot_age": 3.0, "wake": 2.0, "models": 11.0, "total": 11.5}
+    assert route.usable()
+
+
+def test_a_route_that_is_not_snapshotted_starts_its_server_as_before(child, monkeypatch):
+    started = []
+    monkeypatch.setattr(worker, "start_server", lambda *a, **k: started.append((a, k)) or _Server())
+    monkeypatch.setattr(worker, "wait_until_ready", lambda *a: None)
+    _loaded("vllm-a10", monkeypatch)
+    assert started == [((), {})]
+
+
 def test_cpu_seconds_adds_every_process_and_the_children_it_has_waited_for(tmp_path):
     for pid, name, times in ((1, "python", "100 20 30 4"), (77, "vllm (api) 1", "50 10 7 3"), ("self", "python", "100 20 30 4")):
         (tmp_path / str(pid)).mkdir()
@@ -342,6 +450,7 @@ def test_each_route_runs_on_the_hardware_its_name_says(monkeypatch):
     seen = {name: app.options_for(name) for name in routes.ROUTES}
     assert {name: o.get("gpu") for name, o in seen.items()} == {
         "native-t4": "T4", "vllm-t4": "T4", "vllm-l4": "L4", "vllm-a10": "A10",
+        "vllm-a10-snap": "A10", "vllm-a10-snapsrv": "A10",
         "haiku-cpu": None, "haiku-t4": "T4", "luna-cpu": None}
     assert seen["haiku-cpu"]["cpu"] == 4 and seen["haiku-cpu"]["memory"] == 4096
     assert seen["native-t4"]["memory"] == 16384 and "cpu" not in seen["native-t4"]
@@ -354,6 +463,95 @@ def test_each_route_runs_on_the_hardware_its_name_says(monkeypatch):
     assert all(worker.OCR_CUTOFF_S + worker.VENDOR_CALLS_S < o["timeout"] for o in seen.values())
     assert {type(getattr(app, routes.ROUTES[name]["cls"])).__name__ == "Cls" for name in routes.ASKED_FOR} == {True}
     assert isinstance(app.VllmT4, type)
+
+
+def test_only_the_snapshot_routes_ask_modal_for_a_snapshot_and_they_load_before_it_and_wake_after(monkeypatch):
+    pytest.importorskip("modal")
+    from modal._partial_function import _find_partial_methods_for_user_cls as hooks_of
+    from modal._partial_function import _PartialFunctionFlags as hook
+    monkeypatch.delenv("MATHTTS_OCR_ROUTES", raising=False)
+    from experiments.ocr_routes import app
+    seen = {name: app.options_for(name) for name in routes.ROUTES}
+    snapshotted = {name for name, o in seen.items() if o.get("enable_memory_snapshot")}
+    assert snapshotted == {"vllm-a10-snap", "vllm-a10-snapsrv"}
+    assert all(seen[name]["experimental_options"] == {"enable_gpu_snapshot": True} for name in snapshotted)
+    assert all("experimental_options" not in seen[name] for name in set(seen) - snapshotted)
+    assert {name: spec.get("snapshot") for name, spec in routes.ROUTES.items() if spec.get("snapshot")} == {
+        "vllm-a10-snap": "all", "vllm-a10-snapsrv": "server"}
+    assert all(seen[name]["memory"] == seen["vllm-a10"]["memory"] for name in snapshotted)
+    assert all(seen[name]["startup_timeout"] == seen["vllm-a10"]["startup_timeout"] for name in snapshotted)
+    assert {name: getattr(app, routes.ROUTES[name]["cls"]).route for name in snapshotted} == {
+        name: name for name in snapshotted}
+    for snapshot_route in (app.VllmA10Snap, app.VllmA10SnapServer):
+        assert sorted(hooks_of(snapshot_route, hook.ENTER_PRE_SNAPSHOT)) == ["load_and_sleep"]
+        assert sorted(hooks_of(snapshot_route, hook.ENTER_POST_SNAPSHOT)) == ["wake"]
+        assert sorted(hooks_of(snapshot_route, hook.EXIT)) == ["unload"]
+    assert sorted(hooks_of(app._Route, hook.ENTER_PRE_SNAPSHOT)) == []
+    assert sorted(hooks_of(app._Route, hook.ENTER_POST_SNAPSHOT)) == ["load"]
+    assert sorted(hooks_of(app._Route, hook.EXIT)) == ["unload"]
+
+
+def test_the_hooks_of_a_snapshot_route_load_then_sleep_and_later_wake(monkeypatch):
+    pytest.importorskip("modal")
+    from modal._partial_function import _find_partial_methods_for_user_cls as hooks_of
+    from modal._partial_function import _PartialFunctionFlags as hook
+    from experiments.ocr_routes import app
+    done = []
+
+    class Worker:
+        load_s = {"total": 1.0}
+
+        def sleep(self):
+            done.append("sleep")
+
+        def wake(self):
+            done.append("wake")
+
+    monkeypatch.setattr(app, "_loaded", lambda route: done.append(("loaded", route)) or Worker())
+    one = types.SimpleNamespace(route="vllm-a10-snap")
+    hooks_of(app._SnapshotRoute, hook.ENTER_PRE_SNAPSHOT)["load_and_sleep"].raw_f(one)
+    assert done == [("loaded", "vllm-a10-snap"), "sleep"] and isinstance(one.worker, Worker)
+    hooks_of(app._SnapshotRoute, hook.ENTER_POST_SNAPSHOT)["wake"].raw_f(one)
+    assert done[2:] == ["wake"]
+    other = types.SimpleNamespace(route="vllm-a10")
+    hooks_of(app._Route, hook.ENTER_POST_SNAPSHOT)["load"].raw_f(other)
+    assert done[3:] == [("loaded", "vllm-a10")] and isinstance(other.worker, Worker)
+
+
+def test_a_container_loads_its_route_with_the_warm_up_page_and_the_limits_of_the_app(monkeypatch):
+    pytest.importorskip("modal")
+    from experiments.ocr_routes import app
+    made = []
+
+    class Route:
+        def __init__(self, name, **spec):
+            made.append((name, spec))
+
+        def load(self, *given):
+            made.append(given)
+
+    monkeypatch.setattr(worker, "Route", Route)
+    assert isinstance(app._loaded("vllm-a10-snapsrv"), Route)
+    assert made == [("vllm-a10-snapsrv", routes.ROUTES["vllm-a10-snapsrv"]),
+                    (app.REPO / app.WARMUP_IMAGE, app.OCR_ENV, app.LOAD_S, app.FIRST_CALL_S)]
+
+
+def test_a_route_named_at_deploy_is_the_only_one_deployed():
+    pytest.importorskip("modal")
+    import subprocess
+    from experiments.ocr_routes import routes
+    code = ("import importlib, os\n"
+            "from experiments.ocr_routes import app, routes\n"
+            "for name in routes.ROUTES:\n"
+            "    os.environ['MATHTTS_OCR_ROUTES'] = name\n"
+            "    importlib.reload(app)\n"
+            "    print(name, [n for n, spec in routes.ROUTES.items() "
+            "if type(getattr(app, spec['cls'])).__name__ == 'Cls'])\n")
+    out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=120,
+                         cwd=str(Path(__file__).resolve().parent.parent),
+                         env={**os.environ, "MATHTTS_OCR_ROUTES": "vllm-a10-snap"})
+    assert out.returncode == 0, out.stderr[-2000:]
+    assert out.stdout.strip().splitlines()[-len(routes.ROUTES):] == [f"{name} ['{name}']" for name in routes.ROUTES]
 
 
 def test_an_experiment_image_holds_what_its_route_runs(monkeypatch):

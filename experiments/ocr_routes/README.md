@@ -9,6 +9,7 @@ per-problem split, the highlight boxes and every later stage run unchanged.
 |---|---|---|
 | `native-t4` | PaddleOCR-VL inside PaddleX, as in production | T4 |
 | `vllm-t4`, `vllm-l4`, `vllm-a10` | PaddleOCR-VL behind PaddleX's own vLLM server in the same container; all blocks of a page are sent at once | T4, L4, A10 |
+| `vllm-a10-snap`, `vllm-a10-snapsrv` | the same as `vllm-a10`, started from a Modal memory snapshot instead of loading: the server is loaded, warmed and put to sleep before the snapshot and woken after the restore | A10 |
 | `haiku-cpu`, `haiku-t4` | `claude-haiku-5-5`, one request per block, thinking off | 4 cores, or T4 for the layout model |
 | `luna-cpu` | `gpt-6-luna`, one request per block | 4 cores |
 
@@ -53,6 +54,18 @@ modal app stop mathtts-ocr-routes --yes
 
 - `MATHTTS_OCR_ROUTES` picks what is deployed; a route that is left out needs no secret. Start with one page:
   `--limit 1 --pass warm`.
+- The two snapshot routes are not among the five read by default: name them at deploy and to `run`. They ask
+  Modal for a memory snapshot of the CPU and of the GPU; Modal calls the GPU part alpha. `vllm-a10-snap` keeps
+  the OCR child, with its layout models on the GPU, inside the snapshot. `vllm-a10-snapsrv` keeps only the
+  server and loads the OCR child after the restore, for the case that the first cannot be snapshotted. Modal
+  takes a snapshot the first time a container starts after a deploy, and again for each kind of machine (its
+  guide says 2 to 3 for a GPU type), so the first cold starts load in full and are slower than `vllm-a10`,
+  not faster. A row's `load_s` says which snapshot its container came from (`snapshot_made_at`, the second
+  the server went to sleep), how old that snapshot was (`snapshot_age`) and what the container did after the
+  restore (`wake`, `models`, `total`); the load that went into the snapshot is under `before_snapshot`. The
+  table takes every cold row as it comes: until the rows show what a restore looks like, read the cold pages
+  twice and tell the two kinds of start apart by `snapshot_made_at`. Its cold $ column counts the seconds
+  after the restore and not the restore itself.
 - `run` reads the pages in `heldout/pages` (`--pages` for another folder). Per route it writes
   `work/metering/RUN/ROUTE/jobs/<page>.json`, which is what the judge reads, and `timing.json`, both after
   every page. A page a route could not read is saved as nothing read, so the judge counts its problems against
@@ -122,5 +135,8 @@ driver now asks Modal before a cold page; read again, every one started a contai
 
 Not run: either vendor's API (`haiku-cpu`, `haiku-t4`, `luna-cpu`), the judge on the last three pages of
 `vllm-a10`, a page end to end with audio on a vLLM route, and any way of shortening a vLLM container's
-start (98 s on the A10 and 175 s on the L4 against 25 s natively). `vllm-t4` is there to try: whether the
+start (98 s on the A10 and 175 s on the L4 against 25 s natively). The two snapshot routes are written for
+that, from Modal's guide to memory snapshots and its vLLM example, and have never been deployed: whether
+vLLM 0.19.0 behind PaddleX's launcher sleeps and wakes, whether a snapshot can be taken with Paddle's
+models on the same GPU, and what a restore takes are all unknown. `vllm-t4` is there to try: whether the
 vLLM server and the layout model fit a T4's 16 GB together is not known.
