@@ -48,8 +48,8 @@ NOTES = """\
   has been graded, and when the count is not of the readings now saved for the route (the reason is under the
   table). A page the route did not read is judged as nothing read, so its problems count against it. A count
   over fewer pages than the table has says how many.
-  anchor: the same judge run's count for the saved haiku readings, which never change. In the saved judge runs it
-  was 116 to 120 of 140, so two rows 4 or less apart are not told apart by the judge.
+  anchor: the same judge run's count for the saved haiku readings, which never change. In the judge runs so far it
+  was 115 to 120 of 140, so two rows 5 or less apart are not told apart by the judge.
 - failed: warm pages that came back with an error / blocks the vendor did not read / blocks cut off at the token
   limit. Blocks are counted on the hosted routes only."""
 

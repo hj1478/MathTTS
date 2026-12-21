@@ -1,0 +1,626 @@
+[
+ {
+  "pass": "warm",
+  "page": "kice_2024_2_middle_math_p01",
+  "wall_s": 38.38,
+  "ok": true,
+  "error": null,
+  "seconds": 36.81,
+  "cpu_s": 39.21,
+  "timings_s": {
+   "ocr": 35.9,
+   "speech": 0.91
+  },
+  "first_on_container": false,
+  "container": "ta-01MABJYKMF4SBCE5ZNHGBEPNER",
+  "load_s": {
+   "models": 16.6,
+   "first_call": 6.2,
+   "total": 22.8
+  },
+  "usage": null,
+  "load_usage": null,
+  "problems": 11,
+  "azure_chars": 7692
+ },
+ {
+  "pass": "warm",
+  "page": "kice_2024_2_middle_math_p02",
+  "wall_s": 30.32,
+  "ok": true,
+  "error": null,
+  "seconds": 29.79,
+  "cpu_s": 32.34,
+  "timings_s": {
+   "ocr": 28.92,
+   "speech": 0.87
+  },
+  "first_on_container": false,
+  "container": "ta-01MABJYKMF4SBCE5ZNHGBEPNER",
+  "load_s": {
+   "models": 16.6,
+   "first_call": 6.2,
+   "total": 22.8
+  },
+  "usage": null,
+  "load_usage": null,
+  "problems": 9,
+  "azure_chars": 5633
+ },
+ {
+  "pass": "warm",
+  "page": "kice_2025_1_high_math_p01",
+  "wall_s": 54.3,
+  "ok": true,
+  "error": null,
+  "seconds": 53.97,
+  "cpu_s": 55.83,
+  "timings_s": {
+   "ocr": 53.08,
+   "speech": 0.88
+  },
+  "first_on_container": false,
+  "container": "ta-01MABJYKMF4SBCE5ZNHGBEPNER",
+  "load_s": {
+   "models": 16.6,
+   "first_call": 6.2,
+   "total": 22.8
+  },
+  "usage": null,
+  "load_usage": null,
+  "problems": 10,
+  "azure_chars": 7983
+ },
+ {
+  "pass": "warm",
+  "page": "kice_2025_1_high_math_p02",
+  "wall_s": 32.63,
+  "ok": true,
+  "error": null,
+  "seconds": 32.3,
+  "cpu_s": 34.31,
+  "timings_s": {
+   "ocr": 31.36,
+   "speech": 0.93
+  },
+  "first_on_container": false,
+  "container": "ta-01MABJYKMF4SBCE5ZNHGBEPNER",
+  "load_s": {
+   "models": 16.6,
+   "first_call": 6.2,
+   "total": 22.8
+  },
+  "usage": null,
+  "load_usage": null,
+  "problems": 10,
+  "azure_chars": 8272
+ },
+ {
+  "pass": "warm",
+  "page": "kice_2025_2_middle_math_p01",
+  "wall_s": 40.18,
+  "ok": true,
+  "error": null,
+  "seconds": 39.84,
+  "cpu_s": 42.08,
+  "timings_s": {
+   "ocr": 38.94,
+   "speech": 0.89
+  },
+  "first_on_container": false,
+  "container": "ta-01MABJYKMF4SBCE5ZNHGBEPNER",
+  "load_s": {
+   "models": 16.6,
+   "first_call": 6.2,
+   "total": 22.8
+  },
+  "usage": null,
+  "load_usage": null,
+  "problems": 10,
+  "azure_chars": 7354
+ },
+ {
+  "pass": "warm",
+  "page": "kice_2025_2_middle_math_p02",
+  "wall_s": 31.74,
+  "ok": true,
+  "error": null,
+  "seconds": 31.43,
+  "cpu_s": 33.89,
+  "timings_s": {
+   "ocr": 30.6,
+   "speech": 0.82
+  },
+  "first_on_container": false,
+  "container": "ta-01MABJYKMF4SBCE5ZNHGBEPNER",
+  "load_s": {
+   "models": 16.6,
+   "first_call": 6.2,
+   "total": 22.8
+  },
+  "usage": null,
+  "load_usage": null,
+  "problems": 10,
+  "azure_chars": 6353
+ },
+ {
+  "pass": "warm",
+  "page": "kice_2026_1_middle_math_p01",
+  "wall_s": 31.21,
+  "ok": true,
+  "error": null,
+  "seconds": 30.88,
+  "cpu_s": 32.79,
+  "timings_s": {
+   "ocr": 30.09,
+   "speech": 0.79
+  },
+  "first_on_container": false,
+  "container": "ta-01MABJYKMF4SBCE5ZNHGBEPNER",
+  "load_s": {
+   "models": 16.6,
+   "first_call": 6.2,
+   "total": 22.8
+  },
+  "usage": null,
+  "load_usage": null,
+  "problems": 10,
+  "azure_chars": 6013
+ },
+ {
+  "pass": "warm",
+  "page": "kice_2026_1_middle_math_p02",
+  "wall_s": 33.14,
+  "ok": true,
+  "error": null,
+  "seconds": 32.71,
+  "cpu_s": 34.8,
+  "timings_s": {
+   "ocr": 31.88,
+   "speech": 0.83
+  },
+  "first_on_container": false,
+  "container": "ta-01MABJYKMF4SBCE5ZNHGBEPNER",
+  "load_s": {
+   "models": 16.6,
+   "first_call": 6.2,
+   "total": 22.8
+  },
+  "usage": null,
+  "load_usage": null,
+  "problems": 10,
+  "azure_chars": 6721
+ },
+ {
+  "pass": "warm",
+  "page": "kice_2026_2_high_math_p01",
+  "wall_s": 32.55,
+  "ok": true,
+  "error": null,
+  "seconds": 32.22,
+  "cpu_s": 34.65,
+  "timings_s": {
+   "ocr": 31.34,
+   "speech": 0.88
+  },
+  "first_on_container": false,
+  "container": "ta-01MABJYKMF4SBCE5ZNHGBEPNER",
+  "load_s": {
+   "models": 16.6,
+   "first_call": 6.2,
+   "total": 22.8
+  },
+  "usage": null,
+  "load_usage": null,
+  "problems": 11,
+  "azure_chars": 8428
+ },
+ {
+  "pass": "warm",
+  "page": "kice_2026_2_high_math_p02",
+  "wall_s": 29.81,
+  "ok": true,
+  "error": null,
+  "seconds": 29.47,
+  "cpu_s": 30.92,
+  "timings_s": {
+   "ocr": 28.83,
+   "speech": 0.64
+  },
+  "first_on_container": false,
+  "container": "ta-01MABJYKMF4SBCE5ZNHGBEPNER",
+  "load_s": {
+   "models": 16.6,
+   "first_call": 6.2,
+   "total": 22.8
+  },
+  "usage": null,
+  "load_usage": null,
+  "problems": 9,
+  "azure_chars": 5356
+ },
+ {
+  "pass": "warm",
+  "page": "kice_2026_2_middle_math_p01",
+  "wall_s": 33.32,
+  "ok": true,
+  "error": null,
+  "seconds": 32.98,
+  "cpu_s": 34.55,
+  "timings_s": {
+   "ocr": 32.32,
+   "speech": 0.66
+  },
+  "first_on_container": false,
+  "container": "ta-01MABJYKMF4SBCE5ZNHGBEPNER",
+  "load_s": {
+   "models": 16.6,
+   "first_call": 6.2,
+   "total": 22.8
+  },
+  "usage": null,
+  "load_usage": null,
+  "problems": 11,
+  "azure_chars": 5619
+ },
+ {
+  "pass": "warm",
+  "page": "kice_2026_2_middle_math_p02",
+  "wall_s": 27.74,
+  "ok": true,
+  "error": null,
+  "seconds": 27.41,
+  "cpu_s": 29.38,
+  "timings_s": {
+   "ocr": 26.6,
+   "speech": 0.81
+  },
+  "first_on_container": false,
+  "container": "ta-01MABJYKMF4SBCE5ZNHGBEPNER",
+  "load_s": {
+   "models": 16.6,
+   "first_call": 6.2,
+   "total": 22.8
+  },
+  "usage": null,
+  "load_usage": null,
+  "problems": 9,
+  "azure_chars": 5076
+ },
+ {
+  "pass": "warm",
+  "page": "textbook_202237_p12",
+  "wall_s": 24.58,
+  "ok": true,
+  "error": null,
+  "seconds": 24.25,
+  "cpu_s": 25.79,
+  "timings_s": {
+   "ocr": 23.72,
+   "speech": 0.53
+  },
+  "first_on_container": false,
+  "container": "ta-01MABJYKMF4SBCE5ZNHGBEPNER",
+  "load_s": {
+   "models": 16.6,
+   "first_call": 6.2,
+   "total": 22.8
+  },
+  "usage": null,
+  "load_usage": null,
+  "problems": 5,
+  "azure_chars": 1222
+ },
+ {
+  "pass": "warm",
+  "page": "textbook_202237_p13",
+  "wall_s": 15.38,
+  "ok": true,
+  "error": null,
+  "seconds": 11.55,
+  "cpu_s": 12.84,
+  "timings_s": {
+   "ocr": 11.13,
+   "speech": 0.42
+  },
+  "first_on_container": false,
+  "container": "ta-01MABJYKMF4SBCE5ZNHGBEPNER",
+  "load_s": {
+   "models": 16.6,
+   "first_call": 6.2,
+   "total": 22.8
+  },
+  "usage": null,
+  "load_usage": null,
+  "problems": 1,
+  "azure_chars": 337
+ },
+ {
+  "pass": "warm",
+  "page": "textbook_202237_p14",
+  "wall_s": 21.63,
+  "ok": true,
+  "error": null,
+  "seconds": 21.24,
+  "cpu_s": 23.04,
+  "timings_s": {
+   "ocr": 20.63,
+   "speech": 0.6
+  },
+  "first_on_container": false,
+  "container": "ta-01MABJYKMF4SBCE5ZNHGBEPNER",
+  "load_s": {
+   "models": 16.6,
+   "first_call": 6.2,
+   "total": 22.8
+  },
+  "usage": null,
+  "load_usage": null,
+  "problems": 1,
+  "azure_chars": 1476
+ },
+ {
+  "pass": "warm",
+  "page": "textbook_202237_p15",
+  "wall_s": 25.4,
+  "ok": true,
+  "error": null,
+  "seconds": 24.98,
+  "cpu_s": 26.67,
+  "timings_s": {
+   "ocr": 24.4,
+   "speech": 0.58
+  },
+  "first_on_container": false,
+  "container": "ta-01MABJYKMF4SBCE5ZNHGBEPNER",
+  "load_s": {
+   "models": 16.6,
+   "first_call": 6.2,
+   "total": 22.8
+  },
+  "usage": null,
+  "load_usage": null,
+  "problems": 2,
+  "azure_chars": 1627
+ },
+ {
+  "pass": "warm",
+  "page": "textbook_202237_p16",
+  "wall_s": 22.52,
+  "ok": true,
+  "error": null,
+  "seconds": 22.06,
+  "cpu_s": 23.45,
+  "timings_s": {
+   "ocr": 21.42,
+   "speech": 0.64
+  },
+  "first_on_container": false,
+  "container": "ta-01MABJYKMF4SBCE5ZNHGBEPNER",
+  "load_s": {
+   "models": 16.6,
+   "first_call": 6.2,
+   "total": 22.8
+  },
+  "usage": null,
+  "load_usage": null,
+  "problems": 3,
+  "azure_chars": 954
+ },
+ {
+  "pass": "warm",
+  "page": "textbook_202237_p17",
+  "wall_s": 29.37,
+  "ok": true,
+  "error": null,
+  "seconds": 29.06,
+  "cpu_s": 31.53,
+  "timings_s": {
+   "ocr": 28.1,
+   "speech": 0.95
+  },
+  "first_on_container": false,
+  "container": "ta-01MABJYKMF4SBCE5ZNHGBEPNER",
+  "load_s": {
+   "models": 16.6,
+   "first_call": 6.2,
+   "total": 22.8
+  },
+  "usage": null,
+  "load_usage": null,
+  "problems": 2,
+  "azure_chars": 5299
+ },
+ {
+  "pass": "warm",
+  "page": "textbook_202237_p18",
+  "wall_s": 24.49,
+  "ok": true,
+  "error": null,
+  "seconds": 24.14,
+  "cpu_s": 25.79,
+  "timings_s": {
+   "ocr": 23.55,
+   "speech": 0.59
+  },
+  "first_on_container": false,
+  "container": "ta-01MABJYKMF4SBCE5ZNHGBEPNER",
+  "load_s": {
+   "models": 16.6,
+   "first_call": 6.2,
+   "total": 22.8
+  },
+  "usage": null,
+  "load_usage": null,
+  "problems": 3,
+  "azure_chars": 1717
+ },
+ {
+  "pass": "warm",
+  "page": "textbook_202237_p19",
+  "wall_s": 23.95,
+  "ok": true,
+  "error": null,
+  "seconds": 23.65,
+  "cpu_s": 25.48,
+  "timings_s": {
+   "ocr": 22.94,
+   "speech": 0.7
+  },
+  "first_on_container": false,
+  "container": "ta-01MABJYKMF4SBCE5ZNHGBEPNER",
+  "load_s": {
+   "models": 16.6,
+   "first_call": 6.2,
+   "total": 22.8
+  },
+  "usage": null,
+  "load_usage": null,
+  "problems": 1,
+  "azure_chars": 1962
+ },
+ {
+  "pass": "warm",
+  "page": "textbook_202237_p20",
+  "wall_s": 24.27,
+  "ok": true,
+  "error": null,
+  "seconds": 23.88,
+  "cpu_s": 25.91,
+  "timings_s": {
+   "ocr": 23.03,
+   "speech": 0.84
+  },
+  "first_on_container": false,
+  "container": "ta-01MABJYKMF4SBCE5ZNHGBEPNER",
+  "load_s": {
+   "models": 16.6,
+   "first_call": 6.2,
+   "total": 22.8
+  },
+  "usage": null,
+  "load_usage": null,
+  "problems": 3,
+  "azure_chars": 3473
+ },
+ {
+  "pass": "cold",
+  "page": "kice_2024_2_middle_math_p01",
+  "wall_s": 64.47,
+  "ok": true,
+  "error": null,
+  "seconds": 37.14,
+  "cpu_s": 39.44,
+  "timings_s": {
+   "ocr": 36.16,
+   "speech": 0.98
+  },
+  "first_on_container": true,
+  "container": "ta-01MABTPV27Y8FQ15HG800XD4TR",
+  "load_s": {
+   "models": 12.3,
+   "first_call": 5.3,
+   "total": 17.6
+  },
+  "usage": null,
+  "load_usage": null,
+  "problems": 11,
+  "azure_chars": 7692
+ },
+ {
+  "pass": "cold",
+  "page": "kice_2025_1_high_math_p02",
+  "wall_s": 52.56,
+  "ok": true,
+  "error": null,
+  "seconds": 32.59,
+  "cpu_s": 34.95,
+  "timings_s": {
+   "ocr": 31.69,
+   "speech": 0.89
+  },
+  "first_on_container": true,
+  "container": "ta-01MABTW22VX1192ZH0C2KAGWER",
+  "load_s": {
+   "models": 10.9,
+   "first_call": 5.1,
+   "total": 16.0
+  },
+  "usage": null,
+  "load_usage": null,
+  "problems": 10,
+  "azure_chars": 8272
+ },
+ {
+  "pass": "cold",
+  "page": "kice_2026_1_middle_math_p01",
+  "wall_s": 54.57,
+  "ok": true,
+  "error": null,
+  "seconds": 31.0,
+  "cpu_s": 33.18,
+  "timings_s": {
+   "ocr": 30.19,
+   "speech": 0.81
+  },
+  "first_on_container": true,
+  "container": "ta-01MABTZBN9VPKXP61W87A44C7R",
+  "load_s": {
+   "models": 12.7,
+   "first_call": 6.3,
+   "total": 19.0
+  },
+  "usage": null,
+  "load_usage": null,
+  "problems": 10,
+  "azure_chars": 6013
+ },
+ {
+  "pass": "cold",
+  "page": "kice_2026_2_high_math_p02",
+  "wall_s": 54.86,
+  "ok": true,
+  "error": null,
+  "seconds": 28.87,
+  "cpu_s": 30.73,
+  "timings_s": {
+   "ocr": 28.19,
+   "speech": 0.67
+  },
+  "first_on_container": true,
+  "container": "ta-01MABV2T1FR48KR21MFZV1SARR",
+  "load_s": {
+   "models": 12.8,
+   "first_call": 5.2,
+   "total": 18.0
+  },
+  "usage": null,
+  "load_usage": null,
+  "problems": 9,
+  "azure_chars": 5356
+ },
+ {
+  "pass": "cold",
+  "page": "kice_2026_2_middle_math_p02",
+  "wall_s": 56.81,
+  "ok": true,
+  "error": null,
+  "seconds": 27.8,
+  "cpu_s": 30.06,
+  "timings_s": {
+   "ocr": 26.94,
+   "speech": 0.86
+  },
+  "first_on_container": true,
+  "container": "ta-01MABV6B3B266XRQ83Q36B5EKR",
+  "load_s": {
+   "models": 11.8,
+   "first_call": 5.3,
+   "total": 17.1
+  },
+  "usage": null,
+  "load_usage": null,
+  "problems": 9,
+  "azure_chars": 5076
+ }
+]

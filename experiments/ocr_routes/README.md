@@ -114,10 +114,13 @@ behind `MATHTTS_OCR_URL`, the OCR child process, the speech stage and the proble
 stand-in vendor; table answers through PaddleX's own converter; the vLLM server's install and its start up
 to "no CUDA device".
 
-Run on Modal (2026-12-21, `docs/FINDINGS.md`): `native-t4`, `vllm-l4` and `vllm-a10`, the 21 pages warm,
-none failed. Most of their cold pages found a container still up, which is why the driver now asks Modal
-before a cold page; they have not been read again.
+Run on Modal (2026-12-21, two entries in `docs/FINDINGS.md`; the timing rows and the judge's summaries are
+in `heldout/results/ocr_routes_71c7bdd/`): `native-t4`, `vllm-l4` and `vllm-a10`, the 21 pages warm and
+five cold, none failed. In the first read most cold pages found a container still up, which is why the
+driver now asks Modal before a cold page; read again, every one started a container. The judge has graded
+`native-t4` and `vllm-l4` in full and `vllm-a10` on 18 of the 21 pages: its key reached a usage limit.
 
-Not run: either vendor's API (`haiku-cpu`, `haiku-t4`, `luna-cpu`), the judge on any route, a page end to
-end with audio on a vLLM route. `vllm-t4` is there to try: whether the vLLM server and the layout model fit
-a T4's 16 GB together is not known.
+Not run: either vendor's API (`haiku-cpu`, `haiku-t4`, `luna-cpu`), the judge on the last three pages of
+`vllm-a10`, a page end to end with audio on a vLLM route, and any way of shortening a vLLM container's
+start (98 s on the A10 and 175 s on the L4 against 25 s natively). `vllm-t4` is there to try: whether the
+vLLM server and the layout model fit a T4's 16 GB together is not known.
