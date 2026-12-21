@@ -1083,8 +1083,8 @@ def test_a_route_sent_fewer_pages_than_another_is_named_and_does_not_cut_the_oth
         out = _table_of(tmp_path, monkeypatch, capsys, saved, asked)
         assert "| vllm-l4 | 3 of 3 | 6.0 | 30.0 |" in out and "| vllm-a10 | 1 of 3 | 9.0 | 9.0 |" in out
         assert "| 7 of 10, 1 pages | 9 |" in out
-        assert ("- vllm-a10 was not sent exam_p02, textbook_p01, which another route in the table was sent. Its row "
-                "is over the pages it has, and the other rows are not cut down to them") in out.splitlines()
+        assert ("- vllm-a10 was not sent exam_p02, textbook_p01, which another route in the table was asked to read. "
+                "Its row is over the pages it has, and the other rows are not cut down to them") in out.splitlines()
         assert "page(s) saved" not in out and "left out of them" not in out
     alone = _table_of(tmp_path, monkeypatch, capsys, saved, routes="vllm-a10")
     assert "| vllm-a10 | 1 of 1 | 9.0 | 9.0 |" in alone and "was not sent" not in alone
@@ -1122,7 +1122,7 @@ def test_when_no_read_was_whole_no_line_says_the_other_rows_are_not_cut_down(tmp
                     {"vllm-l4": [_row("exam_p01", 6.0), _row("exam_p02", 30.0)],
                      "vllm-a10": [_row("exam_p02", 9.0), _row("textbook_p01", 2.0)]},
                     {"vllm-l4": ["exam_p01", "exam_p02"], "vllm-a10": ["exam_p02", "textbook_p01"]})
-    assert "- vllm-l4 was not sent textbook_p01, which another route in the table was sent" in out.splitlines()
+    assert "- vllm-l4 was not sent textbook_p01, which another route in the table was asked to read" in out.splitlines()
     assert "not cut down" not in out
 
 
@@ -1377,3 +1377,75 @@ def test_only_the_warm_pages_a_timing_run_finished_are_its_baseline():
             {"pass": "again", "page": "a", "status": "done"}, {"pass": "warm", "page": "b", "status": "gave_up"},
             {"page": "c"}]
     assert [(r.get("pass"), r["page"]) for r in table.warm_pages(rows)] == [("warm", "a"), (None, "c")]
+
+
+def test_a_route_sent_every_page_that_read_none_of_them_does_not_blank_the_other_rows(tmp_path, monkeypatch, capsys):
+    failed = [{"pass": "warm", "page": page, "ok": False, "error": "ocr_failed: boom", "wall_s": 3.0}
+              for page in THREE_PAGES]
+    out = _table_of(tmp_path, monkeypatch, capsys, {"vllm-l4": failed, "vllm-a10": [_row("exam_p01", 9.0)]},
+                    {"vllm-l4": THREE_PAGES, "vllm-a10": THREE_PAGES})
+    assert "| vllm-a10 | 1 of 3 | 9.0 | 9.0 |" in out and "not cut down" not in out
+
+
+def test_a_cut_short_route_whose_pages_are_left_out_is_not_said_to_have_its_row_over_them(
+        tmp_path, monkeypatch, capsys):
+    bad = [{"pass": "warm", "page": page, "ok": False, "error": "ocr_failed: boom", "wall_s": 3.0}
+           for page in ("exam_p02", "textbook_p01")]
+    out = _table_of(tmp_path, monkeypatch, capsys,
+                    {"vllm-l4": [_row("exam_p01", 6.0)] + bad,
+                     "vllm-a10": [_row("exam_p02", 9.0), _row("textbook_p01", 2.0)]},
+                    {"vllm-l4": THREE_PAGES, "vllm-a10": THREE_PAGES})
+    assert "- vllm-a10 has 2 page(s) saved and its last read was asked for 3: the read was cut short\n" in out
+    assert "Its row is over the pages it has" not in out and "left out of them: exam_p02, textbook_p01" in out
+
+
+def test_a_page_no_route_was_sent_is_not_said_to_have_been_sent_to_another(tmp_path, monkeypatch, capsys):
+    out = _table_of(tmp_path, monkeypatch, capsys,
+                    {"vllm-l4": [_row("exam_p01", 6.0), _row("exam_p02", 30.0)],
+                     "vllm-a10": [_row("exam_p01", 9.0), _row("exam_p02", 20.0)]},
+                    {"vllm-l4": ["exam_p01", "exam_p02"], "vllm-a10": THREE_PAGES})
+    assert "which another route in the table was sent" not in out
+    assert "- vllm-l4 was not sent textbook_p01, which another route in the table was asked to read" in out
+
+
+def test_verdicts_on_other_readings_say_so_before_a_missing_summary(tmp_path, monkeypatch, capsys):
+    run_dir = tmp_path / "work" / "metering" / "r"
+    _graded(run_dir, "vllm-l4", {"exam_p01": ["일 번"]}, {"pages": 1, "problems": 10, "counts": {"pipeline": {}}})
+    (run_dir / "judge-vllm-l4" / "summary.json").unlink()
+    (run_dir / "vllm-l4" / "jobs" / "exam_p01.json").write_text(json.dumps({"stages": {"problems": [
+        {"label": "1", "speech": {"text": "이 번", "strict_ok": True}}]}}), encoding="utf-8")
+    out = _table_of(tmp_path, monkeypatch, capsys, {"vllm-l4": [_row("exam_p01", 6.0)]}, routes="vllm-l4")
+    assert "holds verdicts on other readings" in out and "run report" not in out
+
+
+def test_the_notes_do_not_say_every_route_is_sent_the_same_pages_cold():
+    assert "Every route is sent the same pages cold" not in table.NOTES
+
+
+def test_a_cold_read_that_sends_nothing_reports_the_rows_still_on_file(tmp_path):
+    out, images = tmp_path / "out", _images(tmp_path, "exam_p01", "exam_p02", "kice_p01")
+    like = [_timed("exam_p02", name="cold")]
+    run.read_route(lambda b, n: _answer(Path(n).stem, 2.0), images[:2], ("warm", "cold"), 1, out, like,
+                   sleep=lambda s: None, say=lambda text: None)
+    for picked, count in ((images[2:], 1), (images[:2], 0)):
+        rows = run.read_route(lambda b, n: _answer(Path(n).stem, 2.0), picked, ("cold",), count, out, like,
+                              sleep=lambda s: None, say=lambda text: None)
+        assert rows == json.loads((out / "timing.json").read_text(encoding="utf-8"))
+        assert [r["pass"] for r in rows] == ["warm", "warm", "cold"]
+
+
+def test_routes_read_at_once_name_themselves_on_the_pages_they_did_not_send_cold(tmp_path, monkeypatch):
+    said = []
+    images = _images(tmp_path, "exam_p01", "exam_p02")
+    like = tmp_path / "like.json"
+    like.write_text(json.dumps({"rows": [_timed("exam_p02", name="cold")]}), encoding="utf-8")
+    monkeypatch.setattr(run, "remote_call", lambda route: lambda b, name: _answer(
+        Path(name).stem, 2.0, ok=not (route == "vllm-l4" and name == "exam_p02.png")))
+    monkeypatch.setattr(run, "say_it", said.append)
+    monkeypatch.setattr(run, "ROOT", tmp_path)
+    monkeypatch.setattr("sys.argv", ["run", "--run", "r", "--routes", "native-t4,vllm-l4", "--at-once", "2",
+                                     "--pages", str(images[0].parent), "--cold-like", str(like)])
+    monkeypatch.setattr(run.threading, "Event", type("Ev", (threading.Event,), {"wait": lambda self, t=None: False}))
+    run.main()
+    assert [line for line in said if "not sent cold" in line] == [
+        "vllm-l4:  not sent cold, no warm page saved to compare them with: exam_p02"]

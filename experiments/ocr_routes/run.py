@@ -122,6 +122,8 @@ def read_route(call, images, passes, cold_pages, out_dir, like=(), sleep=time.sl
                 return rows
             row, _ = read_page(call, image, "cold", clock)
             keep(row)
+    if "warm" not in passes and not any(r["pass"] == "cold" for r in rows):
+        return earlier
     return rows
 
 
@@ -159,7 +161,7 @@ def main():
         try:
             return read_route(remote_call(route), images, passes, a.cold_pages,
                               ROOT / "work" / "metering" / a.run / route, like, sleep=stop.wait,
-                              stopped=stop.is_set)
+                              say=lambda text: say_it(f"{route}:{text}"), stopped=stop.is_set)
         except RouteNotRead as why:
             say_it(f"{route}: {why}")
             return None

@@ -65,9 +65,9 @@ modal app stop mathtts-ocr-routes --yes
 - Ctrl-C stops a run: each route finishes the page it has, which is saved, and no other page or route is
   started. A second Ctrl-C ends it at once and loses that page. The containers stop by themselves after their
   idle time; `modal app stop` ends them at once. The table names a route that has fewer pages saved than its
-  last read was asked for (`asked.json`), or that was sent fewer pages than another route in the table, and
-  does not cut the other routes' columns down to its pages as long as some route in the table was sent every
-  page. When none was, every row is over the pages they all read.
+  last read was asked for (`asked.json`), or that was asked for fewer pages than another route in the table,
+  and does not cut the other routes' columns down to its pages as long as some route in the table was sent
+  every page and read at least one. When none was, every row is over the pages they all read.
 - The cold pages are the ones `scripts/page_timing.py` times cold (`--cold-like`, default
   `heldout/timing/baseline.json`), so every route and the baseline are compared on the same pages. A cold
   page the route has no warm page saved for is named and not sent, since nothing would be shown for it (a

@@ -35,8 +35,9 @@ NOTES = """\
   characters the line was fitted to, or for a page the baseline does not have: "(1 not est.)" counts them.
 - cold start adds s: a page sent to a route with no container, minus the same page on the warm container, both
   without audio. load is the part the worker spent loading models, starting its server and making its first OCR
-  call. Every route is sent the same pages cold; one that has a cold start for fewer of them than another is
-  named under the table. Pages that found a warm container are not counted.
+  call. Every route is picked the same pages cold, and a page it has no warm page saved for is not sent; one
+  that has a cold start for fewer of them than another is named under the table. Pages that found a warm
+  container are not counted.
 - $ per page, warm: an estimate from list prices (scripts/meter_prices.json). The page's seconds on the route's
   hardware, the seconds it would wait there for Azure, Azure at the billable characters of the SSML it produced,
   and vendor tokens. No audio was made in these runs.
@@ -127,8 +128,8 @@ def judged(run, route):
     folder = grade_readings.meter_run.run_dir(run) / f"judge-{route}"
     summary = folder / "summary.json"
     verdicts = sorted(p for p in folder.glob("*.json") if p.name != "summary.json")
-    if not summary.exists():
-        return None, f"judge-{route} has verdicts but no summary.json: run report" if verdicts else None
+    if not summary.exists() and not verdicts:
+        return None, None
     graded = {v.stem: json.loads(v.read_text(encoding="utf-8")) for v in verdicts}
     unmarked = [page for page, verdict in graded.items() if "readings" not in verdict]
     if unmarked:
@@ -141,6 +142,8 @@ def judged(run, route):
         return None, (f"judge-{route} holds verdicts on other readings than the ones saved for the route "
                       f"({len(other)} page(s): graded before the route was read again, or without "
                       f"--pipeline-route {route}). Delete that folder and grade again")
+    if not summary.exists():
+        return None, f"judge-{route} has verdicts but no summary.json: run report"
     counted, made = json.loads(summary.read_text(encoding="utf-8")), summary.stat().st_mtime_ns
     if counted.get("pages") != len(verdicts) or any(v.stat().st_mtime_ns > made for v in verdicts):
         return None, f"judge-{route}/summary.json was not made from the verdicts now in that folder: run report again"
@@ -245,12 +248,16 @@ def render(summaries):
 def under_the_table(summaries, never_read=(), no_count=()):
     lines = [f"- {s['route']} did not read {page} ({name}): {error}"
              for s in summaries for name, page, error in s["not_read"]]
-    whole = any(s["as_asked"] and not s["not_sent"] for s in summaries)
-    alone = ". Its row is over the pages it has, and the other rows are not cut down to them" if whole else ""
+    whole = any(s["as_asked"] and not s["not_sent"] and s["pages"] for s in summaries)
+
+    def alone(s):
+        return (". Its row is over the pages it has, and the other rows are not cut down to them"
+                if whole and not s["left_out"] else "")
+
     lines += [f"- {s['route']} has {s['sent']} page(s) saved and its last read was asked for {s['asked']}: the read "
-              f"was cut short{alone}" for s in summaries if not s["as_asked"]]
+              f"was cut short{alone(s)}" for s in summaries if not s["as_asked"]]
     lines += [f"- {s['route']} was not sent {', '.join(s['not_sent'])}, which another route in the table was "
-              f"sent{alone}" for s in summaries if s["not_sent"]]
+              f"asked to read{alone(s)}" for s in summaries if s["not_sent"]]
     any_cold = set().union(*(s["cold_read"] for s in summaries))
     lines += [f"- {s['route']} has no cold start for {', '.join(sorted(any_cold - set(s['cold_read'])))}, which "
               "another route in the table has: the cold start columns are not over the same pages"
@@ -298,7 +305,8 @@ def main():
     if not runs:
         raise SystemExit(f"no route has been read yet in {run}")
     wanted = set().union(*(asked_of(rows, asked[route]) for route, rows in runs.items()))
-    everyone = read_by_all([rows for rows in runs.values() if sent_pages(rows) == wanted] or runs.values())
+    everyone = read_by_all([rows for rows in runs.values() if sent_pages(rows) == wanted and read_by_all([rows])]
+                           or runs.values())
     summaries, no_count = [], []
     for route, rows in runs.items():
         counted, why_not = judged(a.run, route)
