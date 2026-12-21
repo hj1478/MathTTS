@@ -31,9 +31,10 @@ def start_server(sleeps=False, popen=subprocess.Popen):
     argv = [SERVER, "--model_name", VL_MODEL, "--backend", "vllm", "--host", "127.0.0.1", "--port", str(SERVER_PORT)]
     options = {"start_new_session": True}
     if sleeps:
-        SERVER_SETTINGS.write_text("enable-sleep-mode: true\n", encoding="utf-8")
+        SERVER_SETTINGS.write_text("enable-sleep-mode: true\nmm-processor-cache-gb: 0\n", encoding="utf-8")
         argv += ["--backend_config", str(SERVER_SETTINGS)]
-        options["env"] = {**os.environ, "VLLM_SERVER_DEV_MODE": "1", "TORCHINDUCTOR_COMPILE_THREADS": "1"}
+        options["env"] = {**os.environ, "VLLM_SERVER_DEV_MODE": "1", "TORCHINDUCTOR_COMPILE_THREADS": "1",
+                          "TORCH_NCCL_DUMP_ON_TIMEOUT": "0"}
     return popen(argv, **options)
 
 

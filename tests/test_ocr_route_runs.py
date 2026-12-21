@@ -325,10 +325,27 @@ def test_a_server_that_will_be_snapshotted_is_started_so_that_it_can_be_put_to_s
     assert argv[:9] == ["/opt/vllm/bin/paddlex_genai_server", "--model_name", "PaddleOCR-VL-1.8-0.9B",
                         "--backend", "vllm", "--host", "127.0.0.1", "--port", "8118"]
     assert argv[9:] == ["--backend_config", str(tmp_path / "ocr-server.yaml")]
-    assert (tmp_path / "ocr-server.yaml").read_text(encoding="utf-8") == "enable-sleep-mode: true\n"
+    assert "enable-sleep-mode: true" in (tmp_path / "ocr-server.yaml").read_text(encoding="utf-8").splitlines()
     assert options["start_new_session"] is True
     assert options["env"]["VLLM_SERVER_DEV_MODE"] == "1" and options["env"]["TORCHINDUCTOR_COMPILE_THREADS"] == "1"
     assert options["env"]["KEPT_FROM_THE_CONTAINER"] == "yes"
+
+
+def _sleeping_server(tmp_path, monkeypatch):
+    monkeypatch.setattr(worker, "SERVER_SETTINGS", tmp_path / "ocr-server.yaml")
+    started = []
+    worker.start_server(sleeps=True, popen=lambda argv, **options: started.append(options))
+    return (tmp_path / "ocr-server.yaml").read_text(encoding="utf-8").splitlines(), started[0]["env"]
+
+
+def test_a_server_that_sleeps_keeps_no_cache_of_the_images_it_has_processed(tmp_path, monkeypatch):
+    settings, _ = _sleeping_server(tmp_path, monkeypatch)
+    assert sorted(settings) == ["enable-sleep-mode: true", "mm-processor-cache-gb: 0"]
+
+
+def test_a_server_that_sleeps_does_not_poll_a_store_that_a_restore_leaves_behind(tmp_path, monkeypatch):
+    _, env = _sleeping_server(tmp_path, monkeypatch)
+    assert env["TORCH_NCCL_DUMP_ON_TIMEOUT"] == "0"
 
 
 def test_the_server_is_told_by_a_post_and_a_refusal_is_an_error():
