@@ -2779,6 +2779,30 @@ page at 62.9 s. Cold start not better, cost per page lower.
   never put more than 21 calls inside 60 s, and the Azure tier is still not
   known.
 
+## 2026-12-21 — Audio per problem is taken out again: about 1 s on the first audio of a long page, nothing on done
+
+**Question.** Does offering each problem's audio as soon as it is made
+(5dda70e) earn its place?
+
+**What happened.** From the run above. On a page of 9 or more problems the
+first MP3 was in hand 0.7 to 1.2 s sooner than before, set against done (1.2
+to 3.8 s on four cold pages), and no sooner on a page of one or two. Done did
+not move. With 12 calls at once the audio stage of such a page is 1.5 to
+2.0 s, which is all there is to win, and no client plays from `audio_so_far`:
+the app is not in this repository.
+
+**Result.** It does not clearly help.
+
+**Changed as a result.** 5dda70e is reverted. `audio_so_far` is out of the
+API and of `docs/API.md`, the worker stores a page's MP3s after `run_job` is
+back, as before, and `scripts/page_timing.py` takes the first audio from the
+finished job. The code was not timed again without it: from the run above,
+done stays where it was and the first audio comes about 0.3 s after done
+instead of 0.4 to 0.9 s before it.
+
+**Still open.** It would win more if the audio stage grew again: fewer calls
+at once, or pages far longer than these.
+
 ## 2026-12-21 — Three OCR routes on the same 21 pages: PaddleOCR-VL behind a vLLM server reads an exam page in 1.3 to 1.6 s against 31 s, takes 100 to 183 s to load against 16 to 23 s, and words 23 to 32 of the 141 problems differently
 
 **Question.** What does each way of reading a page's blocks do to the page's

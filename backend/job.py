@@ -229,20 +229,18 @@ def _no_audio(crashed):
     return "skipped", "speak.js --strict failed"
 
 
-def _synthesize_problems(items, workdir, crashed=None, on_audio=lambda number, status: None):
+def _synthesize_problems(items, workdir, crashed=None):
     crashed = crashed or [False] * len(items)
     quota = threading.Event()
     def one(i, p):
         sp = p["speech"]
         if not sp["strict_ok"] or not sp["ssml"]:
-            status, detail = _no_audio(crashed[i - 1])
-        elif quota.is_set():
-            status, detail = "quota_reached", "not sent: the quota was reached on an earlier problem"
-        else:
-            status, detail = _synthesize(sp["ssml"], Path(workdir) / problem_audio_name(i))
-            if status == "quota_reached":
-                quota.set()
-        on_audio(i, status)
+            return _no_audio(crashed[i - 1])
+        if quota.is_set():
+            return "quota_reached", "not sent: the quota was reached on an earlier problem"
+        status, detail = _synthesize(sp["ssml"], Path(workdir) / problem_audio_name(i))
+        if status == "quota_reached":
+            quota.set()
         return status, detail
     with ThreadPoolExecutor(PARALLEL_TTS) as pool:
         return list(pool.map(one, range(1, len(items) + 1), items))
@@ -266,8 +264,7 @@ def _whole_page(problem_audio, workdir, audio_path):
 
 @meter.staged
 def run_job(image, workdir, device, tts=True, on_stage=lambda stage: None, ocr=None,
-            on_output=lambda key, value: None, photo=False,
-            on_audio=lambda number, status: None):
+            on_output=lambda key, value: None, photo=False):
     from pipeline import ocr_vl
 
     ocr = ocr or ocr_vl.run_image
@@ -373,7 +370,7 @@ def run_job(image, workdir, device, tts=True, on_stage=lambda stage: None, ocr=N
         on_stage("tts")
         meter.stage("tts")
         t = time.monotonic()
-        problem_audio = _synthesize_problems(stages["problems"], workdir, crashed, on_audio)
+        problem_audio = _synthesize_problems(stages["problems"], workdir, crashed)
         audio_status, audio_detail = _whole_page(problem_audio, workdir, audio_path)
         timings["tts"] = round(time.monotonic() - t, 2)
     elif not stages["speech"]["strict_ok"] or not stages["speech"]["ssml"]:

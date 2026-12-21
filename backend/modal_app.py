@@ -2,7 +2,6 @@ import os
 import secrets
 import shutil
 import time
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import modal
@@ -290,22 +289,9 @@ class Worker:
             stages[key] = value
             unsent = True
 
-        def store_audio(number, status):
-            if status == "ready":
-                data = (workdir / job.problem_audio_name(number)).read_bytes()
-                store.put(_audio_key(job_id, number), {"data": data, "created": rec["created"]})
-            so_far = rec.get("audio_so_far") or [None] * len(stages["problems"])
-            so_far[number - 1] = {"status": status, "message": job.AUDIO_MESSAGES[status]}
-            update(audio_so_far=so_far)
-
-        stored = []
         try:
-            with ThreadPoolExecutor(1) as storer:
-                result = job.run_job(
-                    image, workdir, "gpu", ocr=ocr, on_stage=on_stage, on_output=output, photo=photo,
-                    on_audio=lambda *problem: stored.append(storer.submit(store_audio, *problem)))
-            for s in stored:
-                s.result()
+            result = job.run_job(image, workdir, "gpu", ocr=ocr,
+                                 on_stage=on_stage, on_output=output, photo=photo)
             _trace(job_id, "run_job_returned")
         except InputCancellation:
             print(f"[job {job_id}] cancelled; killing OCR and retiring this container")
@@ -332,7 +318,10 @@ class Worker:
             detail = result["audio"].pop("_detail", "")
             for i, pa in enumerate(result["audio"].get("problems") or [], 1):
                 pdetail = pa.pop("_detail", "")
-                if pa["status"] != "ready":
+                if pa["status"] == "ready":
+                    data = (workdir / job.problem_audio_name(i)).read_bytes()
+                    store.put(_audio_key(job_id, i), {"data": data, "created": rec["created"]})
+                else:
                     print(f"[job {job_id}] problem {i} audio {pa['status']}: {pdetail}")
             if result["audio"]["status"] == "ready":
                 # The web container sees a Modal Volume file only after a commit here and a reload there.
@@ -348,7 +337,6 @@ class Worker:
                           "message": job.JOB_ERROR_MESSAGES["internal_error"]})
             return False
         rec.pop("stages", None)
-        rec.pop("audio_so_far", None)
         update(status="done", stage=None, result=result)
         _trace(job_id, "worker_return")
         return True
@@ -652,11 +640,6 @@ def web():
                 "expires_at": int(rec["created"] + RETENTION_S)}
         if stages:
             body["stages"] = stages
-        if status == "running" and rec.get("audio_so_far"):
-            body["audio_so_far"] = [
-                entry and {**entry, "url": audio_url(request, "get_problem_audio", job_id=job_id, n=str(i))
-                           if entry["status"] == "ready" else None}
-                for i, entry in enumerate(rec["audio_so_far"], 1)]
         if result:
             def with_urls(entry, name, **params):
                 url = audio_url(request, name, job_id=job_id, **params)
