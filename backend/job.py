@@ -19,7 +19,7 @@ VOICE = "ko-KR-SunHiNeural"
 AUDIO_NAME = "audio.mp3"
 SPEAK_TIMEOUT_S = 120
 PARALLEL_PROBLEMS = 4
-PARALLEL_TTS = 3
+PARALLEL_TTS = 12
 
 AUDIO_MESSAGES = {
     "ready": "음성이 준비되었습니다.",

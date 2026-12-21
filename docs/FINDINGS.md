@@ -2740,3 +2740,206 @@ gain there will be smaller than 4 s.
 `tests/test_speech_job.py` and `tests/test_problems.py`.
 
 **Still open.** The speech stage on the deployment.
+
+## 2026-12-21 — The five changes on the worker: the median exam page is done at 38.7 s instead of 47.9 s and the page that looped at 62.9 s instead of 373 s; OCR is 78 to 86% of an exam page that does not loop, and none of the five shortens that
+
+**Question.** What do the token cap, the loop read once, one node process per
+reading, audio offered per problem and 12 Azure calls at once do to the timing
+run's figures, each on its own?
+
+**What I did.** Deployed the metering app from a1cf152, which is those five on
+the code the first timing run measured (4a69300), and ran that run's commands
+with `--save heldout/timing/c_stack_a1cf152.json`: one job that is not
+recorded, the 21 pages on one worker (05:38 to 05:51 UTC), five exam pages a
+second time (to 05:54), then the same five each on a new worker after 480 s
+without a job (06:02 to 06:40). It is one pass for the five together, so each
+change is read from the figure that only it can move: the looped page's OCR
+seconds (the cap), that page's characters (the loop read once), the speech
+stage (one process per reading), the audio stage against the sum of its calls'
+seconds (12 at once) and the first audio against done (audio per problem).
+Where a job's seconds go on the server is from the app's `[trace]` lines, for
+both runs (`modal app logs <app id> --search "[trace]"`).
+
+**What happened.** Nothing went wrong: 31 jobs done with audio for every
+problem, no failed poll or download, and none of the 239 Azure calls on
+recorded jobs failed or was retried. Seconds, the first run's in brackets
+(`python scripts/page_timing.py --show heldout/timing/c_stack_a1cf152.json
+--against heldout/timing/main_6924075.json`):
+
+| warm, 21 pages | 9+ problems (12 pages): median | worst | all 21 pages: median | worst |
+|---|---|---|---|---|
+| first audio | 38.3 (48.3) | 61.4 (373.7) | 33.8 (44.2) | 61.4 (373.7) |
+| done | 38.7 (47.9) | 62.9 (373.4) | 34.0 (43.5) | 62.9 (373.4) |
+| ocr | 31.4 (32.6) | 55.1 (146.8) | 29.3 (30.3) | 55.1 (146.8) |
+| speech | 0.8 (1.8) | 1.0 (2.4) | 0.8 (1.6) | 1.0 (2.4) |
+| tts | 1.7 (9.4) | 3.7 (218.7) | 1.7 (8.5) | 6.9 (218.7) |
+| everything else | 3.9 (3.7) | 5.4 (6.0) | 3.5 (3.5) | 5.4 (6.0) |
+| upload answered | 1.5 (0.8) | 2.1 (1.4) | 1.5 (0.8) | 2.1 (1.4) |
+| waiting to start | 2.0 (2.1) | 2.6 (2.3) | 2.0 (2.1) | 2.8 (2.4) |
+
+| cold, 5 exam pages | median | worst |
+|---|---|---|
+| first audio | 65.3 (65.5) | 91.3 (99.6) |
+| done | 66.5 (65.0) | 94.2 (99.0) |
+| ocr | 32.1 (33.0) | 45.4 (46.0) |
+| speech | 0.9 (1.7) | 1.2 (2.6) |
+| tts | 2.0 (4.5) | 3.1 (9.1) |
+| everything else | 31.5 (29.4) | 44.5 (41.4) |
+| upload answered | 3.9 (4.1) | 6.7 (7.4) |
+| waiting to start | 33.2 (28.9) | 36.7 (36.2) |
+
+In each pass one job's end was seen by a poll more than 2 s after the poll
+before it (2.23 and 2.18 s). The command leaves such a job out of first audio,
+done and everything else, in both runs' columns, and exits with status 1.
+
+- The readings. Against the first run: the same OCR text on 20 of the 21
+  pages, the same SSML on 140 of 141 problems, the same labels and boxes on
+  all 21, and the same billable characters page for page on those 20. The
+  page that differs is the one that looped, and the problem is its problem 8.
+  The five pages timed three times read the same each time.
+- Two speeds of Azure again. The first run's warm pass had Azure at half
+  speed (entry of that run), so its warm column flatters every change to the
+  audio stage. Its second timings, 8 to 20 minutes later, had the faster
+  speed. This run's calls of 60 s of audio or less took 0.051 to 0.054 s per
+  second of audio with about ten in flight, against 0.043 s with three in
+  flight in those second timings and 0.089 s in the slow pass, so this run
+  had the faster speed or close to it. Page by page on the exam pages, this
+  run minus the first:
+
+  | | warm pass, the 11 pages that did not loop | second timings, 5 pages |
+  |---|---|---|
+  | done | -9.0 (-10.6 to -7.1) | -3.7 (-4.6 to -2.6) |
+  | first audio | -9.9 (-11.3 to -7.8) | -3.9 (-5.8 to -3.3) |
+  | ocr | -1.1 (-2.2 to +0.6) | -0.7 (-1.4 to -0.3) |
+  | speech | -0.9 (-1.6 to -0.6) | -0.9 (-1.0 to -0.8) |
+  | tts | -7.7 (-12.5 to -5.5) | -2.2 (-2.7 to -1.8) |
+  | everything else | +0.1 (-0.4 to +1.8) | +0.6 (-0.3 to +0.9) |
+
+  Every page was lower on done, first audio, speech and tts in both columns
+  (done, first audio and everything else are from 10 of the 11 pages).
+- The cap. The looped page's OCR took 55.1 s, not 146.8 s: 3,072 fewer
+  tokens were 91.7 s, 0.030 s a token, so the block that loops is still about
+  30 s of that page's 55 s. No other page's OCR text changed.
+- The loop read once. That page sent 7,983 billable characters instead of
+  61,067 and got 301 s of audio back instead of 3,687 s; its audio stage took
+  3.7 s instead of 218.7 s.
+- One process per reading. The speech stage is 0.9 s shorter on every exam
+  page, in all three passes (cold: -0.8, -1.4 to -0.5), and uses 2.3 to 4.0
+  CPU seconds a page instead of 16.8 to 29.4. On the nine pages with 1 to 5
+  problems it did not move (0.66 and 0.60 s, page by page 0.0). Two timings
+  of a page put the stage 0.1 s apart, so 0.9 s is a measured change; it is a
+  fifth of the 4 s seen on two cores (entry above), as that entry expected.
+- 12 Azure calls at once. On the exam pages that did not loop the audio stage
+  took 1.5 to 2.0 s in both timings: the stage's seconds are now the sum of
+  its calls' seconds divided by 7.3 to 9.1 (2.5 to 2.9 before), which is the
+  page's slowest call. A call took a median 1.44 and 1.36 s with 9 to 11 in
+  flight, against 1.10 s with three in flight at Azure's faster speed. The
+  most calls that ended inside any 60 s was 21, as in the first run: pages
+  were sent one at a time. On the nine pages with 1 to 5 problems the stage
+  went from 6.2 to 1.5 s, and eight of them have at most three problems,
+  whose calls all ran at once before as well: that fall is Azure's speed in
+  the two hours, not this change.
+- Audio per problem. On the warm exam pages that did not loop the first
+  problem's MP3 was in hand 0.4 to 0.9 s before the job was done, against
+  0.3 s after it in the first run: 0.7 to 1.2 s sooner, set against done. In
+  the second timings 1.2 s sooner at the median, with one page of the five
+  0.3 s later; on four cold pages 1.2 to 3.8 s sooner. On six of the nine
+  short pages it came after done, as before. So a client that plays from
+  `audio_so_far` starts about 1 s sooner on a page of 9 or more problems and
+  no sooner on a page of one or two. The timing command is the only such
+  client; the app is not in this repository.
+- Done is not moved by audio per problem. Between the last Azure call and the
+  worker's own "done" there are 1.5 s in both runs, most of it 10 or 11 MP3s
+  stored one after another: 1.3 s before `run_job` is back and 0.2 s after it
+  now, 0.1 s and 1.4 s in the first run. The worker writes the job's record
+  14 to 16 times a job instead of 5.
+- The upload was answered 0.7 s later on every warm page (0 of 21 lower),
+  and that is not the changes. The web container's own calls to Modal were
+  slower in this run's warm pass: reading a job's record for a poll took
+  0.102 s (1,794 polls) against 0.041 s in the first run (3,505 polls), and
+  0.039 s in this run's cold pass, on other web containers and the same code.
+  The worker had the job 1.3 s after the upload arrived in both runs, so no
+  page was done later for it. It is the likely reason the six short pages
+  had their first audio 0.6 to 1.9 s after done, against 0.3 to 0.8 s in the
+  first run: the code that serves a page's MP3 did not change.
+- OCR was 1.1 s lower on the median exam page that did not loop and lower on
+  10 of 11. Two timings of a page were up to 1.3 s apart in the first run and
+  1.1 s in this one, so the cap is not shown to have changed it.
+- Where an exam page's 37.8 s on the server go now (median of the 11, upload
+  received to worker done): 1.3 s until the worker has the job, OCR 31.4 s,
+  speech 0.9 s, Azure 1.7 s, storing the MP3s 1.5 s, the rest 1.0 s. The
+  pages were done in 32.7 to 46.4 s (41.5 to 58.1 s), OCR 78 to 86% of that.
+- Cold. No change is shown. The worker had the job 28.9 s after it was
+  started (21.2 to 29.3 s), against 22.8 s (21.2 to 31.2 s), and its own
+  record of loading the model is 17.3 to 22.2 s of that (16.7 to 22.1 s).
+  Done was 20 to 48 s later than the same page warm (19 to 41 s). The first
+  OCR on a new worker took 8 and 9 s longer than the same page warm on two
+  of the five pages (8.5 and 3.9 s in the first run).
+- Cost (`heldout/timing/c_stack_a1cf152_cost.md`): a warm page is $0.0794
+  with cold start and idle time ($0.1216), the median page $0.0870 with
+  active time only ($0.0916), a cold page $0.1367 ($0.1391). The difference
+  is the page that looped: 53,084 fewer characters ($0.80) and a worker busy
+  for 695 s on the 21 pages instead of 1,160 s. Azure is 89% of the warm
+  pass, as before.
+- The run: 164,168 Azure characters ($2.46) and $0.419 billed by Modal for
+  the app's two hours (the report's seconds make it $0.387); $2.88.
+
+**Result.** Measured once. Against the aim (median exam page done under 20 s,
+first problem playable under 15 s, no page over 60 s): 38.7 s, 38.3 s, and one
+page at 62.9 s. Cold start not better, cost per page lower.
+
+- The cap and the loop read once are the whole of the fall from 373 s to
+  62.9 s on the page that looped. It is still over 60 s because the capped
+  block loops for 30 s.
+- 12 calls at once takes 2.2 s off an exam page when Azure is fast and 5 to
+  12 s when it is slow, with no failed call in 239.
+- One process per reading takes 0.9 s off an exam page.
+- Audio per problem moves nothing until a client plays from `audio_so_far`,
+  and then about 1 s on the first audio of a page with 9 or more problems.
+- What is left is OCR: 31 s of the 38 s. The other 6.4 s on the server are
+  1.3 s until the worker has the job, 0.9 s speech, 1.7 s Azure, 1.5 s
+  storing MP3s and 1.0 s of the rest.
+
+**Changed as a result.** New: `heldout/timing/c_stack_a1cf152.json`,
+`heldout/timing/c_stack_a1cf152_cost.md`. No code.
+
+**Still open.**
+- The judge has not read these readings, and its saved 120 of 140
+  (`heldout/results/paddle380_3b3f6f4/`) is for 3b3f6f4. The OCR text is the
+  same on all 21 pages, and main 6924075 words 23 of the 141 readings
+  differently from the ones that were graded: the judge had 9 of those as
+  correct, 4 wrong, 4 ambiguous, 2 extra and 1 missing (the looped problem),
+  and 3 carry no number it graded. This run reads as main does, bar the
+  looped problem, so the count is open for both.
+- Storing a page's MP3s at the same time instead of one after another: up to
+  1.3 s off done on an exam page. Not tried.
+- A lower cap. The largest real block is 209 tokens and the largest whole
+  problem 490 (entry of the cap). At 768 the looped page would be about 8 s
+  shorter (about 55 s), at 512 about 15 s (about 48 s). Not tried.
+- 12 calls at once when several pages arrive together: one page at a time
+  never put more than 21 calls inside 60 s, and the Azure tier is still not
+  known.
+
+## 2026-12-21 — Audio per problem is taken out again: about 1 s on the first audio of a long page, nothing on done
+
+**Question.** Does offering each problem's audio as soon as it is made
+(5dda70e) earn its place?
+
+**What happened.** From the run above. On a page of 9 or more problems the
+first MP3 was in hand 0.7 to 1.2 s sooner than before, set against done (1.2
+to 3.8 s on four cold pages), and no sooner on a page of one or two. Done did
+not move. With 12 calls at once the audio stage of such a page is 1.5 to
+2.0 s, which is all there is to win, and no client plays from `audio_so_far`:
+the app is not in this repository.
+
+**Result.** It does not clearly help.
+
+**Changed as a result.** 5dda70e is reverted. `audio_so_far` is out of the
+API and of `docs/API.md`, the worker stores a page's MP3s after `run_job` is
+back, as before, and `scripts/page_timing.py` takes the first audio from the
+finished job. The code was not timed again without it: from the run above,
+done stays where it was and the first audio comes about 0.3 s after done
+instead of 0.4 to 0.9 s before it.
+
+**Still open.** It would win more if the audio stage grew again: fewer calls
+at once, or pages far longer than these.

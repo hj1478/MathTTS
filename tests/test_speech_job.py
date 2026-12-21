@@ -1,5 +1,7 @@
 """backend/job.py's speak.js call: a hang is a speech-stage failure, not internal_error."""
 import subprocess
+import threading
+import time
 
 import pytest
 
@@ -213,3 +215,34 @@ def test_a_page_of_problems_runs_two_node_processes_in_all(tmp_path, monkeypatch
     assert all("formal" in sp for sp in spoken)
     assert json.dumps(spoken[0]["summary"]) == json.dumps(
         ["SUMMARY: 2 span(s), ok: 2", "(ssml) SUMMARY: 2 span(s), ok: 2"])
+
+
+def _ready_items(n):
+    return [{"speech": {"strict_ok": True, "ssml": "<speak/>"}} for _ in range(n)]
+
+
+def test_an_exam_page_sends_all_its_problems_to_azure_at_once(tmp_path, monkeypatch):
+    together = threading.Barrier(11, timeout=10)
+
+    def synth(ssml, path):
+        together.wait()
+        return "ready", ""
+    monkeypatch.setattr(job, "_synthesize", synth)
+    assert job._synthesize_problems(_ready_items(11), tmp_path) == [("ready", "")] * 11
+
+
+def test_a_longer_page_never_has_more_than_twelve_azure_calls_open(tmp_path, monkeypatch):
+    lock, open_now, most = threading.Lock(), [0], [0]
+
+    def synth(ssml, path):
+        with lock:
+            open_now[0] += 1
+            most[0] = max(most[0], open_now[0])
+        time.sleep(0.02)
+        with lock:
+            open_now[0] -= 1
+        return "ready", ""
+    monkeypatch.setattr(job, "_synthesize", synth)
+    job._synthesize_problems(_ready_items(40), tmp_path)
+    assert most[0] == 12
+
