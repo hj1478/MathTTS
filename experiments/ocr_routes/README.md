@@ -114,6 +114,10 @@ behind `MATHTTS_OCR_URL`, the OCR child process, the speech stage and the proble
 stand-in vendor; table answers through PaddleX's own converter; the vLLM server's install and its start up
 to "no CUDA device".
 
-Not run: anything on Modal, vLLM on a GPU, either vendor's API. The first paid step should be one page on
-one route. `vllm-t4` is there to try: whether the vLLM server and the layout model fit a T4's 16 GB together
-is not known.
+Run on Modal (2026-12-21, `docs/FINDINGS.md`): `native-t4`, `vllm-l4` and `vllm-a10`, the 21 pages warm,
+none failed. Most of their cold pages found a container still up, which is why the driver now asks Modal
+before a cold page; they have not been read again.
+
+Not run: either vendor's API (`haiku-cpu`, `haiku-t4`, `luna-cpu`), the judge on any route, a page end to
+end with audio on a vLLM route. `vllm-t4` is there to try: whether the vLLM server and the layout model fit
+a T4's 16 GB together is not known.

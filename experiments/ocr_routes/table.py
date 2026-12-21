@@ -31,8 +31,9 @@ NOTES = """\
 - done s (est.): not measured. This route's OCR and speech seconds, plus the baseline's median seconds outside OCR,
   speech and Azure for that kind of page, plus Azure seconds from a straight line fitted to the baseline pages
   (seconds against billable characters, the looped page left out) at this route's billable characters. The
-  baseline sent 3 problems to Azure at once. No estimate is made for a page with more than 1.5 times the
-  characters the line was fitted to, or for a page the baseline does not have: "(1 not est.)" counts them.
+  line is the baseline run's own, so it carries however many problems that run sent to Azure at once: 3 before
+  the change to 12, 12 after it. No estimate is made for a page with more than 1.5 times the characters the
+  line was fitted to, or for a page the baseline does not have: "(1 not est.)" counts them.
 - cold start adds s: a page sent to a route with no container, minus the same page on the warm container, both
   without audio. load is the part the worker spent loading models, starting its server and making its first OCR
   call. Every route is picked the same pages cold, and a page it has no warm page saved for is not sent; one

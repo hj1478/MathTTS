@@ -2778,3 +2778,114 @@ page at 62.9 s. Cold start not better, cost per page lower.
 - 12 calls at once when several pages arrive together: one page at a time
   never put more than 21 calls inside 60 s, and the Azure tier is still not
   known.
+
+## 2026-12-21 — Three OCR routes on the same 21 pages: PaddleOCR-VL behind a vLLM server reads an exam page in 1.3 to 1.6 s against 31 s, takes 100 to 183 s to load against 16 to 23 s, and words 23 to 32 of the 141 problems differently
+
+**Question.** What does each way of reading a page's blocks do to the page's
+time, its cold start, its cost and its readings, on the same pages
+(`experiments/ocr_routes/`)?
+
+**What I did.** Deployed the experiment's own app from 71c7bdd with its three
+GPU routes, read one page on one route, then the 21 pages on all three at
+once, from a laptop:
+
+```bash
+MATHTTS_OCR_ROUTES=native-t4,vllm-l4,vllm-a10 modal deploy experiments/ocr_routes/app.py
+python -m experiments.ocr_routes.run --run heldout3 --routes vllm-l4 --limit 1 --pass warm
+python -m experiments.ocr_routes.run --run heldout3 --routes native-t4,vllm-l4,vllm-a10 \
+    --at-once 3 --cold-like heldout/timing/main_6924075.json
+python -m experiments.ocr_routes.table --run heldout3 --routes native-t4,vllm-l4,vllm-a10 \
+    --baseline heldout/timing/c_stack_a1cf152.json \
+    --baseline-answers work/metering/heldout3/c_stack_a1cf152/warm/jobs
+```
+
+The routes make no audio. `native-t4` is the production reader inside the
+experiment's harness. The two hosted routes (`haiku-cpu`, `luna-cpu`) were not
+deployed: their keys are not on Modal. The judge was not run.
+
+**What happened.** Every route read all 21 pages and none failed.
+
+| route | OCR s, median exam page | worst page | done s (est.), median exam page | worst page | load s, each start | $ per page, warm |
+|---|---|---|---|---|---|---|
+| native-t4 | 31.3 | 53.1 | 38.0 | 59.8 | 16.4, 20.7, 22.8 | $0.0766 |
+| vllm-l4 | 1.6 | 5.6 | 8.3 | 12.5 | 152.9, 159.9, 182.9 | $0.0713 |
+| vllm-a10 | 1.3 | 3.6 | 7.7 | 10.0 | 99.6 | $0.0712 |
+
+- "done s (est.)" is not measured: it is the route's OCR and speech seconds
+  plus what the timing run of the five changes (entry above) spends on the
+  rest of such a page and on Azure. For `native-t4` that reckoning gives
+  38.0 s where that run measured 38.7 s, and 59.8 s for the page that looped
+  where it measured 62.9 s.
+- Warm, OCR and speech together on the worker: 32.3 s on the median exam page
+  natively, 2.5 s on the L4 (worst page 6.7 s), 1.9 s on the A10 (4.2 s).
+  The 21 pages took 615, 59 and 44 worker seconds.
+- The page that loops natively does not loop behind vLLM: its OCR took 1.4 s
+  on the L4 and 1.2 s on the A10, and its problem 8 was read in full.
+- Load. A new vLLM container was 100 to 183 s from its start to its first
+  page read: 28 s for the models PaddleX loads itself, then the server, ready
+  92 s after the start on the A10 and 141 to 170 s on the L4, then a first
+  call of 7 to 12 s. Inside the server's start on the L4, about 92 s pass
+  before the engine starts to initialise; the weights (1.82 GiB) load in 7 s;
+  the encoder cache is profiled for 16 s; `torch.compile` takes 25 s, and its
+  result is not kept between starts. vLLM 0.19.0.
+- The cold pages mostly were not cold. The driver waited 55 s after a
+  route's last page, the idle window is 30 s, and a container was still up
+  and took the page: all five times on the A10, four of five on the L4,
+  three of five on the T4. That leaves one cold page for `vllm-l4` (167.1 s
+  for a page that takes 2.9 s warm) and two for `native-t4` (33 s more than
+  warm). The table counts only pages that started a container.
+- Cost. $ per page is the route's hardware seconds at list prices plus Azure
+  at the characters of the SSML it produced. Azure is nine tenths of it
+  natively and nearly all of it on the vLLM routes, which is why the three
+  rows are within half a cent. A cold start adds $0.0205 natively and
+  $0.0626 on the L4 by the table's reckoning (load seconds plus the 90 s a
+  production worker idles).
+  Modal billed $0.684 for the app: in the run's main hour L4 $0.158, T4
+  $0.180, A10G $0.148, memory $0.089, CPU $0.024.
+- The readings, native. `native-t4` gave the OCR text, SSML, labels and
+  boxes of the timing run above on all 141 problems: the native reader
+  repeats itself exactly and the harness changes nothing.
+- The readings, vLLM. Against `native-t4`, `vllm-l4` has the same SSML on
+  118 of the 141 problems and `vllm-a10` on 109; on no page is the OCR text
+  the same. The two vLLM runs have the same SSML on 123 of 141, so the route
+  does not repeat itself either. PaddleX sends `temperature: 0`, so that is
+  not sampling. The one-page trial on the L4 matched `native-t4` on all 11
+  problems of its page, the full run on 10.
+- The split and the boxes. The labels are the same on every page but one:
+  on `vllm-a10`, `kice_2026_2_middle_math_p01` came back as 10 problems, not
+  11. The text of problem 1 was not read, and "2 22", from its factor tree,
+  stands in front of problem 2. One box differs by 0.0005 of the page's
+  height on both vLLM routes (`textbook_202237_p12`, problem 2-1).
+- Some differences change the problem, in both directions. Both vLLM runs
+  lack the data list and the four answer choices of
+  `kice_2025_2_middle_math_p02` problem 20, which the native reader has.
+  Both read problem 8 of the looped page in full, which the native reader
+  does not. `kice_2024_2_middle_math_p02` problem 12 has a clause the native
+  text lacks ("의 해를 구하기 위하여"). The rest is spacing, `$\overline{GH}$`
+  for GH, and tables and trees laid out differently.
+
+**Result.** Measured once, warm, without audio; the page times are estimates.
+Read against the aim, a vLLM route would put the median exam page at about
+8 s and the worst page at 10 to 13 s. It does not meet "cold start no worse":
+100 to 183 s of loading against 16 to 23 s. Whether it meets 120 of 140 is
+not known, and the readings differ enough that it cannot be assumed.
+
+**Changed as a result.** `experiments/ocr_routes/run.py` waits until Modal
+reports no container before a cold page (aeb8622). The table's note on the
+Azure line no longer says the baseline sent 3 problems at once: with the
+timing run above as the baseline it is 12.
+
+**Still open.**
+- The cold pages again, with the new wait.
+- The two hosted routes.
+- The judge, for each route worth choosing. `native-t4` reads as the timing
+  run above does, so one grading covers both.
+- A page's time on a vLLM route measured end to end, with audio.
+- The vLLM load: what the 92 s before the engine starts are, and whether the
+  compiled code and a snapshot of the loaded server can be kept between
+  starts.
+- Why two vLLM runs differ on 18 problems at temperature 0, and whether
+  sending a page's blocks one at a time removes it.
+- The CPU price (Known limits in the README) is not settled by this run: the
+  bill's hour holds three routes' loading and idle time as well as their
+  pages.
