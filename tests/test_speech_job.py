@@ -121,3 +121,95 @@ def test_problems_after_the_quota_is_reached_are_not_sent(tmp_path, monkeypatch)
     got = job._synthesize_problems(items, tmp_path)
     assert [st for st, _ in got] == ["quota_reached"] * 4
     assert sent == ["audio_1.mp3"]
+
+
+def _problems(tmp_path, *texts):
+    paths = []
+    for i, text in enumerate(texts, 1):
+        paths.append(tmp_path / f"problem{i}.norm.md")
+        paths[-1].write_text(text, encoding="utf-8")
+    return paths
+
+
+def _count_node_runs(monkeypatch):
+    runs, real = [], subprocess.run
+
+    def run(cmd, **kw):
+        runs.append(cmd)
+        return real(cmd, **kw)
+    monkeypatch.setattr(job.subprocess, "run", run)
+    return runs
+
+
+UNREADABLE = "값 $\\begin{tikzpicture}\\draw(0,0);\\end{tikzpicture}$ 은"
+PAGE = ("1. $-2<x<3$ 일 때 $x^2$ 의 값", UNREADABLE, "3. $\\sqrt{a+b}+1$ 과 $-2<x<3$", "4. 답은 ③ 이다")
+
+
+@pytest.mark.parametrize("casual", [True, False])
+def test_one_process_reads_every_problem_as_its_own_process_would(tmp_path, monkeypatch, casual):
+    alone = [job._speech(p, tmp_path / "alone", casual=casual) for p in _problems(tmp_path, *PAGE)]
+    runs = _count_node_runs(monkeypatch)
+    together = job._speech_many(_problems(tmp_path, *PAGE), tmp_path / "together", casual)
+    assert together == alone
+    assert len(runs) == 1
+    assert [strict_ok for _, _, strict_ok, _ in together] == [True, False, True, True]
+
+
+def test_a_problem_that_crashes_the_shared_process_fails_alone(tmp_path, monkeypatch):
+    paths = _problems(tmp_path, PAGE[0], PAGE[2])
+    paths.insert(1, tmp_path / "missing.norm.md")
+    runs = _count_node_runs(monkeypatch)
+    first, missing, last = job._speech_many(paths, tmp_path / "out")
+    assert isinstance(missing, job.JobError) and missing.code == "speech_stage_failed"
+    assert first == job._speech(paths[0], tmp_path / "alone")
+    assert last == job._speech(paths[2], tmp_path / "alone")
+    assert len(runs) == 1 + 3 + 2
+
+
+def test_a_shared_process_that_hangs_falls_back_to_one_each(tmp_path, monkeypatch):
+    paths = _problems(tmp_path, PAGE[0], PAGE[3])
+    real = subprocess.run
+
+    def run(cmd, **kw):
+        if len([a for a in cmd if a.endswith(".norm.md")]) > 1:
+            raise subprocess.TimeoutExpired(cmd, kw.get("timeout"))
+        return real(cmd, **kw)
+    monkeypatch.setattr(job.subprocess, "run", run)
+    assert [r[2] for r in job._speech_many(paths, tmp_path / "out")] == [True, True]
+
+
+def test_each_problem_gets_its_own_summary_lines_and_strict_status(tmp_path, monkeypatch):
+    a, b = tmp_path / "problem1.norm.md", tmp_path / "problem2.norm.md"
+    bad = "SUMMARY: 1 span(s), ok: 0   UNSUPPORTED (placeholder in output): 1"
+    stdout = "\n".join([
+        "=" * 8, str(a), "=" * 8, "SUMMARY: of the lesson", "SUMMARY: 2 span(s), ok: 2",
+        "=" * 8, str(b), "=" * 8, bad,
+        "=" * 8, str(a), "=" * 8, "(ssml) SUMMARY: 2 span(s), ok: 2",
+        "=" * 8, str(b), "=" * 8, "(ssml) SUMMARY: 1 span(s), ok: 1"])
+    monkeypatch.setattr(job.subprocess, "run",
+                        lambda cmd, **kw: subprocess.CompletedProcess(cmd, 2, stdout=stdout, stderr=""))
+    assert job._speak_many([a, b], tmp_path) == {
+        a: (0, ["SUMMARY: of the lesson", "SUMMARY: 2 span(s), ok: 2", "(ssml) SUMMARY: 2 span(s), ok: 2"]),
+        b: (2, [bad, "(ssml) SUMMARY: 1 span(s), ok: 1"])}
+
+
+def test_a_page_of_problems_runs_two_node_processes_in_all(tmp_path, monkeypatch):
+    import json
+
+    from backend import problems
+
+    def ocr(img, out_dir, device, photo=False):
+        out_dir.mkdir(parents=True, exist_ok=True)
+        return "\n\n".join(PAGE), None
+    monkeypatch.setattr(problems, "split_dir", lambda ocr_dir: [
+        {"label": str(i), "boxes": [], "text": text} for i, text in enumerate(PAGE, 1)])
+    runs = _count_node_runs(monkeypatch)
+    image = tmp_path / "q.png"
+    image.write_bytes(b"")
+    r = job.run_job(image, tmp_path / "work", "cpu", tts=False, ocr=ocr)
+    assert len(runs) == 2 and sorted("--casual" in cmd for cmd in runs) == [False, True]
+    spoken = [p["speech"] for p in r["stages"]["problems"]]
+    assert [sp["strict_ok"] for sp in spoken] == [True, False, True, True]
+    assert all("formal" in sp for sp in spoken)
+    assert json.dumps(spoken[0]["summary"]) == json.dumps(
+        ["SUMMARY: 2 span(s), ok: 2", "(ssml) SUMMARY: 2 span(s), ok: 2"])

@@ -2705,3 +2705,38 @@ in `tests/test_normalize.py`, one of which fails if any other saved page is cut.
 
 **Still open.** The page on the deployment. Ten identical lines in a row that a
 page really prints would be read once.
+
+## 2026-12-20 — Stage 3 in one node process per reading: an exam page's speech goes from 4.9 s to 0.9 s on two cores, readings byte-identical
+
+**Question.** A page of problems started two node processes per problem. Does
+one per reading give the same readings, and how much faster?
+
+**What I did.** `backend/job.py` gives speak.js every problem of the page in
+one run per reading (casual, formal) and reads each problem's status and
+SUMMARY lines from its own section of the output. If the shared run crashes or
+times out, each problem gets a process of its own, as before. Replayed the 21
+saved pages of `heldout/results/paddle380_3b3f6f4/pipeline/` through stage 3
+with the code before and after, pinned to two cores (`taskset -c 0,1`), twice
+each, and compared a digest of every reading's text, SSML, strict status and
+summary.
+
+**What happened.** 282 readings; the digests before and after are the same
+file. Stage 3, best of two runs:
+
+| | before | after |
+|---|---|---|
+| exam pages (9+ problems), median | 4.94 s | 0.93 s |
+| exam pages, worst | 5.51 s | 1.12 s |
+| all 21 pages together | 69.1 s | 16.7 s |
+
+Pages with one problem do not change. The machine was busy during the runs, so
+the times are upper bounds.
+
+**Result.** Measured on this machine, not on the worker. The saved run's speech
+stage was 1.6 s on the median exam page (the worker has more cores), so the
+gain there will be smaller than 4 s.
+
+**Changed as a result.** `backend/job.py` (`_speech_many`), tests in
+`tests/test_speech_job.py` and `tests/test_problems.py`.
+
+**Still open.** The speech stage on the deployment.
