@@ -1408,6 +1408,16 @@ def test_a_page_no_route_was_sent_is_not_said_to_have_been_sent_to_another(tmp_p
     assert "- vllm-l4 was not sent textbook_p01, which another route in the table was asked to read" in out
 
 
+def test_when_no_route_was_sent_every_page_no_row_is_said_to_be_over_its_own_pages(tmp_path, monkeypatch, capsys):
+    failed = {"pass": "warm", "page": "exam_p01", "ok": False, "error": "ocr_failed: boom", "wall_s": 3.0}
+    out = _table_of(tmp_path, monkeypatch, capsys,
+                    {"vllm-l4": [failed, _row("exam_p02", 6.0)],
+                     "vllm-a10": [_row("exam_p02", 9.0), _row("textbook_p01", 2.0)]},
+                    {"vllm-l4": ["exam_p01", "exam_p02"], "vllm-a10": ["exam_p02", "textbook_p01"]})
+    assert "- vllm-l4 was not sent textbook_p01, which another route in the table was asked to read\n" in out
+    assert "not cut down" not in out and "left out of them: textbook_p01" in out
+
+
 def test_verdicts_on_other_readings_say_so_before_a_missing_summary(tmp_path, monkeypatch, capsys):
     run_dir = tmp_path / "work" / "metering" / "r"
     _graded(run_dir, "vllm-l4", {"exam_p01": ["일 번"]}, {"pages": 1, "problems": 10, "counts": {"pipeline": {}}})
