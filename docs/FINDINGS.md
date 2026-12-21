@@ -1759,6 +1759,13 @@ jobs was retried. Seconds
   $0.518 for those two hours (`modal billing report`), and $0.0006 for the
   three after them, in which the app was still deployed with no worker. The
   entry above expected 214,002 characters and about $3.7.
+- The report against the bill. The bill's T4 dollars are 1,566 s in the first
+  hour and 1,046 s in the second at $0.000150 a second, against 1,564 and
+  1,030 s that the workers lived by the meter's records. At the report's
+  $0.000164, the rate checked on 2026-11-26, they would be fewer seconds than
+  the workers lived. So the report's T4 part is 9% high. Its CPU part is a
+  third of the bill's ($0.011 against $0.031: the OCR child's CPU is not
+  metered), and the two nearly cancel, $0.527 against $0.518.
 
 **Result.** Measured once. This run, not the rebuilt baseline, is the "before"
 for every row of the table and for the cost per page. Against the aim (median
@@ -1789,6 +1796,7 @@ meter's records are under `work/` on the laptop that ran it, not in git.
   the entry above counted about 540,000. This run put 20 or more calls inside
   60 s twelve times and 21 twice.
 - The judge has not read this run's readings.
+- `scripts/meter_prices.json` still prices a T4 second at $0.000164.
 
 ## 2026-12-20 — What was written only in comments: 154 measurements, observations and known limits are now in this log, and 90 comments were false or out of date
 
