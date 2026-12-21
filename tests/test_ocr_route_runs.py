@@ -462,6 +462,26 @@ def test_a_route_is_called_as_the_class_of_that_name_in_the_experiment_app(monke
     assert looked_up == [("mathtts-ocr-routes", "VllmL4")] and sent == [(b"png", "a.png")]
 
 
+def test_a_route_is_asked_how_many_containers_it_has_and_not_knowing_is_not_none(monkeypatch):
+    looked_up, answers = [], [types.SimpleNamespace(num_total_runners=2), RuntimeError("no answer"),
+                              types.SimpleNamespace(num_total_runners=0)]
+
+    def stats():
+        answer = answers.pop(0)
+        if isinstance(answer, Exception):
+            raise answer
+        return answer
+
+    class Deployed:
+        page = types.SimpleNamespace(get_current_stats=stats)
+    fake = types.ModuleType("modal")
+    fake.Cls = types.SimpleNamespace(from_name=lambda app, name: looked_up.append((app, name)) or Deployed)
+    monkeypatch.setitem(sys.modules, "modal", fake)
+    containers = run.remote_containers("vllm-a10")
+    assert [containers(), containers(), containers()] == [2, None, 0]
+    assert looked_up == [("mathtts-ocr-routes", "VllmA10")]
+
+
 def test_what_the_driver_saves_for_a_page_is_what_the_table_times_and_prices(tmp_path):
     ticks, waits = iter([0.0, 5.0, 10.0, 19.0, 100.0, 195.0]), []
 
@@ -711,6 +731,48 @@ def test_a_route_told_to_stop_while_it_waits_for_its_container_to_go_sends_no_co
     assert [r["pass"] for r in rows] == ["warm", "warm"]
 
 
+def _cold_read(tmp_path, containers, stopped=lambda waits: False):
+    sent, waits, said = [], [], []
+
+    def call(image_bytes, file_name):
+        sent.append(file_name)
+        return _answer(Path(file_name).stem, 2.0)
+    rows = run.read_route(call, _images(tmp_path, "a"), ("warm", "cold"), 1, tmp_path / "run" / "vllm-l4",
+                          sleep=waits.append, say=said.append, stopped=lambda: stopped(waits),
+                          containers=lambda: containers(waits))
+    return sent, waits, said, rows
+
+
+def test_a_cold_page_is_not_sent_while_the_route_still_has_a_container(tmp_path):
+    asked = []
+
+    def containers(waits):
+        asked.append(len(waits))
+        return [1, None, 0][len(asked) - 1]
+    sent, waits, said, rows = _cold_read(tmp_path, containers)
+    assert waits == [run.GONE_AFTER_S, run.STILL_UP_S, run.STILL_UP_S] and asked == [1, 2, 3]
+    assert sent == ["question_1.png", "a.png", "a.png"] and [r["pass"] for r in rows] == ["warm", "cold"]
+    assert not any("still has a container" in line for line in said)
+
+
+def test_a_route_whose_container_never_stops_is_sent_its_cold_page_after_ten_minutes_and_named(tmp_path):
+    sent, waits, said, rows = _cold_read(tmp_path, lambda waits: 1)
+    assert waits[0] == run.GONE_AFTER_S and set(waits[1:]) == {run.STILL_UP_S}
+    assert run.GONE_LIMIT_S == 600 <= sum(waits) < run.GONE_LIMIT_S + run.STILL_UP_S
+    assert [line for line in said if "still has a container" in line] == [
+        f"  still has a container after {sum(waits)} s: the page is sent, and is a cold start only if it "
+        "starts a new one"]
+    assert sent[-1] == "a.png" and [r["pass"] for r in rows] == ["warm", "cold"]
+
+
+def test_a_route_told_to_stop_while_its_container_is_still_up_is_not_asked_again_and_sends_no_cold_page(tmp_path):
+    asked = []
+    sent, waits, said, rows = _cold_read(tmp_path, lambda waits: asked.append(len(waits)) or 1,
+                                         stopped=lambda waits: len(waits) >= 3)
+    assert waits == [run.GONE_AFTER_S, run.STILL_UP_S, run.STILL_UP_S] and asked == [1, 2]
+    assert sent == ["question_1.png", "a.png"] and [r["pass"] for r in rows] == ["warm"]
+
+
 def _stopped_by_hand(monkeypatch, tmp_path, argv, call, when, say=lambda text: None, reads=None):
     reads = [] if reads is None else reads
 
@@ -856,6 +918,27 @@ def test_a_run_that_cannot_reach_the_route_stops_before_any_page_is_sent(tmp_pat
     with pytest.raises(run.RouteNotRead, match="no such app"):
         run.read_route(call, _images(tmp_path, "a"), ("warm",), 0, tmp_path / "out", say=lambda text: None)
     assert sent == ["question_1.png"]
+
+
+def test_each_route_waits_for_its_own_containers_to_go(tmp_path, monkeypatch):
+    seen, looked_up = {}, []
+
+    def read_route(call, images, passes, cold_pages, out_dir, like, **more):
+        seen[Path(out_dir).name] = (looked_up[:], more["containers"](), more["containers"]())
+        return []
+
+    def remote_containers(route):
+        looked_up.append(route)
+        return lambda: {"native-t4": 1, "vllm-l4": 0}[route]
+    images = _images(tmp_path, "a")
+    monkeypatch.setattr(run, "read_route", read_route)
+    monkeypatch.setattr(run, "remote_call", lambda route: None)
+    monkeypatch.setattr(run, "remote_containers", remote_containers)
+    monkeypatch.setattr(run, "ROOT", tmp_path)
+    monkeypatch.setattr("sys.argv", ["run", "--run", "r", "--routes", "native-t4,vllm-l4",
+                                     "--pages", str(images[0].parent)])
+    run.main()
+    assert seen == {"native-t4": ([], 1, 1), "vllm-l4": (["native-t4", "native-t4"], 0, 0)}
 
 
 def test_a_route_whose_first_page_fails_is_named_when_it_fails_and_every_other_route_is_still_read(
@@ -1451,6 +1534,7 @@ def test_routes_read_at_once_name_themselves_on_the_pages_they_did_not_send_cold
     like.write_text(json.dumps({"rows": [_timed("exam_p02", name="cold")]}), encoding="utf-8")
     monkeypatch.setattr(run, "remote_call", lambda route: lambda b, name: _answer(
         Path(name).stem, 2.0, ok=not (route == "vllm-l4" and name == "exam_p02.png")))
+    monkeypatch.setattr(run, "remote_containers", lambda route: lambda: 0)
     monkeypatch.setattr(run, "say_it", said.append)
     monkeypatch.setattr(run, "ROOT", tmp_path)
     monkeypatch.setattr("sys.argv", ["run", "--run", "r", "--routes", "native-t4,vllm-l4", "--at-once", "2",

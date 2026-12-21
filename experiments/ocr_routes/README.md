@@ -72,7 +72,9 @@ modal app stop mathtts-ocr-routes --yes
   `heldout/timing/baseline.json`), so every route and the baseline are compared on the same pages. A cold
   page the route has no warm page saved for is named and not sent, since nothing would be shown for it (a
   `--pass cold` after a warm read of fewer pages, or a page that failed warm). The table names a route that
-  has a cold start for fewer of the pages than another route.
+  has a cold start for fewer of the pages than another route. Before a cold page the driver waits 55 s, then
+  asks Modal every 10 s until the route has no container, for 10 minutes at most: in the first run a
+  container was still serving 55 s after its last page, with a 30 s idle window.
 - The judge is run once per route, with `--grading judge-ROUTE --pipeline-route ROUTE` (the command above
   takes the name once); the table picks the counts up from there. It
   needs the page images under `work/metering/RUN/pages/`, as for any other run. It keeps the verdicts it has:

@@ -17,6 +17,8 @@ PRIMER = ROOT / "fixtures" / "question_1.png"
 IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp"}
 COLD_PAGES = 5
 GONE_AFTER_S = SCALEDOWN_S + 25
+STILL_UP_S = 10
+GONE_LIMIT_S = 600
 KEPT = ("ok", "error", "seconds", "cpu_s", "timings_s", "first_on_container", "container", "load_s",
         "usage", "load_usage")
 ABOUT = ("Read page images through the OCR routes of the experiment app (experiments/ocr_routes/app.py, "
@@ -72,8 +74,20 @@ def say_it(text):
     print(text, file=sys.stderr, flush=True)
 
 
+def wait_for_no_container(containers, sleep, stopped, say):
+    waited = GONE_AFTER_S
+    sleep(GONE_AFTER_S)
+    while not stopped() and containers() != 0:
+        if waited >= GONE_LIMIT_S:
+            say(f"  still has a container after {waited} s: the page is sent, and is a cold start only if it "
+                "starts a new one")
+            return
+        sleep(STILL_UP_S)
+        waited += STILL_UP_S
+
+
 def read_route(call, images, passes, cold_pages, out_dir, like=(), sleep=time.sleep, clock=time.monotonic,
-               say=say_it, stopped=lambda: False):
+               say=say_it, stopped=lambda: False, containers=lambda: 0):
     out_dir = Path(out_dir)
     (out_dir / "jobs").mkdir(parents=True, exist_ok=True)
     timing = out_dir / "timing.json"
@@ -116,8 +130,8 @@ def read_route(call, images, passes, cold_pages, out_dir, like=(), sleep=time.sl
         for image in (image for image in picked if image.stem in timed):
             if stopped():
                 return rows
-            say(f"  waiting {GONE_AFTER_S} s for the container to stop ...")
-            sleep(GONE_AFTER_S)
+            say("  waiting for the container to stop ...")
+            wait_for_no_container(containers, sleep, stopped, say)
             if stopped():
                 return rows
             row, _ = read_page(call, image, "cold", clock)
@@ -131,6 +145,18 @@ def remote_call(route):
     import modal
     worker = modal.Cls.from_name(APP, ROUTES[route]["cls"])()
     return lambda image_bytes, file_name: worker.page.remote(image_bytes, file_name)
+
+
+def remote_containers(route):
+    import modal
+    page = modal.Cls.from_name(APP, ROUTES[route]["cls"])().page
+
+    def count():
+        try:
+            return page.get_current_stats().num_total_runners
+        except Exception:
+            return None
+    return count
 
 
 def main():
@@ -161,7 +187,8 @@ def main():
         try:
             return read_route(remote_call(route), images, passes, a.cold_pages,
                               ROOT / "work" / "metering" / a.run / route, like, sleep=stop.wait,
-                              say=lambda text: say_it(f"{route}:{text}"), stopped=stop.is_set)
+                              say=lambda text: say_it(f"{route}:{text}"), stopped=stop.is_set,
+                              containers=lambda: remote_containers(route)())
         except RouteNotRead as why:
             say_it(f"{route}: {why}")
             return None
