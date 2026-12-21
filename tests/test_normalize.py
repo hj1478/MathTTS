@@ -593,3 +593,54 @@ def test_a_unit_in_brackets_after_an_operand_is_not_an_argument():
     assert normalize_math(r"$4\pi (\mathrm{cm}^2)$") == r"$4\pi \mathrm{cm}^2$"
     assert normalize_math("$3x (m^3)$") == r"$3x \mathrm{m}^3$"
     assert normalize_math("$f(m)+g(t)+h(s)+2(m+1)$") == "$f(m)+g(t)+h(s)+2(m+1)$"   # functions stay
+
+
+LOOP = "{x=−2}\n\n{y=−1}\n\n"
+
+
+def test_lines_the_ocr_repeated_in_a_loop_are_read_once():
+    looped = "8. 연립방정식 {x−2y=0}\n\n{x=2}\n\n{y=b}\n\n" + LOOP * 60
+    once = normalize_math("8. 연립방정식 {x−2y=0}\n\n{x=2}\n\n{y=b}\n\n" + LOOP)
+    assert normalize_math(looped) == once
+    assert once.count("x=-2") == 1 and "y=b" in once
+
+
+def test_a_loop_the_token_cap_cut_mid_line_leaves_nothing_behind():
+    cut = "문제\n\n" + LOOP * 30 + "{x=−2}\n\n{y=\n\n9. 다음 문제"
+    assert normalize_math(cut) == normalize_math("문제\n\n" + LOOP + "9. 다음 문제")
+
+
+def test_what_follows_a_loop_is_kept():
+    assert normalize_math("가\n" * 12 + "나\n다") == "가\n나\n다"
+
+
+@pytest.mark.parametrize("text", [
+    "가\n" * 9 + "나",
+    "가\n나\n" * 4 + "끝",
+    "가\n나\n다\n" * 4 + "끝",
+])
+def test_a_few_repeats_are_not_a_loop(text):
+    assert normalize_math(text) == text
+
+
+def test_ten_same_lines_or_five_rounds_of_up_to_eight_lines_are_a_loop():
+    assert normalize_math("가\n" * 10 + "끝") == "가\n끝"
+    assert normalize_math("가\n나\n" * 5 + "끝") == "가\n나\n끝"
+    eight = "가\n나\n다\n라\n마\n바\n사\n아\n"
+    assert normalize_math(eight * 5 + "끝") == eight + "끝"
+
+
+def test_no_saved_page_but_the_one_that_looped_is_cut():
+    import json
+    from pathlib import Path
+    from pipeline.normalize import _read_a_loop_once
+    cut = set()
+    pages = sorted((Path(__file__).resolve().parent.parent / "heldout" / "results").glob("*/pipeline/*.json"))
+    assert len(pages) >= 84
+    for page in pages:
+        stages = json.loads(page.read_text(encoding="utf-8"))["stages"]
+        texts = [stages["ocr"]["text"]] + [p["normalized"]["text"] for p in stages.get("problems") or []]
+        if any(_read_a_loop_once(text) != text for text in texts):
+            cut.add(page.stem)
+    assert cut == {"kice_2025_1_high_math_p01"}
+

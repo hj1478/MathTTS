@@ -577,7 +577,40 @@ def _clock_at(m):
     return f"{m.group(1)}시" + ("" if m.group(2) == "00" else f" {int(m.group(2))}분")
 
 
+_LOOP_UNIT_LINES = 8
+_LOOP_REPEATS = 5
+_LOOP_LINES = 10
+
+
+def _read_a_loop_once(text):
+    lines = text.split("\n")
+    at = [n for n, line in enumerate(lines) if line.strip()]
+    said = [lines[n].strip() for n in at]
+    gone = set()
+    i = 0
+    while i < len(said):
+        step = 1
+        for unit in range(1, _LOOP_UNIT_LINES + 1):
+            times = 1
+            while said[i + times * unit:i + (times + 1) * unit] == said[i:i + unit]:
+                times += 1
+            if times >= _LOOP_REPEATS and times * unit >= _LOOP_LINES:
+                end = i + times * unit
+                while end < len(said) and said[end] == said[i + (end - i) % unit]:
+                    end += 1
+                if end < len(said) and said[i + (end - i) % unit].startswith(said[end]):
+                    end += 1
+                gone.update(range(at[i + unit - 1] + 1, at[end - 1] + 1))
+                step = end - i
+                break
+        i += step
+    if not gone:
+        return text
+    return "\n".join(line for n, line in enumerate(lines) if n not in gone)
+
+
 def normalize_math(text):
+    text = _read_a_loop_once(text)
     for bad, good in _OCR_TYPOS:
         text = text.replace(bad, good)
     text = _PASSES.sub(r"\1지난다", text)
