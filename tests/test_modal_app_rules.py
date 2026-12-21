@@ -17,12 +17,14 @@ from unittest.mock import MagicMock, patch
 
 import modal.experimental
 import pytest
+from modal._partial_function import _find_callables_for_obj, _PartialFunctionFlags
 from modal.exception import InputCancellation
 
-from backend import job, limits, modal_app, ocr_proc
+from backend import job, limits, modal_app, ocr_proc, ocr_server
 from backend.ocr_proc import OcrFailed, OcrTimeout
 from pipeline import azure_tts, meter, ocr_vl
-from test_backend import _Aio, _FakeDict, _FakeWorker, _call_outcome, _done_page, _fake_tts, _job, _png, _post_image, api
+from test_backend import (_Aio, _an_ocr_server_stand_in, _FakeDict, _FakeWorker, _call_outcome, _done_page, _fake_tts,
+                          _job, _png, _post_image, api)
 
 pytestmark = pytest.mark.filterwarnings("ignore:The .* function is executing locally")
 needs_node = pytest.mark.skipif(shutil.which("node") is None, reason="node is not installed")
@@ -210,19 +212,26 @@ def test_cleanup_keeps_the_audio_and_the_folder_of_jobs_whose_records_the_key_li
 
 
 class _OcrProcessStandIn:
-    def __init__(self):
+    def __init__(self, events):
         self.info = {"paddle": "stand-in"}
         self.page = None
         self.fails_with = None
         self.looks_alive = True
         self.asked = []
         self.environment_at_start = None
+        self.events = events
+
+    def made(self, device, env=None):
+        self.device, self.given = device, env or {}
+        return self
 
     def start(self, timeout):
-        self.environment_at_start = dict(os.environ)
+        self.environment_at_start = {**os.environ, **self.given}
+        self.events.append(("ocr process started", timeout))
 
     def run(self, image, out_dir, timeout, photo=False):
         self.asked.append(SimpleNamespace(image=Path(image), photo=photo))
+        self.events.append(("page read", timeout))
         if self.fails_with:
             raise self.fails_with
         if self.page is None:
@@ -243,7 +252,7 @@ class _OcrProcessStandIn:
         return True
 
     def close(self):
-        pass
+        self.events.append(("ocr process closed",))
 
 
 class _StoreThatCopiesWhatItTakesAndGives(_FakeDict):
@@ -257,14 +266,20 @@ class _StoreThatCopiesWhatItTakesAndGives(_FakeDict):
 
 @pytest.fixture
 def container(monkeypatch, tmp_path):
-    ocr, store, retired = _OcrProcessStandIn(), _StoreThatCopiesWhatItTakesAndGives(), []
-    monkeypatch.setattr(ocr_proc, "OcrProcess", lambda *args, **options: ocr)
+    server = _an_ocr_server_stand_in(monkeypatch)
+    ocr, store, retired = _OcrProcessStandIn(server.events), _StoreThatCopiesWhatItTakesAndGives(), []
+    monkeypatch.setattr(ocr_proc, "OcrProcess", ocr.made)
     monkeypatch.setattr(modal_app, "store", store)
     monkeypatch.setattr(modal_app, "volume", SimpleNamespace(commit=lambda: None))
     monkeypatch.setattr(modal_app, "JOBS_DIR", tmp_path / "jobs")
     monkeypatch.setattr(modal.experimental, "stop_fetching_inputs", lambda: retired.append(True))
     worker = modal_app.Worker()
-    return SimpleNamespace(start=worker.warm.local, run=worker.run.local, ocr=ocr, store=store, retired=retired)
+
+    def stop():
+        for hook in _find_callables_for_obj(worker._cached_user_cls_instance(), _PartialFunctionFlags.EXIT).values():
+            hook()
+    return SimpleNamespace(start=worker.warm.local, run=worker.run.local, stop=stop, ocr=ocr, server=server,
+                           store=store, retired=retired)
 
 
 @pytest.fixture
@@ -348,14 +363,17 @@ def test_a_page_is_marked_done_only_once_its_audio_and_each_problem_s_own_are_st
     assert (stored["audio:p1:1"], stored["audio:p1:2"], stored["audio:p1"]) == (first, second, first + second)
 
 
-@pytest.mark.parametrize("failure, looks_alive, code, retired", [
-    pytest.param(OcrTimeout("still running"), True, "timeout", True, id="timeout, though the process looks alive"),
-    pytest.param(OcrFailed("the process died"), False, "ocr_failed", True, id="the process died"),
-    pytest.param(OcrFailed("unreadable image"), True, "ocr_failed", False, id="an error, and the process lives"),
+@pytest.mark.parametrize("failure, looks_alive, server_exit, code, retired", [
+    pytest.param(OcrTimeout("still running"), True, None, "timeout", True,
+                 id="timeout, though the process looks alive"),
+    pytest.param(OcrFailed("the process died"), False, None, "ocr_failed", True, id="the process died"),
+    pytest.param(OcrFailed("no answer from the server"), True, -9, "ocr_failed", True, id="the server stopped"),
+    pytest.param(OcrFailed("unreadable image"), True, None, "ocr_failed", False,
+                 id="an error, and the process and the server live"),
 ])
-def test_a_failed_ocr_call_retires_the_container_when_its_model_cannot_be_trusted(worker, failure, looks_alive, code,
-                                                                               retired):
-    worker.ocr.fails_with, worker.ocr.looks_alive = failure, looks_alive
+def test_a_failed_ocr_call_retires_the_container_when_its_model_cannot_be_trusted(worker, failure, looks_alive,
+                                                                               server_exit, code, retired):
+    worker.ocr.fails_with, worker.ocr.looks_alive, worker.server.code = failure, looks_alive, server_exit
     _job(worker.store, "t1", "queued", 0)
     worker.run("t1", _png(), ".png")
     record = worker.store.d["job:t1"]
@@ -433,6 +451,32 @@ def test_the_ocr_process_starts_with_the_meter_file_and_route_of_its_container(c
     assert Path(inherited["MATHTTS_METER_FILE"]) == modal_app.DATA / "metering" / "ta-1.jsonl"
 
 
+def test_a_new_worker_starts_the_server_its_ocr_process_asks_and_reads_no_page_before_it_answers(container):
+    container.start()
+    started, *later = container.server.events
+    launcher, model, port = started[1]
+    assert (started[0], launcher, started[2]) == ("started", modal_app.OCR_SERVER, {})
+    given = container.ocr.given
+    assert (given["MATHTTS_OCR_URL"], given["MATHTTS_OCR_MODEL"]) == (f"http://127.0.0.1:{port}/v1", model)
+    assert modal_app.OCR_ENV.items() <= given.items() and container.ocr.device == "gpu"
+    assert [event[0] for event in later] == ["ocr process started", "answered", "page read"]
+    assert later[1][1] == f"http://127.0.0.1:{port}/health"
+
+
+def test_a_container_may_take_as_long_to_start_as_its_ocr_process_its_server_and_its_first_page_together(
+        container, definitions):
+    container.start()
+    allowed = [event[-1] for event in container.server.events[1:]]
+    assert len(allowed) == 3 and all(seconds > 0 for seconds in allowed)
+    assert sum(allowed) < definitions.functions["Worker"]["startup_timeout"]
+
+
+def test_a_worker_that_stops_closes_its_ocr_process_and_stops_its_server(worker):
+    worker.server.events.clear()
+    worker.stop()
+    assert worker.server.events == [("ocr process closed",), ("stopped", worker.server)]
+
+
 class _AnyModalThing:
     def __getattr__(self, name):
         return _AnyModalThing()
@@ -442,22 +486,29 @@ class _AnyModalThing:
 
 
 class _ImageThatListsItsContents:
-    def __init__(self, files=(), folders=(), packages=(), settings=()):
+    def __init__(self, files=(), folders=(), packages=(), settings=(), commands=()):
         self.files, self.folders, self.packages, self.settings = files, folders, packages, settings
+        self.commands = commands
+
+    def _and(self, **more):
+        return _ImageThatListsItsContents(**{name: getattr(self, name) + more.get(name, ())
+                                             for name in ("files", "folders", "packages", "settings", "commands")})
 
     def add_local_file(self, local, remote, **options):
-        return _ImageThatListsItsContents(self.files + ((Path(local), str(remote)),), self.folders, self.packages,
-                                          self.settings)
+        return self._and(files=((Path(local), str(remote)),))
 
     def add_local_dir(self, local, remote, **options):
-        return _ImageThatListsItsContents(self.files, self.folders + (Path(local),), self.packages, self.settings)
+        return self._and(folders=(Path(local),))
 
     def pip_install(self, *packages, **options):
-        named = tuple(package for each in packages for package in ([each] if isinstance(each, str) else each))
-        return _ImageThatListsItsContents(self.files, self.folders, self.packages + named, self.settings)
+        return self._and(packages=tuple(package for each in packages
+                                        for package in ([each] if isinstance(each, str) else each)))
 
     def env(self, values):
-        return _ImageThatListsItsContents(self.files, self.folders, self.packages, self.settings + tuple(values))
+        return self._and(settings=tuple(values))
+
+    def run_commands(self, *commands, **options):
+        return self._and(commands=commands)
 
     uv_pip_install = pip_install
 
@@ -672,7 +723,8 @@ def test_no_image_copies_the_env_file_or_a_folder_that_holds_it(definitions):
             if (REPO / ".env").is_relative_to((REPO / folder).resolve())] == []
 
 
-def test_the_image_build_fetches_the_models_the_ocr_code_loads_for_photos(monkeypatch):
+def test_the_image_build_fetches_the_models_the_ocr_code_loads_for_photos(container, monkeypatch):
+    container.start()
     built = []
 
     class PaddleOCRVL:
@@ -683,9 +735,27 @@ def test_the_image_build_fetches_the_models_the_ocr_code_loads_for_photos(monkey
     not_yet_loaded = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(not_yet_loaded)
     modal_app._download_weights()
-    not_yet_loaded.pipeline("gpu", photo_models=True)
+    with patch.dict(os.environ, container.ocr.given):
+        not_yet_loaded.pipeline("gpu", photo_models=True)
     in_the_image, in_the_worker = built
     assert in_the_image == in_the_worker
+    assert in_the_worker[1]["vl_rec_server_url"] == container.ocr.given["MATHTTS_OCR_URL"]
+
+
+def test_the_worker_image_holds_the_server_the_worker_starts_and_the_model_it_serves(container, definitions):
+    container.start()
+    launcher, model, port = container.server.events[0][1]
+    commands = definitions.functions["Worker"]["image"].commands
+    venv = str(Path(launcher).parents[1])
+    installs = [command for command in commands if "paddlex[genai-vllm-server]" in command]
+    fetches = [command for command in commands if "get_model_dir" in command]
+    assert f"python -m venv {venv}" in commands and Path(launcher).name == "paddlex_genai_server"
+    assert len(installs) == 1 and installs[0].split()[1].startswith(f"{venv}/bin/pip")
+    assert len(fetches) == 1 and fetches[0].startswith(f"{venv}/bin/python ")
+    assert f"get_model_dir('{model}', 'vllm')" in fetches[0]
+    served = dict(map(_package_and_pinned_version, definitions.functions["Worker"]["image"].packages))["paddlex"]
+    assert f"'paddlex[genai-vllm-server]=={served}'" in installs[0]
+    assert [command for command in definitions.images["the cpu pipeline image"].commands if venv in command] == []
 
 
 def _package_and_pinned_version(requirement):
@@ -704,3 +774,4 @@ def test_every_image_installs_a_package_pyproject_pins_at_exactly_that_version(d
     assert {"paddlepaddle", "paddleocr", "paddlex", "azure-cognitiveservices-speech"} <= (
         set(project) & set(installed["Worker"]) & set(installed["the cpu pipeline image"]))
     assert "azure-cognitiveservices-speech" in set(project) & set(installed["formal_tts"])
+    assert "openai" in set(project) & set(installed["Worker"])

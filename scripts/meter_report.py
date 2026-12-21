@@ -32,6 +32,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PRICES = json.loads((ROOT / "scripts" / "meter_prices.json").read_text(encoding="utf-8"))
 TIMED_TWICE = "modal-again"
+MODAL_GPU = "A10"
 MODAL_MEMORY_GIB = 16
 SCALEDOWN_S = 90
 
@@ -94,9 +95,9 @@ def tts_cost(r):
     return r.get("billable_chars", 0) * PRICES["azure_tts"]["neural_per_1m_billable_chars"] / 1e6
 
 
-def modal_second(cpu_cores):
+def modal_second(cpu_cores, gpu=MODAL_GPU):
     m = PRICES["modal"]
-    return (m["gpu_per_second"]["T4"] + MODAL_MEMORY_GIB * m["memory_per_gib_second"]
+    return (m["gpu_per_second"][gpu] + MODAL_MEMORY_GIB * m["memory_per_gib_second"]
             + max(cpu_cores, 0.125) * m["cpu_per_core_second"])
 
 
@@ -197,7 +198,7 @@ def section_modal(recs, billing):
     stops = {r["task"]: r for r in recs if r["kind"] == "container" and r["stage"] == "stop"}
     if not jobs:
         return "_No Modal records in this run._", {}
-    cpu_by_job = defaultdict(float)
+    cpu_by_job, priced = defaultdict(float), set()
     for r in recs:
         if r["kind"] == "stage" and r["problem"] in worker_jobs:
             cpu_by_job[r["problem"]] += r.get("cpu_self_s", 0) + r.get("cpu_children_s", 0)
@@ -215,7 +216,10 @@ def section_modal(recs, billing):
         idle = life - load - active - sum(twice)
         cpu = sum(cpu_by_job[j] for j in mine)
         cores = cpu / active if active else 0.125
-        est_active, est_load, est_idle = (s * modal_second(c) for s, c in
+        recorded = sorted({starts[t]["gpu"] for t in tasks if t in starts and starts[t].get("gpu")})
+        gpu = recorded[0] if len(recorded) == 1 else MODAL_GPU
+        priced.add(gpu)
+        est_active, est_load, est_idle = (s * modal_second(c, gpu) for s, c in
                                           ((active, cores), (load, 1.0), (idle, 0.125)))
         client = stats([r["wall_s"] for r in mine.values() if r.get("ok")])
         result[route] = {"jobs": len(mine), "ok": sum(1 for r in mine.values() if r.get("ok")),
@@ -236,7 +240,9 @@ def section_modal(recs, billing):
         if twice:
             out.append(f"\n{len(twice)} job(s) on these containers timed a page a second time (route "
                        f"{TIMED_TWICE}): their {f(sum(twice), 1)} s are in none of the figures above.")
-    out.append("\nEstimates are worker-container seconds x list rates (T4 + 16 GiB memory + CPU cores; "
+    out.append(f"\nEstimates are worker-container seconds x list rates ({', '.join(sorted(priced))} + "
+               f"{MODAL_MEMORY_GIB} GiB memory + CPU cores; the GPU is the one a pass's containers recorded, and "
+               f"{MODAL_GPU} where they recorded none or more than one; "
                "cores = measured CPU seconds / active seconds for jobs, 1 assumed while loading, 0.125 "
                "minimum while idle). Not in the estimate: container boot before the model load starts, "
                "the OCR child's CPU, the web container, the hourly cleanup job, volume storage.")

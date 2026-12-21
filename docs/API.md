@@ -359,7 +359,7 @@ Problem `n` (1-based) of a page with several problems; the URL is
 | Image types | PNG, JPEG, WebP, BMP, TIFF | `limits.sniff_image` |
 | Jobs per client IP | 10 per clock hour, shared across web containers (`modal.Dict`). An IPv6 client is counted by its /64 prefix | `modal_app.RATE_LIMIT_PER_HOUR`, `limits.client_key` |
 | Warmups per client IP | 30 per clock hour, separate from the job budget | `modal_app.WARMUP_LIMIT_PER_HOUR` |
-| Concurrent GPU workers | 2 (T4); more jobs queue | `modal_app.MAX_WORKERS` |
+| Concurrent GPU workers | 2 (A10); more jobs queue | `modal_app.MAX_WORKERS` |
 | Worker idle timeout | 90 s after the last job or warmup, then it scales to zero | `modal_app.SCALEDOWN_S` |
 | OCR call | 300 s, then the OCR process is killed (`timeout`) | `modal_app.OCR_CUTOFF_S` |
 | Job timeout | 420 s (Modal function timeout, a backstop) | `modal_app.JOB_TIMEOUT_S` |

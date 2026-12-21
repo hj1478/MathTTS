@@ -214,6 +214,25 @@ class _FakeDict:
         return True
 
 
+class _OcrServerStandIn:
+    def __init__(self):
+        self.code, self.events = None, []
+
+    def poll(self):
+        return self.code
+
+
+def _an_ocr_server_stand_in(monkeypatch):
+    from backend import ocr_server
+    server = _OcrServerStandIn()
+    monkeypatch.setattr(ocr_server, "start",
+                        lambda *args, **options: server.events.append(("started", args, options)) or server)
+    monkeypatch.setattr(ocr_server, "wait_until_ready",
+                        lambda process, address, timeout: server.events.append(("answered", address, timeout)))
+    monkeypatch.setattr(ocr_server, "stop", lambda process: server.events.append(("stopped", process)))
+    return server
+
+
 class _FakeWorker:
     spawn_error = None
     spawned = []   # the arguments of each run.spawn

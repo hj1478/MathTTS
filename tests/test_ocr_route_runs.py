@@ -104,7 +104,7 @@ def test_the_seconds_a_container_took_to_load_are_measured_part_by_part(child, m
     assert without.load_s == {"models": 30.0, "first_call": 12.0, "total": 44.0}
 
 
-def test_the_native_route_loads_the_ocr_child_as_production_does(child, monkeypatch):
+def test_the_native_route_loads_the_ocr_child_with_no_server_to_ask(child, monkeypatch):
     monkeypatch.setattr(worker, "start_server", lambda: pytest.fail("no server on this route"))
     route = _loaded("native-t4", monkeypatch)
     assert child.made[0].env == OCR_ENV and child.made[0].device == "gpu"
@@ -471,10 +471,44 @@ def test_an_experiment_image_holds_what_its_route_runs(monkeypatch):
     monkeypatch.setattr(app, "_with_experiment_source", lambda image: image)
     for name in ("native-t4", "vllm-a10", "haiku-t4", "luna-cpu"):
         app.image_for(name)
-    assert built == [("gpu", None), ("gpu", app._server), ("gpu", app._vendor_clients),
+    assert built == [("gpu", app._native_model), ("gpu", None), ("gpu", app._vendor_clients),
                      ("cpu", app._page_models_only)]
     run_on_the_driver = {"app.py", "run.py", "table.py"}
     assert set(app.SOURCE) == {p.name for p in app.HERE.glob("*.py")} - run_on_the_driver
+
+
+def test_a_server_route_starts_the_server_and_the_model_that_the_production_image_holds():
+    pytest.importorskip("modal")
+    from backend import modal_app
+    assert (worker.SERVER, routes.VL_MODEL) == (modal_app.OCR_SERVER, modal_app.VL_MODEL)
+
+
+def test_the_image_of_the_native_route_holds_the_model_its_ocr_child_loads(monkeypatch):
+    pytest.importorskip("modal")
+    from backend import modal_app
+    from experiments.ocr_routes import app
+    from pipeline import ocr_vl
+    built = []
+
+    class Image:
+        def run_commands(self, *commands, **options):
+            built.append((commands, options))
+            return self
+
+    asked = []
+    monkeypatch.setitem(sys.modules, "paddleocr",
+                        types.SimpleNamespace(PaddleOCRVL=lambda **options: asked.append(options)))
+    monkeypatch.setattr(ocr_vl, "_pipeline", None)
+    monkeypatch.setattr(ocr_vl, "_photo_models", False)
+    monkeypatch.delenv("MATHTTS_OCR_URL", raising=False)
+    app._native_model(Image())
+    (command,), options = built[0]
+    assert command.startswith('python -c "') and command.endswith('"') and options == {
+        "gpu": modal_app.WEIGHTS_BUILD_GPU}
+    exec(command[len('python -c "'):-1], {})
+    ocr_vl.pipeline("gpu", photo_models=True)
+    in_the_image, in_the_child = asked
+    assert in_the_image == in_the_child and in_the_child["vl_rec_backend"] == "native"
 
 
 def test_the_two_settings_a_hosted_reader_takes_reach_the_container_when_set_at_deploy(monkeypatch):

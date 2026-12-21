@@ -311,7 +311,7 @@ error codes are in [docs/API.md](docs/API.md).
 synthesizes only the SSML version, and an exhausted Azure quota still returns
 the text stages, reported as `audio.status: "quota_reached"`.
 
-Everything heavy runs on Modal: the image builds remotely and OCR runs on a T4.
+Everything heavy runs on Modal: the image builds remotely and OCR runs on an A10.
 Your machine only needs the Modal client (`pip install -e ".[backend]"`, then
 `modal setup`). Azure credentials come from a Modal Secret, never from `.env`:
 
@@ -320,7 +320,8 @@ modal secret create azure-speech SPEECH_KEY=<key> SPEECH_REGION=<region>   # onc
 ```
 
 **Deploy.** The first deploy builds the image: the CUDA Paddle install, Node,
-the stage 3 Node packages, and the OCR weights baked in so cold starts don't
+the stage 3 Node packages, PaddleX's vLLM server in a virtual environment of
+its own (`/opt/vllm`), and the OCR weights baked in so cold starts don't
 download them. This takes a while. Later deploys reuse those layers unless
 dependencies change.
 
@@ -359,7 +360,7 @@ stop it when the run is over). It prints the median and the worst page for
 first audio and for done, per stage, warm and cold, and counts what went wrong:
 
 ```sh
-python scripts/page_timing.py --url https://<workspace>--mathtts-meter.<region>.modal.run --save heldout/timing/NAME.json --note "code COMMIT, T4"
+python scripts/page_timing.py --url https://<workspace>--mathtts-meter.<region>.modal.run --save heldout/timing/NAME.json --note "code COMMIT, A10"
 modal app stop mathtts-meter
 python scripts/page_timing.py --show heldout/timing/NAME.json --against heldout/timing/OTHER.json
 ```
@@ -395,13 +396,21 @@ records. Rejected uploads never start a GPU job. OCR runs in a child process
 (`backend/ocr_proc.py`) with `FLAGS_allocator_strategy=naive_best_fit`: Paddle's
 default GPU allocator hangs the first OCR call in a fresh process most of the
 time. The child is also killed if a call takes over 300 s, so a hung OCR call
-cannot keep a GPU running (see docs/FINDINGS.md, 2026-10-16). `tests/test_backend.py`
+cannot keep a GPU running (see docs/FINDINGS.md, 2026-10-16). The child finds
+the blocks of a page and has them read by PaddleX's vLLM server, which the
+worker starts beside it in the same container (`backend/ocr_server.py`) and
+which reads the blocks of a page at the same time: OCR of the median exam page
+took 1.3 s that way on an A10 against 31 s one block at a time on a T4
+(docs/FINDINGS.md, 2026-12-21). `tests/test_backend.py`
 covers the upload, quota and rate-limit helpers and the per-stage status
 (`backend/progress.py`) without Modal.
 
 The OCR checks behind those findings are a separate Modal app, `mathtts-diag`
 in `scripts/modal_diagnostics.py`, run with `modal run` and never deployed. The
 deployed `mathtts` app has only the worker, the web API and the hourly cleanup.
+Its GPU checks load PaddleOCR-VL in the OCR process itself, as the worker did
+until it was given the server. The worker image no longer holds that copy of
+the model, so PaddleX downloads it when a check loads its models.
 
 ```bash
 modal run scripts/modal_diagnostics.py::selftest       # CPU only: hard kill of a fake hang

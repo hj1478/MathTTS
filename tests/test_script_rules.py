@@ -19,6 +19,7 @@ import pytest
 import requests
 
 from backend import job, modal_app, ocr_proc
+from test_backend import _an_ocr_server_stand_in
 from pipeline import azure_tts, llm, meter, normalize, ocr_vl, run
 from scripts import (direct_claude, dot_eval, dot_reading_probe, grade_readings, meter_modal, meter_report,
                      meter_run, modal_diagnostics, question_audio, smoke_test)
@@ -295,6 +296,7 @@ def metered_worker(monkeypatch, tmp_path):
     monkeypatch.setattr(modal_app, "store", SimpleNamespace(get=lambda key: {"status": "failed"}))
     monkeypatch.setattr(modal_app, "volume", SimpleNamespace(commit=lambda: None))
     monkeypatch.setattr(ocr_proc, "OcrProcess", OcrProcess)
+    _an_ocr_server_stand_in(monkeypatch)
     worker = modal_app.Worker()
     return SimpleNamespace(load=worker.warm.local, run=worker.run.local,
                            records=lambda: read_records(tmp_path / "metering" / "ta-1.jsonl"))
@@ -405,6 +407,37 @@ def test_the_life_of_a_container_runs_from_the_start_of_its_model_load_to_its_st
         meter_record("container", "stop", problem=None, task="ta-1", ts=200.0)], None)
     cold = passes["modal-cold"]
     assert (cold["load_s"], cold["active_s"], cold["idle_s"]) == (20.0, 30.0, 70.0)
+
+
+@pytest.mark.parametrize("recorded, priced_as", [
+    ({"gpu": "T4"}, "T4"), ({"gpu": "L4"}, "L4"), ({}, None),
+], ids=["a T4", "an L4", "no GPU recorded: the worker's"])
+def test_a_pass_is_priced_at_the_gpu_its_containers_recorded(recorded, priced_as):
+    priced_as = priced_as or options_of_the_worker()["gpu"]
+    text, passes = meter_report.section_modal([
+        meter_record("client_job", "job", route="modal-cold", job="job-1", ok=True, wall_s=31.0, problems=1),
+        meter_record("job", "job", route="modal-cold", task="ta-1", ok=True, wall_s=30.0),
+        meter_record("container", "start", problem=None, task="ta-1", ts=100.0, load_s=20.0, **recorded),
+        meter_record("container", "stop", problem=None, task="ta-1", ts=200.0)], None)
+    rates = meter_report.PRICES["modal"]
+    held = rates["gpu_per_second"][priced_as] + options_of_the_worker()["memory"] / 1024 * rates[
+        "memory_per_gib_second"]
+    assert passes["modal-cold"]["est"] == pytest.approx(
+        120 * held + (20 * 1.0 + 100 * 0.125) * rates["cpu_per_core_second"])
+    assert f"list rates ({priced_as} + " in text
+    assert len({rates["gpu_per_second"][gpu] for gpu in ("T4", "L4", options_of_the_worker()["gpu"])}) == 3
+
+
+def test_a_pass_whose_containers_recorded_two_gpus_is_priced_at_the_workers():
+    _, passes = meter_report.section_modal([
+        *(record for job_id, task, gpu in (("job-1", "ta-1", "T4"), ("job-2", "ta-2", "L4")) for record in (
+            meter_record("client_job", "job", route="modal-cold", problem=job_id, job=job_id, ok=True, wall_s=31.0,
+                         problems=1),
+            meter_record("job", "job", route="modal-cold", problem=job_id, task=task, ok=True, wall_s=30.0),
+            meter_record("container", "start", problem=None, task=task, ts=100.0, load_s=20.0, gpu=gpu),
+            meter_record("container", "stop", problem=None, task=task, ts=200.0)))], None)
+    assert passes["modal-cold"]["est"] == pytest.approx(
+        2 * (20 * meter_report.modal_second(1.0) + 100 * meter_report.modal_second(0.125)))
 
 
 def test_the_start_record_of_a_container_tells_when_its_model_load_began_and_how_long_it_took(metered_worker):

@@ -2,12 +2,11 @@ import os
 
 import modal
 
-from backend.modal_app import OCR_ENV, REPO, WARMUP_IMAGE, _retire_container, pipeline_image
+from backend.modal_app import OCR_ENV, REPO, WARMUP_IMAGE, WEIGHTS_BUILD_GPU, _retire_container, pipeline_image
 from experiments.ocr_routes.routes import APP, ROUTES, SCALEDOWN_S, VL_MODEL, chosen
 
 HERE = REPO / "experiments" / "ocr_routes"
 SOURCE = ["routes.py", "worker.py", "hosted.py", "claude_reader.py", "openai_reader.py"]
-TORCH_CUDA_INDEX = "https://download.pytorch.org/whl/cu129"
 CLIENT = "openai==3.74.1"
 LOAD_S = 240
 FIRST_CALL_S = 120
@@ -19,13 +18,12 @@ SET_AT_DEPLOY = ("MATHTTS_OCR_AT_ONCE", "MATHTTS_OCR_REASONING")
 app = modal.App(APP, tags={"purpose": "experiment"})
 
 
-def _server(image):
-    return image.uv_pip_install(CLIENT).run_commands(
-        "python -m venv /opt/vllm",
-        f"PIP_EXTRA_INDEX_URL={TORCH_CUDA_INDEX} /opt/vllm/bin/pip install --no-cache-dir "
-        "'paddlex[genai-vllm-server]==3.8.0'",
-        "/opt/vllm/bin/python -c \"from paddlex.inference.genai.models import get_model_dir; "
-        f"print(get_model_dir('{VL_MODEL}', 'vllm'))\"")
+def _native_model(image):
+    return image.run_commands(
+        'python -c "from paddleocr import PaddleOCRVL; '
+        "PaddleOCRVL(vl_rec_backend='native', device='gpu', "
+        "use_doc_orientation_classify=True, use_doc_unwarping=True, "
+        'use_seal_recognition=False, use_chart_recognition=False)"', gpu=WEIGHTS_BUILD_GPU)
 
 
 def _vendor_clients(image):
@@ -50,12 +48,12 @@ def _with_experiment_source(image):
 def image_for(route):
     spec = ROUTES[route]
     if spec["kind"] == "vllm":
-        return _with_experiment_source(pipeline_image("gpu", extra=_server))
+        return _with_experiment_source(pipeline_image("gpu"))
     if spec["kind"] == "hosted":
         return _with_experiment_source(
             pipeline_image("gpu", extra=_vendor_clients) if spec.get("gpu")
             else pipeline_image("cpu", extra=_page_models_only))
-    return _with_experiment_source(pipeline_image("gpu"))
+    return _with_experiment_source(pipeline_image("gpu", extra=_native_model))
 
 
 def options_for(route):

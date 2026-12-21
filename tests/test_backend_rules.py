@@ -17,7 +17,7 @@ from backend import job, limits, ocr_proc, problems, progress
 from backend.ocr_proc import OcrProcess, OcrTimeout
 from pipeline import azure_tts, ocr_vl
 from pipeline import run as command_line_pipeline
-from test_backend import _FakeDict, _fake_speak, _job, _png, api
+from test_backend import _FakeDict, _an_ocr_server_stand_in, _fake_speak, _job, _png, api
 from test_ocr_proc import _group_gone
 from test_problems import _fake_page, _two_readings, block, page
 
@@ -248,6 +248,7 @@ def service(monkeypatch, tmp_path):
     monkeypatch.setattr(modal_app, "METER", False)
     ocr, store = _OcrProcessStandIn(), _FakeDict()
     monkeypatch.setattr(ocr_proc, "OcrProcess", lambda *args, **options: ocr)
+    _an_ocr_server_stand_in(monkeypatch)
     monkeypatch.setattr(modal_app, "store", store)
     monkeypatch.setattr(modal_app, "volume", SimpleNamespace(commit=lambda: None))
     monkeypatch.setattr(modal_app, "JOBS_DIR", tmp_path / "jobs")
