@@ -113,6 +113,7 @@ def _with_pipeline_source(image):
         .add_local_file(REPO / "backend" / "job.py", "/root/backend/job.py")
         .add_local_file(REPO / "backend" / "limits.py", "/root/backend/limits.py")
         .add_local_file(REPO / "backend" / "ocr_proc.py", "/root/backend/ocr_proc.py")
+        .add_local_file(REPO / "backend" / "ocr_server.py", "/root/backend/ocr_server.py")
         .add_local_file(REPO / "backend" / "problems.py", "/root/backend/problems.py")
         .add_local_file(REPO / WARMUP_IMAGE, f"/root/{WARMUP_IMAGE}")
     )

@@ -1,11 +1,9 @@
 import json
 import os
-import socket
 import sys
 import threading
 import time
 import types
-import urllib.error
 from concurrent.futures import wait
 from pathlib import Path
 
@@ -76,41 +74,12 @@ def test_the_ocr_server_is_paddles_own_launcher_for_the_model_the_pipeline_asks_
     assert options == {"start_new_session": True}
 
 
-def test_waiting_for_the_server_ends_when_it_answers():
-    asked, slept = [], []
-    worker.wait_until_ready(_Server(), "http://x/health", 60, ready=lambda url: asked.append(url) or len(asked) == 3,
-                            sleep=slept.append)
-    assert asked == ["http://x/health"] * 3 and slept == [0.5, 0.5]
-
-
-def test_a_server_has_answered_when_it_says_200_and_not_while_nothing_listens():
-    from experiments.ocr_routes import hosted
-    base, _ = hosted.serve(lambda *block: ("", {}), "reader")
-    assert worker.answers(f"{base}/models") is True
-    assert worker.answers(f"{base}/health") is False
-    assert worker.answers("http://127.0.0.1:9/health") is False
-
-
-def test_a_server_that_stopped_is_not_waited_for():
-    with pytest.raises(worker.ServerNotReady, match="exit code 1"):
-        worker.wait_until_ready(_Server(code=1), "http://x/health", 60, ready=lambda url: False,
-                                sleep=lambda s: pytest.fail("slept"))
-
-
-def test_a_server_that_never_answers_is_given_up_on():
-    ticks, asked = iter(range(0, 1000, 10)), []
-    with pytest.raises(worker.ServerNotReady, match="within 60 s"):
-        worker.wait_until_ready(_Server(), "http://x/health", 60, ready=lambda url: asked.append(url),
-                                sleep=lambda s: None, clock=lambda: next(ticks))
-    assert len(asked) == 7
-
-
 def test_a_vllm_route_sends_the_ocr_child_to_its_own_server_and_waits_for_it_before_the_first_call(
         child, monkeypatch):
     events = []
     monkeypatch.setattr(worker, "start_server",
                         lambda: events.append(("server started", len(child.made))) or _Server())
-    monkeypatch.setattr(worker, "wait_until_ready",
+    monkeypatch.setattr(worker.ocr_server, "wait_until_ready",
                         lambda server, url, timeout: events.append(("waited", url, timeout, child.made[0].calls[:])))
     route = _loaded("vllm-l4", monkeypatch)
     ocr = child.made[0]
@@ -124,7 +93,7 @@ def test_a_vllm_route_sends_the_ocr_child_to_its_own_server_and_waits_for_it_bef
 
 def test_the_seconds_a_container_took_to_load_are_measured_part_by_part(child, monkeypatch):
     monkeypatch.setattr(worker, "start_server", lambda: _Server())
-    monkeypatch.setattr(worker, "wait_until_ready", lambda server, url, timeout: None)
+    monkeypatch.setattr(worker.ocr_server, "wait_until_ready", lambda server, url, timeout: None)
     ticks = iter([0.0, 30.0, 100.0, 101.0, 113.0, 114.0])
     with_a_server = worker.Route("vllm-l4", **routes.ROUTES["vllm-l4"])
     with_a_server.load(Path("fixtures/question_1.png"), OCR_ENV, 240, 120, clock=lambda: next(ticks))
@@ -291,7 +260,7 @@ def test_a_page_does_not_wait_for_ever_for_a_block_the_vendor_never_answers(chil
 def test_a_route_is_not_usable_once_its_ocr_child_or_its_server_has_stopped(child, monkeypatch):
     server = _Server()
     monkeypatch.setattr(worker, "start_server", lambda: server)
-    monkeypatch.setattr(worker, "wait_until_ready", lambda *a: None)
+    monkeypatch.setattr(worker.ocr_server, "wait_until_ready", lambda *a: None)
     route = _loaded("vllm-t4", monkeypatch)
     assert route.usable()
     server.code = -9
@@ -306,19 +275,19 @@ def test_a_route_is_not_usable_once_its_ocr_child_or_its_server_has_stopped(chil
 
 def test_closing_a_route_stops_its_ocr_child_and_its_server(child, monkeypatch):
     server, stopped = _Server(), []
-    server.wait = lambda timeout: stopped.append(("waited", timeout))
     monkeypatch.setattr(worker, "start_server", lambda: server)
-    monkeypatch.setattr(worker, "wait_until_ready", lambda *a: None)
-    monkeypatch.setattr(worker.os, "killpg", lambda pid, sig: stopped.append((pid, sig)))
+    monkeypatch.setattr(worker.ocr_server, "wait_until_ready", lambda *a: None)
+    monkeypatch.setattr(worker.ocr_server, "stop", stopped.append)
     route = _loaded("vllm-t4", monkeypatch)
     route.close()
     assert child.made[0].calls[-1] == ("close",)
-    assert stopped == [(4242, worker.signal.SIGTERM), ("waited", 10)]
+    assert stopped == [server]
+    _loaded("native-t4", monkeypatch).close()
+    assert stopped == [server]
 
 
 def test_a_server_that_will_be_snapshotted_is_started_so_that_it_can_be_put_to_sleep(tmp_path, monkeypatch):
-    monkeypatch.setattr(worker, "SERVER_SETTINGS", tmp_path / "ocr-server.yaml")
-    monkeypatch.setenv("KEPT_FROM_THE_CONTAINER", "yes")
+    monkeypatch.setattr(worker.ocr_server, "SETTINGS", tmp_path / "ocr-server.yaml")
     started = []
     worker.start_server(sleeps=True, popen=lambda argv, **options: started.append((argv, options)))
     argv, options = started[0]
@@ -326,72 +295,13 @@ def test_a_server_that_will_be_snapshotted_is_started_so_that_it_can_be_put_to_s
                         "--backend", "vllm", "--host", "127.0.0.1", "--port", "8118"]
     assert argv[9:] == ["--backend_config", str(tmp_path / "ocr-server.yaml")]
     assert "enable-sleep-mode: true" in (tmp_path / "ocr-server.yaml").read_text(encoding="utf-8").splitlines()
-    assert options["start_new_session"] is True
-    assert options["env"]["VLLM_SERVER_DEV_MODE"] == "1" and options["env"]["TORCHINDUCTOR_COMPILE_THREADS"] == "1"
-    assert options["env"]["KEPT_FROM_THE_CONTAINER"] == "yes"
-
-
-def _sleeping_server(tmp_path, monkeypatch):
-    monkeypatch.setattr(worker, "SERVER_SETTINGS", tmp_path / "ocr-server.yaml")
-    started = []
-    worker.start_server(sleeps=True, popen=lambda argv, **options: started.append(options))
-    return (tmp_path / "ocr-server.yaml").read_text(encoding="utf-8").splitlines(), started[0]["env"]
-
-
-def test_a_server_that_sleeps_keeps_no_cache_of_the_images_it_has_processed(tmp_path, monkeypatch):
-    settings, _ = _sleeping_server(tmp_path, monkeypatch)
-    assert sorted(settings) == ["enable-sleep-mode: true", "mm-processor-cache-gb: 0"]
-
-
-def test_a_server_that_sleeps_does_not_poll_a_store_that_a_restore_leaves_behind(tmp_path, monkeypatch):
-    _, env = _sleeping_server(tmp_path, monkeypatch)
-    assert env["TORCH_NCCL_DUMP_ON_TIMEOUT"] == "0"
-
-
-def test_the_server_is_told_by_a_post_and_a_refusal_is_an_error():
-    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-    asked = []
-
-    class Told(BaseHTTPRequestHandler):
-        def do_POST(self):
-            asked.append((self.command, self.path, self.headers.get("Content-Length")))
-            self.send_response(200 if self.path.startswith("/sleep") else 404)
-            self.send_header("Content-Length", "0")
-            self.end_headers()
-
-        def log_message(self, *args):
-            pass
-
-    server = ThreadingHTTPServer(("127.0.0.1", 0), Told)
-    threading.Thread(target=server.serve_forever, daemon=True).start()
-    try:
-        base = f"http://127.0.0.1:{server.server_address[1]}"
-        assert worker.tell(f"{base}/sleep?level=1", 5) == 200
-        with pytest.raises(urllib.error.HTTPError):
-            worker.tell(f"{base}/wake_up", 5)
-    finally:
-        server.shutdown()
-    assert asked == [("POST", "/sleep?level=1", "0"), ("POST", "/wake_up", "0")]
-
-
-def test_a_server_that_does_not_answer_is_not_waited_for_longer_than_asked():
-    listening = socket.socket()
-    listening.bind(("127.0.0.1", 0))
-    listening.listen(1)
-    began = time.monotonic()
-    try:
-        with pytest.raises((TimeoutError, urllib.error.URLError)):
-            worker.tell(f"http://127.0.0.1:{listening.getsockname()[1]}/sleep?level=1", 0.3)
-    finally:
-        listening.close()
-    assert time.monotonic() - began < 5
 
 
 def _snapshotted(name, child, monkeypatch, told):
     started = []
     monkeypatch.setattr(worker, "start_server", lambda sleeps=False: started.append(sleeps) or _Server())
-    monkeypatch.setattr(worker, "wait_until_ready", lambda *a: None)
-    monkeypatch.setattr(worker, "tell", lambda url, timeout: told.append((url, timeout)))
+    monkeypatch.setattr(worker.ocr_server, "wait_until_ready", lambda *a: None)
+    monkeypatch.setattr(worker.ocr_server, "tell", lambda url, timeout: told.append((url, timeout)))
     route = _loaded(name, monkeypatch)
     assert started == [True]
     return route
@@ -418,7 +328,7 @@ def test_a_snapshotted_route_puts_its_server_to_sleep_after_loading_and_wakes_it
 def test_a_route_that_is_not_snapshotted_starts_its_server_as_before(child, monkeypatch):
     started = []
     monkeypatch.setattr(worker, "start_server", lambda *a, **k: started.append((a, k)) or _Server())
-    monkeypatch.setattr(worker, "wait_until_ready", lambda *a: None)
+    monkeypatch.setattr(worker.ocr_server, "wait_until_ready", lambda *a: None)
     _loaded("vllm-a10", monkeypatch)
     assert started == [((), {})]
 
