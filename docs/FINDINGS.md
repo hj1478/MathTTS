@@ -1657,6 +1657,139 @@ worker's idle time; left in, a simulation put the warm pass's compute 17% up.
   would send about 30 requests a minute; `--gap` spaces them, and both runs of
   a comparison need the same gap.
 
+## 2026-12-21 — The timing command's first run: the median exam page is done at 47.9 s and cannot be played before that, a cold start puts 25 to 34 s in front of the job, and Azure answered the same requests at two speeds
+
+**Question.** How long does a student wait today for the first audio and for
+the whole page, warm and cold, and what does a page cost? The baseline above
+was rebuilt from a saved run, which had no first audio and no cold pass.
+
+**What I did.** Deployed the metering app (`MATHTTS_METER=1`, app
+`mathtts-meter`, T4, PaddleOCR 3.8.0) from 4a69300, which is main 6924075 with
+its comments deleted (the same parsed program, next entry), and ran from a
+laptop:
+
+```bash
+MATHTTS_METER=1 modal deploy backend/modal_app.py
+python scripts/page_timing.py --url <its URL> --pages heldout/pages \
+    --save heldout/timing/main_6924075.json \
+    --answers work/metering/heldout3/main_6924075 \
+    --meter-run timing_main_6924075 --note "code 4a69300 ..."
+python scripts/meter_modal.py fetch --run timing_main_6924075
+modal app stop -y mathtts-meter
+python scripts/meter_report.py --run timing_main_6924075 \
+    --out heldout/timing/main_6924075_cost.md
+```
+
+One job that is not recorded, the 21 pages on one worker (00:31 to 00:51 UTC),
+five exam pages a second time on that worker (to 00:55), then the same five
+each on a new worker after 480 s without a job (01:03 to 01:41): 31 recorded
+jobs in 70 minutes.
+
+**What happened.** Nothing went wrong. Every job was done with audio for every
+problem, none of the 240 Azure calls failed, and none of the 239 on recorded
+jobs was retried. Seconds
+(`python scripts/page_timing.py --show heldout/timing/main_6924075.json`):
+
+| warm, 21 pages | 9+ problems (12 pages): median | worst | all 21 pages: median | worst |
+|---|---|---|---|---|
+| first audio | 48.3 | 373.7 | 44.5 | 373.7 |
+| done | 47.9 | 373.4 | 44.2 | 373.4 |
+| ocr | 32.6 | 146.8 | 30.3 | 146.8 |
+| speech | 1.8 | 2.4 | 1.6 | 2.4 |
+| tts | 9.4 | 218.7 | 8.5 | 218.7 |
+| everything else | 3.7 | 6.0 | 3.6 | 6.0 |
+| upload answered | 0.8 | 1.4 | 0.8 | 1.4 |
+| waiting to start | 2.1 | 2.3 | 2.1 | 2.4 |
+
+| cold, 5 exam pages | median | worst |
+|---|---|---|
+| first audio | 69.3 | 99.6 |
+| done | 68.8 | 99.0 |
+| ocr | 33.0 | 46.0 |
+| speech | 1.7 | 2.6 |
+| tts | 4.5 | 9.1 |
+| everything else | 29.4 | 41.4 |
+| upload answered | 4.1 | 7.4 |
+| waiting to start | 28.9 | 36.2 |
+
+- First audio. On every warm page the first problem's MP3 was in hand 0.30 to
+  0.79 s after the job was done. A job offers no audio before the last
+  problem's is made, so the time to the first audio is the time to done.
+- Where the time is. OCR is 64 to 71% of done on the eleven exam pages that did
+  not loop. Those were done in 41.5 to 58.1 s, the nine textbook pages (1 to 5
+  problems) in 19.6 to 43.5 s. Only `kice_2025_1_high_math_p01` took more than
+  60 s: 373.4 s, of which OCR 146.8 s and the audio stage 218.7 s. Its looped
+  problem was one Azure call of 53,984 billable characters that took 212 s and
+  came back as 57 minutes of audio.
+- Everything else, 3.7 s on the median exam page: the upload is answered after
+  0.8 s, a poll sees the job running 1.3 s after that, and 1.3 to 2.1 s pass
+  after the job has started outside the three stages (0.4 to 0.8 s on pages
+  with 1 to 3 problems; normalize is 0.12 s of it). Polls are 0.5 s apart, so
+  the last two are known to half a second.
+- Against the saved run of 2026-12-13, page by page on the exam pages: done
+  +5.2 s (+2.5 to +11.9), ocr +1.7 s (+0.2 to +9.1), tts +5.1 s (+2.3 to
+  +10.1), no page lower in any of the three; everything else -1.9 s, every
+  page lower. Another client timed done and that row then, which a simulation
+  put 0.3 s later, so most of the 1.9 s is not explained.
+- Azure. The five pages timed twice sent the same billable characters and got
+  the same seconds of audio back, page for page, in all three passes. Their
+  audio stage took 14.6, 9.5, 8.3, 7.7 and 7.2 s in the warm pass and 4.5,
+  4.3, 4.1, 3.6 and 3.4 s on the same worker 8 to 20 minutes later. A call on
+  those pages took a median 2.0 to 3.3 s the first time and 1.1 s the second;
+  in the cold pass 2.2 s on two pages and 0.6 to 1.2 s on three. On the exam
+  pages, in all three passes and apart from the page that looped, the
+  stage's seconds are the sum of its calls' seconds divided by 2.5 to 2.9
+  (three calls run at once). The saved run of 2026-12-13 had the faster
+  speed, 3.7 s on the median exam page.
+- Cold. A poll saw the job running 26.9 to 36.2 s after the upload, against
+  2.1 s warm. The upload itself was answered after 3.8 to 7.4 s (0.8 s warm),
+  and the worker's own record of loading the model is 16.7 to 22.1 s. The
+  first OCR on a new worker took 8.5 and 3.9 s longer than the same page warm
+  on two of the five pages and within 1.1 s of it on the other three. Done was
+  19 to 41 s later than the same page warm, which understates the cold start
+  by up to 5.7 s, because Azure was faster in the cold pass.
+- Cost, at the list prices of 2026-11-26
+  (`heldout/timing/main_6924075_cost.md`): a warm page is $0.1216 with cold
+  start and idle time ($0.0916 for the median page, active time only), a cold
+  page $0.1391. Azure is 89% of the warm pass ($2.275 of $2.553), and the page
+  that loops is 61,067 of that pass's 151,651 characters ($0.92).
+- The run: 217,252 Azure characters ($3.26) and, by the report's seconds,
+  $0.53 of Modal compute ($0.278 warm, $0.209 cold, about $0.04 for the five
+  second timings, which the report puts in no pass); $3.79. Modal billed
+  $0.518 for those two hours (`modal billing report`), and $0.0006 for the
+  three after them, in which the app was still deployed with no worker. The
+  entry above expected 214,002 characters and about $3.7.
+
+**Result.** Measured once. This run, not the rebuilt baseline, is the "before"
+for every row of the table and for the cost per page. Against the aim (median
+exam page done under 20 s, first problem playable under 15 s, no page over
+60 s): 47.9 s, 48.3 s, and one page at 373 s.
+
+The two timings of the same five pages were up to 11.0 s apart on done and
+10.1 s on the audio stage, and 1.3 s on ocr, 0.1 s on speech and 0.8 s on
+everything else. One pass therefore shows a change of a second or two in ocr,
+speech or everything else, and does not show a change under about 10 s in the
+audio stage or in done. For the audio stage, compare the stage's seconds with
+the sum of its calls' seconds: that ratio did not move with Azure's speed.
+
+**Changed as a result.** New: `heldout/timing/main_6924075.json`,
+`heldout/timing/main_6924075_cost.md`. No code. The jobs' answers and the
+meter's records are under `work/` on the laptop that ran it, not in git.
+
+**Still open.**
+- The same pass after each change.
+- Why a poll first sees the job running 1.3 s after the upload is answered on
+  a warm worker, and what the 1.3 to 2.1 s outside the stages are.
+- What Azure's two speeds follow. Nothing on our side differed between the
+  warm pass and the second timings.
+- The Azure tier, still without a look at the portal. The metering app's
+  records hold 1,025,896 billable characters for December (155,521 on the
+  10th, 91,550 on the 12th, 453,648 on the 13th, 107,925 on the 17th, 217,252
+  in this run) and no failed call, against the free tier's 500,000 a month;
+  the entry above counted about 540,000. This run put 20 or more calls inside
+  60 s twelve times and 21 twice.
+- The judge has not read this run's readings.
+
 ## 2026-12-20 — What was written only in comments: 154 measurements, observations and known limits are now in this log, and 90 comments were false or out of date
 
 **Question.** Which measurements, and which observations of how Azure, SRE,
