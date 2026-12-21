@@ -28,8 +28,15 @@ SCALEDOWN_S = 90
 OCR_CUTOFF_S = 300
 # Paddle's default auto_growth GPU allocator hangs the first OCR call in a fresh process most of the time.
 OCR_ENV = {"FLAGS_allocator_strategy": "naive_best_fit"}
+VL_MODEL = "PaddleOCR-VL-1.8-0.9B"
+OCR_SERVER_VENV = "/opt/vllm"
+OCR_SERVER = f"{OCR_SERVER_VENV}/bin/paddlex_genai_server"
+OCR_SERVER_PORT = 8118
+OCR_SERVER_URL = f"http://127.0.0.1:{OCR_SERVER_PORT}"
+READER_ENV = {"MATHTTS_OCR_URL": f"{OCR_SERVER_URL}/v1", "MATHTTS_OCR_MODEL": VL_MODEL}
 JOB_TIMEOUT_S = OCR_CUTOFF_S + 120
-STARTUP_TIMEOUT_S = 300
+OCR_START_S = 120
+SERVER_START_S = 300
 RETENTION_S = 24 * 3600
 LOST_CHECK_AFTER_S = 10
 LOST_CHECK_EVERY_S = 5
@@ -38,7 +45,8 @@ SPAWN_LOST_AFTER_S = 60
 # Paddle's first OCR call in a fresh process is slower than later ones, even with the model already loaded.
 WARMUP_IMAGE = "fixtures/question_1.png"
 WARMUP_CALL_S = 60
-GPU = "T4"
+STARTUP_TIMEOUT_S = OCR_START_S + SERVER_START_S + WARMUP_CALL_S + 240
+GPU = "A10"
 # Modal rebuilds a run_function layer whenever its gpu= changes.
 WEIGHTS_BUILD_GPU = "T4"
 
@@ -52,19 +60,32 @@ store = modal.Dict.from_name(f"{APP_NAME}-jobs", create_if_missing=True)
 azure = modal.Secret.from_name("azure-speech")
 
 PADDLE_GPU_INDEX = "https://www.paddlepaddle.org.cn/packages/stable/cu126/"
+TORCH_CUDA_INDEX = "https://download.pytorch.org/whl/cu129"
+OCR_SERVER_CLIENT = "openai==3.74.1"
 
 
 def _download_weights():
     """Image build step: fetch the OCR weights into ~/.paddlex so cold starts don't.
 
-    Same constructor arguments as ocr_vl.pipeline(photo_models=True), which is
-    what the worker's OCR child loads, so it downloads exactly those models
-    (the two page clean-up models for camera photos included).
+    Same constructor arguments as ocr_vl.pipeline(photo_models=True) under
+    READER_ENV, which is what the worker's OCR child loads, so it downloads
+    exactly those models (the two page clean-up models for camera photos
+    included). The model that reads the blocks is the server's (_ocr_server).
     """
     from paddleocr import PaddleOCRVL
-    PaddleOCRVL(vl_rec_backend="native", device="gpu",
+    PaddleOCRVL(vl_rec_backend="vllm-server", vl_rec_server_url=READER_ENV["MATHTTS_OCR_URL"],
+                vl_rec_api_model_name=VL_MODEL, device="gpu",
                 use_doc_orientation_classify=True, use_doc_unwarping=True,
                 use_seal_recognition=False, use_chart_recognition=False)
+
+
+def _ocr_server(image):
+    return image.run_commands(
+        f"python -m venv {OCR_SERVER_VENV}",
+        f"PIP_EXTRA_INDEX_URL={TORCH_CUDA_INDEX} {OCR_SERVER_VENV}/bin/pip install --no-cache-dir "
+        "'paddlex[genai-vllm-server]==3.8.0'",
+        f"{OCR_SERVER_VENV}/bin/python -c \"from paddlex.inference.genai.models import get_model_dir; "
+        f"print(get_model_dir('{VL_MODEL}', 'vllm'))\"")
 
 
 def pipeline_image(paddle="gpu", extra=None):
@@ -83,7 +104,8 @@ def pipeline_image(paddle="gpu", extra=None):
     image = image.uv_pip_install("paddleocr==3.8.0", "paddlex[ocr]==3.8.0",
                                  "azure-cognitiveservices-speech==1.50.0")
     if paddle == "gpu":
-        image = image.run_function(_download_weights, gpu=WEIGHTS_BUILD_GPU)
+        image = _ocr_server(image.uv_pip_install(OCR_SERVER_CLIENT)
+                            .run_function(_download_weights, gpu=WEIGHTS_BUILD_GPU))
     else:
         image = image.run_commands(
             'python -c "from paddleocr import PaddleOCRVL; '
@@ -113,6 +135,7 @@ def _with_pipeline_source(image):
         .add_local_file(REPO / "backend" / "job.py", "/root/backend/job.py")
         .add_local_file(REPO / "backend" / "limits.py", "/root/backend/limits.py")
         .add_local_file(REPO / "backend" / "ocr_proc.py", "/root/backend/ocr_proc.py")
+        .add_local_file(REPO / "backend" / "ocr_server.py", "/root/backend/ocr_server.py")
         .add_local_file(REPO / "backend" / "problems.py", "/root/backend/problems.py")
         .add_local_file(REPO / WARMUP_IMAGE, f"/root/{WARMUP_IMAGE}")
     )
@@ -178,34 +201,50 @@ def _retire_container():
 
 @app.cls(image=worker_image, gpu=GPU, secrets=[azure], volumes={DATA: volume}, env=METER_ENV,
          max_containers=MAX_WORKERS, scaledown_window=SCALEDOWN_S, timeout=JOB_TIMEOUT_S,
-         startup_timeout=STARTUP_TIMEOUT_S, retries=0, memory=16384)
+         startup_timeout=STARTUP_TIMEOUT_S, retries=0, memory=16384,
+         enable_memory_snapshot=True, experimental_options={"enable_gpu_snapshot": True})
 class Worker:
-    @modal.enter()
+    @modal.enter(snap=True)
     def load(self):
+        from backend import ocr_server
+        from backend.ocr_proc import OcrProcess
+        self.loaded_in, self.load_began = os.environ.get("MODAL_TASK_ID", "unknown"), time.time()
+        self.server = ocr_server.start(OCR_SERVER, VL_MODEL, OCR_SERVER_PORT, sleeps=True)
+        self.ocr = OcrProcess("gpu", env={**OCR_ENV, **READER_ENV})
+        self.ocr.start(timeout=OCR_START_S)
+        ocr_server.wait_until_ready(self.server, f"{OCR_SERVER_URL}/health", SERVER_START_S)
+        t = time.monotonic()
+        self.ocr.run(REPO / WARMUP_IMAGE, Path("/tmp/warmup-ocr"), timeout=WARMUP_CALL_S)
+        self.warmup_call_s = round(time.monotonic() - t, 2)
+        print(f"[worker] OCR process ready: {self.ocr.info}; warm-up OCR call {self.warmup_call_s:.1f}s",
+              flush=True)
+        ocr_server.sleep(OCR_SERVER_PORT)
+
+    @modal.enter(snap=False)
+    def wake(self):
+        from backend import ocr_server
+        from pipeline import meter
+        woke = time.time()
         os.environ["AZURE_SPEECH_KEY"] = os.environ.get("SPEECH_KEY", "")
         os.environ["AZURE_SPEECH_REGION"] = os.environ.get("SPEECH_REGION", "")
         os.environ.pop("AZURE_SPEECH_ENDPOINT", None)
-        from backend.ocr_proc import OcrProcess
-        from pipeline import meter
-        t_load = time.monotonic()
+        self.task = os.environ.get("MODAL_TASK_ID", "unknown")
+        restored = self.task != self.loaded_in
+        self.server = ocr_server.woken_or_started_again(self.server, OCR_SERVER, VL_MODEL, OCR_SERVER_PORT,
+                                                        SERVER_START_S)
+        load_s = round(time.time() - (woke if restored else self.load_began), 2)
+        print(f"[worker] {'restored from a snapshot' if restored else 'loaded in full'}: {load_s:.1f}s", flush=True)
         if METER:
-            self.task = os.environ.get("MODAL_TASK_ID", "unknown")
             os.environ["MATHTTS_METER_FILE"] = str(DATA / "metering" / f"{self.task}.jsonl")
             os.environ["MATHTTS_METER_ROUTE"] = "modal"
-        self.ocr = OcrProcess("gpu", env=OCR_ENV)
-        self.ocr.start(timeout=STARTUP_TIMEOUT_S - 30 - WARMUP_CALL_S)
-        t = time.monotonic()
-        self.ocr.run(REPO / WARMUP_IMAGE, Path("/tmp/warmup-ocr"), timeout=WARMUP_CALL_S)
-        print(f"[worker] OCR process ready: {self.ocr.info}; warm-up OCR call "
-              f"{time.monotonic() - t:.1f}s", flush=True)
-        if METER:
-            meter.record("container", "start", task=self.task, gpu=GPU, hw=meter.hardware(),
-                         load_s=round(time.monotonic() - t_load, 2),
-                         warmup_call_s=round(time.monotonic() - t, 2))
+            meter.record("container", "start", task=self.task, gpu=GPU, hw=meter.hardware(), restored=restored,
+                         load_s=load_s, **({} if restored else {"warmup_call_s": self.warmup_call_s}))
 
     @modal.exit()
     def unload(self):
+        from backend import ocr_server
         self.ocr.close()
+        ocr_server.stop(self.server)
         if METER:
             from pipeline import meter
             meter.record("container", "stop", task=self.task)
@@ -304,7 +343,7 @@ class Worker:
             print(f"[job {job_id}] failed: {code}: {e.detail}")
             update(status="failed", stage=None, stages=stages,
                    error={"code": code, "message": job.JOB_ERROR_MESSAGES[code]})
-            if isinstance(e.__cause__, OcrTimeout) or not self.ocr.alive():
+            if isinstance(e.__cause__, OcrTimeout) or not self.ocr.alive() or self.server.poll() is not None:
                 _retire_container()
             return False
         except Exception as e:

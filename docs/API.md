@@ -65,10 +65,14 @@ Call it when the app opens. It is fire-and-forget: there is nothing to poll,
 and a job submitted while the worker is still loading simply waits for it,
 rather than starting a second cold worker.
 
-- A cold start (no worker running) takes about 30 s before a job can start
-  OCR. Calling `/warmup` early moves that time off the user's wait: with
-  `/warmup` sent 20 s before the upload, a cold job finished in 35 s instead
-  of 50 s ([FINDINGS.md](FINDINGS.md), 2026-10-17). About 30 s of lead hides it fully.
+- A cold start (no worker running) has to bring a worker up before a job can
+  start OCR. A worker is normally restored from a snapshot. The first starts
+  after a deploy load everything instead, which took 94 s
+  ([FINDINGS.md](FINDINGS.md), 2026-12-21). Calling `/warmup` early moves
+  either off the user's wait. How long a restore takes from upload to done is
+  not measured yet. The worker before this one took about 30 s to start, and
+  with `/warmup` sent 20 s before the upload a cold job finished in 35 s
+  instead of 50 s ([FINDINGS.md](FINDINGS.md), 2026-10-17).
 - If a worker is already idle, the call does nothing except restart its idle
   timer.
 - A worker stays up for 90 s after its last call (`/warmup` or a job), then
@@ -359,7 +363,7 @@ Problem `n` (1-based) of a page with several problems; the URL is
 | Image types | PNG, JPEG, WebP, BMP, TIFF | `limits.sniff_image` |
 | Jobs per client IP | 10 per clock hour, shared across web containers (`modal.Dict`). An IPv6 client is counted by its /64 prefix | `modal_app.RATE_LIMIT_PER_HOUR`, `limits.client_key` |
 | Warmups per client IP | 30 per clock hour, separate from the job budget | `modal_app.WARMUP_LIMIT_PER_HOUR` |
-| Concurrent GPU workers | 2 (T4); more jobs queue | `modal_app.MAX_WORKERS` |
+| Concurrent GPU workers | 2 (A10); more jobs queue | `modal_app.MAX_WORKERS` |
 | Worker idle timeout | 90 s after the last job or warmup, then it scales to zero | `modal_app.SCALEDOWN_S` |
 | OCR call | 300 s, then the OCR process is killed (`timeout`) | `modal_app.OCR_CUTOFF_S` |
 | Job timeout | 420 s (Modal function timeout, a backstop) | `modal_app.JOB_TIMEOUT_S` |

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Time page images through a deployed backend, the way a client waits for them.
 
-    python scripts/page_timing.py --url https://...--mathtts-meter.modal.run --save heldout/timing/NAME.json --note "code COMMIT, T4"
+    python scripts/page_timing.py --url https://...--mathtts-meter.modal.run --save heldout/timing/NAME.json --note "code COMMIT, A10"
     python scripts/page_timing.py --show heldout/timing/NAME.json --against heldout/timing/OTHER.json
 
 Uploads each page (POST /jobs), polls GET /jobs/{id} every 0.5 s and downloads
