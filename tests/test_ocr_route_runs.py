@@ -405,30 +405,11 @@ def test_a_snapshotted_route_puts_its_server_to_sleep_after_loading_and_wakes_it
     route.sleep(now=lambda: 1000.0)
     assert told == [("http://127.0.0.1:8118/sleep?level=1", 60)]
     assert child.made[0].calls[-1][0] == "run" and route.usable()
-    ticks = iter([0.0, 2.5, 2.6])
+    ticks = iter([0.0, 2.5])
     route.wake(clock=lambda: next(ticks), now=lambda: 1900.0)
     assert told[1:] == [("http://127.0.0.1:8118/wake_up", 120)]
-    assert route.load_s == {"snapshot_made_at": 1000, "snapshot_age": 900.0, "wake": 2.5, "total": 2.6,
-                            "before_snapshot": loaded}
-    assert len(child.made) == 1 and route.usable()
-
-
-def test_a_route_whose_snapshot_holds_only_the_server_loads_its_ocr_child_again_after_the_restore(
-        child, monkeypatch):
-    told = []
-    route = _snapshotted("vllm-a10-snapsrv", child, monkeypatch, told)
-    first = child.made[0]
-    route.sleep(now=lambda: 1000.0)
-    assert first.calls[-1] == ("close",) and told == [("http://127.0.0.1:8118/sleep?level=1", 60)]
-    assert not route.usable()
-    ticks = iter([0.0, 2.0, 11.0, 11.5])
-    route.wake(clock=lambda: next(ticks), now=lambda: 1003.0)
-    second = child.made[1]
-    assert second is not first and second.env == first.env and second.device == "gpu"
-    assert second.calls == [("start", 240)]
-    assert {k: v for k, v in route.load_s.items() if k != "before_snapshot"} == {
-        "snapshot_made_at": 1000, "snapshot_age": 3.0, "wake": 2.0, "models": 11.0, "total": 11.5}
-    assert route.usable()
+    assert route.load_s == {"snapshot_made_at": 1000, "snapshot_age": 900.0, "total": 2.5, "before_snapshot": loaded}
+    assert len(child.made) == 1 and child.made[0].calls[-1][0] == "run" and route.usable()
 
 
 def test_a_route_that_is_not_snapshotted_starts_its_server_as_before(child, monkeypatch):
@@ -467,7 +448,7 @@ def test_each_route_runs_on_the_hardware_its_name_says(monkeypatch):
     seen = {name: app.options_for(name) for name in routes.ROUTES}
     assert {name: o.get("gpu") for name, o in seen.items()} == {
         "native-t4": "T4", "vllm-t4": "T4", "vllm-l4": "L4", "vllm-a10": "A10",
-        "vllm-a10-snap": "A10", "vllm-a10-snapsrv": "A10",
+        "vllm-a10-snap": "A10",
         "haiku-cpu": None, "haiku-t4": "T4", "luna-cpu": None}
     assert seen["haiku-cpu"]["cpu"] == 4 and seen["haiku-cpu"]["memory"] == 4096
     assert seen["native-t4"]["memory"] == 16384 and "cpu" not in seen["native-t4"]
@@ -482,7 +463,7 @@ def test_each_route_runs_on_the_hardware_its_name_says(monkeypatch):
     assert isinstance(app.VllmT4, type)
 
 
-def test_only_the_snapshot_routes_ask_modal_for_a_snapshot_and_they_load_before_it_and_wake_after(monkeypatch):
+def test_only_the_snapshot_route_asks_modal_for_a_snapshot_and_it_loads_before_it_and_wakes_after(monkeypatch):
     pytest.importorskip("modal")
     from modal._partial_function import _find_partial_methods_for_user_cls as hooks_of
     from modal._partial_function import _PartialFunctionFlags as hook
@@ -490,19 +471,17 @@ def test_only_the_snapshot_routes_ask_modal_for_a_snapshot_and_they_load_before_
     from experiments.ocr_routes import app
     seen = {name: app.options_for(name) for name in routes.ROUTES}
     snapshotted = {name for name, o in seen.items() if o.get("enable_memory_snapshot")}
-    assert snapshotted == {"vllm-a10-snap", "vllm-a10-snapsrv"}
+    assert snapshotted == {"vllm-a10-snap"}
     assert all(seen[name]["experimental_options"] == {"enable_gpu_snapshot": True} for name in snapshotted)
     assert all("experimental_options" not in seen[name] for name in set(seen) - snapshotted)
-    assert {name: spec.get("snapshot") for name, spec in routes.ROUTES.items() if spec.get("snapshot")} == {
-        "vllm-a10-snap": "all", "vllm-a10-snapsrv": "server"}
+    assert {name for name, spec in routes.ROUTES.items() if spec.get("snapshot")} == snapshotted
     assert all(seen[name]["memory"] == seen["vllm-a10"]["memory"] for name in snapshotted)
     assert all(seen[name]["startup_timeout"] == seen["vllm-a10"]["startup_timeout"] for name in snapshotted)
     assert {name: getattr(app, routes.ROUTES[name]["cls"]).route for name in snapshotted} == {
         name: name for name in snapshotted}
-    for snapshot_route in (app.VllmA10Snap, app.VllmA10SnapServer):
-        assert sorted(hooks_of(snapshot_route, hook.ENTER_PRE_SNAPSHOT)) == ["load_and_sleep"]
-        assert sorted(hooks_of(snapshot_route, hook.ENTER_POST_SNAPSHOT)) == ["wake"]
-        assert sorted(hooks_of(snapshot_route, hook.EXIT)) == ["unload"]
+    assert sorted(hooks_of(app.VllmA10Snap, hook.ENTER_PRE_SNAPSHOT)) == ["load_and_sleep"]
+    assert sorted(hooks_of(app.VllmA10Snap, hook.ENTER_POST_SNAPSHOT)) == ["wake"]
+    assert sorted(hooks_of(app.VllmA10Snap, hook.EXIT)) == ["unload"]
     assert sorted(hooks_of(app._Route, hook.ENTER_PRE_SNAPSHOT)) == []
     assert sorted(hooks_of(app._Route, hook.ENTER_POST_SNAPSHOT)) == ["load"]
     assert sorted(hooks_of(app._Route, hook.EXIT)) == ["unload"]
@@ -548,8 +527,8 @@ def test_a_container_loads_its_route_with_the_warm_up_page_and_the_limits_of_the
             made.append(given)
 
     monkeypatch.setattr(worker, "Route", Route)
-    assert isinstance(app._loaded("vllm-a10-snapsrv"), Route)
-    assert made == [("vllm-a10-snapsrv", routes.ROUTES["vllm-a10-snapsrv"]),
+    assert isinstance(app._loaded("vllm-a10-snap"), Route)
+    assert made == [("vllm-a10-snap", routes.ROUTES["vllm-a10-snap"]),
                     (app.REPO / app.WARMUP_IMAGE, app.OCR_ENV, app.LOAD_S, app.FIRST_CALL_S)]
 
 

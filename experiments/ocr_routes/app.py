@@ -143,10 +143,6 @@ class VllmA10Snap(_SnapshotRoute):
     route = "vllm-a10-snap"
 
 
-class VllmA10SnapServer(_SnapshotRoute):
-    route = "vllm-a10-snapsrv"
-
-
 class HaikuCpu(_Route):
     route = "haiku-cpu"
 
@@ -164,7 +160,6 @@ VllmT4 = _deploy("vllm-t4", VllmT4)
 VllmL4 = _deploy("vllm-l4", VllmL4)
 VllmA10 = _deploy("vllm-a10", VllmA10)
 VllmA10Snap = _deploy("vllm-a10-snap", VllmA10Snap)
-VllmA10SnapServer = _deploy("vllm-a10-snapsrv", VllmA10SnapServer)
 HaikuCpu = _deploy("haiku-cpu", HaikuCpu)
 HaikuT4 = _deploy("haiku-t4", HaikuT4)
 LunaCpu = _deploy("luna-cpu", LunaCpu)

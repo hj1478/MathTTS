@@ -102,7 +102,6 @@ class Route:
             at_once = int(os.environ.get("MATHTTS_OCR_AT_ONCE") or 0) or None
             url, self.usage = hosted.serve(reader_for(self.vendor, self.model), self.model, at_once=at_once)
             env.update(MATHTTS_OCR_URL=url, MATHTTS_OCR_MODEL=self.model)
-        self.ocr_env, self.load_timeout = env, load_timeout
         self.ocr = OcrProcess(self.device, env=env)
         self.ocr.start(timeout=load_timeout)
         self.load_s["models"] = round(clock() - started, 1)
@@ -117,23 +116,15 @@ class Route:
             self.load_usage = self.usage.take(VENDOR_CALLS_S)
 
     def sleep(self, now=time.time):
-        if self.snapshot == "server":
-            self.ocr.close()
-            self.ocr = None
         tell(f"http://127.0.0.1:{SERVER_PORT}/sleep?level=1", SLEEP_S)
         self.asleep_at = now()
 
     def wake(self, clock=time.monotonic, now=time.time):
         started = clock()
-        waking = {"snapshot_made_at": round(self.asleep_at), "snapshot_age": round(now() - self.asleep_at, 1)}
+        age = round(now() - self.asleep_at, 1)
         tell(f"http://127.0.0.1:{SERVER_PORT}/wake_up", WAKE_S)
-        waking["wake"] = round(clock() - started, 1)
-        if self.ocr is None:
-            self.ocr = OcrProcess(self.device, env=self.ocr_env)
-            self.ocr.start(timeout=self.load_timeout)
-            waking["models"] = round(clock() - started, 1)
-        waking["total"] = round(clock() - started, 1)
-        self.load_s = {**waking, "before_snapshot": self.load_s}
+        self.load_s = {"snapshot_made_at": round(self.asleep_at), "snapshot_age": age,
+                       "total": round(clock() - started, 1), "before_snapshot": self.load_s}
 
     def _ocr(self, image, out_dir, device, photo=False):
         return self.ocr.run(image, out_dir, timeout=OCR_CUTOFF_S, photo=photo)
