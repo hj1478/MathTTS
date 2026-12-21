@@ -213,6 +213,7 @@ def section_modal(recs, billing):
         life = sum(stops[t]["ts"] - (starts[t]["ts"] - starts[t]["load_s"]) for t in tasks
                    if t in starts and t in stops)
         open_tasks = [t for t in tasks if t not in stops]
+        restored = [t for t in tasks if t in starts and starts[t].get("restored")]
         idle = life - load - active - sum(twice)
         cpu = sum(cpu_by_job[j] for j in mine)
         cores = cpu / active if active else 0.125
@@ -226,7 +227,7 @@ def section_modal(recs, billing):
                          "active_s": active, "load_s": load, "idle_s": idle, "containers": len(tasks),
                          "est": est_active + est_load + est_idle, "est_active": est_active,
                          "problems": sum(r.get("problems") or 1 for r in mine.values()),
-                         "job_ids": set(mine)}
+                         "job_ids": set(mine), "restored": len(restored)}
         out.append(f"#### {route}\n\n" + table(
             ["jobs (pages)", "done", "worker containers", "active s (jobs, measured)",
              "cold start s (model load + warm-up call, measured)", "idle s (measured)",
@@ -237,6 +238,10 @@ def section_modal(recs, billing):
               usd(est_active, 3), usd(est_load, 3), usd(est_idle, 3), usd(result[route]["est"], 3)]]))
         if open_tasks:
             out.append(f"\n{len(open_tasks)} container(s) left no stop record; their idle tail is missing above.")
+        if restored:
+            out.append(f"\n{len(restored)} of these {len(tasks)} container(s) started from a memory snapshot: the "
+                       "cold start s of each is its wake-up only, and the restore before it is in none of the "
+                       "figures above.")
         if twice:
             out.append(f"\n{len(twice)} job(s) on these containers timed a page a second time (route "
                        f"{TIMED_TWICE}): their {f(sum(twice), 1)} s are in none of the figures above.")

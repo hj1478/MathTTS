@@ -1,3 +1,4 @@
+import http.client
 import signal
 import socket
 import subprocess
@@ -5,6 +6,7 @@ import threading
 import time
 import urllib.error
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from types import SimpleNamespace
 
 import pytest
 
@@ -141,6 +143,57 @@ def test_the_server_is_put_to_sleep_with_its_weights_kept_and_woken_at_its_own_p
     ocr_server.sleep(8118)
     ocr_server.wake(8118)
     assert told == [("http://127.0.0.1:8118/sleep?level=1", 60), ("http://127.0.0.1:8118/wake_up", 120)]
+
+
+@pytest.fixture
+def started_again(monkeypatch):
+    events, fresh = [], _Server(pid=5000)
+    monkeypatch.setattr(ocr_server, "stop", lambda server: events.append(("stopped", server)))
+    monkeypatch.setattr(ocr_server, "start",
+                        lambda *args, **options: events.append(("started", args, options)) or fresh)
+    monkeypatch.setattr(ocr_server, "wait_until_ready",
+                        lambda server, address, timeout: events.append(("waited for", server, address, timeout)))
+    return SimpleNamespace(events=events, fresh=fresh)
+
+
+def test_a_server_that_wakes_is_the_one_that_goes_on(started_again, monkeypatch):
+    told = []
+    monkeypatch.setattr(ocr_server, "tell", lambda address, timeout: told.append(address) or 200)
+    asleep = _Server()
+    assert ocr_server.woken_or_started_again(asleep, LAUNCHER, "Some-Model", 8118, 300) is asleep
+    assert told == ["http://127.0.0.1:8118/wake_up"] and started_again.events == []
+
+
+@pytest.mark.parametrize("failure", [
+    ConnectionRefusedError("nothing listens"), TimeoutError("no answer"),
+    urllib.error.HTTPError("http://127.0.0.1:8118/wake_up", 500, "Internal Server Error", None, None),
+    http.client.RemoteDisconnected("closed without an answer"), http.client.BadStatusLine("?"),
+], ids=lambda failure: type(failure).__name__)
+def test_a_server_that_does_not_wake_is_stopped_and_one_that_never_sleeps_is_started_and_waited_for(
+        started_again, monkeypatch, failure):
+    def not_woken(address, timeout):
+        raise failure
+    monkeypatch.setattr(ocr_server, "tell", not_woken)
+    asleep = _Server()
+    assert ocr_server.woken_or_started_again(asleep, LAUNCHER, "Some-Model", 8118, 300) is started_again.fresh
+    assert started_again.events == [
+        ("stopped", asleep), ("started", (LAUNCHER, "Some-Model", 8118), {}),
+        ("waited for", started_again.fresh, "http://127.0.0.1:8118/health", 300)]
+
+
+def test_a_server_that_refuses_to_wake_counts_as_one_that_did_not(started_again, listening):
+    port = int(listening.rpartition(":")[2])
+    assert ocr_server.woken_or_started_again(_Server(), LAUNCHER, "Some-Model", port, 300) is started_again.fresh
+    assert _Answering.asked == [("POST", "/wake_up", "0")]
+
+
+def test_an_error_that_is_not_the_servers_is_not_taken_for_a_server_that_did_not_wake(started_again, monkeypatch):
+    def broken(address, timeout):
+        raise ValueError("a mistake of ours")
+    monkeypatch.setattr(ocr_server, "tell", broken)
+    with pytest.raises(ValueError):
+        ocr_server.woken_or_started_again(_Server(), LAUNCHER, "Some-Model", 8118, 300)
+    assert started_again.events == []
 
 
 @pytest.fixture

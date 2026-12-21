@@ -483,6 +483,16 @@ def test_a_server_route_starts_the_server_and_the_model_that_the_production_imag
     assert (worker.SERVER, routes.VL_MODEL) == (modal_app.OCR_SERVER, modal_app.VL_MODEL)
 
 
+def test_the_production_worker_is_given_what_the_snapshot_route_was_measured_with():
+    pytest.importorskip("modal")
+    from experiments.ocr_routes import app
+    from test_script_rules import options_of_the_worker
+    measured, production = app.options_for("vllm-a10-snap"), options_of_the_worker()
+    for option in ("gpu", "memory", "enable_memory_snapshot", "experimental_options"):
+        assert production[option] == measured[option], option
+    assert "cpu" not in production and "cpu" not in measured
+
+
 def test_the_image_of_the_native_route_holds_the_model_its_ocr_child_loads(monkeypatch):
     pytest.importorskip("modal")
     from backend import modal_app

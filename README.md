@@ -325,6 +325,19 @@ its own (`/opt/vllm`), and the OCR weights baked in so cold starts don't
 download them. This takes a while. Later deploys reuse those layers unless
 dependencies change.
 
+The worker starts from a Modal memory snapshot that holds the GPU's memory too
+(alpha at Modal). The first container after a deploy loads everything, puts
+the OCR server to sleep and is snapshotted; a later container is restored and
+only wakes the server. A deploy makes the snapshot obsolete, and Modal's
+documentation says a GPU function needs two or three snapshots per GPU type,
+so the first starts after a deploy load in full: 94 s on the A10 in the
+experiment, against 18 s for the worker before it (docs/FINDINGS.md,
+2026-12-21). Start a worker a few times before users do: the smoke test below,
+three times, two minutes apart. If the server does not wake after a restore,
+the worker starts it again in full and says so in its log. After changing the
+`azure-speech` secret, deploy again, so that no worker is restored with the
+key it had at its snapshot.
+
 ```sh
 modal deploy backend/modal_app.py
 # -> https://<workspace>--mathtts.<region>.modal.run  (the exact URL is printed)

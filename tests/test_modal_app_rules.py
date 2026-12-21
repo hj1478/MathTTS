@@ -275,11 +275,17 @@ def container(monkeypatch, tmp_path):
     monkeypatch.setattr(modal.experimental, "stop_fetching_inputs", lambda: retired.append(True))
     worker = modal_app.Worker()
 
-    def stop():
-        for hook in _find_callables_for_obj(worker._cached_user_cls_instance(), _PartialFunctionFlags.EXIT).values():
+    def run_the_hooks(kind):
+        for hook in _find_callables_for_obj(worker._cached_user_cls_instance(), kind).values():
             hook()
-    return SimpleNamespace(start=worker.warm.local, run=worker.run.local, stop=stop, ocr=ocr, server=server,
-                           store=store, retired=retired)
+
+    def wake():
+        run_the_hooks(_PartialFunctionFlags.ENTER_POST_SNAPSHOT)
+        worker._entered = True
+    return SimpleNamespace(start=worker.warm.local, run=worker.run.local, ocr=ocr, server=server, store=store,
+                           retired=retired, wake_after_a_restore=wake,
+                           load_for_the_snapshot=lambda: run_the_hooks(_PartialFunctionFlags.ENTER_PRE_SNAPSHOT),
+                           stop=lambda: run_the_hooks(_PartialFunctionFlags.EXIT))
 
 
 @pytest.fixture
@@ -442,33 +448,88 @@ def test_the_uploaded_page_reaches_the_ocr_process_with_its_extension_and_camera
         (_png(), ".png", True), (_png(), ".jpg", False)]
 
 
-def test_the_ocr_process_starts_with_the_meter_file_and_route_of_its_container(container, monkeypatch):
+@pytest.fixture
+def metered(monkeypatch, tmp_path):
     monkeypatch.setattr(modal_app, "METER", True)
+    monkeypatch.setattr(modal_app, "DATA", tmp_path / "volume")
+    monkeypatch.setattr(meter, "ROOT", tmp_path / "container")
+    monkeypatch.setenv("MATHTTS_METER", "1")
     monkeypatch.setenv("MODAL_TASK_ID", "ta-1")
-    container.start()
-    inherited = container.ocr.environment_at_start
-    assert inherited["MATHTTS_METER_ROUTE"] == "modal"
-    assert Path(inherited["MATHTTS_METER_FILE"]) == modal_app.DATA / "metering" / "ta-1.jsonl"
+    return tmp_path
+
+
+def test_a_metered_worker_records_nothing_before_its_snapshot_and_its_ocr_process_is_given_no_file_to_record_in(
+        container, metered):
+    container.load_for_the_snapshot()
+    assert list(metered.iterdir()) == []
+    assert not {"MATHTTS_METER_FILE", "MATHTTS_METER_ROUTE"} & set(container.ocr.environment_at_start)
+    container.wake_after_a_restore()
+    assert [path.relative_to(metered).as_posix() for path in metered.rglob("*.jsonl")] == [
+        "volume/metering/ta-1.jsonl"]
+
+
+def test_the_worker_loads_before_modal_takes_its_snapshot_and_wakes_after_it(definitions):
+    options = definitions.functions["Worker"]
+    assert options["enable_memory_snapshot"] is True and options["experimental_options"] == {
+        "enable_gpu_snapshot": True}
+    instance = modal_app.Worker()._cached_user_cls_instance()
+    assert [list(_find_callables_for_obj(instance, kind)) for kind in (
+        _PartialFunctionFlags.ENTER_PRE_SNAPSHOT, _PartialFunctionFlags.ENTER_POST_SNAPSHOT)] == [["load"], ["wake"]]
 
 
 def test_a_new_worker_starts_the_server_its_ocr_process_asks_and_reads_no_page_before_it_answers(container):
-    container.start()
+    container.load_for_the_snapshot()
     started, *later = container.server.events
     launcher, model, port = started[1]
-    assert (started[0], launcher, started[2]) == ("started", modal_app.OCR_SERVER, {})
+    assert (started[0], launcher, started[2]) == ("started", modal_app.OCR_SERVER, {"sleeps": True})
     given = container.ocr.given
     assert (given["MATHTTS_OCR_URL"], given["MATHTTS_OCR_MODEL"]) == (f"http://127.0.0.1:{port}/v1", model)
     assert modal_app.OCR_ENV.items() <= given.items() and container.ocr.device == "gpu"
-    assert [event[0] for event in later] == ["ocr process started", "answered", "page read"]
+    assert [event[0] for event in later[:3]] == ["ocr process started", "answered", "page read"]
     assert later[1][1] == f"http://127.0.0.1:{port}/health"
 
 
-def test_a_container_may_take_as_long_to_start_as_its_ocr_process_its_server_and_its_first_page_together(
-        container, definitions):
-    container.start()
-    allowed = [event[-1] for event in container.server.events[1:]]
+def test_the_server_sleeps_through_the_snapshot_once_a_page_has_been_read_and_is_woken_after_it(container):
+    container.load_for_the_snapshot()
+    port = container.server.events[0][1][2]
+    assert [event[0] for event in container.server.events[-2:]] == ["page read", "put to sleep"]
+    assert container.server.events[-1] == ("put to sleep", port)
+    before_the_snapshot = len(container.server.events)
+    container.wake_after_a_restore()
+    assert container.server.events[before_the_snapshot:] == [("woken", port)]
+
+
+def test_a_worker_whose_server_does_not_wake_starts_it_again_and_waits_for_it(container):
+    container.load_for_the_snapshot()
+    (_, as_loaded, _), before_the_snapshot = container.server.events[0], len(container.server.events)
+    container.server.wakes_with = ConnectionRefusedError("nothing listens")
+    container.wake_after_a_restore()
+    woken, stopped, started, answered = container.server.events[before_the_snapshot:]
+    assert (woken[0], stopped, started) == ("woken", ("stopped", container.server), ("started", as_loaded, {}))
+    assert answered[:2] == ("answered", f"http://127.0.0.1:{as_loaded[2]}/health")
+
+
+def test_a_restored_container_speaks_with_the_azure_key_it_has_after_the_restore(container, monkeypatch):
+    monkeypatch.setenv("SPEECH_KEY", "the key at the snapshot")
+    monkeypatch.setenv("SPEECH_REGION", "eastus")
+    monkeypatch.setenv("AZURE_SPEECH_ENDPOINT", "https://left.over")
+    container.load_for_the_snapshot()
+    monkeypatch.setenv("SPEECH_KEY", "the key now")
+    monkeypatch.setenv("SPEECH_REGION", "koreacentral")
+    container.wake_after_a_restore()
+    assert (os.environ["AZURE_SPEECH_KEY"], os.environ["AZURE_SPEECH_REGION"]) == ("the key now", "koreacentral")
+    assert "AZURE_SPEECH_ENDPOINT" not in os.environ
+
+
+def test_a_container_may_take_as_long_to_start_as_every_step_of_its_start_together(container, definitions):
+    container.load_for_the_snapshot()
+    allowed = [event[-1] for event in container.server.events[1:4]]
+    at_most = definitions.functions["Worker"]["startup_timeout"]
     assert len(allowed) == 3 and all(seconds > 0 for seconds in allowed)
-    assert sum(allowed) < definitions.functions["Worker"]["startup_timeout"]
+    assert sum(allowed) + ocr_server.SLEEP_S + ocr_server.WAKE_S < at_most
+    container.server.wakes_with = ConnectionRefusedError("nothing listens")
+    container.wake_after_a_restore()
+    assert ocr_server.WAKE_S + container.server.events[-1][-1] < at_most
 
 
 def test_a_worker_that_stops_closes_its_ocr_process_and_stops_its_server(worker):

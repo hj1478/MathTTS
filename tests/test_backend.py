@@ -216,7 +216,7 @@ class _FakeDict:
 
 class _OcrServerStandIn:
     def __init__(self):
-        self.code, self.events = None, []
+        self.code, self.events, self.wakes_with = None, [], None
 
     def poll(self):
         return self.code
@@ -230,6 +230,13 @@ def _an_ocr_server_stand_in(monkeypatch):
     monkeypatch.setattr(ocr_server, "wait_until_ready",
                         lambda process, address, timeout: server.events.append(("answered", address, timeout)))
     monkeypatch.setattr(ocr_server, "stop", lambda process: server.events.append(("stopped", process)))
+    monkeypatch.setattr(ocr_server, "sleep", lambda port: server.events.append(("put to sleep", port)))
+
+    def wake(port):
+        server.events.append(("woken", port))
+        if server.wakes_with:
+            raise server.wakes_with
+    monkeypatch.setattr(ocr_server, "wake", wake)
     return server
 
 

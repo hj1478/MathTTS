@@ -17,8 +17,9 @@ from unittest.mock import patch
 
 import pytest
 import requests
+from modal._partial_function import _find_callables_for_obj, _PartialFunctionFlags
 
-from backend import job, modal_app, ocr_proc
+from backend import job, modal_app, ocr_proc, ocr_server
 from test_backend import _an_ocr_server_stand_in
 from pipeline import azure_tts, llm, meter, normalize, ocr_vl, run
 from scripts import (direct_claude, dot_eval, dot_reading_probe, grade_readings, meter_modal, meter_report,
@@ -298,8 +299,20 @@ def metered_worker(monkeypatch, tmp_path):
     monkeypatch.setattr(ocr_proc, "OcrProcess", OcrProcess)
     _an_ocr_server_stand_in(monkeypatch)
     worker = modal_app.Worker()
-    return SimpleNamespace(load=worker.warm.local, run=worker.run.local,
-                           records=lambda: read_records(tmp_path / "metering" / "ta-1.jsonl"))
+
+    def hooks(kind):
+        return _find_callables_for_obj(worker._cached_user_cls_instance(), kind).values()
+
+    def restored_as(task, wake_s):
+        monkeypatch.setenv("MODAL_TASK_ID", task)
+        monkeypatch.setattr(ocr_server, "wake", lambda port: setattr(clock, "now", clock.now + wake_s))
+        for hook in hooks(_PartialFunctionFlags.ENTER_POST_SNAPSHOT):
+            hook()
+        worker._entered = True
+    return SimpleNamespace(
+        load=worker.warm.local, run=worker.run.local, clock=clock, restored_as=restored_as,
+        load_for_the_snapshot=lambda: [hook() for hook in hooks(_PartialFunctionFlags.ENTER_PRE_SNAPSHOT)],
+        records=lambda task="ta-1": read_records(tmp_path / "metering" / f"{task}.jsonl"))
 
 
 @pytest.fixture
@@ -440,10 +453,51 @@ def test_a_pass_whose_containers_recorded_two_gpus_is_priced_at_the_workers():
         2 * (20 * meter_report.modal_second(1.0) + 100 * meter_report.modal_second(0.125)))
 
 
+def test_a_pass_says_how_many_of_its_containers_started_from_a_snapshot_and_what_is_not_counted_for_them():
+    def a_pass(*containers):
+        return meter_report.section_modal([
+            record for number, restored in enumerate(containers, 1) for record in (
+                meter_record("client_job", "job", route="modal-cold", problem=f"job-{number}", job=f"job-{number}",
+                             ok=True, wall_s=11.0, problems=1),
+                meter_record("job", "job", route="modal-cold", problem=f"job-{number}", task=f"ta-{number}", ok=True,
+                             wall_s=10.0),
+                meter_record("container", "start", problem=None, task=f"ta-{number}", ts=100.0, load_s=0.5,
+                             **restored),
+                meter_record("container", "stop", problem=None, task=f"ta-{number}", ts=200.0))], None)
+    text, passes = a_pass({"restored": False}, {"restored": True}, {"restored": True}, {})
+    assert passes["modal-cold"]["restored"] == 2
+    assert ("2 of these 4 container(s) started from a memory snapshot: the cold start s of each is its wake-up "
+            "only, and the restore before it is in none of the figures above.") in text
+    text, passes = a_pass({"restored": False}, {})
+    assert passes["modal-cold"]["restored"] == 0 and "memory snapshot" not in text
+
+
 def test_the_start_record_of_a_container_tells_when_its_model_load_began_and_how_long_it_took(metered_worker):
     metered_worker.load()
     assert [(record["ts"] - record["load_s"], record["load_s"]) for record in metered_worker.records()
             if record["kind"] == "container"] == [(1000.0, 27.0)]
+
+
+def test_the_container_that_made_the_snapshot_counts_its_start_from_its_load_to_its_wake(metered_worker):
+    metered_worker.load_for_the_snapshot()
+    metered_worker.clock.now += 3.0
+    metered_worker.restored_as("ta-1", wake_s=0.5)
+    (start,) = [record for record in metered_worker.records() if record["kind"] == "container"]
+    assert (start["restored"], start["ts"] - start["load_s"], start["load_s"], start["warmup_call_s"]) == (
+        False, 1000.0, 30.5, 7.0)
+
+
+def test_a_restored_container_records_its_own_start_and_jobs_and_counts_only_its_wake_as_its_load(metered_worker):
+    metered_worker.load_for_the_snapshot()
+    metered_worker.clock.now += 3600.0
+    metered_worker.restored_as("ta-2", wake_s=0.5)
+    metered_worker.run("job-1", b"", ".png")
+    start, job = (next(record for record in metered_worker.records("ta-2") if record["kind"] == kind)
+                  for kind in ("container", "job"))
+    assert (start["task"], start["restored"], start["ts"], start["load_s"]) == ("ta-2", True, 4627.5, 0.5)
+    assert "warmup_call_s" not in start and job["task"] == "ta-2"
+    with pytest.raises(FileNotFoundError):
+        metered_worker.records("ta-1")
 
 
 def test_what_a_worker_recorded_for_a_job_is_reported_under_the_pass_the_job_ran_in(monkeypatch, tmp_path):

@@ -45,7 +45,7 @@ SPAWN_LOST_AFTER_S = 60
 # Paddle's first OCR call in a fresh process is slower than later ones, even with the model already loaded.
 WARMUP_IMAGE = "fixtures/question_1.png"
 WARMUP_CALL_S = 60
-STARTUP_TIMEOUT_S = OCR_START_S + SERVER_START_S + WARMUP_CALL_S + 60
+STARTUP_TIMEOUT_S = OCR_START_S + SERVER_START_S + WARMUP_CALL_S + 240
 GPU = "A10"
 # Modal rebuilds a run_function layer whenever its gpu= changes.
 WEIGHTS_BUILD_GPU = "T4"
@@ -201,33 +201,44 @@ def _retire_container():
 
 @app.cls(image=worker_image, gpu=GPU, secrets=[azure], volumes={DATA: volume}, env=METER_ENV,
          max_containers=MAX_WORKERS, scaledown_window=SCALEDOWN_S, timeout=JOB_TIMEOUT_S,
-         startup_timeout=STARTUP_TIMEOUT_S, retries=0, memory=16384)
+         startup_timeout=STARTUP_TIMEOUT_S, retries=0, memory=16384,
+         enable_memory_snapshot=True, experimental_options={"enable_gpu_snapshot": True})
 class Worker:
-    @modal.enter()
+    @modal.enter(snap=True)
     def load(self):
-        os.environ["AZURE_SPEECH_KEY"] = os.environ.get("SPEECH_KEY", "")
-        os.environ["AZURE_SPEECH_REGION"] = os.environ.get("SPEECH_REGION", "")
-        os.environ.pop("AZURE_SPEECH_ENDPOINT", None)
         from backend import ocr_server
         from backend.ocr_proc import OcrProcess
-        from pipeline import meter
-        t_load = time.monotonic()
-        if METER:
-            self.task = os.environ.get("MODAL_TASK_ID", "unknown")
-            os.environ["MATHTTS_METER_FILE"] = str(DATA / "metering" / f"{self.task}.jsonl")
-            os.environ["MATHTTS_METER_ROUTE"] = "modal"
-        self.server = ocr_server.start(OCR_SERVER, VL_MODEL, OCR_SERVER_PORT)
+        self.loaded_in, self.load_began = os.environ.get("MODAL_TASK_ID", "unknown"), time.time()
+        self.server = ocr_server.start(OCR_SERVER, VL_MODEL, OCR_SERVER_PORT, sleeps=True)
         self.ocr = OcrProcess("gpu", env={**OCR_ENV, **READER_ENV})
         self.ocr.start(timeout=OCR_START_S)
         ocr_server.wait_until_ready(self.server, f"{OCR_SERVER_URL}/health", SERVER_START_S)
         t = time.monotonic()
         self.ocr.run(REPO / WARMUP_IMAGE, Path("/tmp/warmup-ocr"), timeout=WARMUP_CALL_S)
-        print(f"[worker] OCR process ready: {self.ocr.info}; warm-up OCR call "
-              f"{time.monotonic() - t:.1f}s", flush=True)
+        self.warmup_call_s = round(time.monotonic() - t, 2)
+        print(f"[worker] OCR process ready: {self.ocr.info}; warm-up OCR call {self.warmup_call_s:.1f}s",
+              flush=True)
+        ocr_server.sleep(OCR_SERVER_PORT)
+
+    @modal.enter(snap=False)
+    def wake(self):
+        from backend import ocr_server
+        from pipeline import meter
+        woke = time.time()
+        os.environ["AZURE_SPEECH_KEY"] = os.environ.get("SPEECH_KEY", "")
+        os.environ["AZURE_SPEECH_REGION"] = os.environ.get("SPEECH_REGION", "")
+        os.environ.pop("AZURE_SPEECH_ENDPOINT", None)
+        self.task = os.environ.get("MODAL_TASK_ID", "unknown")
+        restored = self.task != self.loaded_in
+        self.server = ocr_server.woken_or_started_again(self.server, OCR_SERVER, VL_MODEL, OCR_SERVER_PORT,
+                                                        SERVER_START_S)
+        load_s = round(time.time() - (woke if restored else self.load_began), 2)
+        print(f"[worker] {'restored from a snapshot' if restored else 'loaded in full'}: {load_s:.1f}s", flush=True)
         if METER:
-            meter.record("container", "start", task=self.task, gpu=GPU, hw=meter.hardware(),
-                         load_s=round(time.monotonic() - t_load, 2),
-                         warmup_call_s=round(time.monotonic() - t, 2))
+            os.environ["MATHTTS_METER_FILE"] = str(DATA / "metering" / f"{self.task}.jsonl")
+            os.environ["MATHTTS_METER_ROUTE"] = "modal"
+            meter.record("container", "start", task=self.task, gpu=GPU, hw=meter.hardware(), restored=restored,
+                         load_s=load_s, **({} if restored else {"warmup_call_s": self.warmup_call_s}))
 
     @modal.exit()
     def unload(self):

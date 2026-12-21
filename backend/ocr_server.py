@@ -65,6 +65,18 @@ def wake(port):
     tell(url(port, "/wake_up"), WAKE_S)
 
 
+def woken_or_started_again(server, launcher, model, port, timeout):
+    try:
+        wake(port)
+        return server
+    except (OSError, http.client.HTTPException) as e:
+        print(f"[ocr server] did not wake ({type(e).__name__}: {e}); starting it again", flush=True)
+    stop(server)
+    server = start(launcher, model, port)
+    wait_until_ready(server, url(port, "/health"), timeout)
+    return server
+
+
 def stop(server):
     if server.poll() is not None:
         return
