@@ -388,6 +388,18 @@ stopped: `python scripts/meter_modal.py fetch --run RUN`, then
 `python scripts/meter_report.py --run RUN`. The pages timed twice are route
 `modal-again` there, and their seconds are kept out of the warm pass's cost.
 
+**Spending caps.** The service counts what it spends in the `modal.Dict`
+`mathtts-usage` (`backend/budget.py`) and stops by itself: no audio after
+100,000 Azure characters in a day or 450,000 in a month, no new jobs or warmups
+after about $2 of GPU in a day or $20 in a month (`AZURE_CHARS` and `GPU_USD` in
+`backend/modal_app.py`). GPU dollars are worker seconds times a measured rate,
+not Modal's bill. Jobs already queued when a cap is reached still run. Not
+counted: the web containers' CPU, the metering app, and anything the local
+scripts send to Azure or run on Modal with the same accounts. So also set a
+workspace budget on Modal's Usage & Billing page. An Azure resource on the paid
+tier bills from the first character; only an F0 resource is free up to 500,000
+characters a month, and it takes 20 requests a minute.
+
 Limits, all set at the top of `backend/modal_app.py` and `backend/limits.py`:
 5 MB uploads, image types only, 10 jobs per IP per hour, 2 concurrent GPU
 workers, a 90 s idle scale-down, and 24 h retention for uploads, audio and job

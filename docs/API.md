@@ -77,10 +77,13 @@ rather than starting a second cold worker.
   photo.
 - It has its own per-IP budget, separate from jobs: warming never uses up one
   of the 10 jobs/hour.
+- A warmup within 45 s of the last one, from anyone, is answered `202` without
+  calling the worker again, and is not counted.
 
 | Status | `code` | When |
 |---|---|---|
-| 429 | `rate_limited` | Over 30 warmups this clock hour from this IP. `Retry-After` gives the seconds until the next hour starts. Safe to ignore: the job still runs, only colder |
+| 429 | `rate_limited` | Over 10 warmups this clock hour from this IP. `Retry-After` gives the seconds until the next hour starts. Safe to ignore: the job still runs, only colder |
+| 503 | `budget_reached` | The day's or month's GPU budget is used up (see [Limits](#limits)). `Retry-After` gives the seconds until it opens again |
 
 ## `POST /jobs` — submit one image
 
@@ -102,9 +105,10 @@ curl -F "image=@photo.jpg" -F "source=camera" https://<workspace>--mathtts.<regi
 ```
 
 The upload is checked in this order, all before any GPU work starts:
-size → type (from the file bytes, not the declared Content-Type) → decodable →
-per-IP rate limit. A rejected upload does not use up a rate-limit slot, except
-a `429`.
+declared size → uploads tried this hour → GPU budget → queue length (all before
+the body is read) → size → type (from the file bytes, not the declared Content-Type) → decodable →
+per-IP rate limit. A rejected upload does not use up one of the 10
+jobs, but it does count as one of the 30 uploads tried.
 
 **`202 Accepted`**
 
@@ -121,8 +125,10 @@ a `429`.
 | 415 | `unsupported_type` | Not PNG, JPEG, WebP, BMP or TIFF |
 | 415 | `heic_not_supported` | HEIC/HEIF/AVIF (iPhone default); convert to JPEG or PNG |
 | 422 | `invalid_image` | The bytes look like an image but don't decode, or it has more than 40 megapixels |
-| 429 | `rate_limited` | Over 10 jobs this clock hour from this IP. The `Retry-After` header gives the seconds until the next hour starts |
+| 429 | `rate_limited` | Over 10 jobs, or 30 uploads tried, this clock hour from this IP. The `Retry-After` header gives the seconds until the next hour starts |
 | 503 | `service_unavailable` | The GPU job could not be started (a Modal error). No rate-limit slot is used; retry in a little while |
+| 503 | `busy` | 20 jobs are already waiting. Retry in a minute |
+| 503 | `budget_reached` | The day's or month's GPU budget is used up. `Retry-After` gives the seconds until it opens again. Finished jobs and their audio can still be read |
 
 ## `GET /jobs/{id}` — status and results
 
@@ -232,8 +238,8 @@ stages are the result.
 | `audio.status` | `url` | Meaning |
 |---|---|---|
 | `ready` | set | The MP3 is at `url` |
-| `quota_reached` | `null` | Azure answered 429 / quota exhausted (F0 free tier). The message says the monthly limit was reached |
-| `skipped` | `null` | `strict_ok` is `false`, so Azure was not asked to read a placeholder aloud |
+| `quota_reached` | `null` | The service's own day or month character budget is used up (nothing was sent), or Azure answered 429 / quota exhausted. The message says which |
+| `skipped` | `null` | `strict_ok` is `false`, so Azure was not asked to read a placeholder aloud; or the text is past the 20,000 billable characters read aloud per page |
 | `failed` | `null` | Azure failed for another reason, after one retry |
 
 ### Two readings
@@ -358,7 +364,14 @@ Problem `n` (1-based) of a page with several problems; the URL is
 | Upload size | 5 MB | `limits.MAX_UPLOAD_BYTES` |
 | Image types | PNG, JPEG, WebP, BMP, TIFF | `limits.sniff_image` |
 | Jobs per client IP | 10 per clock hour, shared across web containers (`modal.Dict`). An IPv6 client is counted by its /64 prefix | `modal_app.RATE_LIMIT_PER_HOUR`, `limits.client_key` |
-| Warmups per client IP | 30 per clock hour, separate from the job budget | `modal_app.WARMUP_LIMIT_PER_HOUR` |
+| Uploads tried per client IP | 30 per clock hour, refused ones included | `modal_app.UPLOAD_LIMIT_PER_HOUR` |
+| Warmups per client IP | 10 per clock hour, separate from the job budget | `modal_app.WARMUP_LIMIT_PER_HOUR` |
+| Requests per client IP | 1,200 a minute, counted by each web container | `modal_app.REQUEST_LIMIT_PER_MINUTE` |
+| **Azure characters, everyone together** | 100,000 a day and 450,000 a month (UTC); then no audio, text still works | `modal_app.AZURE_CHARS` |
+| **GPU spending, everyone together** | about $2 a day and $20 a month (UTC); then no new jobs or warmups | `modal_app.GPU_USD` |
+| Text read aloud per page | 20,000 billable characters; the problems after that are `skipped` | `job.MAX_PAGE_CHARS` |
+| Jobs waiting | 20 | `modal_app.MAX_QUEUED_JOBS` |
+| Web containers | 4 | `modal_app.MAX_WEB_CONTAINERS` |
 | Concurrent GPU workers | 2 (T4); more jobs queue | `modal_app.MAX_WORKERS` |
 | Worker idle timeout | 90 s after the last job or warmup, then it scales to zero | `modal_app.SCALEDOWN_S` |
 | OCR call | 300 s, then the OCR process is killed (`timeout`) | `modal_app.OCR_CUTOFF_S` |

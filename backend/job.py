@@ -20,6 +20,10 @@ AUDIO_NAME = "audio.mp3"
 SPEAK_TIMEOUT_S = 120
 PARALLEL_PROBLEMS = 4
 PARALLEL_TTS = 12
+# The median page of the saved runs bills about 6,200 characters, the 95th percentile about 9,800.
+MAX_PAGE_CHARS = 20_000
+# Azure refuses more than 64 KB of SSML in one request.
+MAX_SSML_BYTES = 64_000
 
 AUDIO_MESSAGES = {
     "ready": "음성이 준비되었습니다.",
@@ -209,17 +213,56 @@ def _speech_entry(spoken, formal):
     return entry
 
 
+TOO_LONG_MESSAGE = "글이 너무 길어 음성을 만들지 않았습니다. 텍스트 결과는 정상적으로 확인할 수 있습니다."
+TODAY_MESSAGE = "오늘 음성 합성 한도에 도달했습니다. 텍스트 결과는 정상적으로 확인할 수 있습니다."
+_TOO_LONG = "too long to read aloud"
+_NO_BUDGET = "not sent: no character budget left this "
+
+
+def _message(status, detail):
+    return {_TOO_LONG: TOO_LONG_MESSAGE, _NO_BUDGET + "day": TODAY_MESSAGE}.get(detail, AUDIO_MESSAGES[status])
+
+
+def _voice(ssml, audio_path, spend=None):
+    chars = meter.azure_billable_chars(ssml, True)
+    if chars > MAX_PAGE_CHARS or len(ssml.encode("utf-8")) > MAX_SSML_BYTES:
+        return "skipped", _TOO_LONG
+    return _refused(chars, spend) or _synthesize(ssml, audio_path)
+
+
+def _refused(chars, spend):
+    try:
+        period = spend(chars) if spend and chars else None
+    except Exception as e:
+        return "failed", f"not sent: the budget could not be read: {type(e).__name__}: {e}"
+    if period:
+        return "quota_reached", _NO_BUDGET + period
+    return None
+
+
+def _that_fit_a_page(items):
+    """-> (characters to pay for, whether each problem is among them), in page order."""
+    total, fits = 0, []
+    for p in items:
+        sp = p["speech"]
+        ssml = sp["ssml"] if sp["strict_ok"] and sp["ssml"] else ""
+        chars = meter.azure_billable_chars(ssml, True)
+        fits.append(total + chars <= MAX_PAGE_CHARS and len(ssml.encode("utf-8")) <= MAX_SSML_BYTES)
+        total += chars if fits[-1] else 0
+    return total, fits
+
+
 def problem_audio_name(i):
     return f"audio_{i}.mp3"
 
 
-def formal_audio(ssml):
+def formal_audio(ssml, spend=None):
     import tempfile
     if not ssml:
         return "skipped", "no formal SSML", None
     with tempfile.TemporaryDirectory() as tmp, meter.span("stage", "tts_formal"):
         path = Path(tmp) / AUDIO_NAME
-        status, detail = _synthesize(ssml, path)
+        status, detail = _voice(ssml, path, spend)
         return status, detail, path.read_bytes() if status == "ready" else None
 
 
@@ -229,13 +272,20 @@ def _no_audio(crashed):
     return "skipped", "speak.js --strict failed"
 
 
-def _synthesize_problems(items, workdir, crashed=None):
+def _synthesize_problems(items, workdir, crashed=None, spend=None):
     crashed = crashed or [False] * len(items)
+    chars, fits = _that_fit_a_page(items)
+    # Paid for once for the page: its calls run at the same time and would wait for one another's entries.
+    refused = _refused(chars, spend)
     quota = threading.Event()
     def one(i, p):
         sp = p["speech"]
         if not sp["strict_ok"] or not sp["ssml"]:
             return _no_audio(crashed[i - 1])
+        if not fits[i - 1]:
+            return "skipped", _TOO_LONG
+        if refused:
+            return refused
         if quota.is_set():
             return "quota_reached", "not sent: the quota was reached on an earlier problem"
         status, detail = _synthesize(sp["ssml"], Path(workdir) / problem_audio_name(i))
@@ -264,7 +314,7 @@ def _whole_page(problem_audio, workdir, audio_path):
 
 @meter.staged
 def run_job(image, workdir, device, tts=True, on_stage=lambda stage: None, ocr=None,
-            on_output=lambda key, value: None, photo=False):
+            on_output=lambda key, value: None, photo=False, spend=None):
     from pipeline import ocr_vl
 
     ocr = ocr or ocr_vl.run_image
@@ -370,7 +420,7 @@ def run_job(image, workdir, device, tts=True, on_stage=lambda stage: None, ocr=N
         on_stage("tts")
         meter.stage("tts")
         t = time.monotonic()
-        problem_audio = _synthesize_problems(stages["problems"], workdir, crashed)
+        problem_audio = _synthesize_problems(stages["problems"], workdir, crashed, spend)
         audio_status, audio_detail = _whole_page(problem_audio, workdir, audio_path)
         timings["tts"] = round(time.monotonic() - t, 2)
     elif not stages["speech"]["strict_ok"] or not stages["speech"]["ssml"]:
@@ -379,16 +429,16 @@ def run_job(image, workdir, device, tts=True, on_stage=lambda stage: None, ocr=N
         on_stage("tts")
         meter.stage("tts")
         t = time.monotonic()
-        audio_status, audio_detail = _synthesize(stages["speech"]["ssml"], audio_path)
+        audio_status, audio_detail = _voice(stages["speech"]["ssml"], audio_path, spend)
         timings["tts"] = round(time.monotonic() - t, 2)
 
     audio = {
         "status": audio_status,
-        "message": AUDIO_MESSAGES[audio_status],
+        "message": _message(audio_status, audio_detail),
         "_detail": audio_detail,
     }
     if problem_audio is not None:
-        audio["problems"] = [{"status": st, "message": AUDIO_MESSAGES[st], "_detail": d}
+        audio["problems"] = [{"status": st, "message": _message(st, d), "_detail": d}
                              for st, d in problem_audio]
 
     return {"stages": stages, "audio": audio, "timings_s": timings}
