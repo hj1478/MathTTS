@@ -20,10 +20,23 @@ METER = os.environ.get("MATHTTS_METER", "") not in ("", "0")
 METER_ENV = {"MATHTTS_METER": "1"} if METER else {}
 
 RATE_LIMIT_PER_HOUR = 10
-WARMUP_LIMIT_PER_HOUR = 30
+UPLOAD_LIMIT_PER_HOUR = 30
+WARMUP_LIMIT_PER_HOUR = 10
 FORMAL_AUDIO_LIMIT_PER_HOUR = 30
+REQUEST_LIMIT_PER_MINUTE = 1200
 MAX_WORKERS = 2
+MAX_WEB_CONTAINERS = 4
+MAX_QUEUED_JOBS = 20
 SCALEDOWN_S = 90
+WARM_AGAIN_AFTER_S = 45
+
+# Everyone together. Days and months are UTC. Past these the service stops spending:
+# no audio past the Azure ones, no new job or warmup past the GPU ones.
+AZURE_CHARS = {"day": 100_000, "month": 450_000}   # the free tier (F0) gives 500,000 a month
+GPU_USD = {"day": 2.0, "month": 20.0}              # Modal's free credits are $30 a month, for every app
+# A worker's T4, CPU and memory together, from `modal billing report` for 2026-12-22.
+GPU_USD_PER_S = 0.77 / 3600
+COLD_START_S = 45
 # Modal's function timeout raises InputCancellation in the main thread; it does not stop a hung native call.
 OCR_CUTOFF_S = 300
 # Paddle's default auto_growth GPU allocator hangs the first OCR call in a fresh process most of the time.
@@ -49,6 +62,7 @@ JOBS_DIR = DATA / "jobs"
 app = modal.App(APP_NAME, tags={"purpose": "metering"} if METER else None)
 volume = modal.Volume.from_name(f"{APP_NAME}-data", create_if_missing=True)
 store = modal.Dict.from_name(f"{APP_NAME}-jobs", create_if_missing=True)
+usage = modal.Dict.from_name(f"{APP_NAME}-usage", create_if_missing=True)
 azure = modal.Secret.from_name("azure-speech")
 
 PADDLE_GPU_INDEX = "https://www.paddlepaddle.org.cn/packages/stable/cu126/"
@@ -112,6 +126,7 @@ def _with_pipeline_source(image):
         .add_local_file(REPO / "pipeline" / "meter.py", "/root/pipeline/meter.py")
         .add_local_file(REPO / "backend" / "job.py", "/root/backend/job.py")
         .add_local_file(REPO / "backend" / "limits.py", "/root/backend/limits.py")
+        .add_local_file(REPO / "backend" / "budget.py", "/root/backend/budget.py")
         .add_local_file(REPO / "backend" / "ocr_proc.py", "/root/backend/ocr_proc.py")
         .add_local_file(REPO / "backend" / "problems.py", "/root/backend/problems.py")
         .add_local_file(REPO / WARMUP_IMAGE, f"/root/{WARMUP_IMAGE}")
@@ -124,6 +139,7 @@ web_image = (
     modal.Image.debian_slim(python_version="3.11")
     .uv_pip_install("fastapi[standard]==0.115.12", "pillow==11.2.1")
     .add_local_file(REPO / "backend" / "limits.py", "/root/backend/limits.py")
+    .add_local_file(REPO / "backend" / "budget.py", "/root/backend/budget.py")
     .add_local_file(REPO / "backend" / "progress.py", "/root/backend/progress.py")
 )
 
@@ -137,6 +153,7 @@ tts_image = (
     .add_local_file(REPO / "pipeline" / "meter.py", "/root/pipeline/meter.py")
     .add_local_file(REPO / "backend" / "job.py", "/root/backend/job.py")
     .add_local_file(REPO / "backend" / "limits.py", "/root/backend/limits.py")
+    .add_local_file(REPO / "backend" / "budget.py", "/root/backend/budget.py")
     .add_local_file(REPO / "backend" / "problems.py", "/root/backend/problems.py")
 )
 
@@ -170,6 +187,28 @@ def _trace(job_id, event, **fields):
     print(f"[trace] {job_id} {time.time():.3f} {event}{extra}", flush=True)
 
 
+def _spend_chars(chars):
+    from backend.budget import Ledger
+    return None if METER else Ledger(usage).take("azure_chars", chars, AZURE_CHARS)
+
+
+def _record_gpu(seconds):
+    from backend.budget import Ledger
+    if METER or seconds <= 0:
+        return
+    try:
+        Ledger(usage).record("gpu_s", seconds, GPU_USD)
+    except Exception as e:
+        print(f"[budget] {seconds:.0f} GPU s not recorded: {type(e).__name__}: {e}", flush=True)
+
+
+def _gpu_used_up():
+    from backend.budget import Ledger
+    if METER:
+        return None
+    return Ledger(usage).used_up("gpu_s", {p: usd / GPU_USD_PER_S for p, usd in GPU_USD.items()})
+
+
 def _retire_container():
     # Modal reschedules a crashed container's input, whatever retries= says; one that returns is finished.
     import modal.experimental
@@ -188,6 +227,8 @@ class Worker:
         from backend.ocr_proc import OcrProcess
         from pipeline import meter
         t_load = time.monotonic()
+        # Paid ahead: the idle time before Modal stops this container, and a start that may never finish.
+        _record_gpu(COLD_START_S + SCALEDOWN_S)
         if METER:
             self.task = os.environ.get("MODAL_TASK_ID", "unknown")
             os.environ["MATHTTS_METER_FILE"] = str(DATA / "metering" / f"{self.task}.jsonl")
@@ -202,6 +243,12 @@ class Worker:
             meter.record("container", "start", task=self.task, gpu=GPU, hw=meter.hardware(),
                          load_s=round(time.monotonic() - t_load, 2),
                          warmup_call_s=round(time.monotonic() - t, 2))
+        self.recorded_at = time.monotonic()
+        _record_gpu(self.recorded_at - t_load - COLD_START_S)
+
+    def _record_time(self):
+        since, self.recorded_at = self.recorded_at, time.monotonic()
+        _record_gpu(self.recorded_at - since)
 
     @modal.exit()
     def unload(self):
@@ -213,6 +260,7 @@ class Worker:
 
     @modal.method()
     def warm(self):
+        self._record_time()
         return self.ocr.info
 
     @modal.method()
@@ -225,6 +273,7 @@ class Worker:
         try:
             done = self._run(job_id, image_bytes, ext, photo)
         finally:
+            self._record_time()
             if METER:
                 meter.record("job", "job", task=self.task, ok=done,
                              wall_s=round(time.monotonic() - t_job, 3))
@@ -291,7 +340,8 @@ class Worker:
 
         try:
             result = job.run_job(image, workdir, "gpu", ocr=ocr,
-                                 on_stage=on_stage, on_output=output, photo=photo)
+                                 on_stage=on_stage, on_output=output, photo=photo,
+                                 spend=_spend_chars)
             _trace(job_id, "run_job_returned")
         except InputCancellation:
             print(f"[job {job_id}] cancelled; killing OCR and retiring this container")
@@ -349,7 +399,7 @@ def formal_tts(ssml):
     os.environ["AZURE_SPEECH_REGION"] = os.environ.get("SPEECH_REGION", "")
     os.environ.pop("AZURE_SPEECH_ENDPOINT", None)
     from backend import job
-    return job.formal_audio(ssml)
+    return job.formal_audio(ssml, spend=_spend_chars)
 
 
 FORMAL_AUDIO_MESSAGES = {
@@ -366,7 +416,7 @@ def _origins():
 
 
 @app.function(image=web_image, env={"MATHTTS_CORS_ORIGINS": CORS_ORIGINS, **METER_ENV},
-              scaledown_window=300)
+              scaledown_window=300, max_containers=MAX_WEB_CONTAINERS)
 @modal.concurrent(max_inputs=50)
 @modal.asgi_app(label=APP_NAME)
 def web():
@@ -377,7 +427,7 @@ def web():
     from fastapi.responses import JSONResponse, Response
     from starlette.exceptions import HTTPException
 
-    from backend import limits, progress
+    from backend import budget, limits, progress
 
     def error(status, code, message, headers=None):
         return JSONResponse({"error": {"code": code, "message": message}},
@@ -404,7 +454,25 @@ def web():
                             "서버 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.")(scope, receive, send)
         return wrapped
 
+    seen_this_minute = {"minute": None, "clients": {}}
+
+    def slow_down(app):
+        async def wrapped(scope, receive, send):
+            if scope["type"] == "http" and not METER:
+                now = time.time()
+                if seen_this_minute["minute"] != now // 60:
+                    seen_this_minute.update(minute=now // 60, clients={})
+                who = limits.client_key((scope.get("client") or ("unknown",))[0])
+                clients = seen_this_minute["clients"]
+                clients[who] = clients.get(who, 0) + 1
+                if clients[who] > REQUEST_LIMIT_PER_MINUTE:
+                    return await error(429, "rate_limited", "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.",
+                                       headers={"Retry-After": str(limits.retry_after(now, 60))})(scope, receive, send)
+            await app(scope, receive, send)
+        return wrapped
+
     api = FastAPI(title="MathTTS", docs_url=None, redoc_url=None, openapi_url=None)
+    api.add_middleware(slow_down)
     api.add_middleware(catch_all)
     api.add_middleware(CORSMiddleware, allow_origins=_origins(),
                        allow_methods=["GET", "POST"], allow_headers=["*"],
@@ -434,13 +502,39 @@ def web():
     def client_ip(request):
         return limits.client_key(request.client.host if request.client else "unknown")
 
+    async def closed():
+        """The 503 to answer with while the GPU budget is used up, or None."""
+        period = await asyncio.to_thread(_gpu_used_up)
+        if period is None:
+            return None
+        print(f"[budget] this {period}'s GPU budget is used up", flush=True)
+        when = "오늘" if period == budget.DAY else "이번 달"
+        return error(503, "budget_reached",
+                     f"{when} 처리할 수 있는 양을 모두 사용했습니다. 나중에 다시 시도해 주세요.",
+                     headers={"Retry-After": str(budget.seconds_left(period, time.time()))})
+
+    async def queue_is_full():
+        if METER:
+            return False
+        try:
+            return (await Worker().run.get_current_stats.aio()).backlog >= MAX_QUEUED_JOBS
+        except Exception as e:
+            print(f"[web] queue length unknown: {type(e).__name__}: {e}", flush=True)
+            return False
+
     @api.post("/warmup", status_code=202)
     async def warmup(request: Request):
+        if refusal := await closed():
+            return refusal
+        now = time.time()
+        if not METER and now - (await store.get.aio("warm:last") or 0) < WARM_AGAIN_AFTER_S:
+            return {"status": "warming"}
         slot, wait = await take_slot(f"warm:{client_ip(request)}", WARMUP_LIMIT_PER_HOUR)
         if slot is None:
             return error(429, "rate_limited",
                          f"요청이 너무 많습니다. 한 시간에 {WARMUP_LIMIT_PER_HOUR}번까지 요청할 수 있습니다.",
                          headers={"Retry-After": str(wait)})
+        await store.put.aio("warm:last", now)
         await Worker().warm.spawn.aio()
         return {"status": "warming"}
 
@@ -452,6 +546,17 @@ def web():
             return error(411, "length_required", "Content-Length 헤더가 필요합니다.")
         if int(declared) > limits.MAX_UPLOAD_BYTES + limits.MULTIPART_SLACK:
             return error(413, "file_too_large", "이미지는 5MB 이하만 올릴 수 있습니다.")
+        # All before the body is read.
+        attempt, wait = await take_slot(f"up:{client_ip(request)}", UPLOAD_LIMIT_PER_HOUR)
+        if attempt is None:
+            return error(429, "rate_limited",
+                         f"요청이 너무 많습니다. 한 시간에 {UPLOAD_LIMIT_PER_HOUR}번까지 올릴 수 있습니다.",
+                         headers={"Retry-After": str(wait)})
+        if refusal := await closed():
+            return refusal
+        if await queue_is_full():
+            return error(503, "busy", "지금은 이용자가 많습니다. 잠시 후 다시 시도해 주세요.",
+                         headers={"Retry-After": "60"})
         try:
             form = await request.form(max_files=1, max_fields=1)
         except Exception:
@@ -688,7 +793,9 @@ def web():
               env=METER_ENV)
 def cleanup():
     from backend import limits
+    from backend.budget import Ledger
 
+    Ledger(usage).forget_old()
     now = time.time()
     cutoff = now - RETENTION_S
     current = int(now // 3600)

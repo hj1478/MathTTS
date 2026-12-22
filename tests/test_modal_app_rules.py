@@ -103,7 +103,7 @@ def test_a_refused_upload_claims_no_slot_and_starts_no_gpu_job(api, send, status
     client, store, _ = api
     refusal = send(client)
     assert (refusal.status_code, refusal.json()["error"]["code"]) == (status, code)
-    assert store.d == {} and _FakeWorker.spawned == []
+    assert [key for key in store.d if not key.startswith("rl:up:")] == [] and _FakeWorker.spawned == []
 
 
 def test_an_upload_over_the_hourly_limit_starts_no_gpu_job_and_leaves_no_record(api, monkeypatch):
@@ -165,6 +165,7 @@ def test_polling_a_live_job_does_not_write_its_record(api, monkeypatch):
 def test_warming_up_never_uses_up_a_job_slot(api, monkeypatch):
     client, _, _ = api
     _stop_the_app_clock(monkeypatch)
+    monkeypatch.setattr(modal_app, "WARM_AGAIN_AFTER_S", 0)
     warm_ups = [client.post("/warmup").status_code for _ in range(modal_app.WARMUP_LIMIT_PER_HOUR + 1)]
     jobs = [_post_image(client).status_code for _ in range(modal_app.RATE_LIMIT_PER_HOUR)]
     assert warm_ups == [202] * modal_app.WARMUP_LIMIT_PER_HOUR + [429]

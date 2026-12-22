@@ -217,6 +217,7 @@ class _FakeDict:
 class _FakeWorker:
     spawn_error = None
     spawned = []   # the arguments of each run.spawn
+    backlog = 0
 
     def __init__(self):
         def spawn(*a):
@@ -224,7 +225,9 @@ class _FakeWorker:
                 raise _FakeWorker.spawn_error
             _FakeWorker.spawned.append(a)
             return type("Call", (), {"object_id": "fc-1"})()
-        self.run = type("M", (), {"spawn": _Aio(spawn)})()
+        def stats():
+            return type("Stats", (), {"backlog": _FakeWorker.backlog})()
+        self.run = type("M", (), {"spawn": _Aio(spawn), "get_current_stats": _Aio(stats)})()
         self.warm = self.run
 
 
@@ -239,8 +242,14 @@ def api(monkeypatch):
     monkeypatch.setattr(modal_app, "Worker", _FakeWorker)
     monkeypatch.setattr(_FakeWorker, "spawn_error", None)
     monkeypatch.setattr(_FakeWorker, "spawned", [])
+    monkeypatch.setattr(_FakeWorker, "backlog", 0)
     client = TestClient(modal_app.web.local(), raise_server_exceptions=False)
     return client, store, modal_app
+
+
+def _job_slots(store):
+    # "rl:up:" counts uploads tried, refused ones included
+    return [k for k in store.d if k.startswith("rl:") and not k.startswith("rl:up:")]
 
 
 def _post_image(client):
@@ -253,7 +262,7 @@ def test_spawn_failure_is_503_and_frees_the_slot(api):
     r = _post_image(client)
     assert r.status_code == 503
     assert r.json()["error"]["code"] == "service_unavailable"
-    assert not [k for k in store.d if k.startswith("rl:")]          # slot given back
+    assert _job_slots(store) == []                                  # slot given back
     (rec,) = [v for k, v in store.d.items() if k.startswith("job:")]
     assert rec["status"] == "failed" and rec["error"]["code"] == "internal_error"
 
@@ -264,7 +273,7 @@ def test_submit_claims_a_slot_and_records_the_call(api):
     assert r.status_code == 202
     job_id = r.json()["id"]
     assert store.d[f"call:{job_id}"]["id"] == "fc-1"
-    assert len([k for k in store.d if k.startswith("rl:")]) == 1
+    assert len(_job_slots(store)) == 1
 
 
 def test_only_a_camera_upload_asks_for_the_page_clean_up(api):
@@ -493,7 +502,7 @@ def test_job_slots_cap_per_hour(api, monkeypatch):
     codes = [_post_image(client) for _ in range(4)]
     assert [r.status_code for r in codes] == [202, 202, 202, 429]
     assert 0 < int(codes[-1].headers["Retry-After"]) <= 3600
-    assert len([k for k in store.d if k.startswith("rl:")]) == 3
+    assert len(_job_slots(store)) == 3
 
 
 def test_ipv6_clients_share_a_budget_per_64(api, monkeypatch):
